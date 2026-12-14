@@ -1,4 +1,4 @@
-﻿name: NSE BSE Daily Swing Scan
+name: NSE BSE Daily Swing Scan
 
 on:
   schedule:
@@ -27,5 +27,5 @@ jobs:
       - run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add public/results.json
+          git add public/results.json public/ledger.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update NSE/BSE daily signals" && git push)

@@ -11,6 +11,7 @@ from indicators import compute_indicators
 from sectors import SECTOR_INDICES, compute_sector_heatmap
 from engine import get_market_pulse, scan_multi_horizon, run_multi_backtest
 from notifier import dispatch_alerts
+from tracker import update_ledger
 
 def get_session_guard(now_ist: datetime) -> tuple[float, str]:
     if now_ist.weekday() >= 5:
@@ -68,6 +69,9 @@ def main():
     os.makedirs("public", exist_ok=True)
     with open("public/results.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
+
+    ledger = update_ledger(payload, raw_map)
+    print(f"LEDGER UPDATED | Total Tracked: {ledger['summary']['ALL']['total']} | Open: {ledger['summary']['ALL']['open']} | Closed: {ledger['summary']['ALL']['closed']}")
 
     s_cnt = len(signals_by_horizon["SWING"])
     m_cnt = len(signals_by_horizon["MONTHLY"])

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Track Record &amp; Accuracy Audit | NSE &amp; BSE Terminal</title>
+  <style>
+    :root { --bg:#060911; --card:#0d1322; --elev:#131c31; --bdr:#1e293b; --txt:#f8fafc; --sub:#94a3b8; --dim:#64748b; --ind:#6366f1; --em:#10b981; --ro:#f43f5e; --am:#fbbf24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at 50% -10%,#162246 0%,var(--bg) 58%); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; min-height:100vh; line-height:1.5; }
+    .shell { max-width:1240px; margin:0 auto; padding:34px 24px 72px; }
+    .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--bdr); }
+    .nav-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
+    .nav-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; text-decoration:none; }
+    .nav-back { color:#a5b4fc; background:rgba(99,102,241,.16); border:1px solid rgba(99,102,241,.4); }
+    .nav-back:hover { background:rgba(99,102,241,.28); }
+    .nav-tag { color:#6ee7b7; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); }
+    h1 { font-size:28px; font-weight:800; letter-spacing:-.03em; }
+    .sub { font-size:13px; color:var(--sub); margin-top:4px; }
+    .meta { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:10px 16px; text-align:right; }
+    .meta-lbl { font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); }
+    .meta-val { font-family:ui-monospace,Consolas,monospace; font-size:13px; font-weight:600; margin-top:2px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:22px 0; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:22px; }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:14px; padding:16px 18px; box-shadow:0 10px 25px rgba(0,0,0,.35); }
+    .lbl { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--sub); margin-bottom:8px; }
+    .seg { display:flex; gap:5px; background:#070b15; padding:4px; border-radius:10px; border:1px solid var(--bdr); }
+    .seg-btn { flex:1; padding:7px 8px; border-radius:7px; border:none; background:transparent; color:var(--sub); font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .seg-btn.active { background:var(--ind); color:#fff; }
+    .inp { width:100%; background:#070b15; border:1px solid var(--bdr); border-radius:9px; padding:8px 12px; color:#fff; font-size:13px; outline:none; }
+    .inp:focus { border-color:var(--ind); }
+    .kpi-num { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:4px; }
+    .tbl-box { background:var(--card); border:1px solid var(--bdr); border-radius:16px; overflow:hidden; box-shadow:0 24px 48px rgba(0,0,0,.45); }
+    .tbl-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--bdr); background:#070b15; }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th { padding:14px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); background:#080d1a; border-bottom:1px solid var(--bdr); }
+    td { padding:15px 16px; font-size:13.5px; border-bottom:1px solid #161e31; font-variant-numeric:tabular-nums; }
+    tbody tr:hover { background:var(--elev); }
+    .sym { color:#fff; font-weight:700; text-decoration:none; }
+    .sym:hover { color:#818cf8; }
+    .badge { display:inline-block; padding:4px 9px; border-radius:6px; font-size:11px; font-weight:700; background:rgba(99,102,241,.18); color:#a5b4fc; border:1px solid rgba(99,102,241,.4); }
+    .st-win { background:rgba(16,185,129,.18); color:#6ee7b7; border-color:rgba(16,185,129,.4); }
+    .st-loss { background:rgba(244,63,94,.18); color:#fda4af; border-color:rgba(244,63,94,.4); }
+    .st-open { background:rgba(251,191,36,.15); color:#fcd34d; border-color:rgba(251,191,36,.35); }
+    .mono { font-family:ui-monospace,Consolas,monospace; }
+    .c-em { color:var(--em); } .c-ro { color:var(--ro); } .c-am { color:var(--am); } .c-in { color:#818cf8; }
+    .empty { padding:52px 24px; text-align:center; color:var(--sub); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="nav-row">
+          <a href="/" class="nav-pill nav-back">&#8592; Live Screener</a>
+          <span class="nav-pill nav-tag">FORWARD PERFORMANCE AUDIT</span>
+        </div>
+        <h1>Screener Precision &amp; Track Record</h1>
+        <p class="sub">Automated Daily Mark-to-Market Ledger &bull; Tracks Initial Trigger Date, MFE Peak Gain, MAE Drawdown &amp; Exit Status</p>
+      </div>
+      <div class="meta"><div class="meta-lbl">Ledger Synced</div><div id="last-updated" class="meta-val">Syncing...</div></div>
+    </header>
+    <section class="grid-3">
+      <div class="card"><span class="lbl">Horizon Filter</span><div class="seg"><button id="hz-ALL" onclick="setHz('ALL')" class="seg-btn active">All</button><button id="hz-SWING" onclick="setHz('SWING')" class="seg-btn">Swing</button><button id="hz-MONTHLY" onclick="setHz('MONTHLY')" class="seg-btn">1 Month</button><button id="hz-POSITIONAL" onclick="setHz('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
+      <div class="card"><span class="lbl">Trade Outcome Status</span><div class="seg"><button id="st-ALL" onclick="setSt('ALL')" class="seg-btn active">All</button><button id="st-OPEN" onclick="setSt('OPEN')" class="seg-btn">Open</button><button id="st-TARGET HIT" onclick="setSt('TARGET HIT')" class="seg-btn">Target Hit</button><button id="st-STOP HIT" onclick="setSt('STOP HIT')" class="seg-btn">Stop Hit</button><button id="st-TIME EXIT" onclick="setSt('TIME EXIT')" class="seg-btn">Time Exit</button></div></div>
+      <div class="card"><label for="q" class="lbl">Search Symbol / Setup</label><input id="q" type="text" placeholder="e.g. ANGELONE, BREAKOUT..." oninput="render()" class="inp" /></div>
+    </section>
+    <section class="grid-4">
+      <div class="card"><span class="lbl">Tracked Signals</span><div id="k-total" class="kpi-num">-</div></div>
+      <div class="card"><span class="lbl">Closed Win Rate</span><div id="k-win" class="kpi-num c-em">-</div></div>
+      <div class="card"><span class="lbl">Avg Live Return</span><div id="k-ret" class="kpi-num c-in">-</div></div>
+      <div class="card"><span class="lbl">Avg Peak Gain (MFE)</span><div id="k-mfe" class="kpi-num c-am">-</div></div>
+    </section>
+    <main class="tbl-box">
+      <div class="tbl-bar"><strong>Historical &amp; Active Signal Ledger</strong><span id="row-count" class="mono" style="font-size:12px;color:#94a3b8"></span></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Signal Date</th><th>Symbol</th><th>Horizon &amp; Setup</th><th>Score</th><th>Entry</th><th>Stop / Target</th><th>Current / Exit</th><th>Return %</th><th>Peak (MFE)</th><th>Status</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="10" class="empty">Loading forward performance ledger...</td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>n
+<script>
+  let ledger = null, hzFilter = "ALL", stFilter = "ALL";
+  async function init() {
+    try {
+      const res = await fetch("/ledger.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      ledger = await res.json();
+      document.getElementById("last-updated").textContent = ledger.updated_ist || "Ready";
+      render();
+    } catch (e) {
+      document.getElementById("tbody").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty c-ro\"\x3eUnable to load ledger.json (" + e.message + ").\x3c/td\x3e\x3c/tr\x3e";
+    }
+  }
+  function setHz(h) {
+    hzFilter = h;
+    ["ALL","SWING","MONTHLY","POSITIONAL"].forEach(k => document.getElementById("hz-"+k).className = (k===h) ? "seg-btn active" : "seg-btn");
+    render();
+  }
+  function setSt(s) {
+    stFilter = s;
+    ["ALL","OPEN","TARGET HIT","STOP HIT","TIME EXIT"].forEach(k => document.getElementById("st-"+k).className = (k===s) ? "seg-btn active" : "seg-btn");
+    render();
+  }
+  function render() {
+    if (!ledger) return;
+    const q = (document.getElementById("q").value || "").trim().toUpperCase();
+    const all = ledger.entries || [];
+    const hzNames = { ALL: "All", SWING: "Swing", MONTHLY: "1M", POSITIONAL: "3M" };
+    Object.keys(hzNames).forEach(k => {
+      const cnt = k === "ALL" ? all.length : all.filter(x => x.horizon === k).length;
+      const b = document.getElementById("hz-" + k);
+      if (b) b.textContent = hzNames[k] + " (" + cnt + ")";
+    });
+    const hzBase = hzFilter === "ALL" ? all : all.filter(x => x.horizon === hzFilter);
+    const stNames = { ALL: "All", OPEN: "Open", "TARGET HIT": "Target", "STOP HIT": "Stop", "TIME EXIT": "Time" };
+    Object.keys(stNames).forEach(k => {
+      const cnt = k === "ALL" ? hzBase.length : hzBase.filter(x => x.status === k).length;
+      const b = document.getElementById("st-" + k);
+      if (b) b.textContent = stNames[k] + " (" + cnt + ")";
+    });
+    let list = hzBase;
+    if (stFilter !== "ALL") list = list.filter(x => x.status === stFilter);
+    if (q) list = list.filter(x => x.ticker.includes(q) || x.setup.includes(q));
+    const closedList = list.filter(x => x.status !== "OPEN");
+    const winList = closedList.filter(x => (x.return_pct || 0) > 0);
+    const winRate = closedList.length ? ((winList.length / closedList.length) * 100).toFixed(1) : null;
+    const avgRet = list.length ? (list.reduce((a, b) => a + (b.return_pct || 0), 0) / list.length).toFixed(2) : "0.00";
+    const avgMfe = list.length ? (list.reduce((a, b) => a + (b.mfe_pct || 0), 0) / list.length).toFixed(2) : "0.00";
+    document.getElementById("k-total").textContent = list.length + " (" + list.filter(x => x.status === "OPEN").length + " Open)";
+    document.getElementById("k-win").textContent = winRate !== null ? winRate + "%" : "Pending";
+    const retEl = document.getElementById("k-ret");
+    retEl.textContent = (Number(avgRet) >= 0 ? "+" : "") + avgRet + "%";
+    retEl.className = "kpi-num " + (Number(avgRet) >= 0 ? "c-em" : "c-ro");
+    document.getElementById("k-mfe").textContent = "+" + avgMfe + "%";
+    document.getElementById("row-count").textContent = list.length + " records";
+    const tbody = document.getElementById("tbody");
+    if (!list.length) {
+      tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty\"\x3eNo tracked signals match this filter.\x3c/td\x3e\x3c/tr\x3e";
+      return;
+    }
+    const tv = atob("aHR0cHM6Ly93d3cudHJhZGluZ3ZpZXcuY29tL2NoYXJ0Lz9zeW1ib2w9");
+    tbody.innerHTML = list.map(e => {
+      const rCls = e.return_pct > 0 ? "c-em" : (e.return_pct < 0 ? "c-ro" : "");
+      const rSign = e.return_pct > 0 ? "+" : "";
+      const bCls = e.status === "TARGET HIT" ? "badge st-win" : (e.status === "STOP HIT" ? "badge st-loss" : "badge st-open");
+      return "\x3ctr\x3e" +
+        "\x3ctd class=\"mono\" style=\"font-size:12px;color:#94a3b8\"\x3e" + e.signal_date + "\x3c/td\x3e" +
+        "\x3ctd\x3e\x3ca href=\"" + tv + e.exchange + "%3A" + e.ticker + "\" target=\"_blank\" class=\"sym\"\x3e" + e.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e" +
+        "\x3ctd\x3e\x3cspan class=\"badge\"\x3e" + e.horizon + " &bull; " + e.setup + "\x3c/span\x3e\x3c/td\x3e" +
+        "\x3ctd class=\"mono\"\x3e\x3cb\x3e" + e.score + "\x3c/b\x3e\x3c/td\x3e" +
+        "\x3ctd class=\"mono\"\x3e&#8377;" + Number(e.entry).toLocaleString("en-IN") + "\x3c/td\x3e" +
+        "\x3ctd class=\"mono\" style=\"font-size:12px\"\x3e\x3cspan class=\"c-ro\"\x3e&#8377;" + Number(e.stop).toLocaleString("en-IN") + "\x3c/span\x3e / \x3cspan class=\"c-em\"\x3e&#8377;" + Number(e.target).toLocaleString("en-IN") + "\x3c/span\x3e\x3c/td\x3e" +
+        "\x3ctd class=\"mono\"\x3e&#8377;" + Number(e.latest_price).toLocaleString("en-IN") + "\x3c/td\x3e" +
+        "\x3ctd class=\"mono " + rCls + "\"\x3e\x3cb\x3e" + rSign + e.return_pct.toFixed(2) + "%\x3c/b\x3e\x3c/td\x3e" +
+        "\x3ctd class=\"mono c-em\"\x3e+" + (e.mfe_pct || 0).toFixed(2) + "%\x3c/td\x3e" +
+        "\x3ctd\x3e\x3cspan class=\"" + bCls + "\"\x3e" + e.status + (e.days_held ? " (" + e.days_held + "d)" : "") + "\x3c/span\x3e\x3c/td\x3e" +
+      "\x3c/tr\x3e";
+    }).join("");
+  }
+  init();
+</script>
+</body>
+</html>

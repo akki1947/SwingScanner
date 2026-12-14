@@ -45,6 +45,15 @@
     .mono { font-family:ui-monospace,Consolas,monospace; }
     .c-em { color:var(--em); } .c-ro { color:var(--ro); } .c-am { color:var(--am); } .c-in { color:#818cf8; }
     .empty { padding:52px 24px; text-align:center; color:var(--sub); }
+    .setup-wrap { margin-bottom:22px; }
+    .setup-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:8px; }
+    .setup-card { background:var(--card); border:1px solid var(--bdr); border-radius:13px; padding:14px 16px; cursor:pointer; transition:all .15s; }
+    .setup-card:hover { background:var(--elev); transform:translateY(-2px); }
+    .setup-active { border-color:#818cf8; box-shadow:0 0 18px rgba(99,102,241,.38); background:linear-gradient(180deg,rgba(99,102,241,.14),var(--card)); }
+    .st-hdr { display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:800; letter-spacing:.07em; color:#a5b4fc; }
+    .st-metrics { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; font-family:ui-monospace,Consolas,monospace; }
+    .st-win { font-size:18px; font-weight:800; color:var(--em); }
+    .st-sub { font-size:11.5px; color:var(--sub); }
   </style>
 </head>
 <body>
@@ -71,7 +80,11 @@
       <div class="card"><span class="lbl">Avg Live Return</span><div id="k-ret" class="kpi-num c-in">-</div></div>
       <div class="card"><span class="lbl">Avg Peak Gain (MFE)</span><div id="k-mfe" class="kpi-num c-am">-</div></div>
     </section>
-    <main class="tbl-box">
+        <section class="setup-wrap">
+      <span class="lbl">Setup-Type Precision &amp; Return Breakdown (Click Card to Filter)</span>
+      <div id="setup-grid" class="setup-grid"></div>
+    </section>
+<main class="tbl-box">
       <div class="tbl-bar"><strong>Historical &amp; Active Signal Ledger</strong><span id="row-count" class="mono" style="font-size:12px;color:#94a3b8"></span></div>
       <div style="overflow-x:auto">
         <table>
@@ -82,7 +95,7 @@
     </main>
   </div>n
 <script>
-  let ledger = null, hzFilter = "ALL", stFilter = "ALL";
+  let ledger = null, hzFilter = "ALL", stFilter = "ALL", setupFilter = null;
   async function init() {
     try {
       const res = await fetch("/ledger.json?v=" + Date.now(), { cache: "no-store" });
@@ -94,7 +107,11 @@
       document.getElementById("tbody").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty c-ro\"\x3eUnable to load ledger.json (" + e.message + ").\x3c/td\x3e\x3c/tr\x3e";
     }
   }
-  function setHz(h) {
+    function toggleSetup(st) {
+    setupFilter = (setupFilter === st) ? null : st;
+    render();
+  }
+function setHz(h) {
     hzFilter = h;
     ["ALL","SWING","MONTHLY","POSITIONAL"].forEach(k => document.getElementById("hz-"+k).className = (k===h) ? "seg-btn active" : "seg-btn");
     render();
@@ -107,6 +124,22 @@
   function render() {
     if (!ledger) return;
     const q = (document.getElementById("q").value || "").trim().toUpperCase();
+        const bySetup = (ledger && ledger.by_setup) ? ledger.by_setup : {};
+    const setupKeys = ["BREAKOUT", "PULLBACK", "BASE BREAKOUT", "TREND LEADER"];
+    document.getElementById("setup-grid").innerHTML = setupKeys.map(st => {
+      const m = bySetup[st] || { total: 0, open: 0, closed: 0, win_rate: 0, avg_ret: 0, avg_mfe: 0 };
+      const act = (setupFilter === st) ? " setup-active" : "";
+      const winTxt = m.closed > 0 ? m.win_rate + "% Win" : (m.total > 0 ? m.open + " Open" : "0 Signals");
+      const rSign = m.avg_ret >= 0 ? "+" : "";
+      const rCls = m.avg_ret > 0 ? "c-em" : (m.avg_ret < 0 ? "c-ro" : "");
+      return "\x3cdiv onclick=\"toggleSetup(\x27" + st + "\x27)\" class=\"setup-card" + act + "\"\x3e" +
+        "\x3cdiv class=\"st-hdr\"\x3e\x3cspan\x3e" + st + "\x3c/span\x3e\x3cspan style=\"color:#94a3b8\"\x3e" + m.total + " total\x3c/span\x3e\x3c/div\x3e" +
+        "\x3cdiv class=\"st-metrics\"\x3e" +
+          "\x3cspan class=\"st-win\"\x3e" + winTxt + "\x3c/span\x3e" +
+          "\x3cspan class=\"st-sub\"\x3eRet: \x3cb class=\"" + rCls + "\"\x3e" + rSign + m.avg_ret.toFixed(1) + "%\x3c/b\x3e &bull; MFE +" + m.avg_mfe.toFixed(1) + "%\x3c/span\x3e" +
+        "\x3c/div\x3e" +
+      "\x3c/div\x3e";
+    }).join("");
     const all = ledger.entries || [];
     const hzNames = { ALL: "All", SWING: "Swing", MONTHLY: "1M", POSITIONAL: "3M" };
     Object.keys(hzNames).forEach(k => {
@@ -122,7 +155,7 @@
       if (b) b.textContent = stNames[k] + " (" + cnt + ")";
     });
     let list = hzBase;
-    if (stFilter !== "ALL") list = list.filter(x => x.status === stFilter);
+    if (stFilter !== "ALL") list = list.filter(x => x.status === stFilter); if (setupFilter) list = list.filter(x => x.setup === setupFilter);
     if (q) list = list.filter(x => x.ticker.includes(q) || x.setup.includes(q));
     const closedList = list.filter(x => x.status !== "OPEN");
     const winList = closedList.filter(x => (x.return_pct || 0) > 0);

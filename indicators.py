@@ -1,4 +1,4 @@
-﻿import numpy as np
+import numpy as np
 import pandas as pd
 
 def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
@@ -7,8 +7,11 @@ def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
     dn = (-delta.clip(upper=0)).ewm(alpha=1 / period, adjust=False).mean()
     return 100 - 100 / (1 + up / dn.replace(0, np.nan))
 
-def compute_indicators(df: pd.DataFrame, min_price: float, min_turnover: float) -> pd.DataFrame:
-    o, h, l, c, v = df["Open"], df["High"], df["Low"], df["Close"], df["Volume"]
+def compute_indicators(df: pd.DataFrame, min_price: float, min_turnover: float, vol_scale: float = 1.0) -> pd.DataFrame:
+    o, h, l, c = df["Open"], df["High"], df["Low"], df["Close"]
+    v = df["Volume"].copy()
+    if vol_scale > 1.0:
+        v.iloc[-1] = v.iloc[-1] * vol_scale
     x = pd.DataFrame(index=df.index)
     x["open"], x["high"], x["low"], x["close"] = o, h, l, c
 

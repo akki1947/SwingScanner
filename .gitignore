@@ -6,3 +6,5 @@ __pycache__/
 .env*
 
 fund_cache.json
+
+nifty500_cache.json

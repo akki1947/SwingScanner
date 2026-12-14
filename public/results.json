@@ -1,0 +1,10 @@
+{
+  "updated_ist": "14 Dec 2026, 12:53 PM IST",
+  "scanned": 111,
+  "backtest": {
+    "trades": 97,
+    "win_rate": 30.9,
+    "expectancy": -0.95
+  },
+  "signals": []
+}

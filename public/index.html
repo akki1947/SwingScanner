@@ -64,7 +64,7 @@
       <div class="meta"><div class="meta-lbl">Last Market Scan</div><div id="last-updated" class="meta-val">Syncing...</div></div>
     </header>
     <section class="grid-3">
-      <div class="card"><span class="lbl">Holding Horizon</span><div class="seg"><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2Ã¢â‚¬â€œ10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
+      <div class="card"><span class="lbl">Holding Horizon</span><div class="seg"><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2&ndash;10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
       <div class="card"><label for="cap" class="lbl">Trading Capital (&#8377; INR)</label><input id="cap" type="number" placeholder="Enter your capital (e.g. 500000)" step="10000" oninput="saveCap();render()" class="inp" /></div>
       <div class="card"><label for="risk" class="lbl">Risk Per Trade (%)</label><input id="risk" type="number" placeholder="Enter risk % (e.g. 1.5)" step="0.25" oninput="saveRisk();render()" class="inp" /></div>
     </section>
@@ -75,7 +75,7 @@
       <div class="card"><span class="lbl">Horizon Avg Expectancy</span><div id="m-exp" class="kpi-num c-in">-</div></div>
     </section>
     <main class="tbl-box">
-      <div class="tbl-bar"><strong id="tbl-heading">Swing Watchlist (2Ã¢â‚¬â€œ10 Trading Days Ã¢â‚¬Â¢ Min +10% Target)</strong><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
+      <div class="tbl-bar"><strong id="tbl-heading">Swing Watchlist (2&ndash;10 Trading Days &bull; Min +10% Target)</strong><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
       <div style="overflow-x:auto">
         <table>
           <thead><tr><th>Symbol</th><th>Setup</th><th>Score</th><th>Close</th><th class="c-ro">Stop Loss</th><th class="c-em">Target (+10%+)</th><th class="c-am">Rec. Qty</th><th>Fundamentals</th><th>Technicals</th></tr></thead>
@@ -87,9 +87,9 @@
 <script>
   let store = null, horizon = "SWING";
   const LABELS = {
-    SWING: "Swing Watchlist (2-10 Trading Days Ã¢â‚¬Â¢ Min +10% Target)",
-    MONTHLY: "1-Month Momentum Watchlist (~21 Days Ã¢â‚¬Â¢ Min +12% Target)",
-    POSITIONAL: "3-Month Positional Watchlist (~63 Days Ã¢â‚¬Â¢ Min +18% Target)"
+    SWING: "Swing Watchlist (2\u201310 Trading Days \u2022 Min +10% Target)",
+    MONTHLY: "1-Month Momentum Watchlist (~21 Days \u2022 Min +12% Target)",
+    POSITIONAL: "3-Month Positional Watchlist (~63 Days \u2022 Min +18% Target)"
   };
   function updateMarketStatus() {
     const now = new Date();

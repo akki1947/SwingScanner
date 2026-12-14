@@ -79,9 +79,6 @@ def main():
     s_cnt = len(signals_by_horizon["SWING"])
     m_cnt = len(signals_by_horizon["MONTHLY"])
     p_cnt = len(signals_by_horizon["POSITIONAL"])
-    if args.notify:
-        dispatch_alerts(payload)
-
     print(f"BUILD SUCCESS | Sectors: {len(sector_heatmap)} | Scanned: {payload['scanned']} | Swing: {s_cnt} | 1M: {m_cnt} | 3M: {p_cnt}")
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from universe import get_nifty500_universe
 from fetcher import fetch_batches
 from fundamentals import fetch_fundamentals
 from indicators import compute_indicators
+from sectors import SECTOR_INDICES, compute_sector_heatmap
 from engine import get_market_pulse, scan_multi_horizon, run_multi_backtest
 
 def get_session_guard(now_ist: datetime) -> tuple[float, str]:
@@ -32,10 +33,12 @@ def main():
 
     full_universe = get_nifty500_universe()
     tickers = full_universe[: args.limit] if args.limit > 0 else full_universe
+    benchmarks = ["^NSEI"] + list(SECTOR_INDICES.keys())
 
-    print(f"Step 1/3: Fetching Nifty 50 + {len(tickers)}/{len(full_universe)} NSE stocks [{session_mode}]...")
-    raw_map = fetch_batches(["^NSEI"] + tickers, period="2y")
+    print(f"Step 1/3: Fetching Nifty 50 + 9 NSE Sectors + {len(tickers)}/{len(full_universe)} stocks [{session_mode}]...")
+    raw_map = fetch_batches(benchmarks + tickers, period="2y")
     nifty_df = raw_map.pop("^NSEI", None)
+    sector_heatmap = compute_sector_heatmap(raw_map, nifty_df)
 
     print(f"Step 2/3: Computing indicators (Volume Scale: {vol_scale}x)...")
     processed = {
@@ -54,6 +57,7 @@ def main():
         "session_mode": session_mode,
         "scanned": len(processed),
         "pulse": pulse,
+        "sectors": sector_heatmap,
         "backtest": backtest_by_horizon,
         "signals": signals_by_horizon,
     }
@@ -65,7 +69,7 @@ def main():
     s_cnt = len(signals_by_horizon["SWING"])
     m_cnt = len(signals_by_horizon["MONTHLY"])
     p_cnt = len(signals_by_horizon["POSITIONAL"])
-    print(f"BUILD SUCCESS | Mode: {session_mode} | Universe: {len(full_universe)} | Scanned: {payload['scanned']} | Swing: {s_cnt} | 1M: {m_cnt} | 3M: {p_cnt}")
+    print(f"BUILD SUCCESS | Sectors: {len(sector_heatmap)} | Scanned: {payload['scanned']} | Swing: {s_cnt} | 1M: {m_cnt} | 3M: {p_cnt}")
 
 if __name__ == "__main__":
     main()

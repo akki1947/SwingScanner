@@ -1,149 +1,89 @@
 {
-  "updated_ist": "14 Dec 2026, 05:43 PM IST",
+  "updated_ist": "14 Dec 2026, 08:50 PM IST",
   "session_mode": "EOD FINAL",
-  "scanned": 489,
+  "scanned": 10,
   "pulse": {
     "bullish": true,
     "nifty_close": 25931.5,
     "nifty_ret63": 10.67,
     "status": "STRONG BULL"
   },
+  "sectors": [
+    {
+      "sector": "PHARMA",
+      "ret21": 6.79,
+      "alpha21": 4.29,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "IT",
+      "ret21": 5.52,
+      "alpha21": 3.02,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "BANKING",
+      "ret21": 4.67,
+      "alpha21": 2.17,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "FMCG",
+      "ret21": 4.19,
+      "alpha21": 1.69,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "REALTY",
+      "ret21": 2.79,
+      "alpha21": 0.29,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "AUTO",
+      "ret21": 1.58,
+      "alpha21": -0.92,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "INFRA",
+      "ret21": -1.53,
+      "alpha21": -4.03,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "ENERGY",
+      "ret21": -1.96,
+      "alpha21": -4.46,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "METAL",
+      "ret21": -8.58,
+      "alpha21": -11.08,
+      "regime": "LAGGING"
+    }
+  ],
   "backtest": {
     "SWING": {
-      "trades": 81,
-      "win_rate": 50.6,
-      "expectancy": 1.13
+      "trades": 2,
+      "win_rate": 100.0,
+      "expectancy": 3.37
     },
     "MONTHLY": {
-      "trades": 12,
-      "win_rate": 25.0,
-      "expectancy": -2.09
+      "trades": 1,
+      "win_rate": 0.0,
+      "expectancy": -1.83
     },
     "POSITIONAL": {
-      "trades": 122,
-      "win_rate": 54.1,
-      "expectancy": 0.51
+      "trades": 4,
+      "win_rate": 50.0,
+      "expectancy": 0.84
     }
   },
   "signals": {
-    "SWING": [
-      {
-        "ticker": "MINDACORP",
-        "exchange": "NSE",
-        "horizon": "SWING",
-        "setup": "BREAKOUT",
-        "score": 83.2,
-        "close": 780.6,
-        "stop": 738.88,
-        "target": 877.95,
-        "risk_pct": 5.34,
-        "reward_pct": 12.47,
-        "rsi14": 70.1,
-        "adx": 31.2,
-        "vol_x": 25.36,
-        "rs_pctl": 79,
-        "roe": 14.8,
-        "roce": 12.7,
-        "mcap_cr": 19260.0
-      },
-      {
-        "ticker": "GESHIP",
-        "exchange": "NSE",
-        "horizon": "SWING",
-        "setup": "PULLBACK",
-        "score": 79.0,
-        "close": 1640.0,
-        "stop": 1543.99,
-        "target": 1864.02,
-        "risk_pct": 5.85,
-        "reward_pct": 13.66,
-        "rsi14": 54.9,
-        "adx": 31.3,
-        "vol_x": 0.67,
-        "rs_pctl": 89,
-        "roe": 15.9,
-        "roce": 15.8,
-        "mcap_cr": 23414.0
-      }
-    ],
+    "SWING": [],
     "MONTHLY": [],
-    "POSITIONAL": [
-      {
-        "ticker": "PVRINOX",
-        "exchange": "NSE",
-        "horizon": "POSITIONAL",
-        "setup": "TREND LEADER",
-        "score": 82.0,
-        "close": 1689.6,
-        "stop": 1524.0,
-        "target": 2048.39,
-        "risk_pct": 9.8,
-        "reward_pct": 21.24,
-        "rsi14": 58.7,
-        "adx": 45.5,
-        "vol_x": 0.79,
-        "rs_pctl": 99,
-        "roe": 0.0,
-        "roce": 0.0,
-        "mcap_cr": 0.0
-      },
-      {
-        "ticker": "GESHIP",
-        "exchange": "NSE",
-        "horizon": "POSITIONAL",
-        "setup": "TREND LEADER",
-        "score": 79.0,
-        "close": 1640.0,
-        "stop": 1447.98,
-        "target": 2056.04,
-        "risk_pct": 11.71,
-        "reward_pct": 25.37,
-        "rsi14": 54.9,
-        "adx": 31.3,
-        "vol_x": 0.67,
-        "rs_pctl": 89,
-        "roe": 15.9,
-        "roce": 15.8,
-        "mcap_cr": 23414.0
-      },
-      {
-        "ticker": "CPPLUS",
-        "exchange": "NSE",
-        "horizon": "POSITIONAL",
-        "setup": "TREND LEADER",
-        "score": 78.3,
-        "close": 4410.0,
-        "stop": 3906.01,
-        "target": 5501.97,
-        "risk_pct": 11.43,
-        "reward_pct": 24.76,
-        "rsi14": 58.8,
-        "adx": 24.4,
-        "vol_x": 1.03,
-        "rs_pctl": 88,
-        "roe": 25.4,
-        "roce": 28.6,
-        "mcap_cr": 54100.0
-      },
-      {
-        "ticker": "PERSISTENT",
-        "exchange": "NSE",
-        "horizon": "POSITIONAL",
-        "setup": "TREND LEADER",
-        "score": 78.3,
-        "close": 6375.0,
-        "stop": 5832.88,
-        "target": 7549.59,
-        "risk_pct": 8.5,
-        "reward_pct": 18.42,
-        "rsi14": 59.6,
-        "adx": 23.1,
-        "vol_x": 0.38,
-        "rs_pctl": 88,
-        "roe": 27.2,
-        "roce": 34.4,
-        "mcap_cr": 105716.0
-      }
-    ]
+    "POSITIONAL": []
   }
 }

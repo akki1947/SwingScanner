@@ -10,6 +10,7 @@ from fundamentals import fetch_fundamentals
 from indicators import compute_indicators
 from sectors import SECTOR_INDICES, compute_sector_heatmap
 from engine import get_market_pulse, scan_multi_horizon, run_multi_backtest
+from notifier import dispatch_alerts
 
 def get_session_guard(now_ist: datetime) -> tuple[float, str]:
     if now_ist.weekday() >= 5:
@@ -25,6 +26,7 @@ def get_session_guard(now_ist: datetime) -> tuple[float, str]:
 def main():
     parser = argparse.ArgumentParser(description="NSE/BSE Nifty 500 Multi-Horizon Screener")
     parser.add_argument("--limit", type=int, default=0, help="Limit tickers for fast local test")
+    parser.add_argument("--notify", action="store_true", help="Send Telegram & Resend email alerts")
     args = parser.parse_args()
 
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -70,6 +72,9 @@ def main():
     s_cnt = len(signals_by_horizon["SWING"])
     m_cnt = len(signals_by_horizon["MONTHLY"])
     p_cnt = len(signals_by_horizon["POSITIONAL"])
+    if args.notify:
+        dispatch_alerts(payload)
+
     print(f"BUILD SUCCESS | Sectors: {len(sector_heatmap)} | Scanned: {payload['scanned']} | Swing: {s_cnt} | 1M: {m_cnt} | 3M: {p_cnt}")
 
 if __name__ == "__main__":

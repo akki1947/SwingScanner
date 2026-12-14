@@ -27,5 +27,5 @@ jobs:
       - run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add public/results.json public/ledger.json
+          git add public/results.json public/ledger.json public/breadth.json public/breadth_history.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update NSE/BSE daily signals" && git push)

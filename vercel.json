@@ -1,1 +1,1 @@
-{"outputDirectory":"public","cleanUrls":true,"headers":[{"source":"/(results|ledger).json","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}]}
+{"outputDirectory":"public","cleanUrls":true,"headers":[{"source":"/(results|ledger|breadth|breadth_history).json","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}]}

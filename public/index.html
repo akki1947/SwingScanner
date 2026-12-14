@@ -130,7 +130,7 @@
     setInterval(updateMarketStatus, 60000);
     const savedCap = localStorage.getItem("swing_user_cap"); if (savedCap) document.getElementById("cap").value = savedCap; const savedRisk = localStorage.getItem("swing_user_risk"); if (savedRisk) document.getElementById("risk").value = savedRisk;
     try {
-      const res = await fetch("./results.json?v=" + Date.now());
+      const res = await fetch("/results.json?v=" + Date.now(), { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status);
       store = await res.json();
       document.getElementById("last-updated").textContent = store.updated_ist || "Ready";
       const sb = document.getElementById("session-badge");

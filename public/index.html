@@ -50,7 +50,7 @@
     .empty { padding:52px 24px; text-align:center; color:var(--sub); }
     .sec-wrap { margin-bottom:22px; }
     .sec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-top:10px; }
-    .sec-tile { border-radius:11px; padding:11px 12px; border:1px solid var(--bdr); background:var(--card); transition:transform .15s; }
+    .sec-tile { border-radius:11px; padding:11px 12px; border:1px solid var(--bdr); background:var(--card); transition:transform .15s;  cursor:pointer; } .sec-tile.sec-active { outline:2px solid #818cf8; box-shadow:0 0 18px rgba(99,102,241,.45); transform:translateY(-2px); }
     .sec-tile:hover { transform:translateY(-2px); }
     .sec-lead { background:linear-gradient(180deg,rgba(16,185,129,.16),rgba(13,19,34,.9)); border-color:rgba(16,185,129,.4); }
     .sec-imp { background:linear-gradient(180deg,rgba(99,102,241,.14),rgba(13,19,34,.9)); border-color:rgba(99,102,241,.35); }
@@ -89,7 +89,7 @@
       <div id="sec-grid" class="sec-grid"></div>
     </section>
 <main class="tbl-box">
-      <div class="tbl-bar"><strong id="tbl-heading">Swing Watchlist (2&ndash;10 Trading Days &bull; Min +10% Target)</strong><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
+      <div class="tbl-bar"><strong id="tbl-heading">Swing Watchlist (2&ndash;10 Trading Days &bull; Min +10% Target)</strong> <span id="active-sec-pill" onclick="toggleSector(activeSector)" style="display:none;cursor:pointer;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(99,102,241,.22);color:#a5b4fc;border:1px solid rgba(99,102,241,.45);"></span><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
       <div style="overflow-x:auto">
         <table>
           <thead><tr><th>Symbol</th><th>Setup</th><th>Score</th><th>Close</th><th class="c-ro">Stop Loss</th><th class="c-em">Target (+10%+)</th><th class="c-am">Rec. Qty</th><th>Fundamentals</th><th>Technicals</th></tr></thead>
@@ -99,7 +99,7 @@
     </main>
   </div>
 <script>
-  let store = null, horizon = "SWING";
+  let store = null, horizon = "SWING", activeSector = null;
   const LABELS = {
     SWING: "Swing Watchlist (2\u201310 Trading Days \u2022 Min +10% Target)",
     MONTHLY: "1-Month Momentum Watchlist (~21 Days \u2022 Min +12% Target)",
@@ -161,11 +161,11 @@
       if (secList.length) {
         secWrap.style.display = "block";
         document.getElementById("sec-grid").innerHTML = secList.map(sec => {
-          const cls = sec.regime === "LEADING" ? "sec-tile sec-lead" : (sec.regime === "IMPROVING" ? "sec-tile sec-imp" : "sec-tile sec-lag");
+          const baseCls = sec.regime === "LEADING" ? "sec-tile sec-lead" : (sec.regime === "IMPROVING" ? "sec-tile sec-imp" : "sec-tile sec-lag"); const cls = baseCls + (activeSector === sec.sector ? " sec-active" : "");
           const cCls = sec.ret21 >= 0 ? "c-em" : "c-ro";
           const sign = sec.ret21 >= 0 ? "+" : "";
           const aSign = sec.alpha21 >= 0 ? "+" : "";
-          return "\x3cdiv class=\"" + cls + "\"\x3e" +
+          return "\x3cdiv onclick=\"toggleSector(\x27" + sec.sector + "\x27)\" class=\"" + cls + "\"\x3e" +
             "\x3cdiv class=\"sec-name\"\x3e" + sec.sector + "\x3c/div\x3e" +
             "\x3cdiv class=\"sec-ret " + cCls + "\"\x3e" + sign + sec.ret21.toFixed(1) + "%\x3c/div\x3e" +
             "\x3cdiv class=\"sec-alpha\"\x3e" + aSign + sec.alpha21.toFixed(1) + "% vs Nifty\x3c/div\x3e" +
@@ -178,7 +178,18 @@
       document.getElementById("tbody").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"9\" class=\"empty c-ro\"\x3eUnable to load results.json.\x3c/td\x3e\x3c/tr\x3e";
     }
   }
-  function setHorizon(h) {
+    function toggleSector(sec) {
+    activeSector = (activeSector === sec) ? null : sec;
+    const pill = document.getElementById("active-sec-pill");
+    if (activeSector) {
+      pill.style.display = "inline-block";
+      pill.textContent = "SECTOR: " + activeSector + " (CLEAR \u2715)";
+    } else {
+      pill.style.display = "none";
+    }
+    render();
+  }
+function setHorizon(h) {
     horizon = h;
     ["SWING","MONTHLY","POSITIONAL"].forEach(k => {
       document.getElementById("h-"+k).className = (k === h) ? "seg-btn active" : "seg-btn";
@@ -193,7 +204,7 @@
     const q = (document.getElementById("search").value || "").trim().toUpperCase();
     const maxRisk = cap * (riskPct / 100);
     let list = (store.signals && store.signals[horizon]) ? store.signals[horizon] : [];
-    if (q) list = list.filter(x => x.ticker.includes(q));
+    if (q) list = list.filter(x => x.ticker.includes(q)); if (activeSector) list = list.filter(x => (x.sector || "OTHER") === activeSector);
     const bt = (store.backtest && store.backtest[horizon]) ? store.backtest[horizon] : { win_rate: 0, expectancy: 0 };
     document.getElementById("m-count").textContent = list.length;
     document.getElementById("m-scanned").textContent = store.scanned || 0;
@@ -203,7 +214,7 @@
     expEl.className = "kpi-num " + (bt.expectancy >= 0 ? "c-em" : "c-ro");
     const tbody = document.getElementById("tbody");
     if (!list.length) {
-      tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"9\" class=\"empty\"\x3e\x3cstrong\x3eZero 10%+ Setups in " + horizon + " Horizon Today\x3c/strong\x3e\x3cbr/\x3e\x3cspan style=\"font-size:12.5px\"\x3eStrict Stage-2 price-volume, ROE/MCap quality, and minimum 10%+ target gain filters found no qualifying entries.\x3c/span\x3e\x3c/td\x3e\x3c/tr\x3e";
+      tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"9\" class=\"empty\"\x3e\x3cstrong\x3eZero 10%+ Setups in " + horizon + (activeSector ? " (" + activeSector + ")" : "") + " Today\x3c/strong\x3e\x3cbr/\x3e\x3cspan style=\"font-size:12.5px\"\x3eStrict Stage-2 price-volume, ROE/MCap quality, and minimum 10%+ target gain filters found no qualifying entries.\x3c/span\x3e\x3c/td\x3e\x3c/tr\x3e";
       return;
     }
     const tv = atob("aHR0cHM6Ly93d3cudHJhZGluZ3ZpZXcuY29tL2NoYXJ0Lz9zeW1ib2w9");

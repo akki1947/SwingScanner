@@ -1,15 +1,15 @@
-MIN_CONVICTION_SCORE = 65
+MIN_CONVICTION_SCORE = 62
 MIN_PRICE_INR = 100.0
-MIN_TURNOVER_INR = 10e7  # â‚¹10 Crore minimum 20d avg daily turnover
+MIN_TURNOVER_INR = 10e7  # Ã¢â€šÂ¹10 Crore minimum 20d avg daily turnover
 
 # Fundamental Institutional Quality Floors
-MIN_MCAP_CR = 3000.0     # â‚¹3,000 Cr minimum market cap
+MIN_MCAP_CR = 3000.0     # Ã¢â€šÂ¹3,000 Cr minimum market cap
 MIN_ROE_PCT = 10.0       # Minimum 10% Return on Equity
 MAX_DEBT_EQUITY = 150.0  # Max 1.5x Debt-to-Equity (Yahoo reports in %)
 
 # Multi-Horizon Strategy Matrix (Target >= 10% gain)
 HORIZONS = {
-    "SWING":      {"label": "2â€“10 Days", "stop_atr": 1.5, "target_atr": 3.5, "max_hold": 10, "min_rs": 75, "min_target_pct": 10.0},
+    "SWING":      {"label": "2Ã¢â‚¬â€œ10 Days", "stop_atr": 1.5, "target_atr": 3.5, "max_hold": 10, "min_rs": 75, "min_target_pct": 10.0},
     "MONTHLY":    {"label": "1 Month",   "stop_atr": 2.0, "target_atr": 4.5, "max_hold": 21, "min_rs": 80, "min_target_pct": 12.0},
     "POSITIONAL": {"label": "3 Months",  "stop_atr": 3.0, "target_atr": 6.5, "max_hold": 63, "min_rs": 85, "min_target_pct": 18.0},
 }

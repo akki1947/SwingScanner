@@ -7,7 +7,7 @@ import time
 import requests
 from config import NSE_UNIVERSE
 
-CACHE_FILE = "nifty500_cache.json"
+CACHE_FILE = "nifty500_sector_cache.json"
 CACHE_TTL_SEC = 30 * 86400
 
 MIRRORS_B64 = [
@@ -20,14 +20,37 @@ HEADERS = {
     "Accept": "text/csv,text/plain,*/*",
 }
 
-def get_nifty500_universe() -> list[str]:
+def _map_industry(ind: str) -> str:
+    u = ind.upper()
+    if "INFORMATION TECHNOLOGY" in u or "IT " in u:
+        return "IT"
+    if "FINANCIAL" in u or "BANK" in u:
+        return "BANKING"
+    if "HEALTHCARE" in u or "PHARMA" in u:
+        return "PHARMA"
+    if "AUTOMOBILE" in u or "AUTO" in u:
+        return "AUTO"
+    if "OIL" in u or "GAS" in u or "POWER" in u or "ENERGY" in u:
+        return "ENERGY"
+    if "METAL" in u or "MINING" in u:
+        return "METAL"
+    if "FAST MOVING" in u or "FMCG" in u or "CONSUMER" in u:
+        return "FMCG"
+    if "REALTY" in u:
+        return "REALTY"
+    if "CONSTRUCTION" in u or "CAPITAL GOODS" in u or "INFRA" in u or "TELECOM" in u:
+        return "INFRA"
+    return "OTHER"
+
+def get_nifty500_map() -> dict[str, str]:
+    """Returns {symbol.NS: SECTOR} mapping with 30-day cache and instant fallback."""
     now = time.time()
     if os.path.exists(CACHE_FILE):
         try:
             with open(CACHE_FILE, "r", encoding="utf-8") as f:
                 cached = json.load(f)
-            if cached.get("symbols") and len(cached["symbols"]) >= 400 and (now - cached.get("ts", 0)) < CACHE_TTL_SEC:
-                return cached["symbols"]
+            if cached.get("map") and len(cached["map"]) >= 400 and (now - cached.get("ts", 0)) < CACHE_TTL_SEC:
+                return cached["map"]
         except Exception:
             pass
 
@@ -37,17 +60,21 @@ def get_nifty500_universe() -> list[str]:
             resp = requests.get(url, headers=HEADERS, timeout=15)
             if resp.status_code == 200 and "Symbol" in resp.text:
                 reader = csv.DictReader(io.StringIO(resp.text))
-                symbols = []
+                mapping = {}
                 for row in reader:
                     sym = (row.get("Symbol") or "").strip()
                     series = (row.get("Series") or "EQ").strip()
+                    ind = (row.get("Industry") or "").strip()
                     if sym and series == "EQ" and not sym.startswith("DUMMY"):
-                        symbols.append(f"{sym}.NS")
-                if len(symbols) >= 400:
+                        mapping[f"{sym}.NS"] = _map_industry(ind)
+                if len(mapping) >= 400:
                     with open(CACHE_FILE, "w", encoding="utf-8") as f:
-                        json.dump({"ts": now, "symbols": symbols}, f, indent=2)
-                    return symbols
+                        json.dump({"ts": now, "map": mapping}, f, indent=2)
+                    return mapping
         except Exception:
             continue
 
-    return NSE_UNIVERSE
+    return {s: "OTHER" for s in NSE_UNIVERSE}
+
+def get_nifty500_universe() -> list[str]:
+    return list(get_nifty500_map().keys())

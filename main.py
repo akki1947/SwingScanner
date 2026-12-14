@@ -1,10 +1,10 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 import argparse
 import json
 import os
 from datetime import datetime, timezone, timedelta
 from config import MIN_PRICE_INR, MIN_TURNOVER_INR
-from universe import get_nifty500_universe
+from universe import get_nifty500_map
 from fetcher import fetch_batches
 from fundamentals import fetch_fundamentals
 from indicators import compute_indicators
@@ -31,7 +31,8 @@ def main():
     now_ist = datetime.now(ist)
     vol_scale, session_mode = get_session_guard(now_ist)
 
-    full_universe = get_nifty500_universe()
+    sector_map = get_nifty500_map()
+    full_universe = list(sector_map.keys())
     tickers = full_universe[: args.limit] if args.limit > 0 else full_universe
     benchmarks = ["^NSEI"] + list(SECTOR_INDICES.keys())
 
@@ -49,7 +50,7 @@ def main():
     print("Step 3/3: Evaluating cached fundamentals & ranking 10%+ setups...")
     fund_map = fetch_fundamentals(list(processed.keys()))
     pulse = get_market_pulse(nifty_df)
-    signals_by_horizon = scan_multi_horizon(processed, fund_map, nifty_df)
+    signals_by_horizon = scan_multi_horizon(processed, fund_map, nifty_df, sector_map)
     backtest_by_horizon = run_multi_backtest(processed, nifty_df)
 
     payload = {

@@ -23,6 +23,7 @@ def scan_multi_horizon(
     processed: dict[str, pd.DataFrame],
     fundamentals: dict[str, dict],
     nifty_df: pd.DataFrame | None = None,
+    sector_map: dict[str, str] | None = None,
 ) -> dict[str, list[dict]]:
     out = {h: [] for h in HORIZONS}
     if not processed:
@@ -75,7 +76,7 @@ def scan_multi_horizon(
 
             out[h_key].append({
                 "ticker": clean_sym,
-                "exchange": exchange,
+                "exchange": exchange, "sector": (sector_map or {}).get(t, "OTHER"),
                 "horizon": h_key,
                 "setup": sub_type,
                 "score": round(score, 1),

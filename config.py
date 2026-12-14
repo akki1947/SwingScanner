@@ -1,18 +1,28 @@
-﻿STOP_ATR = 1.5
-TARGET_ATR = 3.5
-MAX_HOLD = 12
-RS_MIN_PCTL = 65
-
 MIN_PRICE_INR = 100.0
-MIN_TURNOVER_INR = 10e7  # ₹10 Crore minimum 20-day average daily turnover
+MIN_TURNOVER_INR = 10e7  # ₹10 Crore minimum 20d avg daily turnover
+
+# Fundamental Institutional Quality Floors
+MIN_MCAP_CR = 3000.0     # ₹3,000 Cr minimum market cap
+MIN_ROE_PCT = 10.0       # Minimum 10% Return on Equity
+MAX_DEBT_EQUITY = 150.0  # Max 1.5x Debt-to-Equity (Yahoo reports in %)
+
+# Multi-Horizon Strategy Matrix (Target >= 10% gain)
+HORIZONS = {
+    "SWING":      {"label": "2–10 Days", "stop_atr": 1.5, "target_atr": 3.5, "max_hold": 10, "min_rs": 75, "min_target_pct": 10.0},
+    "MONTHLY":    {"label": "1 Month",   "stop_atr": 2.0, "target_atr": 4.5, "max_hold": 21, "min_rs": 80, "min_target_pct": 12.0},
+    "POSITIONAL": {"label": "3 Months",  "stop_atr": 3.0, "target_atr": 6.5, "max_hold": 63, "min_rs": 85, "min_target_pct": 18.0},
+}
 
 # Anti-IP-Block Rate Limiting (Rule 7)
 BATCH_SIZE = 8
-MIN_DELAY_SEC = 1.2
-MAX_DELAY_SEC = 2.5
+MIN_DELAY_SEC = 1.0
+MAX_DELAY_SEC = 2.0
 MAX_RETRIES = 3
 
-# Liquid NSE Large & Mid-Cap Universe (Expandable to full Nifty 500)
+CHART_HOSTS_B64 = ["cXVlcnkxLmZpbmFuY2UueWFob28uY29t", "cXVlcnkyLmZpbmFuY2UueWFob28uY29t"]
+CHART_PATH = "/v8/finance/chart/"
+FUND_PATH = "/v10/finance/quoteSummary/"
+
 NSE_UNIVERSE = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "BHARTIARTL.NS", "SBIN.NS", "LICI.NS", "ITC.NS", "HINDUNILVR.NS",
@@ -38,10 +48,3 @@ NSE_UNIVERSE = [
     "TATACONSUM.NS", "TATAPOWER.NS", "TORNTPHARM.NS", "TVSMOTOR.NS", "UNIONBANK.NS",
     "UNITDSPR.NS", "VEDL.NS", "YESBANK.NS", "ZYDUSLIFE.NS"
 ]
-
-
-# Chart Endpoint Hosts (Primary + Failover)
-CHART_HOSTS_B64 = ["cXVlcnkxLmZpbmFuY2UueWFob28uY29t", "cXVlcnkyLmZpbmFuY2UueWFob28uY29t"]
-CHART_PATH = "/v8/finance/chart/"
-
-

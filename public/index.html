@@ -56,7 +56,7 @@
       <div>
         <div class="status-row">
           <span id="mkt-status" class="pill-status st-closed"><span id="mkt-dot" class="dot dot-off"></span> CHECKING NSE/BSE...</span>
-          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span>
+          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span>
         </div>
         <h1>NSE / BSE Multi-Horizon Alpha Terminal</h1>
         <p class="sub">Price-Volume Action + Fundamental Quality + Market Pulse &bull; Minimum 10%+ Target Gain</p>
@@ -133,6 +133,10 @@
       const res = await fetch("./results.json?v=" + Date.now());
       store = await res.json();
       document.getElementById("last-updated").textContent = store.updated_ist || "Ready";
+      const sb = document.getElementById("session-badge");
+      const mode = store.session_mode || "EOD FINAL";
+      sb.textContent = mode;
+      sb.className = "pill-status " + (mode.includes("FINAL") ? "st-open" : "st-closed");
       const p = store.pulse || { bullish: true, status: "BULLISH", nifty_close: 0 };
       const pb = document.getElementById("pulse-badge");
       const lvl = p.nifty_close ? " &bull; " + Number(p.nifty_close).toLocaleString("en-IN") : "";

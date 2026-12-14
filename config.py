@@ -1,7 +1,7 @@
 ﻿STOP_ATR = 1.5
-TARGET_ATR = 3.0
-MAX_HOLD = 10
-RS_MIN_PCTL = 70
+TARGET_ATR = 3.5
+MAX_HOLD = 12
+RS_MIN_PCTL = 65
 
 MIN_PRICE_INR = 100.0
 MIN_TURNOVER_INR = 10e7  # ₹10 Crore minimum 20-day average daily turnover
@@ -43,4 +43,5 @@ NSE_UNIVERSE = [
 # Chart Endpoint Hosts (Primary + Failover)
 CHART_HOSTS_B64 = ["cXVlcnkxLmZpbmFuY2UueWFob28uY29t", "cXVlcnkyLmZpbmFuY2UueWFob28uY29t"]
 CHART_PATH = "/v8/finance/chart/"
+
 

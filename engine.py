@@ -2,10 +2,20 @@
 import pandas as pd
 from config import STOP_ATR, TARGET_ATR, MAX_HOLD, RS_MIN_PCTL
 
+def get_regime_series(nifty_df: pd.DataFrame | None) -> pd.Series | None:
+    if nifty_df is None or nifty_df.empty:
+        return None
+    c = nifty_df["Close"]
+    sma50 = c.rolling(50).mean()
+    return (c > sma50) & (sma50 > sma50.shift(5))
 
-def scan_signals(processed: dict[str, pd.DataFrame]) -> list[dict]:
+def scan_signals(processed: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None = None) -> list[dict]:
     if not processed:
         return []
+    regime = get_regime_series(nifty_df)
+    if regime is not None and not bool(regime.iloc[-1]):
+        return []  # Nifty 50 below 50 SMA: preserve capital in weak regime
+
     rows = [(t, df.iloc[-1], df.iloc[-1]["ret63"]) for t, df in processed.items()]
     pctl = pd.Series({t: r for t, _, r in rows}).rank(pct=True) * 100
 
@@ -18,7 +28,7 @@ def scan_signals(processed: dict[str, pd.DataFrame]) -> list[dict]:
             min(r["adx"], 40) / 40 * 25
             + pctl[t] / 100 * 25
             + (min(r["vol_ratio"], 3) / 3 * 25 if r["breakout"] else 15)
-            + (25 * (1 - r["bbw_pctl"]) if r["breakout"] else 25 * (1 - abs(r["rsi14"] - 45) / 15))
+            + (25 * (1 - r["bbw_pctl"]) if r["breakout"] else 25 * (1 - abs(r["rsi14"] - 48) / 15))
         )
         entry = float(r["close"])
         stop = float(entry - STOP_ATR * r["atr"])
@@ -43,8 +53,8 @@ def scan_signals(processed: dict[str, pd.DataFrame]) -> list[dict]:
         })
     return sorted(results, key=lambda x: x["score"], reverse=True)
 
-
-def run_backtest(processed: dict[str, pd.DataFrame]) -> dict:
+def run_backtest(processed: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None = None) -> dict:
+    regime = get_regime_series(nifty_df)
     trades = []
     for df in processed.values():
         idx = np.where(df["signal"].values)[0]
@@ -52,9 +62,18 @@ def run_backtest(processed: dict[str, pd.DataFrame]) -> dict:
         for i in idx:
             if i - last < MAX_HOLD or i + 1 >= len(df):
                 continue
+            sig_date = df.index[i]
+            if regime is not None and sig_date in regime.index and not bool(regime.loc[sig_date]):
+                continue
+            prev_close = df["close"].iloc[i]
+            entry = df["open"].iloc[i + 1]
+            # Skip chasing >2.0% overnight gaps
+            if (entry - prev_close) / prev_close > 0.02:
+                continue
             last = i
-            entry, atr = df["open"].iloc[i + 1], df["atr"].iloc[i]
+            atr = df["atr"].iloc[i]
             stop, tgt = entry - STOP_ATR * atr, entry + TARGET_ATR * atr
+            be_trigger = entry + (1.5 * atr)
             exit_p = df["close"].iloc[min(i + MAX_HOLD, len(df) - 1)]
             for j in range(i + 1, min(i + 1 + MAX_HOLD, len(df))):
                 if df["low"].iloc[j] <= stop:
@@ -63,6 +82,8 @@ def run_backtest(processed: dict[str, pd.DataFrame]) -> dict:
                 if df["high"].iloc[j] >= tgt:
                     exit_p = tgt
                     break
+                if df["high"].iloc[j] >= be_trigger:
+                    stop = max(stop, entry)
             trades.append((exit_p - entry) / entry)
 
     if not trades:

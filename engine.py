@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from config import HORIZONS
+from config import HORIZONS, MIN_CONVICTION_SCORE
 
 def get_market_pulse(nifty_df: pd.DataFrame | None) -> dict:
     if nifty_df is None or nifty_df.empty:
@@ -41,7 +41,7 @@ def scan_multi_horizon(
             if not bool(r[sig_col]) or pctl[t] < cfg["min_rs"]:
                 continue
 
-            fund = fundamentals.get(t, {"pass": True, "roe": 0.0, "mcap_cr": 0.0, "rev_growth": 0.0})
+            fund = fundamentals.get(t, {"pass": True, "roe": 0.0, "roce": 0.0, "mcap_cr": 0.0})
             if not fund.get("pass", True):
                 continue
 
@@ -52,18 +52,24 @@ def scan_multi_horizon(
             reward_pct = ((target - entry) / entry) * 100
             risk_pct = ((entry - stop) / entry) * 100
 
-            # Enforce minimum 10%+ target gain potential
             if reward_pct < cfg["min_target_pct"]:
                 continue
 
-            sub_type = r["swing_type"] if h_key == "SWING" else ("BASE BREAKOUT" if h_key == "MONTHLY" else "52W LEADER")
+            roe_val = fund.get("roe", 0.0)
+            fund_pts = 20 if roe_val >= 18 else (15 if roe_val >= 12 else 8)
+            vol_pts = min(float(r["up_dn_vol"]), 2.5) / 2.5 * 25
             score = (
                 min(float(r["adx"]), 40) / 40 * 25
                 + float(pctl[t]) / 100 * 30
-                + min(float(r["vol_ratio"]), 3) / 3 * 25
-                + (20 if fund.get("roe", 0) >= 15 else 12)
+                + vol_pts
+                + fund_pts
             )
 
+            # Enforce strict institutional conviction floor (Score >= 65)
+            if score < MIN_CONVICTION_SCORE:
+                continue
+
+            sub_type = r["swing_type"] if h_key == "SWING" else ("BASE BREAKOUT" if h_key == "MONTHLY" else "TREND LEADER")
             clean_sym = t.replace(".NS", "").replace(".BO", "")
             exchange = "BSE" if t.endswith(".BO") else "NSE"
 
@@ -82,7 +88,7 @@ def scan_multi_horizon(
                 "adx": round(float(r["adx"]), 1),
                 "vol_x": round(float(r["vol_ratio"]), 2),
                 "rs_pctl": int(round(float(pctl[t]))),
-                "roe": fund.get("roe", 0.0),
+                "roe": roe_val,
                 "mcap_cr": fund.get("mcap_cr", 0.0),
             })
 
@@ -121,18 +127,29 @@ def run_multi_backtest(processed: dict[str, pd.DataFrame], nifty_df: pd.DataFram
                     continue
 
                 last = i
-                be_trig = entry + (1.5 * atr)
-                exit_p = df["close"].iloc[min(i + cfg["max_hold"], len(df) - 1)]
-                for j in range(i + 1, min(i + 1 + cfg["max_hold"], len(df))):
+                partial_trig = entry * 1.10  # Book 50% at +10% & lock breakeven on runner
+                partial_booked = False
+                realized_ret = None
+                end_idx = min(i + cfg["max_hold"], len(df) - 1)
+
+                for j in range(i + 1, end_idx + 1):
                     if df["low"].iloc[j] <= stop:
-                        exit_p = stop
+                        rem_ret = (stop - entry) / entry
+                        realized_ret = (0.5 * 0.10 + 0.5 * rem_ret) if partial_booked else rem_ret
                         break
-                    if df["high"].iloc[j] >= tgt:
-                        exit_p = tgt
-                        break
-                    if df["high"].iloc[j] >= be_trig:
+                    if not partial_booked and df["high"].iloc[j] >= partial_trig:
+                        partial_booked = True
                         stop = max(stop, entry)
-                trades.append((exit_p - entry) / entry)
+                    if df["high"].iloc[j] >= tgt:
+                        rem_ret = (tgt - entry) / entry
+                        realized_ret = (0.5 * 0.10 + 0.5 * rem_ret) if partial_booked else rem_ret
+                        break
+
+                if realized_ret is None:
+                    rem_ret = (df["close"].iloc[end_idx] - entry) / entry
+                    realized_ret = (0.5 * 0.10 + 0.5 * rem_ret) if partial_booked else rem_ret
+
+                trades.append(realized_ret)
 
         if not trades:
             summary[h_key] = {"trades": 0, "win_rate": 0.0, "expectancy": 0.0}

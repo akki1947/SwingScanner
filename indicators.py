@@ -1,4 +1,4 @@
-import numpy as np
+﻿import numpy as np
 import pandas as pd
 
 def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
@@ -33,72 +33,80 @@ def compute_indicators(df: pd.DataFrame, min_price: float, min_turnover: float) 
     x["bbw_pctl"] = bbw.rolling(100).rank(pct=True)
     x["vol_ratio"] = v / v.rolling(20).mean().shift(1)
     x["vol_accum"] = v.rolling(5).mean() / v.rolling(20).mean()
-    x["turnover"] = (c * v).rolling(20).mean()
 
+    # Institutional Up-Day vs Down-Day Volume Dominance (10-session window)
+    up_vol = v.where(c > c.shift(1), 0.0).rolling(10).sum()
+    dn_vol = v.where(c < c.shift(1), 0.0).rolling(10).sum().replace(0, 1.0)
+    x["up_dn_vol"] = up_vol / dn_vol
+
+    x["turnover"] = (c * v).rolling(20).mean()
     x["hi20"] = h.rolling(20).max().shift(1)
-    x["hi50"] = h.rolling(50).max().shift(1)
     x["hi252"] = h.rolling(252).max()
     x["close_pos"] = (c - l) / (h - l).replace(0, np.nan)
+    x["ret21"] = c.pct_change(21)
     x["ret63"] = c.pct_change(63)
 
-    # Core Stage-2 Institutional Uptrend + Liquidity Filter
+    # Core Stage-2 Institutional Uptrend + Liquidity + Accumulation Filter
     base_trend = (
         (c > x["sma50"])
         & (x["sma50"] > x["sma200"])
         & (x["sma50"] > x["sma50"].shift(10))
-        & (x["adx"] > 17)
+        & (x["adx"] > 18)
+        & (x["up_dn_vol"] > 1.25)
         & (c > min_price)
         & (x["turnover"] > min_turnover)
     )
 
-    # 1. SWING (2-10 Days): Tight 20d Breakout OR 20-EMA Pullback Reversal
+    # 1. SWING (2-10 Days): Coiled 20d Breakout OR 20-EMA Institutional Bounce
     swing_bo = (
         base_trend
-        & (c >= x["hi252"] * 0.80)
+        & (c >= x["hi252"] * 0.82)
         & (c > x["hi20"])
         & (c > o)
-        & (x["vol_ratio"] > 1.7)
-        & (x["close_pos"] > 0.70)
+        & (x["vol_ratio"] > 1.75)
+        & (x["close_pos"] > 0.72)
         & (x["bbw_pctl"].shift(1) < 0.45)
-        & x["rsi14"].between(58, 76)
+        & x["rsi14"].between(58, 75)
     )
     swing_pb = (
         base_trend
-        & (c >= x["hi252"] * 0.80)
+        & (c >= x["hi252"] * 0.82)
         & (x["low"] <= x["ema20"] * 1.01)
         & (c >= x["ema20"])
         & (c > o)
         & (c > c.shift(1))
-        & (x["close_pos"] > 0.62)
-        & x["rsi14"].between(40, 56)
+        & (x["close_pos"] > 0.65)
+        & x["rsi14"].between(42, 56)
     )
     x["sig_swing"] = swing_bo | swing_pb
     x["swing_type"] = np.where(swing_bo, "BREAKOUT", np.where(swing_pb, "PULLBACK", ""))
 
-    # 2. MONTHLY (1 Month / 21d): Stage-2 Tight Base Breakout (not overextended) + Volume Accumulation
+    # 2. MONTHLY (1 Month / 21d): Tight Stage-2 Base Breakout + Up-Volume Dominance
     x["sig_monthly"] = (
         base_trend
         & (x["ema10"] > x["ema20"])
         & (x["ema20"] > x["sma50"])
-        & (c >= x["hi252"] * 0.85)
+        & (c >= x["hi252"] * 0.86)
         & (c > x["hi20"])
-        & (c <= x["sma20"] * 1.08)
+        & (c <= x["sma20"] * 1.07)
         & (c > o)
-        & (x["vol_accum"] > 1.05)
-        & (x["close_pos"] > 0.62)
-        & x["rsi14"].between(50, 70)
+        & (x["vol_accum"] > 1.15)
+        & (x["up_dn_vol"] > 1.45)
+        & (x["close_pos"] > 0.65)
+        & x["rsi14"].between(54, 68)
     )
 
-    # 3. POSITIONAL (3 Months / 63d): Primary Trend Pullback-to-Strength (Rising 200 SMA + 20-EMA Hold)
+    # 3. POSITIONAL (3 Months / 63d): Rising 200-SMA Leader Pullback-to-Strength
     x["sig_positional"] = (
         base_trend
         & (x["sma200"] > x["sma200"].shift(20))
         & (x["ema20"] > x["sma50"])
-        & (c >= x["hi252"] * 0.88)
-        & (x["low"] <= x["ema20"] * 1.02)
+        & (c >= x["hi252"] * 0.90)
+        & (x["low"] <= x["ema20"] * 1.015)
         & (c > x["ema20"])
         & (c > o)
-        & x["rsi14"].between(48, 65)
+        & (x["up_dn_vol"] > 1.40)
+        & x["rsi14"].between(50, 65)
     )
 
     return x

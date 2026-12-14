@@ -1,27 +1,27 @@
 {
-  "updated_ist": "14 Dec 2026, 02:22 PM IST",
+  "updated_ist": "14 Dec 2026, 03:41 PM IST",
   "scanned": 111,
   "pulse": {
     "bullish": true,
-    "nifty_close": 25840.8,
-    "nifty_ret63": 10.28,
+    "nifty_close": 25885.8,
+    "nifty_ret63": 10.47,
     "status": "STRONG BULL"
   },
   "backtest": {
     "SWING": {
-      "trades": 9,
-      "win_rate": 77.8,
-      "expectancy": 2.3
+      "trades": 3,
+      "win_rate": 66.7,
+      "expectancy": -1.05
     },
     "MONTHLY": {
-      "trades": 5,
-      "win_rate": 40.0,
-      "expectancy": -3.5
+      "trades": 2,
+      "win_rate": 0.0,
+      "expectancy": -3.12
     },
     "POSITIONAL": {
-      "trades": 21,
-      "win_rate": 9.5,
-      "expectancy": -1.93
+      "trades": 11,
+      "win_rate": 36.4,
+      "expectancy": -1.22
     }
   },
   "signals": {
@@ -32,19 +32,19 @@
         "ticker": "PERSISTENT",
         "exchange": "NSE",
         "horizon": "POSITIONAL",
-        "setup": "52W LEADER",
-        "score": 54.7,
-        "close": 6391.5,
-        "stop": 5849.38,
-        "target": 7566.09,
-        "risk_pct": 8.48,
-        "reward_pct": 18.38,
-        "rsi14": 60.1,
+        "setup": "TREND LEADER",
+        "score": 78.2,
+        "close": 6375.0,
+        "stop": 5832.88,
+        "target": 7549.59,
+        "risk_pct": 8.5,
+        "reward_pct": 18.42,
+        "rsi14": 59.6,
         "adx": 23.1,
-        "vol_x": 0.28,
-        "rs_pctl": 86,
-        "roe": 0.0,
-        "mcap_cr": 0.0
+        "vol_x": 0.38,
+        "rs_pctl": 87,
+        "roe": 105555.0,
+        "mcap_cr": 105555.0
       }
     ]
   }

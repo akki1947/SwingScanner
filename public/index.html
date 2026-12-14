@@ -1,85 +1,85 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE/BSE Swing Screener</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>akki1947 Quant Desk | NSE &amp; BSE Swing Screener</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
-  <div class="max-w-6xl mx-auto px-4 py-10">
+<body>
+  <div class="container">
 
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-800">
+    <header class="topbar">
       <div>
-        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">akki1947 Quant Desk</span>
-        <h1 class="text-2xl font-bold text-white mt-1">NSE / BSE Swing Screener</h1>
-        <p class="text-xs text-slate-400 mt-1">2–10 Day Hold &bull; 1.5 ATR Stop &bull; 3.0 ATR Target</p>
+        <div class="badge-live"><span class="dot"></span> akki1947 Quant Desk</div>
+        <h1>NSE / BSE Swing Screener</h1>
+        <p class="subtitle">2â€“10 Day Hold &bull; 1.5 ATR Stop &bull; 3.0 ATR Target (1:2 Risk-Reward)</p>
       </div>
-      <div class="sm:text-right">
-        <div class="text-[11px] uppercase tracking-wider text-slate-500">Last Scan</div>
-        <div id="last-updated" class="text-sm font-mono text-slate-200 mt-0.5">Loading...</div>
+      <div class="timestamp-box">
+        <div class="timestamp-label">Last Market Scan</div>
+        <div id="last-updated" class="timestamp-val">Loading...</div>
       </div>
     </header>
 
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400 mb-2">Setup Filter</div>
-        <div class="flex gap-2">
-          <button id="btn-ALL" onclick="setFilter('ALL')" class="flex-1 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white">All</button>
-          <button id="btn-BREAKOUT" onclick="setFilter('BREAKOUT')" class="flex-1 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Breakout</button>
-          <button id="btn-PULLBACK" onclick="setFilter('PULLBACK')" class="flex-1 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Pullback</button>
+    <section class="controls-grid">
+      <div class="card">
+        <span class="card-label">Setup Filter</span>
+        <div class="btn-group">
+          <button id="btn-ALL" onclick="setFilter('ALL')" class="btn active">All</button>
+          <button id="btn-BREAKOUT" onclick="setFilter('BREAKOUT')" class="btn">Breakout</button>
+          <button id="btn-PULLBACK" onclick="setFilter('PULLBACK')" class="btn">Pullback</button>
         </div>
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <label class="text-xs text-slate-400 block mb-2">Trading Capital (₹)</label>
-        <input id="cap" type="number" value="500000" oninput="render()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-indigo-500" />
+      <div class="card">
+        <label for="cap" class="card-label">Trading Capital (â‚¹ INR)</label>
+        <input id="cap" type="number" value="500000" step="50000" oninput="render()" class="input-field" />
       </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <label class="text-xs text-slate-400 block mb-2">Risk Per Trade (%)</label>
-        <input id="risk" type="number" step="0.25" value="1.5" oninput="render()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-indigo-500" />
-      </div>
-    </section>
-
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">Active Signals</div>
-        <div id="m-count" class="text-2xl font-bold text-white mt-1">-</div>
-      </div>
-      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">Universe Scanned</div>
-        <div id="m-scanned" class="text-2xl font-bold text-slate-200 mt-1">-</div>
-      </div>
-      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">2-Yr Win Rate</div>
-        <div id="m-win" class="text-2xl font-bold text-emerald-400 mt-1">-</div>
-      </div>
-      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-        <div class="text-xs text-slate-400">Avg Expectancy</div>
-        <div id="m-exp" class="text-2xl font-bold text-indigo-400 mt-1">-</div>
+      <div class="card">
+        <label for="risk" class="card-label">Risk Per Trade (%)</label>
+        <input id="risk" type="number" value="1.5" step="0.25" oninput="render()" class="input-field" />
       </div>
     </section>
 
-    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Active Signals Today</div>
+        <div id="m-count" class="kpi-val">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Universe Scanned</div>
+        <div id="m-scanned" class="kpi-val">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">2-Yr Backtest Win Rate</div>
+        <div id="m-win" class="kpi-val text-emerald">-</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Avg Expectancy / Trade</div>
+        <div id="m-exp" class="kpi-val text-indigo">-</div>
+      </div>
+    </section>
+
+    <main class="table-shell">
+      <div class="table-scroll">
+        <table>
           <thead>
-            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
-              <th class="py-3.5 px-4">Symbol</th>
-              <th class="py-3.5 px-4">Setup</th>
-              <th class="py-3.5 px-4">Score</th>
-              <th class="py-3.5 px-4">Close</th>
-              <th class="py-3.5 px-4 text-rose-400">Stop Loss</th>
-              <th class="py-3.5 px-4 text-emerald-400">Target</th>
-              <th class="py-3.5 px-4 text-amber-300">Qty</th>
-              <th class="py-3.5 px-4">Momentum</th>
+            <tr>
+              <th>Symbol</th>
+              <th>Setup</th>
+              <th>Score</th>
+              <th>Close</th>
+              <th class="text-rose">Stop Loss</th>
+              <th class="text-emerald">Target</th>
+              <th class="text-amber">Rec. Qty</th>
+              <th>Momentum Metrics</th>
             </tr>
           </thead>
-          <tbody id="tbody" class="divide-y divide-slate-800/70 text-sm">
-            <tr><td colspan="8" class="py-8 text-center text-slate-400">Loading market data...</td></tr>
+          <tbody id="tbody">
+            <tr><td colspan="8" class="empty-state">Loading NSE/BSE market scan...</td></tr>
           </tbody>
         </table>
       </div>
-    </div>
+    </main>
 
   </div>
 
@@ -95,16 +95,14 @@
         render();
       } catch {
         document.getElementById('tbody').innerHTML =
-          '<tr><td colspan="8" class="py-8 text-center text-rose-400">Run python main.py to generate results.json</td></tr>';
+          '<tr><td colspan="8" class="empty-state text-rose">Unable to load results.json. Run python main.py first.</td></tr>';
       }
     }
 
     function setFilter(f) {
       activeFilter = f;
       ['ALL', 'BREAKOUT', 'PULLBACK'].forEach(k => {
-        document.getElementById('btn-' + k).className = k === f
-          ? 'flex-1 py-2 rounded-lg text-xs font-medium bg-indigo-600 text-white'
-          : 'flex-1 py-2 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700';
+        document.getElementById('btn-' + k).className = k === f ? 'btn active' : 'btn';
       });
       render();
     }
@@ -121,31 +119,34 @@
       document.getElementById('m-count').textContent = list.length;
       document.getElementById('m-scanned').textContent = store.scanned;
       document.getElementById('m-win').textContent = store.backtest.win_rate + '%';
-      document.getElementById('m-exp').textContent = (store.backtest.expectancy >= 0 ? '+' : '') + store.backtest.expectancy + '%';
+      const exp = store.backtest.expectancy;
+      const expEl = document.getElementById('m-exp');
+      expEl.textContent = (exp >= 0 ? '+' : '') + exp + '%';
+      expEl.className = 'kpi-val ' + (exp >= 0 ? 'text-emerald' : 'text-rose');
 
       const tbody = document.getElementById('tbody');
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">No NSE/BSE stocks passed all trend & liquidity filters today.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No NSE/BSE stocks passed all trend, squeeze, and liquidity filters today.</td></tr>';
         return;
       }
 
       tbody.innerHTML = list.map(s => {
         const qty = Math.floor(maxRisk / Math.max(s.close - s.stop, 0.05));
-        const pill = s.setup === 'BREAKOUT'
-          ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
-          : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        const pill = s.setup === 'BREAKOUT' ? 'pill pill-bo' : 'pill pill-pb';
         return `
-          <tr class="hover:bg-slate-800/40 transition">
-            <td class="py-3.5 px-4 font-semibold text-white">
-              <a href="https://tradingview.com{s.exchange}%3A${s.ticker}" target="_blank" class="hover:text-indigo-400">${s.ticker}</a>
+          <tr>
+            <td>
+              <a href="https://www.tradingview.com/chart/?symbol=${s.exchange}%3A${s.ticker}" target="_blank" class="symbol-link">
+                ${s.ticker} <span style="color:#64748b;font-size:11px;">â†—</span>
+              </a>
             </td>
-            <td class="py-3.5 px-4"><span class="px-2.5 py-1 text-[11px] font-medium rounded border ${pill}">${s.setup}</span></td>
-            <td class="py-3.5 px-4 font-mono text-slate-200">${s.score}</td>
-            <td class="py-3.5 px-4 font-mono">₹${s.close.toLocaleString('en-IN')}</td>
-            <td class="py-3.5 px-4 font-mono text-rose-400">₹${s.stop.toLocaleString('en-IN')} <span class="text-xs text-slate-500">(-${s.risk_pct}%)</span></td>
-            <td class="py-3.5 px-4 font-mono text-emerald-400">₹${s.target.toLocaleString('en-IN')} <span class="text-xs text-slate-500">(+${s.reward_pct}%)</span></td>
-            <td class="py-3.5 px-4 font-mono font-bold text-amber-300">${qty}</td>
-            <td class="py-3.5 px-4 text-xs text-slate-400">RSI ${s.rsi14} &bull; ADX ${s.adx} &bull; RS ${s.rs_pctl}%</td>
+            <td><span class="${pill}">${s.setup}</span></td>
+            <td class="mono">${s.score}</td>
+            <td class="mono">â‚¹${s.close.toLocaleString('en-IN')}</td>
+            <td class="mono text-rose">â‚¹${s.stop.toLocaleString('en-IN')}<span class="sub-pct">(-${s.risk_pct}%)</span></td>
+            <td class="mono text-emerald">â‚¹${s.target.toLocaleString('en-IN')}<span class="sub-pct">(+${s.reward_pct}%)</span></td>
+            <td class="mono text-amber" style="font-weight:700;">${qty}</td>
+            <td class="mono" style="font-size:12px;color:#94a3b8;">RSI ${s.rsi14} &bull; ADX ${s.adx} &bull; RS ${s.rs_pctl}%</td>
           </tr>
         `;
       }).join('');

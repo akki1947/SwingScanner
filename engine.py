@@ -88,7 +88,7 @@ def scan_multi_horizon(
                 "adx": round(float(r["adx"]), 1),
                 "vol_x": round(float(r["vol_ratio"]), 2),
                 "rs_pctl": int(round(float(pctl[t]))),
-                "roe": roe_val,
+                "roe": roe_val, "roce": fund.get("roce", 0.0),
                 "mcap_cr": fund.get("mcap_cr", 0.0),
             })
 

@@ -1,22 +1,22 @@
 {
-  "updated_ist": "14 Dec 2026, 03:41 PM IST",
+  "updated_ist": "14 Dec 2026, 04:35 PM IST",
   "scanned": 111,
   "pulse": {
     "bullish": true,
-    "nifty_close": 25885.8,
-    "nifty_ret63": 10.47,
+    "nifty_close": 25931.5,
+    "nifty_ret63": 10.67,
     "status": "STRONG BULL"
   },
   "backtest": {
     "SWING": {
       "trades": 3,
       "win_rate": 66.7,
-      "expectancy": -1.05
+      "expectancy": -1.09
     },
     "MONTHLY": {
       "trades": 2,
       "win_rate": 0.0,
-      "expectancy": -3.12
+      "expectancy": -3.11
     },
     "POSITIONAL": {
       "trades": 11,
@@ -43,8 +43,9 @@
         "adx": 23.1,
         "vol_x": 0.38,
         "rs_pctl": 87,
-        "roe": 105555.0,
-        "mcap_cr": 105555.0
+        "roe": 27.2,
+        "roce": 34.4,
+        "mcap_cr": 105716.0
       }
     ]
   }

@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import random
 import re
@@ -28,7 +28,7 @@ def _save_cache(cache: dict) -> None:
         json.dump(cache, f, indent=2)
 
 def _extract_ratio(html: str, label: str) -> float | None:
-    pattern = rf"{re.escape(label)}.*?<span class=\"number\">([\d,\.\-]+)</span>"
+    pattern = r'<li[^>]*>\s*<span class="name">\s*' + re.escape(label) + r'\s*</span>.*?<span class="number">([\d,\.\-]+)</span>'
     m = re.search(pattern, html, re.DOTALL | re.IGNORECASE)
     if not m:
         return None

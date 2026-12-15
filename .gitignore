@@ -10,3 +10,5 @@ fund_cache.json
 nifty500_cache.json
 
 nifty500_sector_cache.json
+
+ohlcv_cache.pkl

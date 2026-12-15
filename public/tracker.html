@@ -174,14 +174,14 @@ function setHz(h) {
       tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty\"\x3eNo tracked signals match this filter.\x3c/td\x3e\x3c/tr\x3e";
       return;
     }
-    const tv = atob("aHR0cHM6Ly93d3cudHJhZGluZ3ZpZXcuY29tL2NoYXJ0Lz9zeW1ib2w9");
+    const tv = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
     tbody.innerHTML = list.map(e => {
       const rCls = e.return_pct > 0 ? "c-em" : (e.return_pct < 0 ? "c-ro" : "");
       const rSign = e.return_pct > 0 ? "+" : "";
       const bCls = e.status === "TARGET HIT" ? "badge st-win" : (e.status === "STOP HIT" ? "badge st-loss" : "badge st-open");
       return "\x3ctr\x3e" +
         "\x3ctd class=\"mono\" style=\"font-size:12px;color:#94a3b8\"\x3e" + e.signal_date + "\x3c/td\x3e" +
-        "\x3ctd\x3e\x3ca href=\"" + tv + e.exchange + "%3A" + e.ticker + "\" target=\"_blank\" class=\"sym\"\x3e" + e.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e" +
+        "\x3ctd\x3e\x3ca href=\"" + tv + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + e.ticker + "\" target=\"_blank\" class=\"sym\"\x3e" + e.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e" +
         "\x3ctd\x3e\x3cspan class=\"badge\"\x3e" + e.horizon + " &bull; " + e.setup + "\x3c/span\x3e\x3c/td\x3e" +
         "\x3ctd class=\"mono\"\x3e\x3cb\x3e" + e.score + "\x3c/b\x3e\x3c/td\x3e" +
         "\x3ctd class=\"mono\"\x3e&#8377;" + Number(e.entry).toLocaleString("en-IN") + "\x3c/td\x3e" +

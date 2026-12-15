@@ -222,7 +222,7 @@ function setHorizon(h) {
       tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"9\" class=\"empty\"\x3e\x3cstrong\x3eZero 10%+ Setups in " + horizon + (activeSector ? " (" + activeSector + ")" : "") + " Today\x3c/strong\x3e\x3cbr/\x3e\x3cspan style=\"font-size:12.5px\"\x3eStrict Stage-2 price-volume, ROE/MCap quality, and minimum 10%+ target gain filters found no qualifying entries.\x3c/span\x3e\x3c/td\x3e\x3c/tr\x3e";
       return;
     }
-    const tv = atob("aHR0cHM6Ly93d3cudHJhZGluZ3ZpZXcuY29tL2NoYXJ0Lz9zeW1ib2w9");
+    const tv = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
     tbody.innerHTML = list.map(s => {
       const qtyDisplay = (cap > 0 && riskPct > 0) ? Math.floor(maxRisk / Math.max(s.close - s.stop, 0.05)) : "\x3cspan style=\"color:#64748b;font-weight:400;font-size:11.5px\"\x3eSet Cap & Risk\x3c/span\x3e";
       const parts = [];
@@ -232,7 +232,7 @@ function setHorizon(h) {
       if (mc) parts.push("MCap " + mc);
       const fundStr = parts.length ? parts.join(" &bull; ") : "Quality Pass";
       return "\x3ctr\x3e" +
-        "\x3ctd\x3e\x3ca href=\"" + tv + s.exchange + "%3A" + s.ticker + "\" target=\"_blank\" class=\"sym\"\x3e" + s.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e" +
+        "\x3ctd\x3e\x3ca href=\"" + tv + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + s.ticker + "\" target=\"_blank\" class=\"sym\"\x3e" + s.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e" +
         "\x3ctd\x3e\x3cspan class=\"badge\"\x3e" + s.setup + "\x3c/span\x3e\x3c/td\x3e" +
         "\x3ctd class=\"mono\"\x3e\x3cb\x3e" + s.score + "\x3c/b\x3e\x3c/td\x3e" +
         "\x3ctd class=\"mono\"\x3e&#8377;" + s.close.toLocaleString("en-IN") + "\x3c/td\x3e" +

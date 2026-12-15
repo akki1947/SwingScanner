@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import pandas as pd
 from config import HORIZONS
@@ -52,12 +52,16 @@ def update_ledger(payload: dict, raw_map: dict[str, pd.DataFrame]) -> dict:
         if df is None or df.empty:
             continue
 
-        entry_ts = pd.to_datetime(e["entry_ts"])
-        post = df[df.index > entry_ts]
+        entry_day = pd.to_datetime(e["signal_date"], format="%d %b %Y").normalize()
+        bar_days = (df.index.tz_convert("Asia/Kolkata") if df.index.tz is not None else df.index).tz_localize(None).normalize()
+        post = df[bar_days > entry_day]
         if post.empty:
             last_c = float(df["Close"].iloc[-1])
             e["latest_price"] = round(last_c, 2)
             e["return_pct"] = round(((last_c - e["entry"]) / e["entry"]) * 100, 2)
+            e["days_held"] = 0
+            e["mfe_pct"] = 0.0
+            e["mae_pct"] = 0.0
             continue
 
         max_hold = HORIZONS.get(e["horizon"], {}).get("max_hold", 10)
@@ -80,19 +84,19 @@ def update_ledger(payload: dict, raw_map: dict[str, pd.DataFrame]) -> dict:
                 e["status"] = "STOP HIT"
                 e["exit_date"] = idx_ts.strftime("%d %b %Y")
                 e["latest_price"] = round(stop_p, 2)
-                e["return_pct"] = round(((stop_p - entry_p) / entry_p) * 100, 2)
+                e["return_pct"] = round(((stop_p - entry_p) / entry_p) * 100 - 0.45, 2)
                 break
             if hi >= tgt_p:
                 e["status"] = "TARGET HIT"
                 e["exit_date"] = idx_ts.strftime("%d %b %Y")
                 e["latest_price"] = round(tgt_p, 2)
-                e["return_pct"] = round(((tgt_p - entry_p) / entry_p) * 100, 2)
+                e["return_pct"] = round(((tgt_p - entry_p) / entry_p) * 100 - 0.45, 2)
                 break
             if days_elapsed >= max_hold:
                 e["status"] = "TIME EXIT"
                 e["exit_date"] = idx_ts.strftime("%d %b %Y")
                 e["latest_price"] = round(cl, 2)
-                e["return_pct"] = round(((cl - entry_p) / entry_p) * 100, 2)
+                e["return_pct"] = round(((cl - entry_p) / entry_p) * 100 - 0.45, 2)
                 break
 
             e["latest_price"] = round(cl, 2)

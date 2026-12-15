@@ -1,6 +1,6 @@
-BREADTH_HISTORY_PATH = os.path.join("public", "breadth_history.json")
 import json
 import os
+BREADTH_HISTORY_PATH = os.path.join("public", "breadth_history.json")
 import pandas as pd
 from universe import get_universe_bundle
 

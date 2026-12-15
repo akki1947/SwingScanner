@@ -3,29 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Walk-Forward Sector Lab | NSE Research Sandbox</title>
+  <title>Top Sector Picks | NSE Screener</title>
   <style>
-    :root { --bg:#060911; --card:#0d1322; --elev:#131c31; --bdr:#1e293b; --txt:#f8fafc; --sub:#94a3b8; --dim:#64748b; --ind:#6366f1; --em:#10b981; --ro:#f43f5e; --am:#fbbf24; }
+    :root { --bg:#070b14; --card:#10182b; --elev:#182440; --bdr:#293856; --txt:#ffffff; --sub:#cbd5e1; --dim:#94a3b8; --ind:#818cf8; --em:#34d399; --ro:#fb7185; --am:#fcd34d; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:radial-gradient(circle at 50% -10%,#162246 0%,var(--bg) 58%); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; min-height:100vh; line-height:1.5; }
-    .shell { max-width:1240px; margin:0 auto; padding:34px 24px 72px; }
+    body { background:radial-gradient(circle at 50% -10%,#1b2b57 0%,var(--bg) 56%); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; min-height:100vh; line-height:1.58; font-size:15px; }
+    .shell { max-width:1320px; margin:0 auto; padding:36px 26px 76px; }
     .topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--bdr); }
-    .nav-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
-    .pill { display:inline-flex; align-items:center; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; text-decoration:none; color:#a5b4fc; background:rgba(99,102,241,.16); border:1px solid rgba(99,102,241,.4); }
-    h1 { font-size:28px; font-weight:800; letter-spacing:-.03em; }
-    .sub { font-size:13px; color:var(--sub); margin-top:4px; }
-    .meta { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:10px 16px; text-align:right; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; }
-    .box { background:var(--card); border:1px solid var(--bdr); border-radius:16px; overflow:hidden; margin-top:24px; box-shadow:0 24px 48px rgba(0,0,0,.45); }
-    .hdr { padding:14px 20px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#a5b4fc; background:#070b15; border-bottom:1px solid var(--bdr); }
+    .nav-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    .pill { display:inline-flex; align-items:center; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:6px 14px; border-radius:999px; text-decoration:none; color:#e0e7ff; background:rgba(99,102,241,.26); border:1px solid rgba(129,140,248,.6); }
+    .pill:hover { background:rgba(99,102,241,.42); }
+    h1 { font-size:31px; font-weight:800; letter-spacing:-.025em; color:#ffffff; }
+    .meta { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:11px 16px; text-align:right; font-family:ui-monospace,Consolas,monospace; font-size:13px; color:#e2e8f0; }
+    .guide { margin-top:22px; background:linear-gradient(90deg,rgba(52,211,153,.13),rgba(99,102,241,.14)); border:1px solid rgba(129,140,248,.48); border-radius:14px; padding:14px 18px; color:#f1f5f9; font-size:14.5px; }
+    .guide strong { color:#6ee7b7; }
+    .box { background:var(--card); border:1px solid var(--bdr); border-radius:16px; margin-top:26px; box-shadow:0 24px 48px rgba(0,0,0,.48); }
+    .hdr { padding:16px 22px; font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#e0e7ff; background:#0b1120; border-bottom:1px solid var(--bdr); border-radius:16px 16px 0 0; }
+    .tbl-wrap { width:100%; overflow:visible; }
     table { width:100%; border-collapse:collapse; text-align:left; }
-    th { padding:13px 16px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--dim); background:#080d1a; border-bottom:1px solid var(--bdr); }
-    td { padding:14px 16px; font-size:13.5px; border-bottom:1px solid #131b2e; font-variant-numeric:tabular-nums; }
+    th { padding:14px 16px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#cbd5e1; background:#0c1426; border-bottom:1px solid var(--bdr); }
+    th[data-tip] { position:relative; cursor:help; text-decoration:underline dotted rgba(148,163,184,.7); text-underline-offset:4px; }
+    th[data-tip]:hover::after { content:attr(data-tip); position:absolute; left:0; bottom:calc(100% + 8px); z-index:50; width:245px; white-space:normal; text-transform:none; letter-spacing:0; font-size:12px; font-weight:500; line-height:1.45; color:#f8fafc; background:#090f1d; border:1px solid #64748b; border-radius:8px; padding:9px 11px; box-shadow:0 14px 30px rgba(0,0,0,.6); pointer-events:none; }
+    td { padding:15px 16px; font-size:14px; color:#f8fafc; border-bottom:1px solid #1d2942; font-variant-numeric:tabular-nums; }
     tbody tr:hover { background:var(--elev); }
     .mono { font-family:ui-monospace,Consolas,monospace; }
-    .badge { display:inline-block; padding:4px 9px; border-radius:6px; font-size:11px; font-weight:700; }
-    .pass { background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.4); }
-    .fail { background:rgba(244,63,94,.16); color:#fda4af; border:1px solid rgba(244,63,94,.35); }
-    .empty { padding:44px; text-align:center; color:var(--sub); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:7px; font-size:11.5px; font-weight:800; letter-spacing:.03em; white-space:nowrap; }
+    .pass { background:rgba(16,185,129,.24); color:#a7f3d0; border:1px solid rgba(52,211,153,.6); }
+    .fail { background:rgba(244,63,94,.20); color:#fecdd3; border:1px solid rgba(251,113,133,.5); }
+    .watch { background:rgba(251,191,36,.22); color:#fef08a; border:1px solid rgba(252,211,77,.55); }
+    .empty { padding:34px 22px; text-align:center; color:#e2e8f0; font-size:14.5px; }
   </style>
 </head>
 <body>
@@ -33,54 +39,111 @@
     <header class="topbar">
       <div>
         <div class="nav-row">
-          <a href="/" class="pill">&#8592; Live Screener</a>
-          <a href="/tracker" class="pill">Track Record &#8599;</a>
-          <a href="/breadth" class="pill">Market Breadth &#8599;</a>
+          <a href="/index.html" class="pill">&#8592; Stock Screener</a>
+          <a href="/tracker.html" class="pill">Past Results &#8599;</a>
+          <a href="/breadth.html" class="pill">Market Participation &#8599;</a>
         </div>
-        <h1>Walk-Forward Sector Qualification Lab</h1>
-        <p class="sub">Isolated Research Page &bull; 50/50 Chronological Split: 1st Half IS vs 2nd Half OOS (&ge;65% Win Rate Net of 0.45% Cost) &bull; Does Not Alter Live Screener</p>
+        <h1>Top Sector Picks</h1>
       </div>
       <div id="sync" class="meta">Syncing...</div>
     </header>
+    <div class="guide">
+      <strong>Guide:</strong> Hover over any column name for details. Check the Watchlist when no buy signal triggers today.
+    </div>
     <section class="box">
-      <div class="hdr">Per-Sector Walk-Forward Scorecard</div>
-      <div style="overflow-x:auto">
+      <div class="hdr">Ready-to-Buy Picks (From Active Sectors Today)</div>
+      <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Sector</th><th>Total Trades</th><th>IS Win % (1st Half)</th><th>OOS Win % (2nd Half)</th><th>OOS Expectancy</th><th>Gate Status</th></tr></thead>
-          <tbody id="sec-body"><tr><td colspan="6" class="empty">Loading sector lab data...</td></tr></tbody>
+          <thead>
+            <tr>
+              <th data-tip="NSE symbol. Click to open NSE charts and copy the symbol.">Stock</th>
+              <th data-tip="Market group the stock belongs to.">Sector</th>
+              <th data-tip="Strong: 55%+ stocks above 20D avg and 55-day gain above 0%. Turning Up: 20D breadth leads 50D by 10%+. Weak: below both.">Trend</th>
+              <th data-tip="Swing, 1-month, or 3-month trade window.">Window</th>
+              <th data-tip="Usual holding length in trading days.">Hold</th>
+              <th data-tip="Latest closing price in INR.">Price</th>
+              <th data-tip="Planned stop loss and profit goal.">Stop / Goal</th>
+              <th data-tip="Simple next step based on today's close.">Action</th>
+            </tr>
+          </thead>
+          <tbody id="sig-body"><tr><td colspan="8" class="empty">Loading picks...</td></tr></tbody>
         </table>
       </div>
     </section>
     <section class="box">
-      <div class="hdr">Qualified-Sector Adaptive-Hold Candidates</div>
-      <div style="overflow-x:auto">
+      <div class="hdr">Watchlist: Strong Stocks Near Buy Zone</div>
+      <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Ticker</th><th>Sector / Archetype</th><th>Horizon</th><th>Est. Hold</th><th>Score</th><th>Close</th><th>Stop</th><th>Target</th></tr></thead>
-          <tbody id="sig-body"><tr><td colspan="8" class="empty">Loading qualified candidates...</td></tr></tbody>
+          <thead>
+            <tr>
+              <th data-tip="NSE symbol. Click to open NSE charts and copy the symbol.">Stock</th>
+              <th data-tip="Market group the stock belongs to.">Sector</th>
+              <th data-tip="Strong: 55%+ stocks above 20D avg and 55-day gain above 0%. Turning Up: 20D breadth leads 50D by 10%+. Weak: below both.">Trend</th>
+              <th data-tip="Latest closing price in INR.">Price</th>
+              <th data-tip="3-month return rank across all scanned NSE stocks. Beat 95% means higher 3-month return than 95% of stocks.">3M Rank</th>
+              <th data-tip="14-day RSI (0 to 100). Over 70 is Overbought; 50 to 70 is Bullish; below 50 is Cool.">RSI</th>
+              <th data-tip="Percent distance above or below the 20-day average price.">vs 20D Avg</th>
+              <th data-tip="Where price sits relative to its 20-day average.">Stage</th>
+              <th data-tip="Simple next step based on today's close.">Action</th>
+            </tr>
+          </thead>
+          <tbody id="wl-body"><tr><td colspan="9" class="empty">Loading watchlist...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="box">
+      <div class="hdr">Sector Past Results (End-of-Day)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-tip="Market group tested on daily closing prices.">Sector</th>
+              <th data-tip="Total closed trades tested in this sector.">Trades</th>
+              <th data-tip="Percent of winning trades in the earlier test period.">Prior Wins</th>
+              <th data-tip="Percent of winning trades in the latest test period.">Recent Wins</th>
+              <th data-tip="Average return per recent trade after taxes and charges.">Avg Return</th>
+              <th data-tip="Strong: 55%+ stocks above 20D avg and 55-day gain above 0%. Turning Up: 20D breadth leads 50D by 10%+. Weak: below both.">Trend</th>
+              <th data-tip="Active when both win rates stay strong; otherwise paused.">Status</th>
+            </tr>
+          </thead>
+          <tbody id="sec-body"><tr><td colspan="7" class="empty">Loading sector report...</td></tr></tbody>
         </table>
       </div>
     </section>
   </div>
 <script>
+  function rotBadge(r) {
+    if (r === "Flow Confirmed" || r === "Strong") return "<span class=\"badge pass\">Strong</span>";
+    if (r === "Early Turn" || r === "Turning Up") return "<span class=\"badge watch\">Turning Up</span>";
+    return "<span class=\"badge fail\">Weak</span>";
+  }
   async function init() {
     try {
       const res = await fetch("/sector_lab.json?v=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const d = await res.json();
       document.getElementById("sync").textContent = d.updated_ist || "Ready";
-      const secEntries = Object.entries(d.sectors || {}).sort((a, b) => b[1].oos_win_rate - a[1].oos_win_rate);
-      document.getElementById("sec-body").innerHTML = secEntries.length ? secEntries.map(([name, m]) => {
-        const cls = m.qualified ? "badge pass" : "badge fail";
-        const lbl = m.qualified ? "QUALIFIED" : "FILTERED OUT";
-        return "\x3ctr\x3e\x3ctd\x3e\x3cb\x3e" + name + "\x3c/b\x3e\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + m.trades + "\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + m.is_win_rate + "%\x3c/td\x3e\x3ctd class=\"mono\"\x3e\x3cb\x3e" + m.oos_win_rate + "%\x3c/b\x3e\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + (m.oos_expectancy >= 0 ? "+" : "") + m.oos_expectancy + "%\x3c/td\x3e\x3ctd\x3e\x3cspan class=\"" + cls + "\"\x3e" + lbl + "\x3c/span\x3e\x3c/td\x3e\x3c/tr\x3e";
-      }).join("") : "\x3ctr\x3e\x3ctd colspan=\"6\" class=\"empty\"\x3eRun python main.py to populate sector_lab.json.\x3c/td\x3e\x3c/tr\x3e";
-      const sigs = d.signals || [];
       const chartUrl = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
+      const sigs = d.signals || [];
       document.getElementById("sig-body").innerHTML = sigs.length ? sigs.map(s => {
-        return "\x3ctr\x3e\x3ctd\x3e\x3ca href=\"" + chartUrl + "\" target=\"_blank\" style=\"color:#fff;font-weight:700;text-decoration:none\"\x3e" + s.ticker + " &#8599;\x3c/a\x3e\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + s.sector + " / " + s.archetype + "\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + s.horizon + "\x3c/td\x3e\x3ctd class=\"mono\"\x3e" + s.hold_days + "d\x3c/td\x3e\x3ctd class=\"mono\"\x3e\x3cb\x3e" + s.score + "\x3c/b\x3e\x3c/td\x3e\x3ctd class=\"mono\"\x3e&#8377;" + s.close + "\x3c/td\x3e\x3ctd class=\"mono\"\x3e&#8377;" + s.stop + "\x3c/td\x3e\x3ctd class=\"mono\"\x3e&#8377;" + s.target + " (+" + s.reward_pct + "%)\x3c/td\x3e\x3c/tr\x3e";
-      }).join("") : "\x3ctr\x3e\x3ctd colspan=\"8\" class=\"empty\"\x3eNo sectors cleared both split gates today (or zero active entries in qualified sectors).\x3c/td\x3e\x3c/tr\x3e";
+        return "<tr><td><a href=\"" + chartUrl + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + s.ticker + "\" target=\"_blank\" style=\"color:#ffffff;font-weight:700;text-decoration:none\">" + s.ticker + " &#8599;</a></td><td class=\"mono\">" + s.sector + "</td><td>" + rotBadge(s.rotation) + "</td><td class=\"mono\">" + s.horizon + "</td><td class=\"mono\">" + s.hold_days + " days</td><td class=\"mono\">&#8377;" + s.close + "</td><td class=\"mono\">&#8377;" + s.stop + " / &#8377;" + s.target + "</td><td>" + (s.next_action || "-") + "</td></tr>";
+      }).join("") : "<tr><td colspan=\"8\" class=\"empty\">No exact buy candle closed today in active sectors. Check the Watchlist below.</td></tr>";
+      const wl = d.watchlist || [];
+      document.getElementById("wl-body").innerHTML = wl.length ? wl.map(w => {
+        const sign = w.ema20_gap >= 0 ? "+" : "";
+        const rankLbl = "Beat " + Math.max(1, Math.min(99, Math.round(w.rs_rank))) + "%";
+        const spdLbl = w.rsi14 >= 70 ? w.rsi14 + " - Overbought" : (w.rsi14 >= 50 ? w.rsi14 + " - Bullish" : w.rsi14 + " - Cool");
+        return "<tr><td><a href=\"" + chartUrl + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + w.ticker + "\" target=\"_blank\" style=\"color:#ffffff;font-weight:700;text-decoration:none\">" + w.ticker + " &#8599;</a></td><td class=\"mono\">" + w.sector + "</td><td>" + rotBadge(w.rotation) + "</td><td class=\"mono\">&#8377;" + w.close + "</td><td class=\"mono\">" + rankLbl + "</td><td class=\"mono\">" + spdLbl + "</td><td class=\"mono\">" + sign + w.ema20_gap + "%</td><td><span class=\"badge watch\">" + w.status + "</span></td><td>" + (w.next_action || "-") + "</td></tr>";
+      }).join("") : "<tr><td colspan=\"9\" class=\"empty\">No watchlist candidates available today.</td></tr>";
+      const rotMap = d.rotation || {};
+      const secEntries = Object.entries(d.sectors || {}).sort((a, b) => b[1].oos_win_rate - a[1].oos_win_rate);
+      document.getElementById("sec-body").innerHTML = secEntries.map(([name, m]) => {
+        const cls = m.qualified ? "badge pass" : "badge fail";
+        const lbl = m.qualified ? "ACTIVE" : "PAUSED";
+        return "<tr><td><b>" + name + "</b></td><td class=\"mono\">" + m.trades + "</td><td class=\"mono\">" + m.is_win_rate + "%</td><td class=\"mono\"><b>" + m.oos_win_rate + "%</b></td><td class=\"mono\">" + (m.oos_expectancy >= 0 ? "+" : "") + m.oos_expectancy + "%</td><td>" + rotBadge(rotMap[name] || "Weak") + "</td><td><span class=\"" + cls + "\">" + lbl + "</span></td></tr>";
+      }).join("");
     } catch (e) {
-      document.getElementById("sec-body").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"6\" class=\"empty\"\x3eUnable to load sector_lab.json (" + e.message + ").\x3c/td\x3e\x3c/tr\x3e";
+      document.getElementById("sec-body").innerHTML = "<tr><td colspan=\"7\" class=\"empty\">Unable to load sector_lab.json (" + e.message + ").</td></tr>";
     }
   }
   init();

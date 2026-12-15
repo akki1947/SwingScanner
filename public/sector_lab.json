@@ -1,5 +1,5 @@
 {
-  "updated_ist": "15 Dec 2026, 08:34 PM IST",
+  "updated_ist": "15 Dec 2026, 09:20 PM IST",
   "session_mode": "EOD FINAL",
   "qualified_sectors": [
     "PHARMA"
@@ -116,5 +116,79 @@
       "qualified": false
     }
   },
-  "signals": []
+  "signals": [],
+  "watchlist": [
+    {
+      "ticker": "DIVISLAB",
+      "sector": "PHARMA",
+      "close": 12920.0,
+      "rs_rank": 99.0,
+      "rsi14": 77.0,
+      "ema20_gap": 6.2,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "GLENMARK",
+      "sector": "PHARMA",
+      "close": 3083.1,
+      "rs_rank": 95.0,
+      "rsi14": 70.2,
+      "ema20_gap": 7.42,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "MANKIND",
+      "sector": "PHARMA",
+      "close": 2822.1,
+      "rs_rank": 94.0,
+      "rsi14": 70.7,
+      "ema20_gap": 4.02,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "COHANCE",
+      "sector": "PHARMA",
+      "close": 545.75,
+      "rs_rank": 92.0,
+      "rsi14": 62.4,
+      "ema20_gap": 4.87,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "ACUTAAS",
+      "sector": "PHARMA",
+      "close": 4189.7,
+      "rs_rank": 91.0,
+      "rsi14": 58.4,
+      "ema20_gap": 1.5,
+      "status": "Near Support"
+    },
+    {
+      "ticker": "DRREDDY",
+      "sector": "PHARMA",
+      "close": 1383.4,
+      "rs_rank": 91.0,
+      "rsi14": 51.3,
+      "ema20_gap": -0.33,
+      "status": "Near Support"
+    },
+    {
+      "ticker": "SYNGENE",
+      "sector": "PHARMA",
+      "close": 453.6,
+      "rs_rank": 89.0,
+      "rsi14": 56.2,
+      "ema20_gap": 1.53,
+      "status": "Near Support"
+    },
+    {
+      "ticker": "AUROPHARMA",
+      "sector": "PHARMA",
+      "close": 1917.1,
+      "rs_rank": 85.0,
+      "rsi14": 64.1,
+      "ema20_gap": 3.36,
+      "status": "Above Trend"
+    }
+  ]
 }

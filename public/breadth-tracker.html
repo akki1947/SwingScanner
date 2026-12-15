@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Breadth &amp; Money-Flow History Tracker | NSE Terminal</title>
+  <title>Daily Market Participation History | NSE Terminal</title>
   <style>
     :root { --bg:#060911; --card:#0d1322; --elev:#131c31; --bdr:#1e293b; --txt:#f8fafc; --sub:#94a3b8; --dim:#64748b; --ind:#6366f1; --em:#10b981; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -36,10 +36,10 @@
     <header class="topbar">
       <div>
         <div class="nav-row">
-          <a href="/breadth" class="nav-pill nav-br">&#8592; Live Breadth Matrix</a>
-          <a href="/" class="nav-pill nav-back">Live Screener &#8599;</a>
+          <a href="/breadth" class="nav-pill nav-br">&#8592; Market Participation</a>
+          <a href="/" class="nav-pill nav-back">Stock Screener &#8599;</a>
         </div>
-        <h1>Breadth &amp; Money-Flow History Tracker</h1>
+        <h1>Daily Market Participation History</h1>
         <p class="sub">Daily Historical Progression of Index/Sector Breadth &amp; Rotation Commentary Accuracy Audit</p>
       </div>
     </header>
@@ -69,7 +69,7 @@
       <div id="trend-hdr" class="box-hdr">Daily Breadth Progression (NIFTY 50)</div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>Date</th><th>Stocks</th><th>RS 55 &gt; 0</th><th>SMA 20</th><th>SMA 50</th><th>SMA 100</th><th>SMA 200</th><th>20d vs 50d Spread</th></tr></thead>
+          <thead><tr><th>Date</th><th>Stocks</th><th>RS 55 &gt; 0</th><th>SMA 20</th><th>SMA 50</th><th>SMA 100</th><th>SMA 200</th><th>20-Day vs 50-Day Gap</th></tr></thead>
           <tbody id="trend-body"><tr><td colspan="8" class="empty">Loading breadth history...</td></tr></tbody>
         </table>
       </div>
@@ -78,7 +78,7 @@
       <div class="box-hdr">Daily Money-Flow &amp; Sector Rotation Commentary Log</div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>Date</th><th>Cap-Tier Liquidity Flow</th><th>Rising Leaders</th><th>Ready-to-Rise Inflection</th><th>Lagging Sectors</th></tr></thead>
+          <thead><tr><th>Date</th><th>Large vs Mid vs Small Stocks</th><th>Rising Leaders</th><th>Starting to Turn Up</th><th>Lagging Sectors</th></tr></thead>
           <tbody id="comm-body"><tr><td colspan="5" class="empty">Loading commentary archive...</td></tr></tbody>
         </table>
       </div>

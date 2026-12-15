@@ -126,12 +126,39 @@ def run_sector_lab(
                 })
         lab_signals.sort(key=lambda x: x["score"], reverse=True)
 
+    watchlist = []
+    if processed and approved_set:
+        rows = [(t, df.iloc[-1], df.iloc[-1]["ret63"]) for t, df in processed.items()]
+        pctl = pd.Series({t: r for t, _, r in rows}).rank(pct=True) * 100
+        for t, r, _ in rows:
+            sec = sector_map.get(t, "OTHER")
+            if sec not in approved_set:
+                continue
+            entry = float(r["close"])
+            ema20 = float(r["ema20"])
+            dist_pct = ((entry - ema20) / ema20) * 100 if ema20 > 0 else 0.0
+            if dist_pct < -5.0 or dist_pct > 8.0:
+                continue
+            status = "Near Support" if abs(dist_pct) <= 2.0 else ("Above Trend" if dist_pct > 2.0 else "Pulling Back")
+            watchlist.append({
+                "ticker": t.replace(".NS", "").replace(".BO", ""),
+                "sector": sec,
+                "close": round(entry, 2),
+                "rs_rank": round(float(pctl[t]), 0),
+                "rsi14": round(float(r["rsi14"]), 1),
+                "ema20_gap": round(dist_pct, 2),
+                "status": status,
+            })
+        watchlist.sort(key=lambda x: x["rs_rank"], reverse=True)
+        watchlist = watchlist[:8]
+
     out = {
         "updated_ist": updated_ist,
         "session_mode": session_mode,
         "qualified_sectors": approved,
         "sectors": scorecard,
         "signals": lab_signals,
+        "watchlist": watchlist,
     }
     os.makedirs("public", exist_ok=True)
     with open(LAB_PATH, "w", encoding="utf-8") as f:

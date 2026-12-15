@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE / BSE Multi-Horizon Alpha Terminal</title>
+  <title>NSE &amp; BSE Stock Screener</title>
   <style>
     :root { --bg:#060911; --card:#0d1322; --elev:#131c31; --bdr:#1e293b; --txt:#f8fafc; --sub:#94a3b8; --dim:#64748b; --ind:#6366f1; --em:#10b981; --ro:#f43f5e; --am:#fbbf24; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -66,9 +66,9 @@
       <div>
         <div class="status-row">
           <span id="mkt-status" class="pill-status st-closed"><span id="mkt-dot" class="dot dot-off"></span> CHECKING NSE/BSE...</span>
-          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span> <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">TRACK RECORD &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET BREADTH &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">SECTOR LAB &#8599;</a>
+          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span> <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">PAST RESULTS &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET PARTICIPATION &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">TOP SECTORS &#8599;</a>
         </div>
-        <h1>NSE / BSE Multi-Horizon Alpha Terminal</h1>
+        <h1>NSE &amp; BSE Stock Screener</h1>
         <p class="sub">Price-Volume Action + Fundamental Quality + Market Pulse &bull; Minimum 10%+ Target Gain</p>
       </div>
       <div class="meta"><div class="meta-lbl">Last Market Scan</div><div id="last-updated" class="meta-val">Syncing...</div></div>
@@ -85,7 +85,7 @@
       <div class="card"><span class="lbl">Horizon Avg Expectancy</span><div id="m-exp" class="kpi-num c-in">-</div></div>
     </section>
         <section class="sec-wrap" id="sec-section" style="display:none">
-      <span class="lbl">NSE Sector Rotation &amp; 21-Day Relative Strength Heatmap</span>
+      <span class="lbl">Sector Performance (Last 1 Month)</span>
       <div id="sec-grid" class="sec-grid"></div>
     </section>
 <main class="tbl-box">

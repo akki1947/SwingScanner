@@ -7,171 +7,196 @@ from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 DARVAS_PATH = os.path.join("public", "darvas_box.json")
 ROUND_TRIP_COST = 0.0045
 MIN_BOX_DAYS = 15
-MAX_BOX_DAYS = 65
-CONFIRM_BARS = 3
-NEAR_TOP_PCT = 3.5
-FRESH_BREAK_PCT = 3.0
+MAX_BOX_DAYS = 60
+WICK_TOL = 0.0030
+STOP_FRAC = 0.50
 
+def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
+    for name in names:
+        if name in df.columns:
+            return df[name].astype(float).values
+    return None
 
 def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
-    if df is None or len(df) < 90:
+    if df is None or len(df) < 140:
+        return None
+    o = _col(df, ("open", "Open"))
+    h = _col(df, ("high", "High"))
+    l = _col(df, ("low", "Low"))
+    c = _col(df, ("close", "Close"))
+    if o is None or h is None or l is None or c is None:
+        return None
+    vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
+    v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
+
+    t = len(c) - 1
+    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
+    if lc < MIN_PRICE_INR:
+        return None
+    if vcol in ("volume", "Volume", "vol"):
+        if float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
+            return None
+
+    cs = pd.Series(c)
+    ema20 = cs.ewm(span=20, adjust=False).mean().values
+    ema50 = cs.ewm(span=50, adjust=False).mean().values
+    if not (lc > ema20[t] and lc > ema50[t] and ema50[t] > ema50[t - 5]):
+        return None
+    if ((c[t] / c[t - 63]) - 1.0) <= 0.0:
         return None
 
-    highs = df["high"].astype(float).values
-    lows = df["low"].astype(float).values
-    closes = df["close"].astype(float).values
-    vcol = next((c for c in ("volume", "Volume", "vol", "vol_ratio") if c in df.columns), None); vols = df[vcol].astype(float).values if vcol else np.ones(len(df), dtype=float)
-
-    n = len(df)
-    last_close = closes[-1]
-    if last_close < MIN_PRICE_INR:
-        return None
-
-    avg_turnover_20 = float(np.mean(closes[-20:] * vols[-20:]))
-    if vcol in ('volume', 'Volume', 'vol') and avg_turnover_20 < MIN_TURNOVER_INR:
-        return None
-
-    sma50_now = float(np.mean(closes[-50:]))
-    sma50_prev = float(np.mean(closes[-55:-5]))
-    if last_close < sma50_now or sma50_now <= sma50_prev:
-        return None
-
-    win_start = max(20, n - MAX_BOX_DAYS - 1)
-    win_end = n - CONFIRM_BARS - 1
+    win_start = max(0, t - MAX_BOX_DAYS)
+    win_end = t - 3
     if win_end <= win_start:
         return None
-
-    top_idx = None
-    top_val = -1.0
-    for i in range(win_start, win_end):
-        cand = highs[i]
-        if cand <= top_val:
-            continue
-        post_highs = highs[i + 1 : n - 1]
-        if len(post_highs) >= CONFIRM_BARS and float(np.max(post_highs)) <= cand * 1.002:
-            top_val = cand
-            top_idx = i
-
-    if top_idx is None:
+    top_idx = win_start + int(np.argmax(h[win_start:win_end]))
+    box_days = t - top_idx
+    if box_days < MIN_BOX_DAYS or box_days > MAX_BOX_DAYS:
         return None
 
-    box_len = (n - 1) - top_idx
-    if box_len < MIN_BOX_DAYS:
+    box_top = float(h[top_idx])
+    if box_top < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
+        return None
+    inner_h = h[top_idx + 1 : t]
+    inner_c = c[top_idx:t]
+    if len(inner_h) < 3 or float(np.max(inner_h)) > box_top * (1.0 + WICK_TOL):
+        return None
+    if float(np.max(inner_c)) > box_top * 1.001:
         return None
 
-    floor_slice = lows[top_idx : n - 1]
-    floor_rel = int(np.argmin(floor_slice))
-    floor_idx = top_idx + floor_rel
-    if (n - 1) - floor_idx < CONFIRM_BARS:
+    box_floor = float(np.min(l[top_idx:t]))
+    height = box_top - box_floor
+    if box_floor <= 0 or height <= 0:
         return None
 
-    floor_val = float(floor_slice[floor_rel])
-    box_height = top_val - floor_val
-    if floor_val <= 0 or box_height <= 0:
+    prev_c = np.roll(c, 1)
+    prev_c[0] = c[0]
+    tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
+    atr14 = float(np.mean(tr[t - 13 : t + 1]))
+    if atr14 <= 0 or not (1.5 <= height / atr14 <= 8.5):
+        return None
+    if int(np.sum(h[top_idx:t] >= box_top * 0.99)) < 2:
+        return None
+    if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[top_idx:t])):
         return None
 
-    box_height_pct = (box_height / floor_val) * 100.0
-    if box_height_pct < 6.0 or box_height_pct > 24.0:
-        return None
+    avg_v20 = float(np.mean(v[t - 20 : t]))
+    vol_ratio = float(v[t] / avg_v20) if avg_v20 > 0 else 1.0
+    candle_pos = (lc - ll) / max(lh - ll, 1e-6)
+    gap_pct = ((lc - box_top) / box_top) * 100.0
 
-    prior_closes = closes[top_idx : n - 1]
-    if float(np.min(prior_closes)) < floor_val * 0.995:
-        return None
-    if float(np.max(prior_closes)) > top_val * 1.005:
-        return None
-
-    gap_to_top_pct = ((last_close - top_val) / top_val) * 100.0
-    avg_vol_20 = float(np.mean(vols[-21:-1])) if n > 21 else float(np.mean(vols[:-1]))
-    vol_ratio = float(vols[-1] / avg_vol_20) if avg_vol_20 > 0 else 1.0
-
-    if -NEAR_TOP_PCT <= gap_to_top_pct < 0.0:
-        stage = "NEAR BREAKOUT"
-        entry = round(top_val * 1.001, 2)
-    elif 0.0 <= gap_to_top_pct <= FRESH_BREAK_PCT and vol_ratio >= 1.15:
-        stage = "FRESH BREAKOUT"
-        entry = round(last_close, 2)
+    last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[top_idx:t])), 1e-6)
+    if 1.5 <= gap_pct <= 3.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
+        stage, entry = "CONFIRMED", round(lc, 2)
+    elif (lh > box_top or h[t - 1] > box_top) and (lc < box_top or candle_pos < 0.50):
+        stage, entry = "REJECTED", round(box_top * 1.001, 2)
+    elif -3.5 <= gap_pct < 1.5 and lc >= box_floor + 0.50 * height:
+        stage, entry = "DEVELOPING", round(box_top * 1.001, 2)
     else:
         return None
 
-    mid_stop = round(floor_val + 0.50 * box_height, 2)
-    target = round(top_val + box_height, 2)
+    mid_stop = round(box_floor + STOP_FRAC * height, 2)
+    target = round(box_top + height, 2)
     risk_pct = ((entry - mid_stop) / entry) * 100.0
     reward_pct = ((target - entry) / entry) * 100.0
-    if risk_pct <= 0.5 or reward_pct < 6.0:
+    if risk_pct <= 0.5 or reward_pct < 5.0:
         return None
 
     return {
         "stage": stage,
-        "box_days": int(box_len),
-        "close": round(float(last_close), 2),
-        "box_top": round(float(top_val), 2),
-        "box_floor": round(float(floor_val), 2),
+        "box_days": int(box_days),
+        "close": round(lc, 2),
+        "box_top": round(box_top, 2),
+        "box_floor": round(box_floor, 2),
         "mid_stop": mid_stop,
         "entry": entry,
         "target": target,
-        "box_height_pct": round(float(box_height_pct), 2),
-        "gap_to_top_pct": round(float(gap_to_top_pct), 2),
-        "risk_pct": round(float(risk_pct), 2),
-        "reward_pct": round(float(reward_pct), 2),
-        "rr_ratio": round(float(reward_pct / risk_pct), 2),
-        "vol_ratio": round(float(vol_ratio), 2),
+        "box_height_pct": round((height / box_floor) * 100.0, 2),
+        "gap_to_top_pct": round(gap_pct, 2),
+        "risk_pct": round(risk_pct, 2),
+        "reward_pct": round(reward_pct, 2),
+        "rr_ratio": round(reward_pct / risk_pct, 2),
+        "vol_ratio": round(vol_ratio, 2),
         "box_start_date": str(df.index[top_idx])[:10],
-        "box_end_date": str(df.index[-1])[:10],
+        "box_end_date": str(df.index[t])[:10],
     }
 
-
 def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 25) -> dict:
-    returns = []
+    rets = []
     for df in processed.values():
-        if df is None or len(df) < 120:
+        if df is None or len(df) < 160:
             continue
-        highs = df["high"].astype(float).values
-        lows = df["low"].astype(float).values
-        closes = df["close"].astype(float).values
-        opens = df["open"].astype(float).values
-        vcol = next((c for c in ("volume", "Volume", "vol", "vol_ratio") if c in df.columns), None); vols = df[vcol].astype(float).values if vcol else np.ones(len(df), dtype=float)
-        last_sig = -999
-
-        for i in range(60, len(df) - 2):
-            if i - last_sig < max_hold:
+        o = _col(df, ("open", "Open"))
+        h = _col(df, ("high", "High"))
+        l = _col(df, ("low", "Low"))
+        c = _col(df, ("close", "Close"))
+        if o is None or h is None or l is None or c is None:
+            continue
+        vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
+        v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
+        cs = pd.Series(c)
+        ema20 = cs.ewm(span=20, adjust=False).mean().values
+        ema50 = cs.ewm(span=50, adjust=False).mean().values
+        prev_c = np.roll(c, 1)
+        prev_c[0] = c[0]
+        tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
+        atr14 = pd.Series(tr).rolling(14).mean().values
+        v20 = pd.Series(v).shift(1).rolling(20).mean().values
+        last_exit = -1
+        for t in range(130, len(c) - 2):
+            if t <= last_exit or np.isnan(atr14[t]) or np.isnan(v20[t]) or v20[t] <= 0:
                 continue
-            top_val = float(np.max(highs[i - 25 : i - 2]))
-            floor_val = float(np.min(lows[i - 25 : i - 2]))
-            height = top_val - floor_val
-            if floor_val <= 0 or height <= 0:
+            if not (c[t] > ema20[t] and c[t] > ema50[t] and ema50[t] > ema50[t - 5]):
                 continue
-            h_pct = (height / floor_val) * 100.0
-            if h_pct < 6.0 or h_pct > 24.0:
+            ws, we = max(0, t - MAX_BOX_DAYS), t - 3
+            if we <= ws:
                 continue
-            avg_v = float(np.mean(vols[i - 20 : i]))
-            if closes[i] > top_val and closes[i - 1] <= top_val and avg_v > 0 and vols[i] >= 1.2 * avg_v:
-                entry = opens[i + 1]
-                if entry <= 0 or (entry - closes[i]) / closes[i] > 0.025:
-                    continue
-                stop = floor_val + 0.50 * height
-                tgt = top_val + height
-                last_sig = i
-                end_j = min(i + 1 + max_hold, len(df) - 1)
-                raw_ret = (closes[end_j] - entry) / entry
-                for j in range(i + 1, end_j + 1):
-                    if lows[j] <= stop:
-                        raw_ret = (stop - entry) / entry
-                        break
-                    if highs[j] >= tgt:
-                        raw_ret = (tgt - entry) / entry
-                        break
-                returns.append(raw_ret - ROUND_TRIP_COST)
-
-    if not returns:
+            ti = ws + int(np.argmax(h[ws:we]))
+            bd = t - ti
+            if bd < MIN_BOX_DAYS or bd > MAX_BOX_DAYS:
+                continue
+            bt = float(h[ti])
+            if bt < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
+                continue
+            ih, ic = h[ti + 1 : t], c[ti:t]
+            if len(ih) < 3 or float(np.max(ih)) > bt * (1.0 + WICK_TOL) or float(np.max(ic)) > bt * 1.001:
+                continue
+            bf = float(np.min(l[ti:t]))
+            ht = bt - bf
+            if bf <= 0 or ht <= 0 or not (1.5 <= ht / atr14[t] <= 8.5):
+                continue
+            if int(np.sum(h[ti:t] >= bt * 0.99)) < 2:
+                continue
+            if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[ti:t])):
+                continue
+            gp = ((c[t] - bt) / bt) * 100.0
+            cp = (c[t] - l[t]) / max(h[t] - l[t], 1e-6)
+            if not (1.5 <= gp <= 3.0 and (v[t] / v20[t]) >= 1.5 and cp >= 0.65):
+                continue
+            en = float(o[t + 1])
+            if en <= 0 or (en - c[t]) / c[t] > 0.025:
+                continue
+            stp, tgt = bf + STOP_FRAC * ht, bt + ht
+            ej = min(t + 1 + max_hold, len(c) - 1)
+            ex, ex_j = float(c[ej]), ej
+            for j in range(t + 1, ej + 1):
+                if l[j] <= stp:
+                    ex, ex_j = float(min(o[j], stp)), j
+                    break
+                if h[j] >= tgt:
+                    ex, ex_j = (float(max(o[j], tgt)) if o[j] >= tgt else float(tgt)), j
+                    break
+            rets.append(((ex - en) / en) - ROUND_TRIP_COST)
+            last_exit = ex_j
+    if not rets:
         return {"trades": 0, "win_rate": 0.0, "avg_return_pct": 0.0, "cost_pct": 0.45}
-    arr = np.array(returns, dtype=float)
+    arr = np.array(rets, dtype=float)
     return {
         "trades": int(len(arr)),
         "win_rate": round(float(np.mean(arr > 0) * 100.0), 1),
         "avg_return_pct": round(float(np.mean(arr) * 100.0), 2),
         "cost_pct": 0.45,
     }
-
 
 def build_darvas_report(
     processed: dict[str, pd.DataFrame],
@@ -180,37 +205,32 @@ def build_darvas_report(
     updated_ist: str,
     session_mode: str,
 ) -> dict:
+    r63 = {
+        s: float(d["ret63"].iloc[-1])
+        for s, d in processed.items()
+        if d is not None and not d.empty and "ret63" in d.columns
+    }
+    ranks = pd.Series(r63).rank(pct=True) * 100.0 if r63 else pd.Series(dtype=float)
+    order = {"CONFIRMED": 0, "DEVELOPING": 1, "REJECTED": 2}
     rows = []
-    ret63_map = {}
     for sym, df in processed.items():
-        if df is not None and not df.empty and "ret63" in df.columns:
-            ret63_map[sym] = float(df["ret63"].iloc[-1])
-    rank_series = pd.Series(ret63_map).rank(pct=True) * 100.0 if ret63_map else pd.Series(dtype=float)
-
-    for sym, df in processed.items():
-        fund = fundamentals.get(sym, {"pass": True, "roe": 0.0, "mcap_cr": 0.0})
-        if not fund.get("pass", True):
+        fd = fundamentals.get(sym, {"pass": True, "roe": 0.0})
+        if not fd.get("pass", True):
             continue
         setup = find_latest_darvas_box(df)
-        if not setup:
-            continue
-        clean = sym.replace(".NS", "").replace(".BO", "")
-        exchange = "BSE" if sym.endswith(".BO") else "NSE"
-        rs_rank = int(round(float(rank_series.get(sym, 50.0))))
-        rows.append({
-            "ticker": clean,
-            "exchange": exchange,
-            "sector": sector_map.get(sym, "OTHER"),
-            "rs_rank": rs_rank,
-            "roe": round(float(fund.get("roe", 0.0)), 1),
-            **setup,
-        })
-
-    rows.sort(key=lambda r: (0 if r["stage"] == "NEAR BREAKOUT" else 1, abs(r["gap_to_top_pct"]), -r["rs_rank"]))
-    near_list = [r for r in rows if r["stage"] == "NEAR BREAKOUT"]
-    fresh_list = [r for r in rows if r["stage"] == "FRESH BREAKOUT"]
-    study = backtest_darvas_history(processed)
-
+        if setup:
+            rows.append({
+                "ticker": sym.replace(".NS", "").replace(".BO", ""),
+                "exchange": "BSE" if sym.endswith(".BO") else "NSE",
+                "sector": sector_map.get(sym, "OTHER"),
+                "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
+                "roe": round(float(fd.get("roe", 0.0)), 1),
+                **setup,
+            })
+    rows.sort(key=lambda r: (order.get(r["stage"], 9), abs(r["gap_to_top_pct"]), -r["rs_rank"]))
+    conf = sum(1 for r in rows if r["stage"] == "CONFIRMED")
+    dev = sum(1 for r in rows if r["stage"] == "DEVELOPING")
+    rej = sum(1 for r in rows if r["stage"] == "REJECTED")
     payload = {
         "updated_ist": updated_ist,
         "session_mode": session_mode,
@@ -218,10 +238,13 @@ def build_darvas_report(
         "subcategory": "Darvas Box",
         "summary": {
             "total": len(rows),
-            "near_breakout": len(near_list),
-            "fresh_breakout": len(fresh_list),
+            "confirmed": conf,
+            "developing": dev,
+            "rejected": rej,
+            "near_breakout": dev,
+            "fresh_breakout": conf,
         },
-        "study": study,
+        "study": backtest_darvas_history(processed),
         "setups": rows,
     }
     os.makedirs("public", exist_ok=True)

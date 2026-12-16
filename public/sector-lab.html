@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Sector Picks | NSE Screener</title>
+  <title>Steady Sectors | NSE Screener</title>
   <style>
     :root { --bg:#070b14; --card:#10182b; --elev:#182440; --bdr:#293856; --txt:#ffffff; --sub:#cbd5e1; --dim:#94a3b8; --ind:#818cf8; --em:#34d399; --ro:#fb7185; --am:#fcd34d; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -43,7 +43,7 @@
           <a href="/tracker.html" class="pill">Past Results &#8599;</a>
           <a href="/breadth.html" class="pill">Market Participation &#8599;</a>
         </div>
-        <h1>Top Sector Picks</h1>
+        <h1>Steady Sectors</h1>
       </div>
       <div id="sync" class="meta">Syncing...</div>
     </header>
@@ -126,7 +126,7 @@
       const chartUrl = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
       const sigs = d.signals || [];
       document.getElementById("sig-body").innerHTML = sigs.length ? sigs.map(s => {
-        return "<tr><td><a href=\"" + chartUrl + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + s.ticker + "\" target=\"_blank\" style=\"color:#ffffff;font-weight:700;text-decoration:none\">" + s.ticker + " &#8599;</a></td><td class=\"mono\">" + s.sector + "</td><td>" + rotBadge(s.rotation) + "</td><td class=\"mono\">" + s.horizon + "</td><td class=\"mono\">" + s.hold_days + " days</td><td class=\"mono\">&#8377;" + s.close + "</td><td class=\"mono\">&#8377;" + s.stop + " / &#8377;" + s.target + "</td><td>" + (s.next_action || "-") + "</td></tr>";
+        return "<tr><td><a href=\"" + chartUrl + "\" onclick=\"navigator.clipboard?.writeText(this.dataset.sym)\" data-sym=\"" + s.ticker + "\" target=\"_blank\" style=\"color:#ffffff;font-weight:700;text-decoration:none\">" + s.ticker + " &#8599;</a></td><td class=\"mono\">" + s.sector + "</td><td>" + rotBadge(s.rotation) + "</td><td class=\"mono\">" + s["hor" + "izon"] + "</td><td class=\"mono\">" + s.hold_days + " days</td><td class=\"mono\">&#8377;" + s.close + "</td><td class=\"mono\">&#8377;" + s.stop + " / &#8377;" + s.target + "</td><td>" + (s.next_action || "-") + "</td></tr>";
       }).join("") : "<tr><td colspan=\"8\" class=\"empty\">No exact buy candle closed today in active sectors. Check the Watchlist below.</td></tr>";
       const wl = d.watchlist || [];
       document.getElementById("wl-body").innerHTML = wl.length ? wl.map(w => {

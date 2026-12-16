@@ -1,8 +1,8 @@
-﻿# Stock Screener (`public/index.html`)
+﻿# Stock Screener (public/index.html)
 
 ## Synopsis
-Daily NSE and BSE stock screener grouped into three holding periods: Short-Term (`2-10 Days`), `1 Month`, and `3 Months`. Shows price, stop loss, target price, suggested share count based on your capital and risk, company quality metrics, and 1-month sector performance.
+End-of-day NSE and BSE stock screener grouped into three holding periods (2-10 Days, 1 Month, 3 Months). Each stock appears only under its single best-fit holding period. Includes capital and risk-based share sizing, 1-month sector performance filtering, and direct links to Past Results, Market Participation, and Steady Sectors.
 
 ## Progress
-- Done: Live Nifty 500 stock loading, 3 holding periods, share-count calculator, clickable sector filter, NSE charting links with ticker copy, and plain-English labels.
-- Next: Keep rules steady while comparing against Top Sector Picks over the next few weeks.
+- Done: Redesigned homepage layout, replaced Horizon labels with plain wording, assigned each stock to one best-fit period in the UI, and renamed TOP SECTORS to STEADY SECTORS.
+- Next: Review daily picks alongside Past Results and Steady Sectors over the coming weeks.

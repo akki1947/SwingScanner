@@ -66,7 +66,7 @@
       <div>
         <div class="status-row">
           <span id="mkt-status" class="pill-status st-closed"><span id="mkt-dot" class="dot dot-off"></span> CHECKING NSE/BSE...</span>
-          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span> <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">PAST RESULTS &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET PARTICIPATION &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">TOP SECTORS &#8599;</a>
+          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span> <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">PAST RESULTS &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET PARTICIPATION &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">STEADY SECTORS &#8599;</a>
         </div>
         <h1>NSE &amp; BSE Stock Screener</h1>
         <p class="sub">Price-Volume Action + Fundamental Quality + Market Pulse &bull; Minimum 10%+ Target Gain</p>
@@ -74,15 +74,15 @@
       <div class="meta"><div class="meta-lbl">Last Market Scan</div><div id="last-updated" class="meta-val">Syncing...</div></div>
     </header>
     <section class="grid-3">
-      <div class="card"><span class="lbl">Holding Horizon</span><div class="seg"><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2&ndash;10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
+      <div class="card"><span class="lbl">Holding Period</span><div class="seg"><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2&ndash;10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
       <div class="card"><label for="cap" class="lbl">Trading Capital (&#8377; INR)</label><input id="cap" type="number" placeholder="Enter your capital (e.g. 500000)" step="10000" oninput="saveCap();render()" class="inp" /></div>
       <div class="card"><label for="risk" class="lbl">Risk Per Trade (%)</label><input id="risk" type="number" placeholder="Enter risk % (e.g. 1.5)" step="0.25" oninput="saveRisk();render()" class="inp" /></div>
     </section>
     <section class="grid-4">
-      <div class="card"><span class="lbl">Qualifying 10%+ Setups</span><div id="m-count" class="kpi-num">-</div></div>
-      <div class="card"><span class="lbl">NSE/BSE Universe</span><div id="m-scanned" class="kpi-num">-</div></div>
-      <div class="card"><span class="lbl">Horizon 2-Yr Hit Rate</span><div id="m-win" class="kpi-num c-em">-</div></div>
-      <div class="card"><span class="lbl">Horizon Avg Expectancy</span><div id="m-exp" class="kpi-num c-in">-</div></div>
+      <div class="card"><span class="lbl">Matching Picks</span><div id="m-count" class="kpi-num">-</div></div>
+      <div class="card"><span class="lbl">Stocks Checked</span><div id="m-scanned" class="kpi-num">-</div></div>
+      <div class="card"><span class="lbl">2-Yr Win Rate</span><div id="m-win" class="kpi-num c-em">-</div></div>
+      <div class="card"><span class="lbl">Avg Gain / Trade</span><div id="m-exp" class="kpi-num c-in">-</div></div>
     </section>
         <section class="sec-wrap" id="sec-section" style="display:none">
       <span class="lbl">Sector Performance (Last 1 Month)</span>
@@ -93,7 +93,7 @@
       <div style="overflow-x:auto">
         <table>
           <thead><tr><th>Symbol</th><th>Setup</th><th>Score</th><th>Close</th><th class="c-ro">Stop Loss</th><th class="c-em">Target (+10%+)</th><th class="c-am">Rec. Qty</th><th>Fundamentals</th><th>Technicals</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="9" class="empty">Loading multi-horizon telemetry...</td></tr></tbody>
+          <tbody id="tbody"><tr><td colspan="9" class="empty">Loading latest picks...</td></tr></tbody>
         </table>
       </div>
     </main>
@@ -208,7 +208,20 @@ function setHorizon(h) {
     const riskPct = parseFloat(document.getElementById("risk").value) || 0;
     const q = (document.getElementById("search").value || "").trim().toUpperCase();
     const maxRisk = cap * (riskPct / 100);
-    let list = (store.signals && store.signals[horizon]) ? store.signals[horizon] : [];
+    const _pw = { SWING: 1, MONTHLY: 2, POSITIONAL: 3 };
+  function _bestOnly(sigs, target) {
+    const pick = {};
+    ['SWING', 'MONTHLY', 'POSITIONAL'].forEach(k => {
+      (sigs[k] || []).forEach(it => {
+        const cur = pick[it.ticker];
+        if (!cur || it.score > cur.it.score || (it.score === cur.it.score && _pw[k] > _pw[cur.k])) {
+          pick[it.ticker] = { k, it };
+        }
+      });
+    });
+    return Object.values(pick).filter(x => x.k === target).map(x => x.it).sort((a, b) => b.score - a.score);
+  }
+  let list = (store.signals && _bestOnly(store.signals || {}, horizon)) ? _bestOnly(store.signals || {}, horizon) : [];
     if (q) list = list.filter(x => x.ticker.includes(q)); if (activeSector) list = list.filter(x => (x.sector || "OTHER") === activeSector);
     const bt = (store.backtest && store.backtest[horizon]) ? store.backtest[horizon] : { win_rate: 0, expectancy: 0 };
     document.getElementById("m-count").textContent = list.length;

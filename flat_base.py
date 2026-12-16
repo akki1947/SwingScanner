@@ -6,6 +6,19 @@ from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 
 FLAT_BASE_PATH = os.path.join("public", "flat_base.json")
 ROUND_TRIP_COST = 0.0045
+DISPLAY_SECTORS = {
+    "KALYANKJIL": "CONSUMER",
+    "NYKAA": "CONSUMER",
+    "INDHOTEL": "HOSPITALITY",
+    "HDFCLIFE": "INSURANCE",
+    "LICI": "INSURANCE",
+    "COROMANDEL": "CHEMICALS",
+    "PIDILITIND": "CHEMICALS",
+    "HDFCAMC": "FINANCE",
+    "360ONE": "FINANCE",
+    "BSE": "EXCHANGE",
+}
+
 MIN_BASE_DAYS = 25
 MAX_BASE_DAYS = 65
 MAX_DEPTH_PCT = 15.0
@@ -44,7 +57,7 @@ def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
     if ((c[t] / c[t - 63]) - 1.0) <= 0.0:
         return None
 
-    six_m_hi = float(np.max(h[max(0, t - 125) : t + 1]))
+    six_m_hi = float(np.max(h[max(0, t - 251) : t + 1]))
     avg_v20 = float(np.mean(v[t - 20 : t]))
     vol_ratio = float(v[t] / avg_v20) if avg_v20 > 0 else 1.0
     candle_pos = (lc - ll) / max(lh - ll, 1e-6)
@@ -128,7 +141,7 @@ def backtest_flat_base_history(processed: dict[str, pd.DataFrame], max_hold: int
                 continue
             seg_h, seg_l = h[t - win : t], l[t - win : t]
             bt, bf = float(np.max(seg_h)), float(np.min(seg_l))
-            if bt <= 0 or bf <= 0 or bt < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
+            if bt <= 0 or bf <= 0 or bt < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
                 continue
             dep = bt - bf
             dp = (dep / bt) * 100.0
@@ -189,7 +202,7 @@ def build_flat_base_report(
             rows.append({
                 "ticker": sym.replace(".NS", "").replace(".BO", ""),
                 "exchange": "BSE" if sym.endswith(".BO") else "NSE",
-                "sector": sector_map.get(sym, "OTHER"),
+                "sector": DISPLAY_SECTORS.get(sym.replace(".NS", "").replace(".BO", ""), sector_map.get(sym, "OTHER")),
                 "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
                 "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,

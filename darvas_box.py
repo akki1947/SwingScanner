@@ -6,6 +6,19 @@ from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 
 DARVAS_PATH = os.path.join("public", "darvas_box.json")
 ROUND_TRIP_COST = 0.0045
+DISPLAY_SECTORS = {
+    "KALYANKJIL": "CONSUMER",
+    "NYKAA": "CONSUMER",
+    "INDHOTEL": "HOSPITALITY",
+    "HDFCLIFE": "INSURANCE",
+    "LICI": "INSURANCE",
+    "COROMANDEL": "CHEMICALS",
+    "PIDILITIND": "CHEMICALS",
+    "HDFCAMC": "FINANCE",
+    "360ONE": "FINANCE",
+    "BSE": "EXCHANGE",
+}
+
 MIN_BOX_DAYS = 15
 MAX_BOX_DAYS = 60
 WICK_TOL = 0.0030
@@ -55,7 +68,7 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         return None
 
     box_top = float(h[top_idx])
-    if box_top < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
+    if box_top < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
         return None
     inner_h = h[top_idx + 1 : t]
     inner_c = c[top_idx:t]
@@ -156,7 +169,7 @@ def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 
             if bd < MIN_BOX_DAYS or bd > MAX_BOX_DAYS:
                 continue
             bt = float(h[ti])
-            if bt < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
+            if bt < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
                 continue
             ih, ic = h[ti + 1 : t], c[ti:t]
             if len(ih) < 3 or float(np.max(ih)) > bt * (1.0 + WICK_TOL) or float(np.max(ic)) > bt * 1.001:
@@ -222,7 +235,7 @@ def build_darvas_report(
             rows.append({
                 "ticker": sym.replace(".NS", "").replace(".BO", ""),
                 "exchange": "BSE" if sym.endswith(".BO") else "NSE",
-                "sector": sector_map.get(sym, "OTHER"),
+                "sector": DISPLAY_SECTORS.get(sym.replace(".NS", "").replace(".BO", ""), sector_map.get(sym, "OTHER")),
                 "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
                 "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,

@@ -5,3 +5,5 @@ Isolated end-of-day Nifty 500 scanner (flat_base.py, run_flat_base.py) writing t
 
 ## Progress
 - **[2026-12-16] v4.2.0:** Added flat_base.py, run_flat_base.py, pure-ASCII public/flat-base.html, and weekday scan step in .github/workflows/daily_scan.yml.
+- **[2026-12-17] v4.5.0:** Switched to causal 3-state engine (CONFIRMED, DEVELOPING, REJECTED) and new-tab NSE India ticker links with clipboard copy.
+

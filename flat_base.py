@@ -9,58 +9,71 @@ ROUND_TRIP_COST = 0.0045
 MIN_BASE_DAYS = 25
 MAX_BASE_DAYS = 65
 MAX_DEPTH_PCT = 15.0
-NEAR_TOP_PCT = 3.0
-FRESH_BREAK_PCT = 3.0
 
-
-def _volume_series(df: pd.DataFrame) -> tuple[str | None, np.ndarray]:
-    col = next((c for c in ("volume", "Volume", "vol", "vol_ratio") if c in df.columns), None)
-    vals = df[col].astype(float).values if col else np.ones(len(df), dtype=float)
-    return col, vals
-
+def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
+    for name in names:
+        if name in df.columns:
+            return df[name].astype(float).values
+    return None
 
 def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
-    if df is None or len(df) < 95:
+    if df is None or len(df) < 140:
         return None
-    highs = df["high"].astype(float).values
-    lows = df["low"].astype(float).values
-    closes = df["close"].astype(float).values
-    vcol, vols = _volume_series(df)
+    o = _col(df, ("open", "Open"))
+    h = _col(df, ("high", "High"))
+    l = _col(df, ("low", "Low"))
+    c = _col(df, ("close", "Close"))
+    if o is None or h is None or l is None or c is None:
+        return None
+    vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
+    v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
 
-    n = len(df)
-    last_close = float(closes[-1])
-    if last_close < MIN_PRICE_INR:
+    t = len(c) - 1
+    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
+    if lc < MIN_PRICE_INR:
         return None
     if vcol in ("volume", "Volume", "vol"):
-        if float(np.mean(closes[-20:] * vols[-20:])) < MIN_TURNOVER_INR:
+        if float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
             return None
 
-    sma50_now = float(np.mean(closes[-50:]))
-    sma50_prev = float(np.mean(closes[-55:-5]))
-    if last_close < sma50_now or sma50_now <= sma50_prev:
+    cs = pd.Series(c)
+    ema20 = cs.ewm(span=20, adjust=False).mean().values
+    ema50 = cs.ewm(span=50, adjust=False).mean().values
+    if not (lc > ema20[t] and lc > ema50[t] and ema50[t] > ema50[t - 5]):
+        return None
+    if ((c[t] / c[t - 63]) - 1.0) <= 0.0:
         return None
 
-    avg_v20 = float(np.mean(vols[-21:-1])) if n > 21 else float(np.mean(vols[:-1]))
-    vol_ratio = float(vols[-1] / avg_v20) if avg_v20 > 0 else 1.0
+    six_m_hi = float(np.max(h[max(0, t - 125) : t + 1]))
+    avg_v20 = float(np.mean(v[t - 20 : t]))
+    vol_ratio = float(v[t] / avg_v20) if avg_v20 > 0 else 1.0
+    candle_pos = (lc - ll) / max(lh - ll, 1e-6)
 
     best = None
-    for win in range(MIN_BASE_DAYS, min(MAX_BASE_DAYS, n - 2) + 1):
-        base_top = float(np.max(highs[n - 1 - win : n - 1]))
-        base_floor = float(np.min(lows[n - 1 - win : n - 1]))
-        if base_top <= 0 or base_floor <= 0:
+    for win in range(MIN_BASE_DAYS, min(MAX_BASE_DAYS, t - 2) + 1):
+        seg_h = h[t - win : t]
+        seg_l = l[t - win : t]
+        base_top = float(np.max(seg_h))
+        base_floor = float(np.min(seg_l))
+        if base_top <= 0 or base_floor <= 0 or base_top < 0.92 * six_m_hi:
             continue
         depth = base_top - base_floor
         depth_pct = (depth / base_top) * 100.0
         if depth_pct < 4.0 or depth_pct > MAX_DEPTH_PCT:
             continue
+        if int(np.sum(seg_h >= base_top * 0.99)) < 2:
+            continue
+        last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[t - win : t])), 1e-6)
+        if last10_ratio > 1.00:
+            continue
 
-        gap_pct = ((last_close - base_top) / base_top) * 100.0
-        if -NEAR_TOP_PCT <= gap_pct < 0.0:
-            stage = "NEAR BREAKOUT"
-            entry = round(base_top * 1.001, 2)
-        elif 0.0 <= gap_pct <= FRESH_BREAK_PCT and vol_ratio >= 1.15:
-            stage = "FRESH BREAKOUT"
-            entry = round(last_close, 2)
+        gap_pct = ((lc - base_top) / base_top) * 100.0
+        if 1.5 <= gap_pct <= 3.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
+            stage, entry = "CONFIRMED", round(lc, 2)
+        elif (lh > base_top or h[t - 1] > base_top) and (lc < base_top or candle_pos < 0.50):
+            stage, entry = "REJECTED", round(base_top * 1.001, 2)
+        elif -3.0 <= gap_pct < 1.5 and lc >= base_floor + 0.50 * depth:
+            stage, entry = "DEVELOPING", round(base_top * 1.001, 2)
         else:
             continue
 
@@ -74,7 +87,7 @@ def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
         best = {
             "stage": stage,
             "box_days": int(win),
-            "close": round(last_close, 2),
+            "close": round(lc, 2),
             "box_top": round(base_top, 2),
             "box_floor": round(base_floor, 2),
             "mid_stop": stop,
@@ -89,49 +102,59 @@ def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
         }
     return best
 
-
 def backtest_flat_base_history(processed: dict[str, pd.DataFrame], max_hold: int = 30) -> dict:
     rets = []
+    win = 30
     for df in processed.values():
-        if df is None or len(df) < 120:
+        if df is None or len(df) < 160:
             continue
-        highs = df["high"].astype(float).values
-        lows = df["low"].astype(float).values
-        closes = df["close"].astype(float).values
-        opens = df["open"].astype(float).values
-        _, vols = _volume_series(df)
-        last_sig = -999
-
-        for i in range(60, len(df) - 2):
-            if i - last_sig < max_hold:
+        o = _col(df, ("open", "Open"))
+        h = _col(df, ("high", "High"))
+        l = _col(df, ("low", "Low"))
+        c = _col(df, ("close", "Close"))
+        if o is None or h is None or l is None or c is None:
+            continue
+        vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
+        v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
+        cs = pd.Series(c)
+        ema20 = cs.ewm(span=20, adjust=False).mean().values
+        ema50 = cs.ewm(span=50, adjust=False).mean().values
+        v20 = pd.Series(v).shift(1).rolling(20).mean().values
+        last_exit = -1
+        for t in range(130, len(c) - 2):
+            if t <= last_exit or np.isnan(v20[t]) or v20[t] <= 0:
                 continue
-            top = float(np.max(highs[i - 30 : i]))
-            flr = float(np.min(lows[i - 30 : i]))
-            if top <= 0 or flr <= 0:
+            if not (c[t] > ema20[t] and c[t] > ema50[t] and ema50[t] > ema50[t - 5]):
                 continue
-            depth = top - flr
-            depth_pct = (depth / top) * 100.0
-            if depth_pct < 4.0 or depth_pct > MAX_DEPTH_PCT:
+            seg_h, seg_l = h[t - win : t], l[t - win : t]
+            bt, bf = float(np.max(seg_h)), float(np.min(seg_l))
+            if bt <= 0 or bf <= 0 or bt < 0.92 * float(np.max(h[max(0, t - 125) : t + 1])):
                 continue
-            avg_v = float(np.mean(vols[i - 20 : i]))
-            if closes[i] > top and closes[i - 1] <= top and avg_v > 0 and vols[i] >= 1.2 * avg_v:
-                entry = float(opens[i + 1])
-                if entry <= 0 or (entry - closes[i]) / closes[i] > 0.025:
-                    continue
-                stop = flr * 0.995
-                tgt = top + depth
-                last_sig = i
-                end_j = min(i + 1 + max_hold, len(df) - 1)
-                raw_ret = (closes[end_j] - entry) / entry
-                for j in range(i + 1, end_j + 1):
-                    if lows[j] <= stop:
-                        raw_ret = (stop - entry) / entry
-                        break
-                    if highs[j] >= tgt:
-                        raw_ret = (tgt - entry) / entry
-                        break
-                rets.append(raw_ret - ROUND_TRIP_COST)
-
+            dep = bt - bf
+            dp = (dep / bt) * 100.0
+            if dp < 4.0 or dp > MAX_DEPTH_PCT or int(np.sum(seg_h >= bt * 0.99)) < 2:
+                continue
+            if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[t - win : t])):
+                continue
+            gp = ((c[t] - bt) / bt) * 100.0
+            cp = (c[t] - l[t]) / max(h[t] - l[t], 1e-6)
+            if not (1.5 <= gp <= 3.0 and (v[t] / v20[t]) >= 1.5 and cp >= 0.65):
+                continue
+            en = float(o[t + 1])
+            if en <= 0 or (en - c[t]) / c[t] > 0.025:
+                continue
+            stp, tgt = bf * 0.995, bt + dep
+            ej = min(t + 1 + max_hold, len(c) - 1)
+            ex, ex_j = float(c[ej]), ej
+            for j in range(t + 1, ej + 1):
+                if l[j] <= stp:
+                    ex, ex_j = float(min(o[j], stp)), j
+                    break
+                if h[j] >= tgt:
+                    ex, ex_j = (float(max(o[j], tgt)) if o[j] >= tgt else float(tgt)), j
+                    break
+            rets.append(((ex - en) / en) - ROUND_TRIP_COST)
+            last_exit = ex_j
     if not rets:
         return {"trades": 0, "win_rate": 0.0, "avg_return_pct": 0.0, "cost_pct": 0.45}
     arr = np.array(rets, dtype=float)
@@ -141,7 +164,6 @@ def backtest_flat_base_history(processed: dict[str, pd.DataFrame], max_hold: int
         "avg_return_pct": round(float(np.mean(arr) * 100.0), 2),
         "cost_pct": 0.45,
     }
-
 
 def build_flat_base_report(
     processed: dict[str, pd.DataFrame],
@@ -156,10 +178,11 @@ def build_flat_base_report(
         if d is not None and not d.empty and "ret63" in d.columns
     }
     ranks = pd.Series(r63).rank(pct=True) * 100.0 if r63 else pd.Series(dtype=float)
+    order = {"CONFIRMED": 0, "DEVELOPING": 1, "REJECTED": 2}
     rows = []
     for sym, df in processed.items():
-        fund = fundamentals.get(sym, {"pass": True, "roe": 0.0})
-        if not fund.get("pass", True):
+        fd = fundamentals.get(sym, {"pass": True, "roe": 0.0})
+        if not fd.get("pass", True):
             continue
         setup = find_latest_flat_base(df)
         if setup:
@@ -168,11 +191,13 @@ def build_flat_base_report(
                 "exchange": "BSE" if sym.endswith(".BO") else "NSE",
                 "sector": sector_map.get(sym, "OTHER"),
                 "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
-                "roe": round(float(fund.get("roe", 0.0)), 1),
+                "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,
             })
-
-    rows.sort(key=lambda r: (0 if r["stage"] == "NEAR BREAKOUT" else 1, abs(r["gap_to_top_pct"]), -r["rs_rank"]))
+    rows.sort(key=lambda r: (order.get(r["stage"], 9), abs(r["gap_to_top_pct"]), -r["rs_rank"]))
+    conf = sum(1 for r in rows if r["stage"] == "CONFIRMED")
+    dev = sum(1 for r in rows if r["stage"] == "DEVELOPING")
+    rej = sum(1 for r in rows if r["stage"] == "REJECTED")
     payload = {
         "updated_ist": updated_ist,
         "session_mode": session_mode,
@@ -180,8 +205,11 @@ def build_flat_base_report(
         "subcategory": "Flat Base",
         "summary": {
             "total": len(rows),
-            "near_breakout": sum(1 for r in rows if r["stage"] == "NEAR BREAKOUT"),
-            "fresh_breakout": sum(1 for r in rows if r["stage"] == "FRESH BREAKOUT"),
+            "confirmed": conf,
+            "developing": dev,
+            "rejected": rej,
+            "near_breakout": dev,
+            "fresh_breakout": conf,
         },
         "study": backtest_flat_base_history(processed),
         "setups": rows,

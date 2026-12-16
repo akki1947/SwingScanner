@@ -27,8 +27,9 @@ jobs:
           python main.py --notify
           python run_lab.py
           python run_darvas.py
+          python run_flat_base.py
       - run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add public/results.json public/ledger.json public/breadth.json public/breadth_history.json public/sector_lab.json public/darvas_box.json
+          git add public/results.json public/ledger.json public/breadth.json public/breadth_history.json public/sector_lab.json public/darvas_box.json public/flat_base.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update NSE/BSE daily signals" && git push)

@@ -18,7 +18,6 @@ DISPLAY_SECTORS = {
     "360ONE": "FINANCE",
     "BSE": "EXCHANGE",
 }
-
 MIN_BASE_DAYS = 25
 MAX_BASE_DAYS = 65
 MAX_DEPTH_PCT = 15.0
@@ -29,9 +28,7 @@ def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
             return df[name].astype(float).values
     return None
 
-def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
-    if df is None or len(df) < 140:
-        return None
+def _prep(df: pd.DataFrame):
     o = _col(df, ("open", "Open"))
     h = _col(df, ("high", "High"))
     l = _col(df, ("low", "Low"))
@@ -40,43 +37,63 @@ def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
         return None
     vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
     v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
-
-    t = len(c) - 1
-    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
-    if lc < MIN_PRICE_INR:
-        return None
-    if vcol in ("volume", "Volume", "vol"):
-        if float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
-            return None
-
     cs = pd.Series(c)
     ema20 = cs.ewm(span=20, adjust=False).mean().values
     ema50 = cs.ewm(span=50, adjust=False).mean().values
+    prev_c = np.roll(c, 1)
+    prev_c[0] = c[0]
+    tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
+    atr14 = pd.Series(tr).rolling(14).mean().values
+    v20 = pd.Series(v).shift(1).rolling(20).mean().values
+    return o, h, l, c, v, vcol, ema20, ema50, atr14, v20
+
+def _detect_flat_base_at_bar(
+    h: np.ndarray,
+    l: np.ndarray,
+    c: np.ndarray,
+    v: np.ndarray,
+    ema20: np.ndarray,
+    ema50: np.ndarray,
+    atr14: np.ndarray,
+    v20: np.ndarray,
+    t: int,
+) -> dict | None:
+    if t < 140 or np.isnan(atr14[t]) or atr14[t] <= 0 or np.isnan(v20[t]) or v20[t] <= 0:
+        return None
+    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
     if not (lc > ema20[t] and lc > ema50[t] and ema50[t] > ema50[t - 5]):
         return None
     if ((c[t] / c[t - 63]) - 1.0) <= 0.0:
         return None
 
-    six_m_hi = float(np.max(h[max(0, t - 251) : t + 1]))
-    avg_v20 = float(np.mean(v[t - 20 : t]))
-    vol_ratio = float(v[t] / avg_v20) if avg_v20 > 0 else 1.0
+    hi252 = float(np.max(h[max(0, t - 251) : t + 1]))
+    vol_ratio = float(v[t] / v20[t])
     candle_pos = (lc - ll) / max(lh - ll, 1e-6)
+    atr = float(atr14[t])
 
-    best = None
+    best_key = None
+    best_out = None
     for win in range(MIN_BASE_DAYS, min(MAX_BASE_DAYS, t - 2) + 1):
-        seg_h = h[t - win : t]
-        seg_l = l[t - win : t]
+        start = t - win
+        seg_h, seg_l, seg_c = h[start:t], l[start:t], c[start:t]
         base_top = float(np.max(seg_h))
         base_floor = float(np.min(seg_l))
-        if base_top <= 0 or base_floor <= 0 or base_top < 0.92 * six_m_hi:
+        if base_top <= 0 or base_floor <= 0 or base_top < 0.92 * hi252:
             continue
         depth = base_top - base_floor
         depth_pct = (depth / base_top) * 100.0
         if depth_pct < 4.0 or depth_pct > MAX_DEPTH_PCT:
             continue
+        if (depth / atr) > 6.5:
+            continue
         if int(np.sum(seg_h >= base_top * 0.99)) < 2:
             continue
-        last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[t - win : t])), 1e-6)
+        prior_lo = float(np.min(l[max(0, start - 63) : start + 1]))
+        if ((base_top - prior_lo) / max(prior_lo, 1e-6)) * 100.0 < 15.0:
+            continue
+        if float(np.mean(seg_c >= base_floor + 0.50 * depth)) < 0.60:
+            continue
+        last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[start:t])), 1e-6)
         if last10_ratio > 1.00:
             continue
 
@@ -97,66 +114,68 @@ def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
         if risk_pct <= 0.5 or reward_pct < 5.0:
             continue
 
-        best = {
-            "stage": stage,
-            "box_days": int(win),
-            "close": round(lc, 2),
-            "box_top": round(base_top, 2),
-            "box_floor": round(base_floor, 2),
-            "mid_stop": stop,
-            "entry": entry,
-            "target": target,
-            "box_height_pct": round(depth_pct, 2),
-            "gap_to_top_pct": round(gap_pct, 2),
-            "risk_pct": round(risk_pct, 2),
-            "reward_pct": round(reward_pct, 2),
-            "rr_ratio": round(reward_pct / risk_pct, 2),
-            "vol_ratio": round(vol_ratio, 2),
-        }
-    return best
+        key = (depth_pct, win)
+        if best_key is None or key < best_key:
+            best_key = key
+            best_out = {
+                "stage": stage,
+                "box_days": int(win),
+                "close": round(lc, 2),
+                "box_top": round(base_top, 2),
+                "box_floor": round(base_floor, 2),
+                "mid_stop": stop,
+                "entry": entry,
+                "target": target,
+                "box_height_pct": round(depth_pct, 2),
+                "gap_to_top_pct": round(gap_pct, 2),
+                "risk_pct": round(risk_pct, 2),
+                "reward_pct": round(reward_pct, 2),
+                "rr_ratio": round(reward_pct / risk_pct, 2),
+                "vol_ratio": round(vol_ratio, 2),
+                "start_idx": start,
+            }
+    return best_out
+
+def find_latest_flat_base(df: pd.DataFrame) -> dict | None:
+    if df is None or len(df) < 145:
+        return None
+    prepped = _prep(df)
+    if prepped is None:
+        return None
+    o, h, l, c, v, vcol, ema20, ema50, atr14, v20 = prepped
+    t = len(c) - 1
+    if float(c[t]) < MIN_PRICE_INR:
+        return None
+    if vcol in ("volume", "Volume", "vol") and float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
+        return None
+    det = _detect_flat_base_at_bar(h, l, c, v, ema20, ema50, atr14, v20, t)
+    if not det:
+        return None
+    si = det.pop("start_idx")
+    det["box_start_date"] = str(df.index[si])[:10]
+    det["box_end_date"] = str(df.index[t])[:10]
+    return det
 
 def backtest_flat_base_history(processed: dict[str, pd.DataFrame], max_hold: int = 30) -> dict:
     rets = []
-    win = 30
     for df in processed.values():
         if df is None or len(df) < 160:
             continue
-        o = _col(df, ("open", "Open"))
-        h = _col(df, ("high", "High"))
-        l = _col(df, ("low", "Low"))
-        c = _col(df, ("close", "Close"))
-        if o is None or h is None or l is None or c is None:
+        prepped = _prep(df)
+        if prepped is None:
             continue
-        vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
-        v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
-        cs = pd.Series(c)
-        ema20 = cs.ewm(span=20, adjust=False).mean().values
-        ema50 = cs.ewm(span=50, adjust=False).mean().values
-        v20 = pd.Series(v).shift(1).rolling(20).mean().values
+        o, h, l, c, v, _, ema20, ema50, atr14, v20 = prepped
         last_exit = -1
-        for t in range(130, len(c) - 2):
-            if t <= last_exit or np.isnan(v20[t]) or v20[t] <= 0:
+        for t in range(140, len(c) - 2):
+            if t <= last_exit:
                 continue
-            if not (c[t] > ema20[t] and c[t] > ema50[t] and ema50[t] > ema50[t - 5]):
-                continue
-            seg_h, seg_l = h[t - win : t], l[t - win : t]
-            bt, bf = float(np.max(seg_h)), float(np.min(seg_l))
-            if bt <= 0 or bf <= 0 or bt < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
-                continue
-            dep = bt - bf
-            dp = (dep / bt) * 100.0
-            if dp < 4.0 or dp > MAX_DEPTH_PCT or int(np.sum(seg_h >= bt * 0.99)) < 2:
-                continue
-            if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[t - win : t])):
-                continue
-            gp = ((c[t] - bt) / bt) * 100.0
-            cp = (c[t] - l[t]) / max(h[t] - l[t], 1e-6)
-            if not (1.5 <= gp <= 3.0 and (v[t] / v20[t]) >= 1.5 and cp >= 0.65):
+            det = _detect_flat_base_at_bar(h, l, c, v, ema20, ema50, atr14, v20, t)
+            if not det or det["stage"] != "CONFIRMED":
                 continue
             en = float(o[t + 1])
             if en <= 0 or (en - c[t]) / c[t] > 0.025:
                 continue
-            stp, tgt = bf * 0.995, bt + dep
+            stp, tgt = float(det["mid_stop"]), float(det["target"])
             ej = min(t + 1 + max_hold, len(c) - 1)
             ex, ex_j = float(c[ej]), ej
             for j in range(t + 1, ej + 1):
@@ -164,7 +183,7 @@ def backtest_flat_base_history(processed: dict[str, pd.DataFrame], max_hold: int
                     ex, ex_j = float(min(o[j], stp)), j
                     break
                 if h[j] >= tgt:
-                    ex, ex_j = (float(max(o[j], tgt)) if o[j] >= tgt else float(tgt)), j
+                    ex, ex_j = (float(max(o[j], tgt)) if o[j] >= tgt else tgt), j
                     break
             rets.append(((ex - en) / en) - ROUND_TRIP_COST)
             last_exit = ex_j
@@ -199,10 +218,11 @@ def build_flat_base_report(
             continue
         setup = find_latest_flat_base(df)
         if setup:
+            clean = sym.replace(".NS", "").replace(".BO", "")
             rows.append({
-                "ticker": sym.replace(".NS", "").replace(".BO", ""),
+                "ticker": clean,
                 "exchange": "BSE" if sym.endswith(".BO") else "NSE",
-                "sector": DISPLAY_SECTORS.get(sym.replace(".NS", "").replace(".BO", ""), sector_map.get(sym, "OTHER")),
+                "sector": DISPLAY_SECTORS.get(clean, sector_map.get(sym, "OTHER")),
                 "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
                 "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,

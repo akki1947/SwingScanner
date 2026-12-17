@@ -174,7 +174,7 @@ def render_carousel(payload: dict) -> list[str]:
     d.text((92, by + 122), f"Watch: {cm.get('ready_to_rise', '-')}", fill=MUTED, font=_font(16, False))
 
     d.line((68, H - 86, W - 68, H - 86), fill=BORDER, width=2)
-    d.text((68, H - 68), "End-of-Day Nifty 500 Scan  |  swingscanner.vercel.app  |  Educational Research Only", fill=MUTED, font=_font(17, False))
+    d.text((68, H - 68), "End-of-Day Nifty 500 Scan  |  swingscanner.vercel.app/screener.html  |  Educational Research Only", fill=MUTED, font=_font(17, False))
 
     img.save(SHEET_PATH)
     return [SHEET_PATH]

@@ -138,7 +138,7 @@ def _build_telegram_message(payload: dict) -> str:
 
     lines.append("------------------------------")
     lines.append("  |  ".join((
-        _tag("a", f'href="{SITE_URL}/index.html"', "Screener"),
+        _tag("a", f'href="{SITE_URL}/screener.html"', "Screener"),
         _tag("a", f'href="{SITE_URL}/chart-patterns.html"', "Chart Pattern"),
         _tag("a", f'href="{SITE_URL}/pattern-tracker.html"', "Pattern History"),
         _tag("a", f'href="{SITE_URL}/breadth.html"', "Breadth"),
@@ -213,7 +213,7 @@ def _build_email_html(payload: dict) -> str:
         _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Universe") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{scanned} stocks")),
     ))))
     footer = _tag("div", "style='margin-top:22px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8'", "  |  ".join((
-        _tag("a", f"href='{SITE_URL}/index.html' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
+        _tag("a", f"href='{SITE_URL}/screener.html' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
         _tag("a", f"href='{SITE_URL}/chart-patterns.html' style='color:#38bdf8;text-decoration:none'", "Chart Pattern"),
         _tag("a", f"href='{SITE_URL}/pattern-tracker.html' style='color:#38bdf8;text-decoration:none'", "Pattern History"),
         _tag("a", f"href='{SITE_URL}/breadth.html' style='color:#38bdf8;text-decoration:none'", "Market Participation"),

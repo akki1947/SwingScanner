@@ -1,1 +1,21 @@
-{"outputDirectory":"public","cleanUrls":true,"headers":[{"source":"/(results|ledger|breadth|breadth_history|sector_lab).json","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}]}
+{
+    "outputDirectory":  "public",
+    "cleanUrls":  true,
+    "rewrites":  [
+                     {
+                         "source":  "/",
+                         "destination":  "/welcome"
+                     }
+                 ],
+    "headers":  [
+                    {
+                        "source":  "/(results|ledger|breadth|breadth_history|sector_lab|darvas_box|flat_base|ascending_triangle|pattern_ledger).json",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        }
+                                    ]
+                    }
+                ]
+}

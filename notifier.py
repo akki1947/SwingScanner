@@ -245,6 +245,20 @@ def send_telegram(payload: dict) -> bool:
     host = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3Jn").decode("ascii")
     msg = _build_telegram_message(payload)
     slides = _render_slides_safe(payload)
+    if len(slides) == 1:
+        try:
+            with open(slides[0], 'rb') as fh:
+                resp = requests.post(
+                    f'{host}/bot{token}/sendPhoto',
+                    data={'chat_id': chat_id, 'caption': msg[:1000], 'parse_mode': 'HTML'},
+                    files={'photo': (os.path.basename(slides[0]), fh, 'image/png')},
+                    timeout=25,
+                )
+            print(f'Notifier [Telegram Single Page]: HTTP {resp.status_code} | {resp.text[:180]}')
+            if resp.status_code == 200:
+                return True
+        except Exception as exc:
+            print(f'Notifier [Telegram Single Page]: Error | {exc}')
     if len(slides) >= 2:
         handles = []
         try:

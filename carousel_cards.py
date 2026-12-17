@@ -3,38 +3,31 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 SLIDE_DIR = os.path.join("public", "slides")
-SIZE = (1080, 1080)
-BG = (11, 16, 23)
-PANEL = (18, 25, 35)
-LINE = (36, 49, 68)
-TXT = (230, 237, 246)
-MUTED = (147, 164, 186)
-ACCENT = (56, 189, 248)
+SHEET_PATH = os.path.join(SLIDE_DIR, "daily_briefing.png")
+W, H = 1200, 1500
+
+BG = (9, 13, 20)
+CARD = (16, 23, 34)
+ALT = (22, 31, 46)
+BORDER = (38, 52, 74)
+TXT = (234, 240, 248)
+MUTED = (148, 163, 184)
+CYAN = (56, 189, 248)
 GREEN = (34, 197, 94)
-RED = (239, 68, 68)
-AMBER = (245, 158, 11)
+RED = (248, 113, 113)
+AMBER = (251, 191, 36)
+PURPLE = (167, 139, 250)
 
 def _font(size: int, bold: bool = False):
-    candidates = (
+    paths = (
         ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
         if bold
         else ("C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
     )
-    for path in candidates:
-        if os.path.exists(path):
-            return ImageFont.truetype(path, size)
+    for p in paths:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
     return ImageFont.load_default()
-
-def _base_canvas(slide_no: int, total_slides: int):
-    img = Image.new("RGB", SIZE, BG)
-    draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle((48, 48, 1032, 1032), radius=28, fill=PANEL, outline=LINE, width=3)
-    draw.text((92, 92), "SWINGSCANNER", fill=ACCENT, font=_font(28, True))
-    draw.text((900, 92), f"{slide_no} / {total_slides}", fill=MUTED, font=_font(26, True))
-    draw.line((92, 148, 988, 148), fill=LINE, width=2)
-    draw.line((92, 936, 988, 936), fill=LINE, width=2)
-    draw.text((92, 958), "End-of-Day Nifty 500 Scan  |  Educational Research Only", fill=MUTED, font=_font(22, False))
-    return img, draw
 
 def _pattern_counts() -> list[tuple[str, int, int, int]]:
     specs = (
@@ -58,78 +51,130 @@ def _pattern_counts() -> list[tuple[str, int, int, int]]:
             pass
     return out
 
+def _breadth_rows() -> tuple[dict, dict]:
+    b_path = os.path.join("public", "breadth.json")
+    if not os.path.exists(b_path):
+        return {}, {}
+    try:
+        b = json.loads(open(b_path, encoding="utf-8").read())
+        rows = {r["index_name"]: r["pct"] for r in b.get("rows", []) if "index_name" in r and "pct" in r}
+        return rows, b.get("commentary", {})
+    except Exception:
+        return {}, {}
+
 def render_carousel(payload: dict) -> list[str]:
     os.makedirs(SLIDE_DIR, exist_ok=True)
     for old in os.listdir(SLIDE_DIR):
         if old.endswith(".png"):
             os.remove(os.path.join(SLIDE_DIR, old))
 
-    sigs = payload.get("signals", {})
-    picked = []
-    for h_key, h_label in (("SWING", "SWING 2-10D"), ("MONTHLY", "1-MONTH"), ("POSITIONAL", "3-MONTH")):
-        for item in sigs.get(h_key, []):
-            picked.append((float(item.get("score", 0) or 0), h_label, item))
-    picked.sort(key=lambda row: row[0], reverse=True)
-    picked = [(h_label, item) for _, h_label, item in picked[:6]]
-    total_slides = 2 + len(picked)
-    paths = []
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
 
-    img, d = _base_canvas(1, total_slides)
+    d.rounded_rectangle((32, 32, W - 32, H - 32), radius=24, fill=CARD, outline=BORDER, width=2)
+    d.rounded_rectangle((32, 32, W - 32, 42), radius=4, fill=CYAN)
+
     pulse = payload.get("pulse", {})
-    d.text((92, 210), "Daily Market &", fill=TXT, font=_font(68, True))
-    d.text((92, 290), "Setup Briefing", fill=TXT, font=_font(68, True))
-    d.text((92, 392), str(payload.get("updated_ist", "")), fill=MUTED, font=_font(30, False))
-    boxes = (
-        ("NIFTY REGIME", f"{pulse.get('status', 'N/A')} ({float(pulse.get('nifty_close', 0)):,.0f})", GREEN),
-        ("SWING SETUPS", str(len(sigs.get("SWING", []))), ACCENT),
-        ("1M / 3M SETUPS", f"{len(sigs.get('MONTHLY', []))} / {len(sigs.get('POSITIONAL', []))}", AMBER),
+    status = str(pulse.get("status", "N/A"))
+    nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
+    updated = str(payload.get("updated_ist", ""))
+    session = str(payload.get("session_mode", "EOD FINAL"))
+    scanned = int(payload.get("scanned", 0))
+
+    d.text((68, 66), "SWINGSCANNER  |  ALPHA TERMINAL", fill=CYAN, font=_font(22, True))
+    d.text((68, 100), "Daily Market & Setup Briefing", fill=TXT, font=_font(44, True))
+    d.text((68, 156), updated, fill=MUTED, font=_font(21, False))
+
+    sigs = payload.get("signals", {})
+    n_sw = len(sigs.get("SWING", []))
+    n_mo = len(sigs.get("MONTHLY", []))
+    n_po = len(sigs.get("POSITIONAL", []))
+    kpis = (
+        ("NIFTY REGIME", f"{status} ({nifty})", GREEN if "BULL" in status.upper() else AMBER),
+        ("SESSION MODE", session[:24], CYAN),
+        ("UNIVERSE", f"{scanned} stocks", PURPLE),
+        ("SETUPS (S / 1M / 3M)", f"{n_sw}  /  {n_mo}  /  {n_po}", AMBER),
     )
-    for idx, (k, v, col) in enumerate(boxes):
-        x0 = 92 + idx * 304
-        d.rounded_rectangle((x0, 520, x0 + 284, 710), radius=18, fill=BG, outline=LINE, width=2)
-        d.text((x0 + 24, 554), k, fill=MUTED, font=_font(20, True))
-        d.text((x0 + 24, 608), v, fill=col, font=_font(32, True))
-    d.text((92, 810), "Swipe for top setups and Chart Pattern summary ->", fill=ACCENT, font=_font(28, True))
-    p1 = os.path.join(SLIDE_DIR, "slide_01_cover.png")
-    img.save(p1)
-    paths.append(p1)
+    kw = 254
+    for idx, (k, v, col) in enumerate(kpis):
+        x0 = 68 + idx * (kw + 16)
+        d.rounded_rectangle((x0, 204, x0 + kw, 294), radius=14, fill=BG, outline=BORDER, width=2)
+        d.rectangle((x0, 204, x0 + 6, 294), fill=col)
+        d.text((x0 + 20, 218), k, fill=MUTED, font=_font(14, True))
+        d.text((x0 + 20, 246), v, fill=col, font=_font(19, True))
 
-    for i, (h_label, s) in enumerate(picked, start=2):
-        img, d = _base_canvas(i, total_slides)
-        rk = float(s.get("risk_pct", 0) or 0)
-        rw = float(s.get("reward_pct", 0) or 0)
-        rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
-        d.text((92, 198), f"{h_label}  |  {s.get('setup', '')}", fill=ACCENT, font=_font(26, True))
-        d.text((92, 250), str(s.get("ticker", "")), fill=TXT, font=_font(84, True))
-        d.text((92, 368), f"Score {float(s.get('score', 0)):.1f}   |   Reward / Risk {rr}", fill=AMBER, font=_font(32, True))
-        levels = (
-            ("STOP LOSS", f"Rs. {float(s['stop']):,.2f} (-{rk:.2f}%)", RED),
-            ("CURRENT PRICE", f"Rs. {float(s['close']):,.2f}", TXT),
-            ("TARGET", f"Rs. {float(s['target']):,.2f} (+{rw:.2f}%)", GREEN),
-        )
-        for j, (lbl, val, col) in enumerate(levels):
-            y0 = 468 + j * 118
-            d.rounded_rectangle((92, y0, 988, y0 + 96), radius=14, fill=BG, outline=LINE, width=2)
-            d.text((124, y0 + 30), lbl, fill=MUTED, font=_font(24, True))
-            d.text((520, y0 + 26), val, fill=col, font=_font(30, True))
-        span = max(float(s["target"]) - float(s["stop"]), 1e-6)
-        pos = max(0.05, min(0.95, (float(s["close"]) - float(s["stop"])) / span))
-        d.rounded_rectangle((92, 856, 988, 882), radius=12, fill=LINE)
-        cx = int(92 + pos * (988 - 92))
-        d.rounded_rectangle((92, 856, cx, 882), radius=12, fill=ACCENT)
-        p_i = os.path.join(SLIDE_DIR, f"slide_{i:02d}_{s.get('ticker', 'setup')}.png")
-        img.save(p_i)
-        paths.append(p_i)
+    d.text((68, 326), "TOP SETUPS (SORTED BY SCORE)", fill=CYAN, font=_font(20, True))
+    cols = (
+        (82, "HORIZON"),
+        (214, "TICKER"),
+        (368, "SETUP"),
+        (548, "SCORE"),
+        (648, "PRICE"),
+        (778, "STOP"),
+        (938, "TARGET"),
+        (1082, "R:R"),
+    )
+    d.rounded_rectangle((68, 360, W - 68, 404), radius=8, fill=ALT, outline=BORDER, width=1)
+    for cx, label in cols:
+        d.text((cx, 372), label, fill=MUTED, font=_font(15, True))
 
-    img, d = _base_canvas(total_slides, total_slides)
-    d.text((92, 200), "Chart Patterns & Breadth", fill=TXT, font=_font(52, True))
-    y = 320
-    for name, conf, dev, rej in _pattern_counts():
-        d.rounded_rectangle((92, y, 988, y + 112), radius=16, fill=BG, outline=LINE, width=2)
-        d.text((124, y + 36), name, fill=TXT, font=_font(30, True))
-        d.text((520, y + 38), f"{conf} Confirmed  |  {dev} Developing  |  {rej} Rejected", fill=ACCENT, font=_font(24, True))
-        y += 136
-    p_end = os.path.join(SLIDE_DIR, f"slide_{total_slides:02d}_summary.png")
-    img.save(p_end)
-    paths.append(p_end)
-    return paths
+    combined = []
+    badge_map = (("SWING", "SWING", CYAN), ("MONTHLY", "1-MONTH", PURPLE), ("POSITIONAL", "3-MONTH", AMBER))
+    for h_key, h_lbl, h_col in badge_map:
+        for s in sigs.get(h_key, []):
+            combined.append((float(s.get("score", 0) or 0), h_lbl, h_col, s))
+    combined.sort(key=lambda item: item[0], reverse=True)
+    combined = combined[:10]
+
+    ry = 416
+    if not combined:
+        d.rounded_rectangle((68, ry, W - 68, ry + 64), radius=10, fill=BG, outline=BORDER, width=1)
+        d.text((90, ry + 20), "No 10%+ momentum setups met all filters in this session.", fill=MUTED, font=_font(19, False))
+        ry += 82
+    else:
+        for i, (score, h_lbl, h_col, s) in enumerate(combined):
+            row_bg = BG if i % 2 == 0 else (13, 19, 29)
+            d.rounded_rectangle((68, ry, W - 68, ry + 54), radius=8, fill=row_bg, outline=BORDER, width=1)
+            rk = float(s.get("risk_pct", 0) or 0)
+            rw = float(s.get("reward_pct", 0) or 0)
+            rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
+            d.text((82, ry + 17), h_lbl, fill=h_col, font=_font(15, True))
+            d.text((214, ry + 16), str(s.get("ticker", ""))[:12], fill=TXT, font=_font(18, True))
+            d.text((368, ry + 17), str(s.get("setup", ""))[:16], fill=MUTED, font=_font(15, False))
+            d.text((548, ry + 16), f"{score:.1f}", fill=AMBER, font=_font(18, True))
+            d.text((648, ry + 17), f"{float(s.get('close', 0)):,.1f}", fill=TXT, font=_font(16, False))
+            d.text((778, ry + 17), f"{float(s.get('stop', 0)):,.1f} (-{rk:.1f}%)", fill=RED, font=_font(15, False))
+            d.text((938, ry + 17), f"{float(s.get('target', 0)):,.1f} (+{rw:.1f}%)", fill=GREEN, font=_font(15, False))
+            d.text((1082, ry + 17), rr, fill=CYAN, font=_font(16, True))
+            ry += 60
+
+    py = max(ry + 24, 1044)
+    d.text((68, py), "CHART PATTERNS WATCH", fill=PURPLE, font=_font(20, True))
+    pats = _pattern_counts()
+    pw = 342
+    for idx, (pname, conf, dev, rej) in enumerate(pats[:3]):
+        px = 68 + idx * (pw + 19)
+        d.rounded_rectangle((px, py + 34, px + pw, py + 146), radius=14, fill=BG, outline=BORDER, width=2)
+        d.text((px + 20, py + 50), pname, fill=TXT, font=_font(21, True))
+        d.text((px + 20, py + 92), f"Conf {conf}   |   Dev {dev}   |   Rej {rej}", fill=CYAN, font=_font(17, True))
+
+    by = py + 176
+    b_rows, cm = _breadth_rows()
+    d.text((68, by), "MARKET PARTICIPATION & MONEY FLOW", fill=GREEN, font=_font(20, True))
+    d.rounded_rectangle((68, by + 34, W - 68, by + 162), radius=14, fill=BG, outline=BORDER, width=2)
+    n50 = b_rows.get("NIFTY 50", {})
+    mid = b_rows.get("MIDCAP", {})
+    d.text(
+        (92, by + 52),
+        f"Nifty 50 > SMA20/50: {n50.get('sma20', 0)}% / {n50.get('sma50', 0)}%    |    Midcap > SMA20: {mid.get('sma20', 0)}%",
+        fill=TXT,
+        font=_font(19, True),
+    )
+    d.text((92, by + 90), f"Flow: {cm.get('cap_flow', '-')}    |    Leaders: {cm.get('rising', '-')}", fill=CYAN, font=_font(17, False))
+    d.text((92, by + 122), f"Watch: {cm.get('ready_to_rise', '-')}", fill=MUTED, font=_font(16, False))
+
+    d.line((68, H - 86, W - 68, H - 86), fill=BORDER, width=2)
+    d.text((68, H - 68), "End-of-Day Nifty 500 Scan  |  swingscanner.vercel.app  |  Educational Research Only", fill=MUTED, font=_font(17, False))
+
+    img.save(SHEET_PATH)
+    return [SHEET_PATH]

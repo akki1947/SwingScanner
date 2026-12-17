@@ -59,8 +59,10 @@
     .sec-ret { font-family:ui-monospace,Consolas,monospace; font-size:14px; font-weight:700; margin-top:4px; }
     .sec-alpha { font-family:ui-monospace,Consolas,monospace; font-size:10.5px; color:var(--sub); margin-top:2px; }
   </style>
-</head>
+<link rel='stylesheet' href='/bw-theme.css'></head>
 <body>
+<section id='catLanding' class='cat-grid' aria-label='Categories'><a class='cat-card' href='/momentum.html'><span class='cat-tag tag-mom'>Momentum</span><h3>Momentum Screener</h3><p>Swing (2-10D), 1-Month, and 3-Month breakout setups plus closed trade ledger.</p><div class='cat-meta' id='hubMom'>Open category</div></a><a class='cat-card' href='/market-breadth.html'><span class='cat-tag tag-brd'>Breadth</span><h3>Market Breadth</h3><p>Index SMA 20/50 participation, historical breadth log, and steady sector rotation.</p><div class='cat-meta' id='hubBrd'>Open category</div></a><a class='cat-card' href='/chart-patterns.html'><span class='cat-tag tag-pat'>Chart Pattern</span><h3>Chart Patterns</h3><p>Darvas Box, Flat Base, Ascending Triangle, and forward Pattern History tracker.</p><div class='cat-meta' id='hubPat'>Open category</div></a></section><div id='screener'>
+
   <div class="shell">
     <header class="topbar">
       <div>
@@ -260,5 +262,5 @@ function setHorizon(h) {
   }
   init();
 </script>
-</body>
+<script>(function(){fetch('/results.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){var s=d.signals||{};var n=(s.SWING||[]).length+(s.MONTHLY||[]).length+(s.POSITIONAL||[]).length;document.getElementById('hubMom').textContent=n+' active setups';}).catch(function(){});Promise.all([fetch('/darvas_box.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),fetch('/flat_base.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),fetch('/ascending_triangle.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})]).then(function(arr){var tot=arr.reduce(function(a,x){return a+((x.summary&&x.summary.total)||0);},0);document.getElementById('hubPat').textContent=tot+' pattern setups';}).catch(function(){});})();</script></body>
 </html>

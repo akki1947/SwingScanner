@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE &amp; BSE Stock Screener</title>
+  <title>Swing Trade | Stock Scanner</title>
   <style>
     :root { --bg:#060911; --card:#0d1322; --elev:#131c31; --bdr:#1e293b; --txt:#f8fafc; --sub:#94a3b8; --dim:#64748b; --ind:#6366f1; --em:#10b981; --ro:#f43f5e; --am:#fbbf24; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -58,7 +58,7 @@
     .sec-name { font-size:11px; font-weight:800; letter-spacing:.07em; color:#f8fafc; }
     .sec-ret { font-family:ui-monospace,Consolas,monospace; font-size:14px; font-weight:700; margin-top:4px; }
     .sec-alpha { font-family:ui-monospace,Consolas,monospace; font-size:10.5px; color:var(--sub); margin-top:2px; }
-  </style>
+  .seg{flex-wrap:nowrap!important;width:max-content;max-width:100%;overflow-x:auto}.seg-btn{white-space:nowrap!important;flex:0 0 auto}.st-hero-gfx{margin:12px 0 18px;padding:12px 16px;background:#0a0a0a;border:1px solid #262626;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.st-hero-meta{display:flex;flex-direction:column;gap:4px;min-width:190px}.st-hero-kicker{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3}.st-hero-title{font-size:15px;font-weight:700;letter-spacing:.03em;color:#f5f5f5}.st-hero-svg{flex:1 1 320px;max-width:560px;height:82px;display:block}</style>
 <link rel='stylesheet' href='/site-shell.css?v=2'></head>
 <body>
 <div id='screener'>
@@ -67,17 +67,15 @@
     <header class="topbar">
       <div>
         <div class="status-row">
-          <span id="mkt-status" class="pill-status st-closed"><span id="mkt-dot" class="dot dot-off"></span> CHECKING NSE/BSE...</span>
-          <span id="pulse-badge" class="pulse-card p-bull">NIFTY 50 &bull; SYNCING</span> <span id="session-badge" class="pill-status st-closed">SESSION: SYNCING</span> <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">PAST RESULTS &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET PARTICIPATION &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">STEADY SECTORS &#8599;</a>
+          <a href="/tracker.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(99,102,241,.45);color:#a5b4fc;background:rgba(99,102,241,.16);">PAST RESULTS &#8599;</a> <a href="/breadth.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(16,185,129,.45);color:#6ee7b7;background:rgba(16,185,129,.14);">MARKET PARTICIPATION &#8599;</a> <a href="/sector-lab.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">STEADY SECTORS &#8599;</a>
 <a href="/chart-patterns.html" class="pill-status st-open" style="text-decoration:none;border-color:rgba(251,191,36,.45);color:#fcd34d;background:rgba(251,191,36,.14);">Chart Pattern &#8599;</a>
         </div>
-        <h1>NSE &amp; BSE Stock Screener</h1>
-        <p class="sub">Price-Volume Action + Fundamental Quality + Market Pulse &bull; Minimum 10%+ Target Gain</p>
+<div class='st-hero-gfx' aria-hidden='true'><div class='st-hero-meta'><h1 style='margin:0;font-size:26px;font-weight:800;letter-spacing:.02em;color:#f5f5f5'>Swing Trade</h1></div><svg class='st-hero-svg' viewBox='0 0 420 76' xmlns='http://w3.org'><rect x='258' y='8' width='148' height='26' rx='4' fill='#4ade80' fill-opacity='0.10' stroke='#4ade80' stroke-opacity='0.35' stroke-dasharray='3 3'/><line x1='14' y1='38' x2='406' y2='38' stroke='#38bdf8' stroke-width='1.1' stroke-dasharray='4 3'/><line x1='14' y1='58' x2='258' y2='58' stroke='#f87171' stroke-width='1' stroke-dasharray='2 3'/><polyline fill='none' stroke='#f5f5f5' stroke-width='2' points='16,64 56,56 96,42 136,54 176,40 216,50 256,38'/><polyline fill='none' stroke='#4ade80' stroke-width='2.4' points='256,38 298,26 346,19 398,12'/><circle cx='256' cy='38' r='4' fill='#38bdf8'/><circle cx='398' cy='12' r='4' fill='#4ade80'/><text x='18' y='33' fill='#38bdf8' font-size='8' letter-spacing='1' font-family='Consolas,monospace'>PIVOT</text><text x='18' y='70' fill='#f87171' font-size='8' letter-spacing='1' font-family='Consolas,monospace'>RISK FLOOR</text><text x='266' y='21' fill='#4ade80' font-size='8' letter-spacing='1' font-family='Consolas,monospace'>TARGET ZONE</text></svg></div>
       </div>
       <div class="meta"><div class="meta-lbl">Last Market Scan</div><div id="last-updated" class="meta-val">Syncing...</div></div>
     </header>
     <section class="grid-3">
-      <div class="card"><span class="lbl">Holding Period</span><div class="seg"><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2&ndash;10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
+      <div class="card"><span class="lbl">Holding Period</span><div class="seg"><button id="h-ALL" onclick="setHorizon('ALL')" class="seg-btn">All Horizons</button><button id="h-SWING" onclick="setHorizon('SWING')" class="seg-btn active">Swing (2&ndash;10D)</button><button id="h-MONTHLY" onclick="setHorizon('MONTHLY')" class="seg-btn">1 Month</button><button id="h-POSITIONAL" onclick="setHorizon('POSITIONAL')" class="seg-btn">3 Months</button></div></div>
       <div class="card"><label for="cap" class="lbl">Trading Capital (&#8377; INR)</label><input id="cap" type="number" placeholder="Enter your capital (e.g. 500000)" step="10000" oninput="saveCap();render()" class="inp" /></div>
       <div class="card"><label for="risk" class="lbl">Risk Per Trade (%)</label><input id="risk" type="number" placeholder="Enter risk % (e.g. 1.5)" step="0.25" oninput="saveRisk();render()" class="inp" /></div>
     </section>
@@ -88,7 +86,7 @@
       <div class="card"><span class="lbl">Avg Gain / Trade</span><div id="m-exp" class="kpi-num c-in">-</div></div>
     </section>
 <main class="tbl-box">
-      <div class="tbl-bar"><strong id="tbl-heading">Swing Watchlist (2&ndash;10 Trading Days &bull; Min +10% Target)</strong> <span id="active-sec-pill" onclick="toggleSector(activeSector)" style="display:none;cursor:pointer;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(99,102,241,.22);color:#a5b4fc;border:1px solid rgba(99,102,241,.45);"></span><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
+      <div class="tbl-bar"><strong id="tbl-heading">Swing Trade (2&ndash;10 Trading Days &bull; Min +10% Target)</strong> <span id="active-sec-pill" onclick="toggleSector(activeSector)" style="display:none;cursor:pointer;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(99,102,241,.22);color:#a5b4fc;border:1px solid rgba(99,102,241,.45);"></span><input id="search" type="text" placeholder="Filter symbol..." oninput="render()" class="search" /></div>
       <div style="overflow-x:auto">
         <table>
           <thead><tr><th>Symbol</th><th>Setup</th><th>Score</th><th>Close</th><th class="c-ro">Stop Loss</th><th class="c-em">Target (+10%+)</th><th class="c-am">Rec. Qty</th><th>Fundamentals</th><th>Technicals</th></tr></thead>
@@ -100,28 +98,12 @@
 <script>
   let store = null, ledger = null, horizon = "SWING", activeSector = null;
   const LABELS = {
-    SWING: "Swing Watchlist (2\u201310 Trading Days \u2022 Min +10% Target)",
+    ALL: "All Horizons Watchlist (Swing \u2022 1M \u2022 3M Sorted by Score)",
+    SWING: "Swing Trade (2\u201310 Trading Days \u2022 Min +10% Target)",
     MONTHLY: "1-Month Momentum Watchlist (~21 Days \u2022 Min +12% Target)",
     POSITIONAL: "3-Month Positional Watchlist (~63 Days \u2022 Min +18% Target)"
   };
-  function updateMarketStatus() {
-    const now = new Date();
-    const istOffset = 5.5 * 60;
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    const ist = new Date(utc + (istOffset * 60000));
-    const day = ist.getDay();
-    const mins = ist.getHours() * 60 + ist.getMinutes();
-    const isOpen = (day >= 1 && day <= 5) && (mins >= 555 && mins <= 930);
-    const el = document.getElementById("mkt-status");
-    const dot = document.getElementById("mkt-dot");
-    if (isOpen) {
-      el.className = "pill-status st-open";
-      el.innerHTML = "\x3cspan class=\"dot dot-live\"\x3e\x3c/span\x3e NSE / BSE MARKET OPEN";
-    } else {
-      el.className = "pill-status st-closed";
-      el.innerHTML = "\x3cspan class=\"dot dot-off\"\x3e\x3c/span\x3e NSE / BSE MARKET CLOSED";
-    }
-  }
+  function updateMarketStatus() {}
   function saveCap() {
     const v = document.getElementById("cap").value;
     if (v) localStorage.setItem("swing_user_cap", v);
@@ -151,20 +133,11 @@
       store = await res.json();
       if (lRes && lRes.ok) ledger = await lRes.json();
       document.getElementById("last-updated").textContent = store.updated_ist || "Ready";
-      const sb = document.getElementById("session-badge");
-      const mode = store.session_mode || "EOD FINAL";
-      sb.textContent = mode;
-      sb.className = "pill-status " + (mode.includes("FINAL") ? "st-open" : "st-closed");
-      const p = store.pulse || { bullish: true, status: "BULLISH", nifty_close: 0 };
-      const pb = document.getElementById("pulse-badge");
-      const lvl = p.nifty_close ? " &bull; " + Number(p.nifty_close).toLocaleString("en-IN") : "";
-      pb.innerHTML = "NIFTY 50 PULSE: " + p.status + lvl;
-      pb.className = "pulse-card " + (p.bullish ? "p-bull" : "p-bear");
       const secList = store.sectors || [];
-      const secWrap = document.getElementById("sec-section");
-      if (secList.length) {
-        secWrap.style.display = "block";
-        document.getElementById("sec-grid").innerHTML = secList.map(sec => {
+      const secWrap = document.getElementById("sec-section"); const secGrid = document.getElementById("sec-grid");
+      if (secList.length && secWrap && secGrid) {
+        if (secWrap) secWrap.style.display = "block";
+        if (secGrid) secGrid.innerHTML = secList.map(sec => {
           const baseCls = sec.regime === "LEADING" ? "sec-tile sec-lead" : (sec.regime === "IMPROVING" ? "sec-tile sec-imp" : "sec-tile sec-lag"); const cls = baseCls + (activeSector === sec.sector ? " sec-active" : "");
           const cCls = sec.ret21 >= 0 ? "c-em" : "c-ro";
           const sign = sec.ret21 >= 0 ? "+" : "";
@@ -178,7 +151,7 @@
       }
       render();
     } catch (err) {
-      document.getElementById("pulse-badge").textContent = "NIFTY 50 PULSE: OFFLINE";
+      
       document.getElementById("tbody").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"9\" class=\"empty c-ro\"\x3eUnable to load results.json.\x3c/td\x3e\x3c/tr\x3e";
     }
   }
@@ -195,7 +168,7 @@
   }
 function setHorizon(h) {
     horizon = h;
-    ["SWING","MONTHLY","POSITIONAL"].forEach(k => {
+    ["ALL","SWING","MONTHLY","POSITIONAL"].forEach(k => {
       document.getElementById("h-"+k).className = (k === h) ? "seg-btn active" : "seg-btn";
     });
     document.getElementById("tbl-heading").textContent = LABELS[h];
@@ -218,11 +191,11 @@ function setHorizon(h) {
         }
       });
     });
-    return Object.values(pick).filter(x => x.k === target).map(x => x.it).sort((a, b) => b.score - a.score);
+    return Object.values(pick).filter(x => target === 'ALL' || x.k === target).map(x => x.it).sort((a, b) => b.score - a.score);
   }
   let list = (store.signals && _bestOnly(store.signals || {}, horizon)) ? _bestOnly(store.signals || {}, horizon) : [];
     if (q) list = list.filter(x => x.ticker.includes(q)); if (activeSector) list = list.filter(x => (x.sector || "OTHER") === activeSector);
-    const bt = (store.backtest && store.backtest[horizon]) ? store.backtest[horizon] : { win_rate: 0, expectancy: 0 };
+    const btKey = horizon === 'ALL' ? 'SWING' : horizon; const bt = (store.backtest && store.backtest[btKey]) ? store.backtest[btKey] : { win_rate: 0, expectancy: 0 };
     document.getElementById("m-count").textContent = list.length;
     document.getElementById("m-scanned").textContent = store.scanned || 0;
     document.getElementById("m-win").textContent = bt.win_rate + "%";

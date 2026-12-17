@@ -15,3 +15,4 @@ th{background-color:#141414!important;color:#a3a3a3!important}
 #ssMainWrap{max-width:1260px;margin:0 auto;padding:24px 22px 56px}
 .top-bar,.status-row,.pill-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important;margin:0 0 18px!important}
 h1{font-size:28px!important;font-weight:800!important;letter-spacing:-.02em!important;margin:6px 0 6px!important;color:#ffffff!important}
+a.pill-status { display: none !important; }

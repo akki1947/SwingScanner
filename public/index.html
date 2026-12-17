@@ -262,5 +262,5 @@ function setHorizon(h) {
   }
   init();
 </script>
-<script>(function(){fetch('/results.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){var s=d.signals||{};var n=(s.SWING||[]).length+(s.MONTHLY||[]).length+(s.POSITIONAL||[]).length;document.getElementById('hubMom').textContent=n+' active setups';}).catch(function(){});Promise.all([fetch('/darvas_box.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),fetch('/flat_base.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}),fetch('/ascending_triangle.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})]).then(function(arr){var tot=arr.reduce(function(a,x){return a+((x.summary&&x.summary.total)||0);},0);document.getElementById('hubPat').textContent=tot+' pattern setups';}).catch(function(){});})();</script><script src='/site-shell.js?v=3'></script></body>
+<script src='/site-shell.js?v=3'></script></body>
 </html>

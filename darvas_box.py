@@ -24,6 +24,22 @@ MAX_BOX_DAYS = 60
 WICK_TOL = 0.0030
 STOP_FRAC = 0.50
 
+
+def _separated_touches(seg_h, level: float, min_gap: int = 3) -> int:
+    hits = 0
+    last = -min_gap
+    for idx, val in enumerate(seg_h):
+        if val >= level and (idx - last) >= min_gap:
+            hits += 1
+            last = idx
+    return hits
+
+def _fund_state(fundamentals: dict, sym: str) -> str:
+    rec = fundamentals.get(sym)
+    if not isinstance(rec, dict) or 'pass' not in rec or rec['pass'] is None:
+        return 'UNKNOWN'
+    return 'PASS' if rec['pass'] is True else 'FAIL'
+
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
     for name in names:
         if name in df.columns:
@@ -88,7 +104,7 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
     atr14 = float(np.mean(tr[t - 13 : t + 1]))
     if atr14 <= 0 or not (1.5 <= height / atr14 <= 8.5):
         return None
-    if int(np.sum(h[top_idx:t] >= box_top * 0.99)) < 2:
+    if _separated_touches(h[top_idx:t], box_top * 0.99, 3) < 2:
         return None
     mid_i = top_idx + max(1, (t - top_idx) // 2)
     if float(np.min(l[top_idx:mid_i])) > box_floor + 0.30 * height:
@@ -105,7 +121,7 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
 
     last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[top_idx:t])), 1e-6)
     if 1.5 <= gap_pct <= 3.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
-        stage, entry = "CONFIRMED", round(lc, 2)
+        stage, entry = ("CONFIRMED", round(lc, 2)) if ema20[t] > ema50[t] else ("DEVELOPING", round(box_top * 1.001, 2))
     elif (lh > box_top or h[t - 1] > box_top) and (lc < box_top or candle_pos < 0.50):
         stage, entry = "REJECTED", round(box_top * 1.001, 2)
     elif -3.5 <= gap_pct < 1.5 and lc >= box_floor + 0.50 * height:
@@ -183,7 +199,7 @@ def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 
             ht = bt - bf
             if bf <= 0 or ht <= 0 or not (1.5 <= ht / atr14[t] <= 8.5):
                 continue
-            if int(np.sum(h[ti:t] >= bt * 0.99)) < 2:
+            if _separated_touches(h[ti:t], bt * 0.99, 3) < 2:
                 continue
             mi = ti + max(1, (t - ti) // 2)
             if float(np.min(l[ti:mi])) > bf + 0.30 * ht or float(np.min(l[mi:t])) > bf + 0.30 * ht:
@@ -235,9 +251,9 @@ def build_darvas_report(
     order = {"CONFIRMED": 0, "DEVELOPING": 1, "REJECTED": 2}
     rows = []
     for sym, df in processed.items():
-        fd = fundamentals.get(sym, {"pass": True, "roe": 0.0})
-        if not fd.get("pass", True):
+        if _fund_state(fundamentals, sym) != "PASS":
             continue
+        fd = fundamentals[sym]
         setup = find_latest_darvas_box(df)
         if setup:
             rows.append({

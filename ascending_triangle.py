@@ -22,6 +22,22 @@ MIN_DAYS = 15
 MAX_DAYS = 60
 WICK_TOL = 0.0030
 
+
+def _separated_touches(seg_h, level: float, min_gap: int = 3) -> int:
+    hits = 0
+    last = -min_gap
+    for idx, val in enumerate(seg_h):
+        if val >= level and (idx - last) >= min_gap:
+            hits += 1
+            last = idx
+    return hits
+
+def _fund_state(fundamentals: dict, sym: str) -> str:
+    rec = fundamentals.get(sym)
+    if not isinstance(rec, dict) or 'pass' not in rec or rec['pass'] is None:
+        return 'UNKNOWN'
+    return 'PASS' if rec['pass'] is True else 'FAIL'
+
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
     for name in names:
         if name in df.columns:
@@ -63,7 +79,7 @@ def _detect_at_bar(
         return None
     if float(np.max(inner_c)) > res * 1.001:
         return None
-    if int(np.sum(h[ti:t] >= res * 0.99)) < 2:
+    if _separated_touches(h[ti:t], res * 0.99, 3) < 2:
         return None
 
     s1 = ti + span // 3
@@ -81,6 +97,10 @@ def _detect_at_bar(
         return None
     rise = low3 - low1
     if rise < 0.25 * height or rise > 0.85 * height:
+        return None
+    range_start = res - low1
+    range_end = res - low3
+    if range_end > 0.75 * range_start:
         return None
     if idx3 > idx1:
         slope = (low3 - low1) / float(idx3 - idx1)
@@ -232,9 +252,9 @@ def build_ascending_triangle_report(
     order = {"CONFIRMED": 0, "DEVELOPING": 1, "REJECTED": 2}
     rows = []
     for sym, df in processed.items():
-        fd = fundamentals.get(sym, {"pass": True, "roe": 0.0})
-        if not fd.get("pass", True):
+        if _fund_state(fundamentals, sym) != "PASS":
             continue
+        fd = fundamentals[sym]
         setup = find_latest_ascending_triangle(df)
         if setup:
             clean = sym.replace(".NS", "").replace(".BO", "")

@@ -1,14 +1,14 @@
 {
-  "updated_ist": "17 Dec 2026, 02:01 AM IST",
+  "updated_ist": "17 Dec 2026, 01:34 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Darvas Box",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "rejected": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
@@ -17,29 +17,5 @@
     "avg_return_pct": -0.19,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "KALYANKJIL",
-      "exchange": "NSE",
-      "sector": "CONSUMER",
-      "rs_rank": 85,
-      "roe": 24.8,
-      "stage": "DEVELOPING",
-      "box_days": 20,
-      "close": 706.5,
-      "box_top": 729.35,
-      "box_floor": 617.0,
-      "mid_stop": 673.17,
-      "entry": 730.08,
-      "target": 841.7,
-      "box_height_pct": 18.21,
-      "gap_to_top_pct": -3.13,
-      "risk_pct": 7.8,
-      "reward_pct": 15.29,
-      "rr_ratio": 1.96,
-      "vol_ratio": 0.67,
-      "box_start_date": "2026-11-16",
-      "box_end_date": "2026-12-15"
-    }
-  ]
+  "setups": []
 }

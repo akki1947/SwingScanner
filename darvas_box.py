@@ -90,6 +90,11 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         return None
     if int(np.sum(h[top_idx:t] >= box_top * 0.99)) < 2:
         return None
+    mid_i = top_idx + max(1, (t - top_idx) // 2)
+    if float(np.min(l[top_idx:mid_i])) > box_floor + 0.30 * height:
+        return None
+    if float(np.min(l[mid_i:t])) > box_floor + 0.30 * height:
+        return None
     if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[top_idx:t])):
         return None
 
@@ -179,6 +184,9 @@ def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 
             if bf <= 0 or ht <= 0 or not (1.5 <= ht / atr14[t] <= 8.5):
                 continue
             if int(np.sum(h[ti:t] >= bt * 0.99)) < 2:
+                continue
+            mi = ti + max(1, (t - ti) // 2)
+            if float(np.min(l[ti:mi])) > bf + 0.30 * ht or float(np.min(l[mi:t])) > bf + 0.30 * ht:
                 continue
             if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[ti:t])):
                 continue

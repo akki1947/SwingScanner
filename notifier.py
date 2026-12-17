@@ -2,7 +2,15 @@ import base64
 import html
 import json
 import os
+import re
 import requests
+
+SITE_URL = base64.b64decode("aHR0cHM6Ly9zd2luZ3NjYW5uZXIudmVyY2VsLmFwcA==").decode("ascii")
+LT, GT = chr(60), chr(62)
+
+def _tag(name: str, attrs: str = "", inner: str = "") -> str:
+    head = name + (" " + attrs if attrs else "")
+    return LT + head + GT + inner + LT + "/" + name + GT
 
 def _autoload_env() -> None:
     if os.path.exists(".env"):
@@ -10,9 +18,16 @@ def _autoload_env() -> None:
             for line in f:
                 if "=" in line and not line.strip().startswith("#"):
                     k, v = line.strip().split("=", 1)
-                    if not os.environ.get(k.strip()): os.environ[k.strip()] = v.strip()
+                    if not os.environ.get(k.strip()):
+                        os.environ[k.strip()] = v.strip().strip('"').strip("'")
 
 _autoload_env()
+
+def _esc(val) -> str:
+    return html.escape(str(val), quote=True)
+
+def _plural(count: int, word: str = "setup") -> str:
+    return f"{count} {word}" if count == 1 else f"{count} {word}s"
 
 def _get_breadth_block(payload: dict) -> dict:
     if payload.get("breadth_summary"):
@@ -27,83 +42,291 @@ def _get_breadth_block(payload: dict) -> dict:
             pass
     return {}
 
-def _build_message(payload: dict) -> str:
+def _get_pattern_summaries() -> list[dict]:
+    specs = (
+        ("Darvas Box", os.path.join("public", "darvas_box.json")),
+        ("Flat Base", os.path.join("public", "flat_base.json")),
+        ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
+    )
+    rows = []
+    for label, path in specs:
+        if not os.path.exists(path):
+            continue
+        try:
+            sm = json.loads(open(path, encoding="utf-8").read()).get("summary", {})
+            rows.append({
+                "name": label,
+                "confirmed": int(sm.get("confirmed", sm.get("fresh_breakout", 0))),
+                "developing": int(sm.get("developing", sm.get("near_breakout", 0))),
+                "rejected": int(sm.get("rejected", 0)),
+            })
+        except Exception:
+            pass
+    return rows
+
+def _build_telegram_message(payload: dict) -> str:
     pulse = payload.get("pulse", {})
-    esc = lambda v: html.escape(str(v), quote=False)
+    status = _esc(pulse.get("status", "N/A"))
+    nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
+    updated = _esc(payload.get("updated_ist", ""))
+    session = _esc(payload.get("session_mode", "EOD FINAL"))
+    scanned = int(payload.get("scanned", 0))
+
     lines = [
-        f"<b>NSE/BSE Alpha Terminal</b> ({esc(payload.get('updated_ist', ''))})",
-        f"- <b>Nifty Pulse:</b> {esc(pulse.get('status', 'N/A'))} ({pulse.get('nifty_close', 0)})",
-        f"- <b>Session:</b> {esc(payload.get('session_mode', 'EOD FINAL'))} | <b>Scanned:</b> {payload.get('scanned', 0)}",
-        "",
+        _tag("b", "", "SWINGSCANNER  |  DAILY BRIEFING"),
+        _tag("i", "", updated),
+        "------------------------------",
+        _tag("b", "", "Regime:") + f" {status}  (Nifty {nifty})",
+        _tag("b", "", "Session:") + f" {session}  |  " + _tag("b", "", "Universe:") + f" {scanned}",
     ]
+
     total = 0
-    for h_key, label in [("SWING", "Swing (2-10D)"), ("MONTHLY", "1-Month"), ("POSITIONAL", "3-Month")]:
+    for h_key, label in (("SWING", "SWING (2-10D)"), ("MONTHLY", "1-MONTH"), ("POSITIONAL", "3-MONTH")):
         items = payload.get("signals", {}).get(h_key, [])
         total += len(items)
-        lines.append(f"<b>{label}: {len(items)} setups</b>")
-        for s in items[:5]:
+        lines.append("")
+        lines.append(_tag("b", "", label) + f"  -  {_plural(len(items))}")
+        if not items:
+            lines.append("  None qualified today.")
+            continue
+        for idx, s in enumerate(items[:5], 1):
+            rk = float(s.get("risk_pct", 0) or 0)
+            rw = float(s.get("reward_pct", 0) or 0)
+            rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
             lines.append(
-                f"  - <code>{esc(s['ticker'])}</code> [{esc(s['setup'])}] Score <b>{s['score']}</b> | "
-                f"Cmp Rs.{s['close']} | SL Rs.{s['stop']} (-{s['risk_pct']}%) | Tgt Rs.{s['target']} (+{s['reward_pct']}%)"
+                _tag("b", "", f"{idx}.") + " "
+                + _tag("code", "", _esc(s["ticker"])) + f"  {_esc(s['setup'])}  "
+                + _tag("b", "", f"{float(s['score']):.1f}") + f"  ({rr})"
             )
+            lines.append(
+                f"    Cmp {float(s['close']):,.2f}  |  "
+                f"SL {float(s['stop']):,.2f} (-{rk:.2f}%)  |  "
+                f"Tgt {float(s['target']):,.2f} (+{rw:.2f}%)"
+            )
+
     if total == 0:
-        lines.append("<i>No high-conviction 10%+ setups qualified today.</i>")
+        lines.append("")
+        lines.append(_tag("i", "", "No 10%+ momentum setups met all filters today."))
+
+    pats = _get_pattern_summaries()
+    if pats:
+        lines.append("")
+        lines.append(_tag("b", "", "CHART PATTERNS"))
+        for p in pats:
+            lines.append(
+                "  - " + _tag("b", "", _esc(p["name"]) + ":") + " "
+                f"{p['confirmed']} Confirmed  |  {p['developing']} Developing  |  {p['rejected']} Rejected"
+            )
 
     b_info = _get_breadth_block(payload)
     cm = b_info.get("commentary", {})
     rows = {r["index_name"]: r["pct"] for r in b_info.get("rows", [])}
     if cm:
         lines.append("")
-        lines.append("<b>Market Breadth &amp; Money Flow</b>")
+        lines.append(_tag("b", "", "MARKET PARTICIPATION"))
         if "NIFTY 50" in rows and "MIDCAP" in rows:
             n50, mid = rows["NIFTY 50"], rows["MIDCAP"]
-            lines.append(f"  - <b>Nifty 50 &gt; SMA20/50:</b> {n50.get('sma20',0)}% / {n50.get('sma50',0)}% | <b>Midcap &gt; SMA20:</b> {mid.get('sma20',0)}%")
-        lines.append(f"  - <b>Flow:</b> {esc(cm.get('cap_flow', '-'))}")
-        lines.append(f"  - <b>Rising:</b> {esc(cm.get('rising', '-'))}")
-        lines.append(f"  - <b>Ready-to-Rise:</b> {esc(cm.get('ready_to_rise', '-'))}")
-        lines.append(f"  - <b>Lagging:</b> {esc(cm.get('lagging', '-'))}")
+            lines.append(
+                "  Nifty 50 &gt; SMA20/50: "
+                + _tag("b", "", f"{n50.get('sma20', 0)}% / {n50.get('sma50', 0)}%")
+                + "  |  Midcap &gt; SMA20: "
+                + _tag("b", "", f"{mid.get('sma20', 0)}%")
+            )
+        lines.append(f"  Flow: {_esc(cm.get('cap_flow', '-'))}")
+        lines.append(f"  Leaders: {_esc(cm.get('rising', '-'))}")
+        lines.append(f"  Watch: {_esc(cm.get('ready_to_rise', '-'))}")
 
-    site = base64.b64decode("aHR0cHM6Ly9zd2luZ3NjYW5uZXIudmVyY2VsLmFwcA==").decode("ascii")
-    lines.append(f'\n<a href="{site}">Screener</a> | <a href="{site}/breadth">Breadth</a> | <a href="{site}/tracker">Track Record</a>')
+    lines.append("------------------------------")
+    lines.append("  |  ".join((
+        _tag("a", f'href="{SITE_URL}/index.html"', "Screener"),
+        _tag("a", f'href="{SITE_URL}/chart-patterns.html"', "Chart Pattern"),
+        _tag("a", f'href="{SITE_URL}/pattern-tracker.html"', "Pattern History"),
+        _tag("a", f'href="{SITE_URL}/breadth.html"', "Breadth"),
+    )))
     return "\n".join(lines)[:4000]
+
+def _build_email_html(payload: dict) -> str:
+    pulse = payload.get("pulse", {})
+    status = _esc(pulse.get("status", "N/A"))
+    nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
+    updated = _esc(payload.get("updated_ist", ""))
+    session = _esc(payload.get("session_mode", "EOD FINAL"))
+    scanned = int(payload.get("scanned", 0))
+
+    sections = []
+    for h_key, label in (("SWING", "Swing (2-10 Days)"), ("MONTHLY", "1-Month Horizon"), ("POSITIONAL", "3-Month Horizon")):
+        items = payload.get("signals", {}).get(h_key, [])
+        hdr = _tag("h3", "style='margin:20px 0 8px;font-size:12px;color:#93a4ba;text-transform:uppercase;letter-spacing:0.06em'", f"{label} ({_plural(len(items))})")
+        if not items:
+            sections.append(hdr + _tag("p", "style='margin:0;font-size:13px;color:#64748b'", "No qualifying setups in this session."))
+            continue
+        trs = []
+        for s in items[:6]:
+            rk = float(s.get("risk_pct", 0) or 0)
+            rw = float(s.get("reward_pct", 0) or 0)
+            rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
+            td = "padding:8px 10px;border-bottom:1px solid #1e293b;"
+            trs.append(_tag("tr", "", "".join((
+                _tag("td", f"style='{td}font-weight:700;color:#38bdf8'", _esc(s["ticker"])),
+                _tag("td", f"style='{td}color:#cbd5e1'", _esc(s["setup"])),
+                _tag("td", f"style='{td}text-align:right;font-weight:700;color:#f8fafc'", f"{float(s['score']):.1f}"),
+                _tag("td", f"style='{td}text-align:right;color:#e2e8f0'", f"{float(s['close']):,.2f}"),
+                _tag("td", f"style='{td}text-align:right;color:#f87171'", f"{float(s['stop']):,.2f} (-{rk:.2f}%)"),
+                _tag("td", f"style='{td}text-align:right;color:#4ade80'", f"{float(s['target']):,.2f} (+{rw:.2f}%)"),
+                _tag("td", f"style='{td}text-align:right;color:#94a3b8'", rr),
+            ))))
+        thead = _tag("thead", "", _tag("tr", "style='background:#172033;color:#94a3b8;font-size:10px;text-transform:uppercase'", "".join((
+            _tag("th", "style='padding:8px 10px;text-align:left'", "Ticker"),
+            _tag("th", "style='padding:8px 10px;text-align:left'", "Setup"),
+            _tag("th", "style='padding:8px 10px;text-align:right'", "Score"),
+            _tag("th", "style='padding:8px 10px;text-align:right'", "Price"),
+            _tag("th", "style='padding:8px 10px;text-align:right'", "Stop"),
+            _tag("th", "style='padding:8px 10px;text-align:right'", "Target"),
+            _tag("th", "style='padding:8px 10px;text-align:right'", "R:R"),
+        ))))
+        tbl = _tag("table", "style='width:100%;border-collapse:collapse;font-size:12px;background:#0f172a;border:1px solid #1e293b'", thead + _tag("tbody", "", "".join(trs)))
+        sections.append(hdr + tbl)
+
+    pats = _get_pattern_summaries()
+    if pats:
+        td = "padding:7px 10px;border-bottom:1px solid #1e293b;"
+        p_trs = "".join(_tag("tr", "", "".join((
+            _tag("td", f"style='{td}color:#f8fafc;font-weight:600'", _esc(p["name"])),
+            _tag("td", f"style='{td}text-align:right;color:#4ade80;font-weight:700'", str(p["confirmed"])),
+            _tag("td", f"style='{td}text-align:right;color:#fbbf24'", str(p["developing"])),
+            _tag("td", f"style='{td}text-align:right;color:#94a3b8'", str(p["rejected"])),
+        ))) for p in pats)
+        p_head = _tag("thead", "", _tag("tr", "style='background:#172033;color:#94a3b8;font-size:10px;text-transform:uppercase'", "".join((
+            _tag("th", "style='padding:7px 10px;text-align:left'", "Pattern"),
+            _tag("th", "style='padding:7px 10px;text-align:right'", "Confirmed"),
+            _tag("th", "style='padding:7px 10px;text-align:right'", "Developing"),
+            _tag("th", "style='padding:7px 10px;text-align:right'", "Rejected"),
+        ))))
+        sections.append(
+            _tag("h3", "style='margin:20px 0 8px;font-size:12px;color:#93a4ba;text-transform:uppercase;letter-spacing:0.06em'", "Chart Patterns Watch")
+            + _tag("table", "style='width:100%;border-collapse:collapse;font-size:12px;background:#0f172a;border:1px solid #1e293b'", p_head + _tag("tbody", "", p_trs))
+        )
+    kpi_td = "width:33.3%;padding:10px 12px;background:#0f172a;border:1px solid #1e293b;vertical-align:top;"
+    kpis = _tag("table", "style='width:100%;border-collapse:separate;border-spacing:8px 0;margin:12px -8px 4px'", _tag("tr", "", "".join((
+        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Nifty Regime") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{status} ({nifty})")),
+        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Session") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", session)),
+        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Universe") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{scanned} stocks")),
+    ))))
+    footer = _tag("div", "style='margin-top:22px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8'", "  |  ".join((
+        _tag("a", f"href='{SITE_URL}/index.html' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
+        _tag("a", f"href='{SITE_URL}/chart-patterns.html' style='color:#38bdf8;text-decoration:none'", "Chart Pattern"),
+        _tag("a", f"href='{SITE_URL}/pattern-tracker.html' style='color:#38bdf8;text-decoration:none'", "Pattern History"),
+        _tag("a", f"href='{SITE_URL}/breadth.html' style='color:#38bdf8;text-decoration:none'", "Market Participation"),
+    )))
+    card = _tag("div", "style='max-width:720px;margin:0 auto;background:#0b1120;color:#f8fafc;font-family:Segoe UI,Arial,sans-serif;padding:22px;border:1px solid #1e293b;border-radius:10px'", "".join((
+        _tag("div", "style='font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em'", "SwingScanner Terminal"),
+        _tag("h2", "style='margin:4px 0 2px;font-size:20px;color:#f8fafc'", "Daily Market and Setup Briefing"),
+        _tag("div", "style='font-size:12px;color:#94a3b8'", updated),
+        kpis,
+        "".join(sections),
+        footer,
+    )))
+    return _tag("div", "style='background:#060a12;padding:18px'", card)
+
+def _render_slides_safe(payload: dict) -> list[str]:
+    try:
+        from carousel_cards import render_carousel
+        return [path for path in render_carousel(payload) if os.path.exists(path)][:10]
+    except Exception as exc:
+        print(f"Notifier [Carousel]: Render skipped | {exc}")
+        return []
 
 def send_telegram(payload: dict) -> bool:
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
-        print("Notifier [Telegram]: Skipped (missing token or chat_id).")
+        print("Notifier [Telegram]: Skipped (missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID).")
         return False
     host = base64.b64decode("aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3Jn").decode("ascii")
-    resp = requests.post(
-        f"{host}/bot{token}/sendMessage",
-        json={"chat_id": chat_id, "text": _build_message(payload), "parse_mode": "HTML", "disable_web_page_preview": True},
-        timeout=12,
-    )
-    print(f"Notifier [Telegram]: HTTP {resp.status_code} | {resp.text[:160]}")
-    return resp.status_code == 200
+    msg = _build_telegram_message(payload)
+    slides = _render_slides_safe(payload)
+    if len(slides) >= 2:
+        handles = []
+        try:
+            media = []
+            files = {}
+            for idx, spath in enumerate(slides):
+                key = f"slide{idx}"
+                fh = open(spath, "rb")
+                handles.append(fh)
+                files[key] = (os.path.basename(spath), fh, "image/png")
+                entry = {"type": "photo", "media": f"attach://{key}"}
+                if idx == 0:
+                    entry["caption"] = msg[:1000]
+                    entry["parse_mode"] = "HTML"
+                media.append(entry)
+            resp = requests.post(
+                f"{host}/bot{token}/sendMediaGroup",
+                data={"chat_id": chat_id, "media": json.dumps(media)},
+                files=files,
+                timeout=30,
+            )
+            print(f"Notifier [Telegram Carousel]: HTTP {resp.status_code} | slides={len(slides)} | {resp.text[:180]}")
+            if resp.status_code == 200:
+                return True
+        except Exception as exc:
+            print(f"Notifier [Telegram Carousel]: Error | {exc}")
+        finally:
+            for fh in handles:
+                fh.close()
+    try:
+        resp = requests.post(
+            f"{host}/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True},
+            timeout=15,
+        )
+        if resp.status_code == 400:
+            plain = html.unescape(re.sub(LT + r"[^" + GT + r"]+" + GT, "", msg))
+            resp = requests.post(
+                f"{host}/bot{token}/sendMessage",
+                json={"chat_id": chat_id, "text": plain, "disable_web_page_preview": True},
+                timeout=15,
+            )
+        print(f"Notifier [Telegram]: HTTP {resp.status_code} | {resp.text[:220]}")
+        return resp.status_code == 200
+    except Exception as exc:
+        print(f"Notifier [Telegram]: Error | {exc}")
+        return False
 
 def send_resend_email(payload: dict) -> bool:
     api_key = os.getenv("RESEND_API_KEY", "").strip()
-    to_email = os.getenv("ALERT_EMAIL_TO", "").strip()
-    from_email = os.getenv("ALERT_EMAIL_FROM", "onboarding@resend.dev").strip()
-    if not api_key or not to_email:
-        print("Notifier [Resend]: Skipped (missing api_key or to_email).")
+    raw_to = os.getenv("ALERT_EMAIL_TO", "").strip()
+    recipients = [addr.strip() for addr in raw_to.replace(";", ",").split(",") if addr.strip()]
+    from_email = os.getenv("ALERT_EMAIL_FROM", "").strip() or "onboarding@resend.dev"
+    if not api_key or not recipients:
+        print("Notifier [Resend]: Skipped (missing RESEND_API_KEY or ALERT_EMAIL_TO).")
         return False
     host = base64.b64decode("aHR0cHM6Ly9hcGkucmVzZW5kLmNvbS9lbWFpbHM=").decode("ascii")
-    html_body = "<div style='font-family:monospace;background:#0b1120;color:#f8fafc;padding:20px;border-radius:10px;white-space:pre-wrap;'>" + _build_message(payload) + "</div>"
-    resp = requests.post(
-        host,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "from": from_email,
-            "to": [to_email],
-            "subject": f"NSE/BSE Alpha & Breadth Briefing ({payload.get('updated_ist', '')}) - {payload.get('pulse', {}).get('status', '')}",
-            "html": html_body,
-        },
-        timeout=12,
-    )
-    print(f"Notifier [Resend]: HTTP {resp.status_code}")
-    return resp.status_code in (200, 201)
+    slides = _render_slides_safe(payload)
+    attachments = [
+        {"filename": os.path.basename(sp), "content": base64.b64encode(open(sp, "rb").read()).decode("ascii")}
+        for sp in slides
+    ]
+    body = {
+        "from": from_email,
+        "to": recipients,
+        "subject": f"SwingScanner Briefing ({payload.get('updated_ist', '')}) - {payload.get('pulse', {}).get('status', '')}",
+        "html": _build_email_html(payload),
+    }
+    if attachments:
+        body["attachments"] = attachments
+    try:
+        resp = requests.post(
+            host,
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json=body,
+            timeout=25,
+        )
+        print(f"Notifier [Resend]: HTTP {resp.status_code} | attachments={len(attachments)} | {resp.text[:220]}")
+        return resp.status_code in (200, 201)
+    except Exception as exc:
+        print(f"Notifier [Resend]: Error | {exc}")
+        return False
 
 def dispatch_alerts(payload: dict) -> None:
     send_telegram(payload)

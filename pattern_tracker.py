@@ -32,6 +32,7 @@ def _load_existing() -> list[dict]:
         return []
 
 def _resolve_trade(row: dict, cache: dict[str, pd.DataFrame]) -> dict:
+    row.setdefault("follow_through", "PENDING")
     if row.get("status") != "OPEN":
         return row
     sym = row["ticker"] + (".BO" if row.get("exchange") == "BSE" else ".NS")
@@ -60,6 +61,8 @@ def _resolve_trade(row: dict, cache: dict[str, pd.DataFrame]) -> dict:
     window = after[:MAX_HOLD_BARS]
     row["bars_held"] = len(window)
     row["last_close"] = round(float(c[window[-1]]), 2)
+    ft_bars = window[:3]
+    row["follow_through"] = "PENDING" if len(ft_bars) < 2 else ("HOLDING" if float(c[ft_bars[-1]]) >= float(row["entry"]) * 0.995 else "SLIPPED_BACK")
 
     for j in window:
         if l[j] <= stop:
@@ -146,6 +149,7 @@ def build_pattern_ledger(cache: dict[str, pd.DataFrame], updated_ist: str) -> di
                     "status": "OPEN",
                     "outcome": "OPEN",
                     "bars_held": 0,
+                    "follow_through": "PENDING",
                     "last_close": float(s["close"]),
                     "unrealized_pct": 0.0,
                 }

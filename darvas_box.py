@@ -40,6 +40,18 @@ def _fund_state(fundamentals: dict, sym: str) -> str:
         return 'UNKNOWN'
     return 'PASS' if rec['pass'] is True else 'FAIL'
 
+
+def _quality_score(stage: str, depth_pct: float, last10_ratio: float, vol_ratio: float, candle_pos: float, rs_rank: float = 50.0) -> int:
+    tight = max(0.0, min(1.0, (16.0 - depth_pct) / 12.0)) * 30.0
+    contr = max(0.0, min(1.0, (1.05 - last10_ratio) / 0.50)) * 20.0
+    rs_pts = max(0.0, min(1.0, rs_rank / 100.0)) * 25.0
+    brk = (max(0.0, min(1.0, (vol_ratio - 0.8) / 1.7)) * 0.55 + max(0.0, min(1.0, candle_pos)) * 0.45) * 25.0
+    if stage == 'DEVELOPING':
+        score = tight * 1.15 + contr * 1.20 + rs_pts + brk * 0.45
+    else:
+        score = tight * 0.85 + contr * 0.80 + rs_pts + brk * 1.30
+    return int(round(max(0.0, min(100.0, score))))
+
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
     for name in names:
         if name in df.columns:
@@ -122,6 +134,8 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
     last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[top_idx:t])), 1e-6)
     if 1.5 <= gap_pct <= 3.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
         stage, entry = ("CONFIRMED", round(lc, 2)) if ema20[t] > ema50[t] else ("DEVELOPING", round(box_top * 1.001, 2))
+    elif 3.0 < gap_pct <= 6.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
+        stage, entry = 'EXTENDED', round(lc, 2)
     elif (lh > box_top or h[t - 1] > box_top) and (lc < box_top or candle_pos < 0.50):
         stage, entry = "REJECTED", round(box_top * 1.001, 2)
     elif -3.5 <= gap_pct < 1.5 and lc >= box_floor + 0.50 * height:
@@ -151,6 +165,8 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         "reward_pct": round(reward_pct, 2),
         "rr_ratio": round(reward_pct / risk_pct, 2),
         "vol_ratio": round(vol_ratio, 2),
+        "gap_open_pct": round(((float(o[t]) - float(c[t - 1])) / max(float(c[t - 1]), 1e-6)) * 100.0, 2) if "o" in locals() else 0.0,
+        "quality_score": _quality_score(stage, round((height / box_floor) * 100.0, 2) if "height" in locals() else depth_pct, last10_ratio, vol_ratio, candle_pos),
         "box_start_date": str(df.index[top_idx])[:10],
         "box_end_date": str(df.index[t])[:10],
     }
@@ -248,7 +264,7 @@ def build_darvas_report(
         if d is not None and not d.empty and "ret63" in d.columns
     }
     ranks = pd.Series(r63).rank(pct=True) * 100.0 if r63 else pd.Series(dtype=float)
-    order = {"CONFIRMED": 0, "DEVELOPING": 1, "REJECTED": 2}
+    order = {"CONFIRMED": 0, "EXTENDED": 1, "DEVELOPING": 2, "REJECTED": 3}
     rows = []
     for sym, df in processed.items():
         if _fund_state(fundamentals, sym) != "PASS":
@@ -264,7 +280,7 @@ def build_darvas_report(
                 "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,
             })
-    rows.sort(key=lambda r: (order.get(r["stage"], 9), abs(r["gap_to_top_pct"]), -r["rs_rank"]))
+    rows.sort(key=lambda r: (order.get(r["stage"], 9), -r.get("quality_score", 0), abs(r["gap_to_top_pct"]), -r["rs_rank"]))
     conf = sum(1 for r in rows if r["stage"] == "CONFIRMED")
     dev = sum(1 for r in rows if r["stage"] == "DEVELOPING")
     rej = sum(1 for r in rows if r["stage"] == "REJECTED")

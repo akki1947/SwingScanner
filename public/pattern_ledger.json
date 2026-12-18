@@ -1,32 +1,32 @@
 {
-  "updated_ist": "17 Dec 2026, 05:10 PM IST",
+  "updated_ist": "18 Dec 2026, 12:36 PM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 25,
   "summary": {
-    "total": 6,
-    "open": 6,
+    "total": 13,
+    "open": 13,
     "closed": 0,
     "win_rate": 0.0,
     "avg_return_pct": 0.0
   },
   "by_pattern": {
     "Darvas Box": {
-      "total": 0,
-      "open": 0,
+      "total": 2,
+      "open": 2,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
     },
     "Flat Base": {
-      "total": 5,
-      "open": 5,
+      "total": 9,
+      "open": 9,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
     },
     "Ascending Triangle": {
-      "total": 1,
-      "open": 1,
+      "total": 2,
+      "open": 2,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -46,10 +46,10 @@
       "target": 841.7,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "PENDING",
-      "last_close": 706.5,
-      "unrealized_pct": -3.68
+      "bars_held": 3,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 721.0,
+      "unrealized_pct": -1.69
     },
     {
       "id": "Flat Base|BSE|2026-12-15",
@@ -64,10 +64,10 @@
       "target": 4773.2,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "PENDING",
-      "last_close": 4060.0,
-      "unrealized_pct": -3.3
+      "bars_held": 3,
+      "follow_through": "HOLDING",
+      "last_close": 4255.0,
+      "unrealized_pct": 1.36
     },
     {
       "id": "Flat Base|EICHERMOT|2026-12-15",
@@ -82,10 +82,10 @@
       "target": 9348.5,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "PENDING",
-      "last_close": 8460.0,
-      "unrealized_pct": 0.16
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 8431.0,
+      "unrealized_pct": -0.18
     },
     {
       "id": "Flat Base|ICICIBANK|2026-12-15",
@@ -100,10 +100,10 @@
       "target": 1865.6,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "PENDING",
-      "last_close": 1667.5,
-      "unrealized_pct": -1.59
+      "bars_held": 3,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 1652.6,
+      "unrealized_pct": -2.48
     },
     {
       "id": "Flat Base|INDHOTEL|2026-12-15",
@@ -118,10 +118,10 @@
       "target": 1044.1,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "PENDING",
-      "last_close": 911.4,
-      "unrealized_pct": -2.98
+      "bars_held": 3,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 892.75,
+      "unrealized_pct": -4.97
     },
     {
       "id": "Flat Base|LT|2026-12-15",
@@ -136,10 +136,136 @@
       "target": 4521.9,
       "status": "OPEN",
       "outcome": "OPEN",
+      "bars_held": 3,
+      "follow_through": "HOLDING",
+      "last_close": 4333.0,
+      "unrealized_pct": 1.19
+    },
+    {
+      "id": "Ascending Triangle|LGEINDIA|2026-12-18",
+      "pattern": "Ascending Triangle",
+      "ticker": "LGEINDIA",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1837.84,
+      "stop": 1711.6,
+      "target": 2000.0,
+      "status": "OPEN",
+      "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 4261.0,
-      "unrealized_pct": -0.5
+      "last_close": 1782.0,
+      "unrealized_pct": -3.49
+    },
+    {
+      "id": "Darvas Box|GRANULES|2026-12-18",
+      "pattern": "Darvas Box",
+      "ticker": "GRANULES",
+      "exchange": "NSE",
+      "sector": "PHARMA",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 891.29,
+      "stop": 825.95,
+      "target": 1019.3,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 875.7,
+      "unrealized_pct": -2.2
+    },
+    {
+      "id": "Darvas Box|LGEINDIA|2026-12-18",
+      "pattern": "Darvas Box",
+      "ticker": "LGEINDIA",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1837.84,
+      "stop": 1754.0,
+      "target": 2000.0,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1782.0,
+      "unrealized_pct": -3.49
+    },
+    {
+      "id": "Flat Base|BSE|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "BSE",
+      "exchange": "NSE",
+      "sector": "EXCHANGE",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-18",
+      "entry": 4244.1,
+      "stop": 3558.92,
+      "target": 4773.2,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 4255.0,
+      "unrealized_pct": -0.19
+    },
+    {
+      "id": "Flat Base|ICICIBANK|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "ICICIBANK",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1686.79,
+      "stop": 1558.27,
+      "target": 1804.1,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1652.6,
+      "unrealized_pct": -2.48
+    },
+    {
+      "id": "Flat Base|KPRMILL|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "KPRMILL",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1278.28,
+      "stop": 1132.11,
+      "target": 1416.2,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1239.0,
+      "unrealized_pct": -3.52
+    },
+    {
+      "id": "Flat Base|MARICO|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "MARICO",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 961.86,
+      "stop": 863.86,
+      "target": 1053.6,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 949.15,
+      "unrealized_pct": -1.77
     }
   ]
 }

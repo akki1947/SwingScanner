@@ -54,18 +54,18 @@
     .st-metrics { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; font-family:ui-monospace,Consolas,monospace; }
     .st-win { font-size:18px; font-weight:800; color:var(--em); }
     .st-sub { font-size:11.5px; color:var(--sub); }
-  </style>
+  #cat-tables{display:flex;flex-direction:column;gap:22px;margin-top:14px}.cat-sec{background:#0a0a0a;border:1px solid #262626;border-radius:12px;overflow:hidden}.cat-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#121212;border-bottom:1px solid #262626;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.cat-title{display:inline-flex;align-items:center;gap:9px}.cat-dot{width:8px;height:8px;border-radius:999px;display:inline-block}.cat-pos{color:#a78bfa}.cat-pos .cat-dot{background:#a78bfa}.cat-pul{color:#38bdf8}.cat-pul .cat-dot{background:#38bdf8}.cat-brk{color:#4ade80}.cat-brk .cat-dot{background:#4ade80}.cat-bas{color:#fbbf24}.cat-bas .cat-dot{background:#fbbf24}.cat-cnt{padding:3px 9px;border-radius:999px;background:#000000;border:1px solid #333333;color:#f5f5f5;font-size:11px;letter-spacing:.06em}</style>
 <link rel='stylesheet' href='/site-shell.css?v=2'></head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div>
         <div class="nav-row">
-          <a href="/" class="nav-pill nav-back">&#8592; Stock Screener</a>
+          <a href="/screener.html" class="nav-pill nav-back">&larr; Swing Trade</a>
           <span class="nav-pill nav-tag">RESULTS LOG</span>
         </div>
         <h1>Past Picks &amp; Results</h1>
-        <p class="sub">Automated Daily Mark-to-Market Ledger &bull; Tracks Initial Trigger Date, MFE Peak Gain, MAE Drawdown &amp; Exit Status</p>
+        <p class="sub">Daily mark-to-market ledger tracking trigger date, peak gain, drawdown, and exit status</p>
       </div>
       <div class="meta"><div class="meta-lbl">Ledger Synced</div><div id="last-updated" class="meta-val">Syncing...</div></div>
     </header>
@@ -86,12 +86,7 @@
     </section>
 <main class="tbl-box">
       <div class="tbl-bar"><strong>Historical &amp; Active Signal Ledger</strong><span id="row-count" class="mono" style="font-size:12px;color:#94a3b8"></span></div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>Signal Date</th><th>Symbol</th><th>Horizon &amp; Setup</th><th>Score</th><th>Entry</th><th>Stop / Target</th><th>Current / Exit</th><th>Return %</th><th>Highest Gain</th><th>Status</th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="10" class="empty">Loading forward performance ledger...</td></tr></tbody>
-        </table>
-      </div>
+      <div id="cat-tables"><div class="empty" style="padding:24px">Loading forward performance ledger...</div></div>
     </main>
   </div>n
 <script>
@@ -104,7 +99,7 @@
       document.getElementById("last-updated").textContent = ledger.updated_ist || "Ready";
       render();
     } catch (e) {
-      document.getElementById("tbody").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty c-ro\"\x3eUnable to load ledger.json (" + e.message + ").\x3c/td\x3e\x3c/tr\x3e";
+      document.getElementById("cat-tables").innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty c-ro\"\x3eUnable to load ledger.json (" + e.message + ").\x3c/td\x3e\x3c/tr\x3e";
     }
   }
     function toggleSetup(st) {
@@ -169,13 +164,21 @@ function setHz(h) {
     retEl.className = "kpi-num " + (Number(avgRet) >= 0 ? "c-em" : "c-ro");
     document.getElementById("k-mfe").textContent = "+" + avgMfe + "%";
     document.getElementById("row-count").textContent = list.length + " records";
-    const tbody = document.getElementById("tbody");
+    const catBox = document.getElementById("cat-tables");
     if (!list.length) {
-      tbody.innerHTML = "\x3ctr\x3e\x3ctd colspan=\"10\" class=\"empty\"\x3eNo tracked signals match this filter.\x3c/td\x3e\x3c/tr\x3e";
+      catBox.innerHTML = "\x3cdiv class=\"empty\"\x3eNo tracked signals match this filter.\x3c/div\x3e";
       return;
     }
     const tv = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
-    tbody.innerHTML = list.map(e => {
+    const _theadHtml = "<thead><tr><th>Signal Date</th><th>Symbol</th><th>Horizon &amp; Setup</th><th>Score</th><th>Entry</th><th>Stop / Target</th><th>Current / Exit</th><th>Return %</th><th>Highest Gain</th><th>Status</th></tr></thead>";
+    function _catOf(item) {
+      const st = String((item && item.setup) || "").toUpperCase().trim();
+      if (st === "BASE BREAKOUT") return "BASE BREAKOUT";
+      if (st === "BREAKOUT") return "BREAKOUT";
+      if (st === "PULLBACK") return "PULLBACK";
+      return "POSITIONAL";
+    }
+    const _rowHtml = (e => {
       const rCls = e.return_pct > 0 ? "c-em" : (e.return_pct < 0 ? "c-ro" : "");
       const rSign = e.return_pct > 0 ? "+" : "";
       const bCls = e.status === "TARGET HIT" ? "badge st-win" : (e.status === "STOP HIT" ? "badge st-loss" : "badge st-open");
@@ -191,6 +194,20 @@ function setHz(h) {
         "\x3ctd class=\"mono c-em\"\x3e+" + (e.mfe_pct || 0).toFixed(2) + "%\x3c/td\x3e" +
         "\x3ctd\x3e\x3cspan class=\"" + bCls + "\"\x3e" + e.status + (e.days_held ? " (" + e.days_held + "d)" : "") + "\x3c/span\x3e\x3c/td\x3e" +
       "\x3c/tr\x3e";
+    });
+    const _cats = ["POSITIONAL", "PULLBACK", "BREAKOUT", "BASE BREAKOUT"];
+    const _clsMap = { "POSITIONAL": "cat-pos", "PULLBACK": "cat-pul", "BREAKOUT": "cat-brk", "BASE BREAKOUT": "cat-bas" };
+    catBox.innerHTML = _cats.map(cat => {
+      const sub = list.filter(item => _catOf(item) === cat);
+      const body = sub.length
+        ? sub.map(_rowHtml).join("")
+        : "<tr><td colspan=\"10\" class=\"empty\">No tracked " + cat + " signals match this filter.</td></tr>";
+      const _unit = sub.length === 1 ? " TRADE" : " TRADES";
+      return "<section class=\"cat-sec\">"
+        + "<div class=\"cat-hdr\"><span class=\"cat-title " + _clsMap[cat] + "\"><span class=\"cat-dot\"></span>" + cat + "</span>"
+        + "<span class=\"cat-cnt\">" + sub.length + _unit + "</span></div>"
+        + "<div style=\"overflow-x:auto\"><table>" + _theadHtml + "<tbody>" + body + "</tbody></table></div>"
+        + "</section>";
     }).join("");
   }
   init();

@@ -9,7 +9,7 @@ def calc_rsi(series: pd.Series, period: int = 14) -> pd.Series:
 
 def compute_indicators(df: pd.DataFrame, min_price: float, min_turnover: float, vol_scale: float = 1.0) -> pd.DataFrame:
     o, h, l, c = df["Open"], df["High"], df["Low"], df["Close"]
-    v = df["Volume"].copy()
+    v = df["Volume"].astype(float)
     if vol_scale > 1.0:
         v.iloc[-1] = v.iloc[-1] * vol_scale
     x = pd.DataFrame(index=df.index)

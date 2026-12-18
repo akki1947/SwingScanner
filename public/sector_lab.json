@@ -1,30 +1,28 @@
 {
-  "updated_ist": "16 Dec 2026, 10:37 AM IST",
+  "updated_ist": "18 Dec 2026, 11:54 AM IST",
   "session_mode": "EOD FINAL",
-  "qualified_sectors": [
-    "PHARMA"
-  ],
+  "qualified_sectors": [],
   "sectors": {
     "AUTO": {
-      "trades": 34,
-      "is_trades": 17,
-      "oos_trades": 17,
-      "win_rate": 58.8,
-      "expectancy": 1.03,
-      "is_win_rate": 58.8,
-      "oos_win_rate": 58.8,
-      "oos_expectancy": 1.54,
+      "trades": 32,
+      "is_trades": 16,
+      "oos_trades": 16,
+      "win_rate": 59.4,
+      "expectancy": 0.93,
+      "is_win_rate": 62.5,
+      "oos_win_rate": 56.2,
+      "oos_expectancy": 1.14,
       "qualified": false
     },
     "BANKING": {
       "trades": 56,
-      "is_trades": 27,
-      "oos_trades": 29,
-      "win_rate": 39.3,
-      "expectancy": -2.15,
-      "is_win_rate": 48.1,
-      "oos_win_rate": 31.0,
-      "oos_expectancy": -2.14,
+      "is_trades": 26,
+      "oos_trades": 30,
+      "win_rate": 42.9,
+      "expectancy": -1.85,
+      "is_win_rate": 46.2,
+      "oos_win_rate": 40.0,
+      "oos_expectancy": -1.49,
       "qualified": false
     },
     "ENERGY": {
@@ -39,36 +37,36 @@
       "qualified": false
     },
     "FMCG": {
-      "trades": 38,
-      "is_trades": 19,
+      "trades": 36,
+      "is_trades": 17,
       "oos_trades": 19,
-      "win_rate": 44.7,
-      "expectancy": -0.47,
-      "is_win_rate": 42.1,
-      "oos_win_rate": 47.4,
-      "oos_expectancy": 0.31,
+      "win_rate": 52.8,
+      "expectancy": 0.14,
+      "is_win_rate": 47.1,
+      "oos_win_rate": 57.9,
+      "oos_expectancy": 0.9,
       "qualified": false
     },
     "INFRA": {
-      "trades": 93,
+      "trades": 94,
       "is_trades": 46,
-      "oos_trades": 47,
-      "win_rate": 57.0,
-      "expectancy": -0.41,
+      "oos_trades": 48,
+      "win_rate": 58.5,
+      "expectancy": -0.28,
       "is_win_rate": 52.2,
-      "oos_win_rate": 61.7,
-      "oos_expectancy": 0.71,
+      "oos_win_rate": 64.6,
+      "oos_expectancy": 0.96,
       "qualified": false
     },
     "IT": {
-      "trades": 14,
+      "trades": 16,
       "is_trades": 7,
-      "oos_trades": 7,
+      "oos_trades": 9,
       "win_rate": 50.0,
-      "expectancy": 0.93,
+      "expectancy": 0.46,
       "is_win_rate": 71.4,
-      "oos_win_rate": 28.6,
-      "oos_expectancy": 0.03,
+      "oos_win_rate": 33.3,
+      "oos_expectancy": -0.61,
       "qualified": false
     },
     "METAL": {
@@ -86,109 +84,36 @@
       "trades": 59,
       "is_trades": 28,
       "oos_trades": 31,
-      "win_rate": 69.5,
-      "expectancy": 1.19,
+      "win_rate": 67.8,
+      "expectancy": 1.11,
       "is_win_rate": 60.7,
-      "oos_win_rate": 77.4,
-      "oos_expectancy": 2.62,
+      "oos_win_rate": 74.2,
+      "oos_expectancy": 2.47,
       "qualified": false
     },
     "PHARMA": {
-      "trades": 50,
+      "trades": 51,
       "is_trades": 24,
-      "oos_trades": 26,
-      "win_rate": 74.0,
-      "expectancy": 2.26,
+      "oos_trades": 27,
+      "win_rate": 72.5,
+      "expectancy": 2.1,
       "is_win_rate": 83.3,
-      "oos_win_rate": 65.4,
-      "oos_expectancy": 2.21,
-      "qualified": true
+      "oos_win_rate": 63.0,
+      "oos_expectancy": 1.91,
+      "qualified": false
     },
     "REALTY": {
       "trades": 9,
       "is_trades": 4,
       "oos_trades": 5,
       "win_rate": 33.3,
-      "expectancy": -1.71,
+      "expectancy": -2.09,
       "is_win_rate": 25.0,
       "oos_win_rate": 40.0,
-      "oos_expectancy": -0.91,
+      "oos_expectancy": -1.59,
       "qualified": false
     }
   },
   "signals": [],
-  "watchlist": [
-    {
-      "ticker": "DIVISLAB",
-      "sector": "PHARMA",
-      "close": 12917.0,
-      "rs_rank": 99.0,
-      "rsi14": 76.9,
-      "ema20_gap": 5.55,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "GLENMARK",
-      "sector": "PHARMA",
-      "close": 3119.4,
-      "rs_rank": 97.0,
-      "rsi14": 71.7,
-      "ema20_gap": 7.8,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "PPLPHARMA",
-      "sector": "PHARMA",
-      "close": 270.25,
-      "rs_rank": 96.0,
-      "rsi14": 71.9,
-      "ema20_gap": 7.16,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "COHANCE",
-      "sector": "PHARMA",
-      "close": 553.55,
-      "rs_rank": 95.0,
-      "rsi14": 64.4,
-      "ema20_gap": 5.73,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "ACUTAAS",
-      "sector": "PHARMA",
-      "close": 4209.2,
-      "rs_rank": 94.0,
-      "rsi14": 59.4,
-      "ema20_gap": 1.78,
-      "status": "Near Support"
-    },
-    {
-      "ticker": "MANKIND",
-      "sector": "PHARMA",
-      "close": 2811.4,
-      "rs_rank": 93.0,
-      "rsi14": 68.5,
-      "ema20_gap": 3.27,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "DRREDDY",
-      "sector": "PHARMA",
-      "close": 1374.3,
-      "rs_rank": 91.0,
-      "rsi14": 49.3,
-      "ema20_gap": -0.93,
-      "status": "Near Support"
-    },
-    {
-      "ticker": "AUROPHARMA",
-      "sector": "PHARMA",
-      "close": 1907.8,
-      "rs_rank": 84.0,
-      "rsi14": 62.1,
-      "ema20_gap": 2.58,
-      "status": "Above Trend"
-    }
-  ]
+  "watchlist": []
 }

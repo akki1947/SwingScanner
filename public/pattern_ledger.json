@@ -1,10 +1,10 @@
 {
-  "updated_ist": "18 Dec 2026, 12:36 PM IST",
+  "updated_ist": "18 Dec 2026, 11:03 PM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 25,
   "summary": {
-    "total": 13,
-    "open": 13,
+    "total": 14,
+    "open": 14,
     "closed": 0,
     "win_rate": 0.0,
     "avg_return_pct": 0.0
@@ -18,8 +18,8 @@
       "avg_return_pct": 0.0
     },
     "Flat Base": {
-      "total": 9,
-      "open": 9,
+      "total": 10,
+      "open": 10,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -27,6 +27,13 @@
     "Ascending Triangle": {
       "total": 2,
       "open": 2,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Multiple Bottom": {
+      "total": 0,
+      "open": 0,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -48,8 +55,8 @@
       "outcome": "OPEN",
       "bars_held": 3,
       "follow_through": "SLIPPED_BACK",
-      "last_close": 721.0,
-      "unrealized_pct": -1.69
+      "last_close": 725.8,
+      "unrealized_pct": -1.04
     },
     {
       "id": "Flat Base|BSE|2026-12-15",
@@ -66,8 +73,8 @@
       "outcome": "OPEN",
       "bars_held": 3,
       "follow_through": "HOLDING",
-      "last_close": 4255.0,
-      "unrealized_pct": 1.36
+      "last_close": 4317.1,
+      "unrealized_pct": 2.85
     },
     {
       "id": "Flat Base|EICHERMOT|2026-12-15",
@@ -82,10 +89,10 @@
       "target": 9348.5,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 2,
+      "bars_held": 3,
       "follow_through": "HOLDING",
-      "last_close": 8431.0,
-      "unrealized_pct": -0.18
+      "last_close": 8411.0,
+      "unrealized_pct": -0.42
     },
     {
       "id": "Flat Base|ICICIBANK|2026-12-15",
@@ -102,8 +109,8 @@
       "outcome": "OPEN",
       "bars_held": 3,
       "follow_through": "SLIPPED_BACK",
-      "last_close": 1652.6,
-      "unrealized_pct": -2.48
+      "last_close": 1636.3,
+      "unrealized_pct": -3.44
     },
     {
       "id": "Flat Base|INDHOTEL|2026-12-15",
@@ -120,8 +127,8 @@
       "outcome": "OPEN",
       "bars_held": 3,
       "follow_through": "SLIPPED_BACK",
-      "last_close": 892.75,
-      "unrealized_pct": -4.97
+      "last_close": 904.7,
+      "unrealized_pct": -3.69
     },
     {
       "id": "Flat Base|LT|2026-12-15",
@@ -138,8 +145,8 @@
       "outcome": "OPEN",
       "bars_held": 3,
       "follow_through": "HOLDING",
-      "last_close": 4333.0,
-      "unrealized_pct": 1.19
+      "last_close": 4324.8,
+      "unrealized_pct": 0.99
     },
     {
       "id": "Ascending Triangle|LGEINDIA|2026-12-18",
@@ -156,8 +163,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 1782.0,
-      "unrealized_pct": -3.49
+      "last_close": 1785.7,
+      "unrealized_pct": -3.29
     },
     {
       "id": "Darvas Box|GRANULES|2026-12-18",
@@ -174,8 +181,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 875.7,
-      "unrealized_pct": -2.2
+      "last_close": 872.05,
+      "unrealized_pct": -2.61
     },
     {
       "id": "Darvas Box|LGEINDIA|2026-12-18",
@@ -192,8 +199,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 1782.0,
-      "unrealized_pct": -3.49
+      "last_close": 1785.7,
+      "unrealized_pct": -3.29
     },
     {
       "id": "Flat Base|BSE|2026-12-18",
@@ -210,8 +217,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 4255.0,
-      "unrealized_pct": -0.19
+      "last_close": 4317.1,
+      "unrealized_pct": 1.27
     },
     {
       "id": "Flat Base|ICICIBANK|2026-12-18",
@@ -228,8 +235,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 1652.6,
-      "unrealized_pct": -2.48
+      "last_close": 1636.3,
+      "unrealized_pct": -3.44
     },
     {
       "id": "Flat Base|KPRMILL|2026-12-18",
@@ -246,8 +253,8 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 1239.0,
-      "unrealized_pct": -3.52
+      "last_close": 1258.9,
+      "unrealized_pct": -1.97
     },
     {
       "id": "Flat Base|MARICO|2026-12-18",
@@ -264,8 +271,26 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 949.15,
-      "unrealized_pct": -1.77
+      "last_close": 972.0,
+      "unrealized_pct": 0.6
+    },
+    {
+      "id": "Flat Base|PERSISTENT|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "PERSISTENT",
+      "exchange": "NSE",
+      "sector": "IT",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 6511.5,
+      "stop": 5739.16,
+      "target": 7242.0,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 6429.0,
+      "unrealized_pct": -1.72
     }
   ]
 }

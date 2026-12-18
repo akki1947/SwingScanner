@@ -14,6 +14,7 @@ FEEDS = (
     ("Darvas Box", os.path.join("public", "darvas_box.json")),
     ("Flat Base", os.path.join("public", "flat_base.json")),
     ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
+    ("Multiple Bottom", os.path.join("public", "multiple_bottom.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

@@ -12,18 +12,19 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - name: Run Multi-Horizon & Pattern Scans (4:00 PM IST)
-        run: |
-          python main.py
-          python run_lab.py
-          python run_all_patterns.py
+      - name: 1/3 Multi-Horizon Scan (main.py)
+        run: python main.py
+      - name: 2/3 Sector Lab (run_lab.py)
+        run: python run_lab.py
+      - name: 3/3 All 10 Chart, Channel & Triangle Scanners
+        run: python run_all_patterns.py
       - id: git_push
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"

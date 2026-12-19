@@ -1,5 +1,5 @@
 {
-  "updated_ist": "19 Dec 2026, 11:54 PM IST",
+  "updated_ist": "20 Dec 2026, 12:26 AM IST",
   "session_mode": "EOD FINAL",
   "scanned": 489,
   "pulse": {
@@ -10,58 +10,186 @@
   },
   "sectors": [
     {
-      "sector": "PHARMA",
+      "sector": "NIFTY Pharma",
+      "ticker": "^CNXPHARMA",
+      "ret10": 6.21,
       "ret21": 12.39,
+      "ret30": 15.95,
+      "rs10": 6.1,
+      "rs30": 8.57,
       "alpha21": 10.4,
-      "regime": "LEADING"
+      "above_sma20": true,
+      "regime": "LEADING",
+      "sublabel": "30D+ & 10D+ Outperformer"
     },
     {
-      "sector": "IT",
-      "ret21": 4.58,
-      "alpha21": 2.59,
-      "regime": "IMPROVING"
-    },
-    {
-      "sector": "AUTO",
+      "sector": "NIFTY Auto",
+      "ticker": "^CNXAUTO",
+      "ret10": 1.58,
       "ret21": 3.66,
+      "ret30": 7.14,
+      "rs10": 1.47,
+      "rs30": -0.24,
       "alpha21": 1.67,
-      "regime": "LEADING"
+      "above_sma20": false,
+      "regime": "IMPROVING",
+      "sublabel": "30D- Turning Up (10D+)"
     },
     {
-      "sector": "FMCG",
-      "ret21": 3.23,
-      "alpha21": 1.24,
-      "regime": "LEADING"
+      "sector": "NIFTY PSE",
+      "ticker": "^CNXPSE",
+      "ret10": 0.23,
+      "ret21": 2.13,
+      "ret30": 0.87,
+      "rs10": 0.11,
+      "rs30": -6.51,
+      "alpha21": 0.14,
+      "above_sma20": true,
+      "regime": "IMPROVING",
+      "sublabel": "30D- Turning Up (10D+)"
     },
     {
-      "sector": "BANKING",
+      "sector": "NIFTY PSU Bk",
+      "ticker": "^CNXPSUBANK",
+      "ret10": -0.23,
+      "ret21": 0.34,
+      "ret30": 15.33,
+      "rs10": -0.34,
+      "rs30": 7.95,
+      "alpha21": -1.65,
+      "above_sma20": false,
+      "regime": "WEAKENING",
+      "sublabel": "30D+ Losing Near-Term Pace"
+    },
+    {
+      "sector": "NIFTY Bank",
+      "ticker": "^NSEBANK",
+      "ret10": -0.33,
       "ret21": 3.02,
+      "ret30": 14.3,
+      "rs10": -0.44,
+      "rs30": 6.92,
       "alpha21": 1.03,
-      "regime": "LEADING"
+      "above_sma20": true,
+      "regime": "WEAKENING",
+      "sublabel": "30D+ Losing Near-Term Pace"
     },
     {
-      "sector": "REALTY",
+      "sector": "NIFTY Realty",
+      "ticker": "^CNXREALTY",
+      "ret10": -2.63,
       "ret21": 1.2,
+      "ret30": 7.43,
+      "rs10": -2.75,
+      "rs30": 0.05,
       "alpha21": -0.78,
-      "regime": "IMPROVING"
+      "above_sma20": false,
+      "regime": "WEAKENING",
+      "sublabel": "30D+ Losing Near-Term Pace"
     },
     {
-      "sector": "ENERGY",
-      "ret21": -1.12,
-      "alpha21": -3.1,
-      "regime": "IMPROVING"
+      "sector": "NIFTY FMCG",
+      "ticker": "^CNXFMCG",
+      "ret10": -0.22,
+      "ret21": 3.23,
+      "ret30": 6.14,
+      "rs10": -0.33,
+      "rs30": -1.24,
+      "alpha21": 1.24,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
     },
     {
-      "sector": "INFRA",
+      "sector": "NIFTY Cmdty",
+      "ticker": "^CNXCMDT",
+      "ret10": -0.23,
+      "ret21": -1.89,
+      "ret30": -1.99,
+      "rs10": -0.35,
+      "rs30": -9.37,
+      "alpha21": -3.87,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
+    },
+    {
+      "sector": "NIFTY IT",
+      "ticker": "^CNXIT",
+      "ret10": -0.7,
+      "ret21": 4.58,
+      "ret30": 1.97,
+      "rs10": -0.82,
+      "rs30": -5.41,
+      "alpha21": 2.59,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
+    },
+    {
+      "sector": "NIFTY MNC",
+      "ticker": "^CNXMNC",
+      "ret10": -0.99,
+      "ret21": 2.8,
+      "ret30": 2.76,
+      "rs10": -1.1,
+      "rs30": -4.62,
+      "alpha21": 0.82,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
+    },
+    {
+      "sector": "NIFTY Infra",
+      "ticker": "^CNXINFRA",
+      "ret10": -1.08,
       "ret21": -2.11,
+      "ret30": 0.06,
+      "rs10": -1.19,
+      "rs30": -7.32,
       "alpha21": -4.09,
-      "regime": "IMPROVING"
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
     },
     {
-      "sector": "METAL",
+      "sector": "NIFTY Energy",
+      "ticker": "^CNXENERGY",
+      "ret10": -1.25,
+      "ret21": -1.12,
+      "ret30": -1.38,
+      "rs10": -1.36,
+      "rs30": -8.76,
+      "alpha21": -3.1,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
+    },
+    {
+      "sector": "NIFTY Metal",
+      "ticker": "^CNXMETAL",
+      "ret10": -1.38,
       "ret21": -4.78,
+      "ret30": -6.79,
+      "rs10": -1.5,
+      "rs30": -14.17,
       "alpha21": -6.76,
-      "regime": "LAGGING"
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
+    },
+    {
+      "sector": "NIFTY Media",
+      "ticker": "^CNXMEDIA",
+      "ret10": -4.75,
+      "ret21": -8.54,
+      "ret30": 0.41,
+      "rs10": -4.87,
+      "rs30": -6.96,
+      "alpha21": -10.53,
+      "above_sma20": false,
+      "regime": "LAGGING",
+      "sublabel": "30D- & 10D- Underperformer"
     }
   ],
   "backtest": {

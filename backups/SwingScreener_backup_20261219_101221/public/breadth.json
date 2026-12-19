@@ -1,0 +1,265 @@
+{
+  "updated_ist": "18 Dec 2026, 10:10 PM IST",
+  "session_mode": "EOD FINAL",
+  "total_evaluated": 489,
+  "rows": [
+    {
+      "index_name": "NIFTY 50",
+      "total": 50,
+      "pct": {
+        "rs55": 76,
+        "sma20": 46,
+        "sma50": 76,
+        "sma100": 70,
+        "sma200": 72
+      },
+      "count": {
+        "rs55": 38,
+        "sma20": 23,
+        "sma50": 38,
+        "sma100": 35,
+        "sma200": 36
+      }
+    },
+    {
+      "index_name": "NIFTY 100",
+      "total": 99,
+      "pct": {
+        "rs55": 67,
+        "sma20": 42,
+        "sma50": 70,
+        "sma100": 61,
+        "sma200": 63
+      },
+      "count": {
+        "rs55": 66,
+        "sma20": 42,
+        "sma50": 69,
+        "sma100": 60,
+        "sma200": 62
+      }
+    },
+    {
+      "index_name": "LARGECAP",
+      "total": 129,
+      "pct": {
+        "rs55": 69,
+        "sma20": 47,
+        "sma50": 74,
+        "sma100": 64,
+        "sma200": 66
+      },
+      "count": {
+        "rs55": 89,
+        "sma20": 61,
+        "sma50": 95,
+        "sma100": 83,
+        "sma200": 85
+      }
+    },
+    {
+      "index_name": "MIDCAP",
+      "total": 183,
+      "pct": {
+        "rs55": 52,
+        "sma20": 47,
+        "sma50": 57,
+        "sma100": 46,
+        "sma200": 52
+      },
+      "count": {
+        "rs55": 95,
+        "sma20": 86,
+        "sma50": 105,
+        "sma100": 84,
+        "sma200": 96
+      }
+    },
+    {
+      "index_name": "SMALLCAP",
+      "total": 177,
+      "pct": {
+        "rs55": 34,
+        "sma20": 37,
+        "sma50": 45,
+        "sma100": 32,
+        "sma200": 34
+      },
+      "count": {
+        "rs55": 61,
+        "sma20": 66,
+        "sma50": 80,
+        "sma100": 57,
+        "sma200": 60
+      }
+    },
+    {
+      "index_name": "BANKING",
+      "total": 98,
+      "pct": {
+        "rs55": 52,
+        "sma20": 34,
+        "sma50": 56,
+        "sma100": 42,
+        "sma200": 47
+      },
+      "count": {
+        "rs55": 51,
+        "sma20": 33,
+        "sma50": 55,
+        "sma100": 41,
+        "sma200": 46
+      }
+    },
+    {
+      "index_name": "IT",
+      "total": 24,
+      "pct": {
+        "rs55": 67,
+        "sma20": 42,
+        "sma50": 50,
+        "sma100": 50,
+        "sma200": 54
+      },
+      "count": {
+        "rs55": 16,
+        "sma20": 10,
+        "sma50": 12,
+        "sma100": 12,
+        "sma200": 13
+      }
+    },
+    {
+      "index_name": "PHARMA",
+      "total": 44,
+      "pct": {
+        "rs55": 82,
+        "sma20": 77,
+        "sma50": 93,
+        "sma100": 86,
+        "sma200": 89
+      },
+      "count": {
+        "rs55": 36,
+        "sma20": 34,
+        "sma50": 41,
+        "sma100": 38,
+        "sma200": 39
+      }
+    },
+    {
+      "index_name": "AUTO",
+      "total": 40,
+      "pct": {
+        "rs55": 60,
+        "sma20": 57,
+        "sma50": 78,
+        "sma100": 62,
+        "sma200": 65
+      },
+      "count": {
+        "rs55": 24,
+        "sma20": 23,
+        "sma50": 31,
+        "sma100": 25,
+        "sma200": 26
+      }
+    },
+    {
+      "index_name": "ENERGY",
+      "total": 35,
+      "pct": {
+        "rs55": 37,
+        "sma20": 31,
+        "sma50": 37,
+        "sma100": 29,
+        "sma200": 26
+      },
+      "count": {
+        "rs55": 13,
+        "sma20": 11,
+        "sma50": 13,
+        "sma100": 10,
+        "sma200": 9
+      }
+    },
+    {
+      "index_name": "METAL",
+      "total": 18,
+      "pct": {
+        "rs55": 6,
+        "sma20": 28,
+        "sma50": 28,
+        "sma100": 6,
+        "sma200": 6
+      },
+      "count": {
+        "rs55": 1,
+        "sma20": 5,
+        "sma50": 5,
+        "sma100": 1,
+        "sma200": 1
+      }
+    },
+    {
+      "index_name": "FMCG",
+      "total": 67,
+      "pct": {
+        "rs55": 52,
+        "sma20": 46,
+        "sma50": 69,
+        "sma100": 49,
+        "sma200": 54
+      },
+      "count": {
+        "rs55": 35,
+        "sma20": 31,
+        "sma50": 46,
+        "sma100": 33,
+        "sma200": 36
+      }
+    },
+    {
+      "index_name": "REALTY",
+      "total": 11,
+      "pct": {
+        "rs55": 82,
+        "sma20": 18,
+        "sma50": 91,
+        "sma100": 82,
+        "sma200": 82
+      },
+      "count": {
+        "rs55": 9,
+        "sma20": 2,
+        "sma50": 10,
+        "sma100": 9,
+        "sma200": 9
+      }
+    },
+    {
+      "index_name": "INFRA",
+      "total": 103,
+      "pct": {
+        "rs55": 33,
+        "sma20": 38,
+        "sma50": 40,
+        "sma100": 29,
+        "sma200": 35
+      },
+      "count": {
+        "rs55": 34,
+        "sma20": 39,
+        "sma50": 41,
+        "sma100": 30,
+        "sma200": 36
+      }
+    }
+  ],
+  "commentary": {
+    "cap_flow": "Balanced Liquidity Participation: Largecaps (47% > SMA20), Midcaps (47%), and Smallcaps (37%) are moving in synchronized breadth alignment.",
+    "rising": "PHARMA (77% > SMA20, 82% RS55>0), AUTO (57% > SMA20, 60% RS55>0)",
+    "ready_to_rise": "No early bottom-up inflection divergence detected today.",
+    "lagging": "REALTY (18% > SMA20), METAL (28% > SMA20), ENERGY (31% > SMA20)"
+  }
+}

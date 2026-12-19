@@ -1,0 +1,292 @@
+{
+  "updated_ist": "19 Dec 2026, 11:54 PM IST",
+  "session_mode": "EOD FINAL",
+  "scanned": 489,
+  "pulse": {
+    "bullish": true,
+    "nifty_close": 25728.6,
+    "nifty_ret63": 10.81,
+    "status": "MODERATE BULL"
+  },
+  "sectors": [
+    {
+      "sector": "PHARMA",
+      "ret21": 12.39,
+      "alpha21": 10.4,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "IT",
+      "ret21": 4.58,
+      "alpha21": 2.59,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "AUTO",
+      "ret21": 3.66,
+      "alpha21": 1.67,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "FMCG",
+      "ret21": 3.23,
+      "alpha21": 1.24,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "BANKING",
+      "ret21": 3.02,
+      "alpha21": 1.03,
+      "regime": "LEADING"
+    },
+    {
+      "sector": "REALTY",
+      "ret21": 1.2,
+      "alpha21": -0.78,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "ENERGY",
+      "ret21": -1.12,
+      "alpha21": -3.1,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "INFRA",
+      "ret21": -2.11,
+      "alpha21": -4.09,
+      "regime": "IMPROVING"
+    },
+    {
+      "sector": "METAL",
+      "ret21": -4.78,
+      "alpha21": -6.76,
+      "regime": "LAGGING"
+    }
+  ],
+  "backtest": {
+    "SWING": {
+      "trades": 23,
+      "win_rate": 52.2,
+      "expectancy": 0.76
+    },
+    "MONTHLY": {
+      "trades": 8,
+      "win_rate": 50.0,
+      "expectancy": 0.86
+    },
+    "POSITIONAL": {
+      "trades": 85,
+      "win_rate": 48.2,
+      "expectancy": 0.9
+    }
+  },
+  "signals": {
+    "SWING": [
+      {
+        "ticker": "GROWW",
+        "exchange": "NSE",
+        "sector": "BANKING",
+        "horizon": "SWING",
+        "setup": "BREAKOUT",
+        "score": 98.5,
+        "close": 246.12,
+        "stop": 232.68,
+        "target": 272.26,
+        "risk_pct": 5.46,
+        "reward_pct": 10.62,
+        "rsi14": 71.8,
+        "adx": 42.5,
+        "vol_x": 2.03,
+        "rs_pctl": 95,
+        "roe": 28.8,
+        "roce": 37.3,
+        "mcap_cr": 146739.0
+      },
+      {
+        "ticker": "HONASA",
+        "exchange": "NSE",
+        "sector": "FMCG",
+        "horizon": "SWING",
+        "setup": "BREAKOUT",
+        "score": 81.7,
+        "close": 572.3,
+        "stop": 535.54,
+        "target": 643.78,
+        "risk_pct": 6.42,
+        "reward_pct": 12.49,
+        "rsi14": 66.7,
+        "adx": 31.6,
+        "vol_x": 2.44,
+        "rs_pctl": 88,
+        "roe": 15.7,
+        "roce": 19.2,
+        "mcap_cr": 17281.0
+      },
+      {
+        "ticker": "MEDANTA",
+        "exchange": "NSE",
+        "sector": "PHARMA",
+        "horizon": "SWING",
+        "setup": "BREAKOUT",
+        "score": 72.0,
+        "close": 1596.2,
+        "stop": 1499.9,
+        "target": 1783.44,
+        "risk_pct": 6.03,
+        "reward_pct": 11.73,
+        "rsi14": 68.7,
+        "adx": 31.2,
+        "vol_x": 3.39,
+        "rs_pctl": 78,
+        "roe": 15.2,
+        "roce": 17.4,
+        "mcap_cr": 41418.0
+      }
+    ],
+    "MONTHLY": [
+      {
+        "ticker": "GROWW",
+        "exchange": "NSE",
+        "sector": "BANKING",
+        "horizon": "MONTHLY",
+        "setup": "BASE BREAKOUT",
+        "score": 98.5,
+        "close": 246.12,
+        "stop": 231.18,
+        "target": 271.51,
+        "risk_pct": 6.07,
+        "reward_pct": 10.32,
+        "rsi14": 71.8,
+        "adx": 42.5,
+        "vol_x": 2.03,
+        "rs_pctl": 95,
+        "roe": 28.8,
+        "roce": 37.3,
+        "mcap_cr": 146739.0
+      }
+    ],
+    "POSITIONAL": [
+      {
+        "ticker": "BANKINDIA",
+        "exchange": "NSE",
+        "sector": "BANKING",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 92.2,
+        "close": 171.99,
+        "stop": 153.68,
+        "target": 201.29,
+        "risk_pct": 10.65,
+        "reward_pct": 17.04,
+        "rsi14": 58.3,
+        "adx": 41.8,
+        "vol_x": 1.31,
+        "rs_pctl": 91,
+        "roe": 12.4,
+        "roce": 5.9,
+        "mcap_cr": 78811.0
+      },
+      {
+        "ticker": "CPPLUS",
+        "exchange": "NSE",
+        "sector": "INFRA",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 90.0,
+        "close": 4435.8,
+        "stop": 3956.55,
+        "target": 5202.6,
+        "risk_pct": 10.8,
+        "reward_pct": 17.29,
+        "rsi14": 58.8,
+        "adx": 27.2,
+        "vol_x": 1.39,
+        "rs_pctl": 91,
+        "roe": 25.4,
+        "roce": 28.6,
+        "mcap_cr": 54100.0
+      },
+      {
+        "ticker": "CUPID",
+        "exchange": "NSE",
+        "sector": "FMCG",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 88.0,
+        "close": 442.85,
+        "stop": 383.68,
+        "target": 537.52,
+        "risk_pct": 13.36,
+        "reward_pct": 21.38,
+        "rsi14": 61.0,
+        "adx": 28.9,
+        "vol_x": 0.55,
+        "rs_pctl": 100,
+        "roe": 27.6,
+        "roce": 33.9,
+        "mcap_cr": 58863.0
+      },
+      {
+        "ticker": "JYOTICNC",
+        "exchange": "NSE",
+        "sector": "INFRA",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 87.7,
+        "close": 1179.2,
+        "stop": 1044.37,
+        "target": 1394.94,
+        "risk_pct": 11.43,
+        "reward_pct": 18.3,
+        "rsi14": 61.4,
+        "adx": 25.7,
+        "vol_x": 0.67,
+        "rs_pctl": 88,
+        "roe": 18.2,
+        "roce": 21.3,
+        "mcap_cr": 26790.0
+      },
+      {
+        "ticker": "EMCURE",
+        "exchange": "NSE",
+        "sector": "PHARMA",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 84.5,
+        "close": 2324.8,
+        "stop": 2115.4,
+        "target": 2659.84,
+        "risk_pct": 9.01,
+        "reward_pct": 14.41,
+        "rsi14": 62.4,
+        "adx": 25.5,
+        "vol_x": 1.31,
+        "rs_pctl": 86,
+        "roe": 20.1,
+        "roce": 24.0,
+        "mcap_cr": 42332.0
+      },
+      {
+        "ticker": "MCX",
+        "exchange": "NSE",
+        "sector": "BANKING",
+        "horizon": "POSITIONAL",
+        "setup": "TREND LEADER",
+        "score": 82.5,
+        "close": 4140.5,
+        "stop": 3725.41,
+        "target": 4804.65,
+        "risk_pct": 10.03,
+        "reward_pct": 16.04,
+        "rsi14": 63.6,
+        "adx": 35.6,
+        "vol_x": 1.34,
+        "rs_pctl": 94,
+        "roe": 56.3,
+        "roce": 71.4,
+        "mcap_cr": 105235.0
+      }
+    ]
+  }
+}

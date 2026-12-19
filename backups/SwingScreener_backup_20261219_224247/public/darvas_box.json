@@ -1,0 +1,72 @@
+{
+  "updated_ist": "19 Dec 2026, 09:47 PM IST",
+  "session_mode": "EOD FINAL",
+  "category": "Chart Patterns",
+  "subcategory": "Darvas Box",
+  "summary": {
+    "total": 2,
+    "confirmed": 0,
+    "developing": 1,
+    "rejected": 1,
+    "near_breakout": 1,
+    "fresh_breakout": 0
+  },
+  "study": {
+    "trades": 6,
+    "win_rate": 50.0,
+    "avg_return_pct": -0.08,
+    "cost_pct": 0.45
+  },
+  "setups": [
+    {
+      "ticker": "LGEINDIA",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "rs_rank": 71,
+      "roe": 0.0,
+      "stage": "DEVELOPING",
+      "box_days": 29,
+      "close": 1785.7,
+      "box_top": 1836.0,
+      "box_floor": 1672.0,
+      "mid_stop": 1754.0,
+      "entry": 1837.84,
+      "target": 2000.0,
+      "box_height_pct": 9.81,
+      "gap_to_top_pct": -2.74,
+      "risk_pct": 4.56,
+      "reward_pct": 8.82,
+      "rr_ratio": 1.93,
+      "vol_ratio": 0.22,
+      "gap_open_pct": -0.17,
+      "quality_score": 57,
+      "box_start_date": "2026-11-05",
+      "box_end_date": "2026-12-18"
+    },
+    {
+      "ticker": "GRANULES",
+      "exchange": "NSE",
+      "sector": "PHARMA",
+      "rs_rank": 58,
+      "roe": 0.0,
+      "stage": "REJECTED",
+      "box_days": 60,
+      "close": 872.05,
+      "box_top": 890.3,
+      "box_floor": 761.5,
+      "mid_stop": 825.9,
+      "entry": 891.19,
+      "target": 1019.1,
+      "box_height_pct": 16.91,
+      "gap_to_top_pct": -2.05,
+      "risk_pct": 7.33,
+      "reward_pct": 14.35,
+      "rr_ratio": 1.96,
+      "vol_ratio": 5.16,
+      "gap_open_pct": 0.5,
+      "quality_score": 47,
+      "box_start_date": "2026-09-21",
+      "box_end_date": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+(function(){
+  var oldH=document.getElementById('ssHdr');if(oldH)oldH.remove();
+  var oldF=document.getElementById('ssFootRet');if(oldF)oldF.remove();
+  var L=String.fromCharCode(60),G=String.fromCharCode(62);
+  var p=(location.pathname||'').toLowerCase();
+  if(p.length>1&&p.slice(-1)==='/')p=p.slice(0,-1);
+  if(p&&p.slice(-5)!=='.html'&&p!=='/')p=p+'.html';
+  var groups={
+    home:{root:'/home.html',rootLabel:'Home',items:[['Home','/home.html'],['Swing Trade','/screener.html'],['Momentum','/momentum.html'],['Market Breadth','/market-breadth.html'],['Chart Pattern','/chart-patterns.html'],['Disclaimer','/disclaimer.html']]},
+    pat:{root:'/chart-patterns.html',rootLabel:'Chart Pattern',items:[['Home','/home.html'],['Chart Pattern','/chart-patterns.html']]},
+    swing:{root:'/screener.html',rootLabel:'Swing Trade',items:[['Home','/home.html'],['Swing Trade','/screener.html'],['Past Results','/tracker.html']]},
+    mom:{root:'/momentum.html',rootLabel:'Momentum',items:[['Home','/home.html'],['Momentum','/momentum.html']]},
+    brd:{root:'/market-breadth.html',rootLabel:'Market Breadth',items:[['Home','/home.html'],['Market Breadth','/market-breadth.html'],['Sector Pulse','/sector-pulse.html'],['Indices Pulse','/indices-pulse.html']]}
+  };
+  var byPage={'/home.html':'home','/disclaimer.html':'home','/index.html':'home','/welcome.html':'home','/landing.html':'home','/chart-patterns.html':'pat','/darvas-box.html':'pat','/flat-base.html':'pat','/ascending-triangle.html':'pat','/multiple-bottom.html':'pat','/multiple-top.html':'pat','/ascending-channel.html':'pat','/descending-channel.html':'pat','/horizontal-channel.html':'pat','/symmetrical-triangle.html':'pat','/descending-triangle.html':'pat','/pattern-tracker.html':'pat','/swing-watchlist.html':'swing','/momentum.html':'mom','/screener.html':'swing','/tracker.html':'swing','/market-breadth.html':'brd','/sector-pulse.html':'brd','/indices-pulse.html':'brd','/breadth.html':'brd','/breadth-tracker.html':'brd','/sector-lab.html':'brd'};
+  var grp=groups[byPage[p]||'home'];
+  var vis=(p==='/market-breadth.html')?[['Home','/home.html'],['Market Breadth','/market-breadth.html']]:(p==='/chart-patterns.html')?[['Home','/home.html'],['Chart Pattern','/chart-patterns.html']]:grp.items;
+  var links=vis.map(function(it){var cls=p===it[1]?' class="on"':'';return L+'a href="'+it[1]+'"'+cls+G+it[0]+L+'/a'+G;}).join('');
+  var hdr=document.createElement('header');hdr.id='ssHdr';
+  hdr.innerHTML=L+'div id="ssHdrIn"'+G+L+'a id="ssBrand" href="/home.html"'+G+'Stock Scanner'+L+'/a'+G+L+'div id="ssCats"'+G+links+L+'/div'+G+L+'/div'+G;
+  document.body.insertBefore(hdr,document.body.firstChild);
+  var foot=document.createElement('div');foot.id='ssFootRet';foot.style.gap='10px';foot.style.flexWrap='wrap';
+  var fHtml='';
+  if(p!=='/home.html'){
+    var isRoot=(p===grp.root);
+    var retHref=isRoot?'/home.html':grp.root;
+    var retText=isRoot?'Back To Home':'Return to '+grp.rootLabel;
+    fHtml+=L+'a href="'+retHref+'"'+G+retText+L+'/a'+G;
+  }
+  if(p!=='/disclaimer.html'){
+    fHtml+=L+'a href="/disclaimer.html"'+G+'Disclaimer'+L+'/a'+G;
+  }
+  foot.innerHTML=fHtml;
+  document.body.appendChild(foot);
+})();

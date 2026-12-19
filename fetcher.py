@@ -1,17 +1,28 @@
-﻿import base64
+import base64
 import random
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
 import requests
 from config import CHART_HOSTS_B64, CHART_PATH, MIN_DELAY_SEC, MAX_DELAY_SEC, MAX_RETRIES
 
 HOSTS = [base64.b64decode(h).decode("ascii") for h in CHART_HOSTS_B64]
+_TLS = threading.local()
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "application/json,text/plain,*/*",
     "Accept-Language": "en-US,en;q=0.9",
 }
+
+
+def _get_session() -> requests.Session:
+    sess = getattr(_TLS, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        _TLS.session = sess
+    return sess
 
 
 def _fetch_chart_json(session: requests.Session, symbol: str, range_str: str = "2y") -> pd.DataFrame:
@@ -41,26 +52,30 @@ def _fetch_chart_json(session: requests.Session, symbol: str, range_str: str = "
             }, index=pd.to_datetime(ts, unit="s", utc=True).tz_convert("Asia/Kolkata")).dropna()
             if len(df) > 220:
                 return df
-        except Exception as exc:
-            print(f"  [{symbol} @ {host}] {exc}")
+        except Exception:
             continue
     return pd.DataFrame()
 
 
-def fetch_batches(tickers: list[str], period: str = "2y") -> dict[str, pd.DataFrame]:
+def _fetch_one_symbol(symbol: str, period: str) -> tuple[str, pd.DataFrame]:
+    session = _get_session()
+    for attempt in range(1, MAX_RETRIES + 1):
+        df = _fetch_chart_json(session, symbol, range_str=period)
+        if not df.empty:
+            time.sleep(random.uniform(MIN_DELAY_SEC * 0.12, MAX_DELAY_SEC * 0.12))
+            return symbol, df
+        time.sleep((1.25 ** attempt) + random.uniform(0.15, 0.35))
+    return symbol, pd.DataFrame()
+
+
+def fetch_batches(tickers: list[str], period: str = "2y", max_workers: int = 6) -> dict[str, pd.DataFrame]:
     cleaned_data: dict[str, pd.DataFrame] = {}
-    total = len(tickers)
-    session = requests.Session()
-
-    for idx, symbol in enumerate(tickers, start=1):
-        for attempt in range(1, MAX_RETRIES + 1):
-            df = _fetch_chart_json(session, symbol, range_str=period)
+    if not tickers:
+        return cleaned_data
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = [pool.submit(_fetch_one_symbol, sym, period) for sym in tickers]
+        for fut in as_completed(futures):
+            sym, df = fut.result()
             if not df.empty:
-                cleaned_data[symbol] = df
-                break
-            time.sleep((1.3 ** attempt) + random.uniform(0.2, 0.5))
-
-        if idx < total:
-            time.sleep(random.uniform(MIN_DELAY_SEC * 0.35, MAX_DELAY_SEC * 0.35))
-
+                cleaned_data[sym] = df
     return cleaned_data

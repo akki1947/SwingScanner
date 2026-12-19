@@ -2,7 +2,7 @@ name: NSE BSE Daily Swing Scan
 
 on:
   schedule:
-    - cron: '0 11 * * 1-5'
+    - cron: '30 10 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -17,15 +17,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - name: Run Multi-Horizon Scan & Dispatch Alerts
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
-          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+      - name: Run Multi-Horizon & Pattern Scans (4:00 PM IST)
         run: |
-          python main.py --notify
+          python main.py
           python run_lab.py
           python run_darvas.py
           python run_flat_base.py
@@ -47,3 +41,12 @@ jobs:
             git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi
+      - name: Dispatch Telegram & Email Alerts After Data Push
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+        run: |
+          python notifier.py

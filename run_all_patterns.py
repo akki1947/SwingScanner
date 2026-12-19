@@ -1,6 +1,9 @@
 import socket; socket.setdefaulttimeout(20)
 #!/usr/bin/env python3
 import argparse
+import os
+import pickle
+import time
 from datetime import datetime, timezone, timedelta
 from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 from universe import get_nifty500_map
@@ -32,7 +35,13 @@ def main():
     all_symbols = list(sector_map.keys())
     symbols = all_symbols[: args.limit] if args.limit > 0 else all_symbols
 
-    raw_map = fetch_batches(symbols, period="2y")
+    if args.limit == 0 and os.path.exists("ohlcv_cache.pkl") and (time.time() - os.path.getmtime("ohlcv_cache.pkl")) < 6 * 3600:
+        print("Loading shared ohlcv_cache.pkl for all 10 pattern scanners...", flush=True)
+        with open("ohlcv_cache.pkl", "rb") as f:
+            cached = pickle.load(f)
+        raw_map = {k: v for k, v in cached.items() if k in sector_map}
+    else:
+        raw_map = fetch_batches(symbols, period="2y")
     processed = {
         sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0)
         for sym, df in raw_map.items()

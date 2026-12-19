@@ -17,7 +17,7 @@ from descending_channel import build_descending_channel_report
 from horizontal_channel import build_horizontal_channel_report
 from symmetrical_triangle import build_symmetrical_triangle_report
 from descending_triangle import build_descending_triangle_report
-from pattern_tracker import update_pattern_ledger
+from pattern_tracker import build_pattern_ledger
 
 def main():
     parser = argparse.ArgumentParser(description="Single-Fetch Runner for All 10 Chart, Channel & Triangle Scanners")
@@ -56,7 +56,7 @@ def main():
         s = rep["summary"]
         print(f"{label:22s} | Total: {s['total']:3d} | Near: {s['near_breakout']:3d} | Fresh: {s['fresh_breakout']:3d}")
 
-    update_pattern_ledger(raw_map, updated_ist)
+    build_pattern_ledger(raw_map, updated_ist)
     print("PATTERN LEDGER UPDATED")
 
 if __name__ == "__main__":

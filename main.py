@@ -52,7 +52,7 @@ def main():
 
     print(f"Step 2/3: Computing indicators (Volume Scale: {vol_scale}x)...")
     processed = {
-        sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=vol_scale)
+        sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=vol_scale, nifty_df=nifty_df)
         for sym, df in raw_map.items()
     }
 

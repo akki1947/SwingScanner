@@ -1,13 +1,13 @@
 {
-  "updated_ist": "19 Dec 2026, 10:55 PM IST",
+  "updated_ist": "19 Dec 2026, 11:54 PM IST",
   "summary": {
     "ALL": {
-      "total": 48,
-      "open": 47,
+      "total": 49,
+      "open": 48,
       "closed": 1,
       "win_rate": 0.0,
       "avg_closed_ret": -6.3,
-      "avg_live_ret": 0.48
+      "avg_live_ret": 0.47
     },
     "SWING": {
       "total": 23,
@@ -26,15 +26,36 @@
       "avg_live_ret": 1.13
     },
     "POSITIONAL": {
-      "total": 15,
-      "open": 15,
+      "total": 16,
+      "open": 16,
       "closed": 0,
       "win_rate": 0.0,
       "avg_closed_ret": 0.0,
-      "avg_live_ret": -0.48
+      "avg_live_ret": -0.45
     }
   },
   "entries": [
+    {
+      "id": "HONASA_POSITIONAL_19Dec2026",
+      "signal_date": "19 Dec 2026",
+      "entry_ts": "2026-12-18T09:15:00+05:30",
+      "ticker": "HONASA",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "horizon": "POSITIONAL",
+      "setup": "TREND LEADER",
+      "score": 81.7,
+      "entry": 572.3,
+      "stop": 527.37,
+      "target": 649.91,
+      "latest_price": 572.3,
+      "return_pct": -0.0,
+      "mfe_pct": 0.0,
+      "mae_pct": 0.0,
+      "days_held": 0,
+      "status": "OPEN",
+      "exit_date": ""
+    },
     {
       "id": "BEML_POSITIONAL_19Dec2026",
       "signal_date": "19 Dec 2026",

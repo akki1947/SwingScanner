@@ -1,12 +1,12 @@
 {
-  "updated_ist": "19 Dec 2026, 10:55 PM IST",
+  "updated_ist": "19 Dec 2026, 11:54 PM IST",
   "snapshots": [
     {
       "date": "19 Dec 2026",
-      "updated_ist": "19 Dec 2026, 10:55 PM IST",
+      "updated_ist": "19 Dec 2026, 11:54 PM IST",
       "session_mode": "EOD FINAL",
       "commentary": {
-        "cap_flow": "Balanced Liquidity Participation: Largecaps (42% > SMA20), Midcaps (45%), and Smallcaps (30%) are moving in synchronized breadth alignment.",
+        "cap_flow": "Balanced Liquidity Participation: Largecaps (46% > SMA20), Midcaps (48%), and Smallcaps (37%) are moving in synchronized breadth alignment.",
         "rising": "PHARMA (77% > SMA20, 82% RS55>0), AUTO (57% > SMA20, 60% RS55>0)",
         "ready_to_rise": "No early bottom-up inflection divergence detected today.",
         "lagging": "REALTY (18% > SMA20), METAL (28% > SMA20), ENERGY (31% > SMA20)"
@@ -33,33 +33,33 @@
           }
         },
         "LARGECAP": {
-          "total": 101,
+          "total": 132,
           "pct": {
-            "rs55": 66,
-            "sma20": 42,
-            "sma50": 69,
-            "sma100": 60,
-            "sma200": 62
+            "rs55": 70,
+            "sma20": 46,
+            "sma50": 72,
+            "sma100": 63,
+            "sma200": 65
           }
         },
         "MIDCAP": {
-          "total": 368,
+          "total": 175,
           "pct": {
-            "rs55": 47,
-            "sma20": 45,
-            "sma50": 56,
-            "sma100": 43,
-            "sma200": 47
+            "rs55": 51,
+            "sma20": 48,
+            "sma50": 60,
+            "sma100": 47,
+            "sma200": 53
           }
         },
         "SMALLCAP": {
-          "total": 20,
+          "total": 182,
           "pct": {
-            "rs55": 30,
-            "sma20": 30,
-            "sma50": 25,
-            "sma100": 25,
-            "sma200": 20
+            "rs55": 35,
+            "sma20": 37,
+            "sma50": 44,
+            "sma100": 32,
+            "sma200": 34
           }
         },
         "BANKING": {

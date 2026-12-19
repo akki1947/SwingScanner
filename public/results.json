@@ -1,5 +1,5 @@
 {
-  "updated_ist": "20 Dec 2026, 12:48 AM IST",
+  "updated_ist": "20 Dec 2026, 01:56 AM IST",
   "session_mode": "EOD FINAL",
   "scanned": 489,
   "pulse": {
@@ -8,6 +8,261 @@
     "nifty_ret63": 10.81,
     "status": "MODERATE BULL"
   },
+  "market_bubbles": [
+    {
+      "symbol": "^NSEI",
+      "name": "NIFTY 50",
+      "category": "INDEX",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 25728.55,
+      "pct_1d": 0.27,
+      "pct_10d": 0.12
+    },
+    {
+      "symbol": "^BSESN",
+      "name": "SENSEX",
+      "category": "INDEX",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 83654.4,
+      "pct_1d": 0.08,
+      "pct_10d": -0.17
+    },
+    {
+      "symbol": "^INDIAVIX",
+      "name": "INDIA VIX",
+      "category": "VOLATILITY",
+      "prefix": "",
+      "unit": "",
+      "invert": true,
+      "price": 13.39,
+      "pct_1d": -5.44,
+      "pct_10d": -11.09
+    },
+    {
+      "symbol": "GC=F",
+      "name": "GOLD (10g)",
+      "category": "COMMODITY",
+      "prefix": "Rs ",
+      "unit": "/10g",
+      "invert": false,
+      "price": 109136.39,
+      "pct_1d": -1.3,
+      "pct_10d": -2.74
+    },
+    {
+      "symbol": "SI=F",
+      "name": "SILVER (1kg)",
+      "category": "COMMODITY",
+      "prefix": "Rs ",
+      "unit": "/kg",
+      "invert": false,
+      "price": 126842.61,
+      "pct_1d": -1.12,
+      "pct_10d": -6.38
+    },
+    {
+      "symbol": "^CNX100",
+      "name": "NIFTY 100",
+      "category": "BROAD",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 26591.15,
+      "pct_1d": 0.28,
+      "pct_10d": 0.0
+    },
+    {
+      "symbol": "^CNX200",
+      "name": "NIFTY 200",
+      "category": "BROAD",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 14575.25,
+      "pct_1d": 0.34,
+      "pct_10d": 0.13
+    },
+    {
+      "symbol": "^CRSLDX",
+      "name": "NIFTY 500",
+      "category": "BROAD",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 24122.05,
+      "pct_1d": 0.38,
+      "pct_10d": 0.23
+    },
+    {
+      "symbol": "^NSEMDCP50",
+      "name": "NIFTY Mid 50",
+      "category": "BROAD",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 18088.45,
+      "pct_1d": 0.45,
+      "pct_10d": 0.89
+    },
+    {
+      "symbol": "^NSMIDCP",
+      "name": "NIFTY Mid 100",
+      "category": "BROAD",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 73045.45,
+      "pct_1d": 0.35,
+      "pct_10d": -0.53
+    },
+    {
+      "symbol": "^CNXCONSUM",
+      "name": "NIFTY Consump",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 12392.55,
+      "pct_1d": -0.12,
+      "pct_10d": 1.35
+    },
+    {
+      "symbol": "^NSEBANK",
+      "name": "NIFTY Bank",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 63909.6,
+      "pct_1d": 0.52,
+      "pct_10d": -0.33
+    },
+    {
+      "symbol": "^CNXIT",
+      "name": "NIFTY IT",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 32692.7,
+      "pct_1d": 1.35,
+      "pct_10d": -0.7
+    },
+    {
+      "symbol": "^CNXPHARMA",
+      "name": "NIFTY Pharma",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 31693.9,
+      "pct_1d": 1.48,
+      "pct_10d": 6.21
+    },
+    {
+      "symbol": "^CNXAUTO",
+      "name": "NIFTY Auto",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 28396.55,
+      "pct_1d": -0.14,
+      "pct_10d": 1.58
+    },
+    {
+      "symbol": "^CNXFMCG",
+      "name": "NIFTY FMCG",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 49103.9,
+      "pct_1d": 0.45,
+      "pct_10d": -0.22
+    },
+    {
+      "symbol": "^CNXMETAL",
+      "name": "NIFTY Metal",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 11638.2,
+      "pct_1d": 0.41,
+      "pct_10d": -1.38
+    },
+    {
+      "symbol": "^CNXENERGY",
+      "name": "NIFTY Energy",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 36566.4,
+      "pct_1d": 0.31,
+      "pct_10d": -1.25
+    },
+    {
+      "symbol": "^CNXREALTY",
+      "name": "NIFTY Realty",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 929.7,
+      "pct_1d": -1.83,
+      "pct_10d": -2.63
+    },
+    {
+      "symbol": "^CNXINFRA",
+      "name": "NIFTY Infra",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 9322.8,
+      "pct_1d": -0.14,
+      "pct_10d": -1.08
+    },
+    {
+      "symbol": "^CNXPSUBANK",
+      "name": "NIFTY PSU Bk",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 9575.1,
+      "pct_1d": 3.13,
+      "pct_10d": -0.23
+    },
+    {
+      "symbol": "^CNXPSE",
+      "name": "NIFTY PSE",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 9568.05,
+      "pct_1d": 0.74,
+      "pct_10d": 0.23
+    },
+    {
+      "symbol": "^CNXMNC",
+      "name": "NIFTY MNC",
+      "category": "SECTOR",
+      "prefix": "Rs ",
+      "unit": "",
+      "invert": false,
+      "price": 30895.25,
+      "pct_1d": 0.05,
+      "pct_10d": -0.99
+    }
+  ],
   "sectors": [
     {
       "sector": "NIFTY Pharma",

@@ -27,6 +27,82 @@ def get_session_guard(now_ist: datetime) -> tuple[float, str]:
         return round(1.0 / fraction, 2), f"INTRADAY PRO-RATA ({int(fraction * 100)}% session)"
     return 1.0, "EOD FINAL"
 
+def build_market_bubbles(nifty_df, raw_map: dict) -> list[dict]:
+    import math
+    fx_df = raw_map.pop("USDINR=X", None)
+    fx_c = None
+    if fx_df is not None and "Close" in fx_df.columns:
+        s_fx = fx_df["Close"].dropna()
+        if len(s_fx) >= 12:
+            s_fx.index = s_fx.index.normalize()
+            fx_c = s_fx[~s_fx.index.duplicated(keep="last")]
+    oz_to_g = 31.1034768
+
+    specs = [
+        ("^NSEI", "NIFTY 50", "INDEX", "Rs ", "", False, 1.0),
+        ("^BSESN", "SENSEX", "INDEX", "Rs ", "", False, 1.0),
+        ("^INDIAVIX", "INDIA VIX", "VOLATILITY", "", "", True, 1.0),
+        ("GC=F", "GOLD (10g)", "COMMODITY", "Rs ", "/10g", False, 10.0 / oz_to_g),
+        ("SI=F", "SILVER (1kg)", "COMMODITY", "Rs ", "/kg", False, 1000.0 / oz_to_g),
+        ("^CNX100", "NIFTY 100", "BROAD", "Rs ", "", False, 1.0),
+        ("^CNX200", "NIFTY 200", "BROAD", "Rs ", "", False, 1.0),
+        ("^CRSLDX", "NIFTY 500", "BROAD", "Rs ", "", False, 1.0),
+        ("^NSEMDCP50", "NIFTY Mid 50", "BROAD", "Rs ", "", False, 1.0),
+        ("^NSMIDCP", "NIFTY Mid 100", "BROAD", "Rs ", "", False, 1.0),
+        ("^CNXCONSUM", "NIFTY Consump", "SECTOR", "Rs ", "", False, 1.0),
+        ("^NSEBANK", "NIFTY Bank", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXIT", "NIFTY IT", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXPHARMA", "NIFTY Pharma", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXAUTO", "NIFTY Auto", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXFMCG", "NIFTY FMCG", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXMETAL", "NIFTY Metal", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXENERGY", "NIFTY Energy", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXREALTY", "NIFTY Realty", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXINFRA", "NIFTY Infra", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXPSUBANK", "NIFTY PSU Bk", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXPSE", "NIFTY PSE", "SECTOR", "Rs ", "", False, 1.0),
+        ("^CNXMNC", "NIFTY MNC", "SECTOR", "Rs ", "", False, 1.0),
+    ]
+    out = []
+    for sym, label, cat, prefix, unit, inv, factor in specs:
+        df = nifty_df if sym == "^NSEI" else raw_map.get(sym)
+        if df is None or len(df) < 12 or "Close" not in df.columns:
+            continue
+        c = df["Close"].dropna()
+        if len(c) < 12:
+            continue
+        if sym in ("GC=F", "SI=F"):
+            if fx_c is not None:
+                c_norm = c.copy()
+                c_norm.index = c_norm.index.normalize()
+                aligned_fx = fx_c.reindex(c_norm.index).ffill().bfill()
+                if aligned_fx.isna().any():
+                    aligned_fx = float(fx_c.iloc[-1])
+                c = c_norm * aligned_fx * factor
+            else:
+                c = c * 85.0 * factor
+        last = float(c.iloc[-1])
+        prev1 = float(c.iloc[-2])
+        prev10 = float(c.iloc[-11])
+        if not (math.isfinite(last) and math.isfinite(prev1) and prev1 > 0):
+            continue
+        d1 = ((last / prev1) - 1.0) * 100.0
+        d10 = ((last / prev10) - 1.0) * 100.0 if (math.isfinite(prev10) and prev10 > 0) else d1
+        out.append({
+            "symbol": sym,
+            "name": label,
+            "category": cat,
+            "prefix": prefix,
+            "unit": unit,
+            "invert": inv,
+            "price": round(last, 2),
+            "pct_1d": round(d1, 2),
+            "pct_10d": round(d10, 2),
+        })
+    for sym in ("^BSESN", "^INDIAVIX", "GC=F", "SI=F", "^CNX100", "^CNX200", "^CRSLDX", "^NSEMDCP50", "^NSMIDCP", "^CNXCONSUM"):
+        raw_map.pop(sym, None)
+    return out
+
 def main():
     parser = argparse.ArgumentParser(description="NSE/BSE Nifty 500 Multi-Horizon Screener")
     parser.add_argument("--limit", type=int, default=0, help="Limit tickers for fast local test")
@@ -40,7 +116,8 @@ def main():
     sector_map = get_nifty500_map()
     full_universe = list(sector_map.keys())
     tickers = full_universe[: args.limit] if args.limit > 0 else full_universe
-    benchmarks = ["^NSEI"] + list(SECTOR_INDICES.keys())
+    macro_syms = ["^BSESN", "^INDIAVIX", "GC=F", "SI=F", "USDINR=X", "^CNX100", "^CNX200", "^CRSLDX", "^NSEMDCP50", "^NSMIDCP", "^CNXCONSUM"]
+    benchmarks = ["^NSEI"] + macro_syms + list(SECTOR_INDICES.keys())
 
     print(f"Step 1/3: Fetching Nifty 50 + 9 NSE Sectors + {len(tickers)}/{len(full_universe)} stocks [{session_mode}]...")
     raw_map = fetch_batches(benchmarks + tickers, period="2y")
@@ -48,6 +125,7 @@ def main():
         with open("ohlcv_cache.pkl", "wb") as f:
             pickle.dump(raw_map, f)
     nifty_df = raw_map.pop("^NSEI", None)
+    market_bubbles = build_market_bubbles(nifty_df, raw_map)
     sector_heatmap = compute_sector_heatmap(raw_map, nifty_df)
 
     print(f"Step 2/3: Computing indicators (Volume Scale: {vol_scale}x)...")
@@ -67,6 +145,7 @@ def main():
         "session_mode": session_mode,
         "scanned": len(processed),
         "pulse": pulse,
+        "market_bubbles": market_bubbles,
         "sectors": sector_heatmap,
         "backtest": backtest_by_horizon,
         "signals": signals_by_horizon,

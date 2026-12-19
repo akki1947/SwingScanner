@@ -1,3 +1,4 @@
+import socket; socket.setdefaulttimeout(20)
 ﻿import os
 import pickle
 import time

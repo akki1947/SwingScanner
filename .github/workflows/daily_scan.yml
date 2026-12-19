@@ -12,6 +12,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,17 +23,7 @@ jobs:
         run: |
           python main.py
           python run_lab.py
-          python run_darvas.py
-          python run_flat_base.py
-          python run_ascending_triangle.py
-          python run_multiple_bottom.py
-          python run_multiple_top.py
-          python run_ascending_channel.py
-          python run_descending_channel.py
-          python run_horizontal_channel.py
-          python run_symmetrical_triangle.py
-          python run_descending_triangle.py
-          python run_pattern_tracker.py
+          python run_all_patterns.py
       - id: git_push
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"

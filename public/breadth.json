@@ -1,5 +1,5 @@
 {
-  "updated_ist": "18 Dec 2026, 10:10 PM IST",
+  "updated_ist": "19 Dec 2026, 09:27 PM IST",
   "session_mode": "EOD FINAL",
   "total_evaluated": 489,
   "rows": [
@@ -41,56 +41,56 @@
     },
     {
       "index_name": "LARGECAP",
-      "total": 129,
+      "total": 101,
       "pct": {
-        "rs55": 69,
-        "sma20": 47,
-        "sma50": 74,
-        "sma100": 64,
-        "sma200": 66
+        "rs55": 66,
+        "sma20": 42,
+        "sma50": 69,
+        "sma100": 60,
+        "sma200": 62
       },
       "count": {
-        "rs55": 89,
-        "sma20": 61,
-        "sma50": 95,
-        "sma100": 83,
-        "sma200": 85
+        "rs55": 67,
+        "sma20": 42,
+        "sma50": 70,
+        "sma100": 61,
+        "sma200": 63
       }
     },
     {
       "index_name": "MIDCAP",
-      "total": 183,
+      "total": 368,
       "pct": {
-        "rs55": 52,
-        "sma20": 47,
-        "sma50": 57,
-        "sma100": 46,
-        "sma200": 52
+        "rs55": 47,
+        "sma20": 45,
+        "sma50": 56,
+        "sma100": 43,
+        "sma200": 47
       },
       "count": {
-        "rs55": 95,
-        "sma20": 86,
-        "sma50": 105,
-        "sma100": 84,
-        "sma200": 96
+        "rs55": 172,
+        "sma20": 165,
+        "sma50": 205,
+        "sma100": 158,
+        "sma200": 174
       }
     },
     {
       "index_name": "SMALLCAP",
-      "total": 177,
+      "total": 20,
       "pct": {
-        "rs55": 34,
-        "sma20": 37,
-        "sma50": 45,
-        "sma100": 32,
-        "sma200": 34
+        "rs55": 30,
+        "sma20": 30,
+        "sma50": 25,
+        "sma100": 25,
+        "sma200": 20
       },
       "count": {
-        "rs55": 61,
-        "sma20": 66,
-        "sma50": 80,
-        "sma100": 57,
-        "sma200": 60
+        "rs55": 6,
+        "sma20": 6,
+        "sma50": 5,
+        "sma100": 5,
+        "sma200": 4
       }
     },
     {
@@ -257,7 +257,7 @@
     }
   ],
   "commentary": {
-    "cap_flow": "Balanced Liquidity Participation: Largecaps (47% > SMA20), Midcaps (47%), and Smallcaps (37%) are moving in synchronized breadth alignment.",
+    "cap_flow": "Balanced Liquidity Participation: Largecaps (42% > SMA20), Midcaps (45%), and Smallcaps (30%) are moving in synchronized breadth alignment.",
     "rising": "PHARMA (77% > SMA20, 82% RS55>0), AUTO (57% > SMA20, 60% RS55>0)",
     "ready_to_rise": "No early bottom-up inflection divergence detected today.",
     "lagging": "REALTY (18% > SMA20), METAL (28% > SMA20), ENERGY (31% > SMA20)"

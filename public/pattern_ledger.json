@@ -1,10 +1,10 @@
 {
-  "updated_ist": "18 Dec 2026, 11:03 PM IST",
+  "updated_ist": "19 Dec 2026, 09:47 PM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 25,
   "summary": {
-    "total": 14,
-    "open": 14,
+    "total": 15,
+    "open": 15,
     "closed": 0,
     "win_rate": 0.0,
     "avg_return_pct": 0.0
@@ -18,8 +18,8 @@
       "avg_return_pct": 0.0
     },
     "Flat Base": {
-      "total": 10,
-      "open": 10,
+      "total": 11,
+      "open": 11,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -32,6 +32,41 @@
       "avg_return_pct": 0.0
     },
     "Multiple Bottom": {
+      "total": 0,
+      "open": 0,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Ascending Channel": {
+      "total": 0,
+      "open": 0,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Descending Channel": {
+      "total": 0,
+      "open": 0,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Horizontal Channel": {
+      "total": 0,
+      "open": 0,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Symmetrical Triangle": {
+      "total": 0,
+      "open": 0,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Descending Triangle": {
       "total": 0,
       "open": 0,
       "closed": 0,
@@ -219,6 +254,24 @@
       "follow_through": "PENDING",
       "last_close": 4317.1,
       "unrealized_pct": 1.27
+    },
+    {
+      "id": "Flat Base|DLF|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "DLF",
+      "exchange": "NSE",
+      "sector": "REALTY",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 816.82,
+      "stop": 736.3,
+      "target": 892.0,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 793.0,
+      "unrealized_pct": -3.37
     },
     {
       "id": "Flat Base|ICICIBANK|2026-12-18",

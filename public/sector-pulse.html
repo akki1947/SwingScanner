@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="ascii">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NSE Sector Rotation Matrix | SwingScanner</title>
-  <style>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSE Sector Rotation Matrix | SwingScanner</title>
+<style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#000;color:#f5f5f5;line-height:1.45}
 .wrap{max-width:1220px;margin:0 auto;padding:24px 18px 54px}
@@ -21,7 +21,7 @@ h1{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#ff
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.grid{grid-template-columns:1fr}}
-.scard{background:#0a0a0a;border:1px solid #262626;border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:124px;transition:border-color .15s,transform .15s}
+.scard{background:#0a0a0a;border:1px solid #262626;border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:136px;transition:border-color .15s,transform .15s}
 .scard:hover{border-color:#525252;transform:translateY(-2px)}
 .scard.c-lead{border-top:2px solid rgba(16,185,129,.65)}
 .scard.c-imp{border-top:2px solid rgba(56,189,248,.65)}
@@ -34,7 +34,11 @@ h1{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#ff
 .b-imp{background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.45)}
 .b-weak{background:rgba(129,140,248,.16);color:#a5b4fc;border:1px solid rgba(129,140,248,.45)}
 .b-lag{background:rgba(244,63,94,.16);color:#fb7185;border:1px solid rgba(244,63,94,.45)}
-.sc-sub{font-size:12.5px;color:#a3a3a3;margin:6px 0 12px}
+.sc-sub{font-size:12.5px;color:#a3a3a3;margin:5px 0 8px}
+.sc-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-family:ui-monospace,Consolas,monospace;color:#8a8a8a;margin-bottom:10px}
+.t-up{color:#34d399}
+.t-mix{color:#fbbf24}
+.t-dn{color:#fb7185}
 .sc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #1f1f1f;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
 .kv{color:#a3a3a3}
 .pos{color:#34d399;font-weight:700}
@@ -44,34 +48,35 @@ h1{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#ff
 .rrg-title{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#e5e5e5}
 .rrg-note{font-size:12px;color:#a3a3a3}
 .rrg-wrap{width:100%;overflow-x:auto}
-  </style>
-  <link rel="stylesheet" href="/site-shell.css?v=2">
+</style>
+<link rel="stylesheet" href="/site-shell.css?v=2">
 </head>
 <body>
-  <div class="wrap">
-    <div class="mtx-head">
-      <div>
-        <h1>NSE Sector Rotation Matrix (10D vs 30D RS vs NIFTY 50)</h1>
-        <p class="sub" id="spMeta">Institutional quadrant positioning across 14 NSE sectoral indices (Informational only - Not SEBI registered)</p>
-      </div>
-      <div class="pills" id="qPills">
-        <button type="button" class="qpill active" data-q="ALL">All: 14</button>
-        <button type="button" class="qpill p-lead" data-q="LEADING">Leading: 0</button>
-        <button type="button" class="qpill p-imp" data-q="IMPROVING">Improving: 0</button>
-        <button type="button" class="qpill p-weak" data-q="WEAKENING">Weakening: 0</button>
-        <button type="button" class="qpill p-lag" data-q="LAGGING">Lagging: 0</button>
-      </div>
-    </div>
-    <div id="secGrid" class="grid">Loading 14 NSE sectoral indices...</div>
-    <section class="rrg-box">
-      <div class="rrg-head">
-        <span class="rrg-title">Relative Rotation Quadrant Map (30D RS vs 10D RS)</span>
-        <span class="rrg-note">Top-Right: Leading | Top-Left: Improving | Bottom-Right: Weakening | Bottom-Left: Lagging</span>
-      </div>
-      <div class="rrg-wrap" id="rrgChart"></div>
-    </section>
-  </div>
-  <script>
+<div class="wrap">
+<div class="mtx-head">
+<div>
+<h1>NSE Sector Rotation Matrix (10D vs 30D RS vs NIFTY 50)</h1>
+
+</div>
+<div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:8px"><div id="spMeta" style="font-size:12px;font-family:ui-monospace,Consolas,monospace;color:#a3a3a3">Syncing...</div><div class="pills" id="qPills">
+<button type="button" class="qpill active" data-q="ALL">All: 14</button>
+<button type="button" class="qpill p-lead" data-q="LEADING">Leading: 0</button>
+<button type="button" class="qpill p-imp" data-q="IMPROVING">Improving: 0</button>
+<button type="button" class="qpill p-weak" data-q="WEAKENING">Weakening: 0</button>
+<button type="button" class="qpill p-lag" data-q="LAGGING">Lagging: 0</button>
+</div>
+</div>
+</div>
+<div id="secGrid" class="grid">Loading 14 NSE sectoral indices...</div>
+<section class="rrg-box">
+<div class="rrg-head">
+<span class="rrg-title">Relative Rotation Quadrant Map (30D RS vs 10D RS + 5-Day Trail)</span>
+<span class="rrg-note">Small dot = 5 days ago | Large dot = Today</span>
+</div>
+<div class="rrg-wrap" id="rrgChart"></div>
+</section>
+</div>
+<script>
 var ALL_SECTORS = [];
 var ACTIVE_Q = 'ALL';
 function fmtPct(v) { var n = Number(v || 0); return (n >= 0 ? '+' : '') + n.toFixed(2) + '%'; }
@@ -79,99 +84,108 @@ function badgeClass(q) { return q === 'LEADING' ? 'badge b-lead' : (q === 'IMPRO
 function cardClass(q) { return q === 'LEADING' ? 'scard c-lead' : (q === 'IMPROVING' ? 'scard c-imp' : (q === 'WEAKENING' ? 'scard c-weak' : 'scard c-lag')); }
 function quadColor(q) { return q === 'LEADING' ? '#34d399' : (q === 'IMPROVING' ? '#38bdf8' : (q === 'WEAKENING' ? '#a5b4fc' : '#fb7185')); }
 function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
-
 function renderGrid() {
-  var grid = document.getElementById('secGrid');
-  grid.innerHTML = '';
-  var list = ACTIVE_Q === 'ALL' ? ALL_SECTORS : ALL_SECTORS.filter(function (s) { return s.regime === ACTIVE_Q; });
-  if (!list.length) { grid.appendChild(el('div', 'sub', 'No NSE sectoral indices in the ' + ACTIVE_Q + ' quadrant today.')); return; }
-  list.forEach(function (s) {
-    var r10 = Number(s.rs10 != null ? s.rs10 : s.alpha21 || 0);
-    var r30 = Number(s.rs30 != null ? s.rs30 : s.alpha21 || 0);
-    var sub = s.sublabel || (s.regime === 'LEADING' ? '30D+ & 10D+ Outperformer' : (s.regime === 'IMPROVING' ? '30D- Turning Up (10D+)' : (s.regime === 'WEAKENING' ? '30D+ Losing Near-Term Pace' : '30D- & 10D- Underperformer')));
-    var card = el('div', cardClass(s.regime));
-    var top = el('div', 'sc-top');
-    top.appendChild(el('div', 'sc-title', s.sector));
-    top.appendChild(el('span', badgeClass(s.regime), s.regime));
-    var mid = el('div', 'sc-sub', sub);
-    var foot = el('div', 'sc-foot');
-    var leftKv = el('span', 'kv', '10D RS: ');
-    leftKv.appendChild(el('span', r10 >= 0 ? 'pos' : 'neg', fmtPct(r10)));
-    var rightKv = el('span', 'kv', '30D RS: ');
-    rightKv.appendChild(el('span', r30 >= 0 ? 'pos' : 'neg', fmtPct(r30)));
-    foot.appendChild(leftKv);
-    foot.appendChild(rightKv);
-    card.appendChild(top);
-    card.appendChild(mid);
-    card.appendChild(foot);
-    grid.appendChild(card);
-  });
+var grid = document.getElementById('secGrid');
+grid.innerHTML = '';
+var list = ACTIVE_Q === 'ALL' ? ALL_SECTORS : ALL_SECTORS.filter(function (s) { return s.regime === ACTIVE_Q; });
+if (!list.length) { grid.appendChild(el('div', 'sub', 'No NSE sectoral indices in the ' + ACTIVE_Q + ' quadrant today.')); return; }
+list.forEach(function (s) {
+var r10 = Number(s.rs10 != null ? s.rs10 : s.alpha21 || 0);
+var r30 = Number(s.rs30 != null ? s.rs30 : s.alpha21 || 0);
+var d5 = Number(s.delta_5d || 0);
+var tr = s.abs_trend || 'MIXED';
+var trCls = tr === 'UPTREND' ? 't-up' : (tr === 'DOWNTREND' ? 't-dn' : 't-mix');
+var sub = s.sublabel || (s.regime === 'LEADING' ? '30D+ & 10D+ Outperformer' : (s.regime === 'IMPROVING' ? '30D- Turning Up (10D+)' : (s.regime === 'WEAKENING' ? '30D+ Losing Near-Term Pace' : '30D- & 10D- Underperformer')));
+var card = el('div', cardClass(s.regime));
+var top = el('div', 'sc-top');
+top.appendChild(el('div', 'sc-title', s.sector));
+top.appendChild(el('span', badgeClass(s.regime), s.regime));
+var mid = el('div', 'sc-sub', sub);
+var meta = el('div', 'sc-meta');
+meta.appendChild(el('span', trCls, 'DMA: ' + tr));
+meta.appendChild(el('span', d5 >= 0 ? 't-up' : 't-dn', '5D Pace: ' + fmtPct(d5)));
+var foot = el('div', 'sc-foot');
+var leftKv = el('span', 'kv', '10D RS: ');
+leftKv.appendChild(el('span', r10 >= 0 ? 'pos' : 'neg', fmtPct(r10)));
+var rightKv = el('span', 'kv', '30D RS: ');
+rightKv.appendChild(el('span', r30 >= 0 ? 'pos' : 'neg', fmtPct(r30)));
+foot.appendChild(leftKv);
+foot.appendChild(rightKv);
+card.appendChild(top);
+card.appendChild(mid);
+card.appendChild(meta);
+card.appendChild(foot);
+grid.appendChild(card);
+});
 }
-
 function renderRRG() {
-  var box = document.getElementById('rrgChart');
-  box.innerHTML = '';
-  if (!ALL_SECTORS.length) return;
-  var maxX = 4, maxY = 4;
-  ALL_SECTORS.forEach(function (s) {
-    maxX = Math.max(maxX, Math.abs(Number(s.rs30 || 0)) * 1.22);
-    maxY = Math.max(maxY, Math.abs(Number(s.rs10 || 0)) * 1.22);
-  });
-  var W = 980, H = 360, cx = W / 2, cy = H / 2;
-  var scaleX = (cx - 54) / maxX, scaleY = (cy - 32) / maxY;
-  var ns = 'http://' + 'www.w3.org/2000/svg';
-  function svgEl(tag, attrs, text) { var n = document.createElementNS(ns, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text !== undefined) n.textContent = text; return n; }
-  var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', height: String(H) });
-  svg.appendChild(svgEl('rect', { x: '0', y: '0', width: String(W), height: String(H), rx: '8', fill: '#050505' }));
-  svg.appendChild(svgEl('rect', { x: String(cx), y: '0', width: String(cx), height: String(cy), fill: 'rgba(16,185,129,0.07)' }));
-  svg.appendChild(svgEl('rect', { x: '0', y: '0', width: String(cx), height: String(cy), fill: 'rgba(56,189,248,0.06)' }));
-  svg.appendChild(svgEl('rect', { x: String(cx), y: String(cy), width: String(cx), height: String(cy), fill: 'rgba(129,140,248,0.06)' }));
-  svg.appendChild(svgEl('rect', { x: '0', y: String(cy), width: String(cx), height: String(cy), fill: 'rgba(244,63,94,0.07)' }));
-  svg.appendChild(svgEl('line', { x1: String(cx), y1: '10', x2: String(cx), y2: String(H - 10), stroke: '#333333', 'stroke-width': '1.2', 'stroke-dasharray': '4 4' }));
-  svg.appendChild(svgEl('line', { x1: '10', y1: String(cy), x2: String(W - 10), y2: String(cy), stroke: '#333333', 'stroke-width': '1.2', 'stroke-dasharray': '4 4' }));
-  svg.appendChild(svgEl('text', { x: String(W - 16), y: '22', 'text-anchor': 'end', fill: '#34d399', 'font-size': '11', 'font-weight': '700' }, 'LEADING (30D+ / 10D+)'));
-  svg.appendChild(svgEl('text', { x: '16', y: '22', fill: '#38bdf8', 'font-size': '11', 'font-weight': '700' }, 'IMPROVING (30D- / 10D+)'));
-  svg.appendChild(svgEl('text', { x: String(W - 16), y: String(H - 12), 'text-anchor': 'end', fill: '#a5b4fc', 'font-size': '11', 'font-weight': '700' }, 'WEAKENING (30D+ / 10D-)'));
-  svg.appendChild(svgEl('text', { x: '16', y: String(H - 12), fill: '#fb7185', 'font-size': '11', 'font-weight': '700' }, 'LAGGING (30D- / 10D-)'));
-  ALL_SECTORS.forEach(function (s) {
-    var rx = Number(s.rs30 || 0), ry = Number(s.rs10 || 0);
-    var px = cx + rx * scaleX, py = cy - ry * scaleY;
-    var col = quadColor(s.regime);
-    var dim = (ACTIVE_Q !== 'ALL' && s.regime !== ACTIVE_Q) ? '0.22' : '1';
-    var g = svgEl('g', { opacity: dim });
-    g.appendChild(svgEl('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '6', fill: col, stroke: '#000', 'stroke-width': '1.5' }));
-    g.appendChild(svgEl('text', { x: (px + 9).toFixed(1), y: (py + 4).toFixed(1), fill: '#f5f5f5', 'font-size': '11.5', 'font-weight': '700' }, s.sector.replace('NIFTY ', '')));
-    svg.appendChild(g);
-  });
-  box.appendChild(svg);
+var box = document.getElementById('rrgChart');
+box.innerHTML = '';
+if (!ALL_SECTORS.length) return;
+var maxX = 4, maxY = 4;
+ALL_SECTORS.forEach(function (s) {
+maxX = Math.max(maxX, Math.abs(Number(s.rs30 || 0)) * 1.25, Math.abs(Number(s.rs30_t5 || 0)) * 1.25);
+maxY = Math.max(maxY, Math.abs(Number(s.rs10 || 0)) * 1.25, Math.abs(Number(s.rs10_t5 || 0)) * 1.25);
+});
+var W = 980, H = 380, cx = W / 2, cy = H / 2;
+var scaleX = (cx - 56) / maxX, scaleY = (cy - 34) / maxY;
+var ns = 'http://' + 'www.w3.org/2000/svg';
+function svgEl(tag, attrs, text) { var n = document.createElementNS(ns, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (text !== undefined) n.textContent = text; return n; }
+var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', height: String(H) });
+svg.appendChild(svgEl('rect', { x: '0', y: '0', width: String(W), height: String(H), rx: '8', fill: '#050505' }));
+svg.appendChild(svgEl('rect', { x: String(cx), y: '0', width: String(cx), height: String(cy), fill: 'rgba(16,185,129,0.07)' }));
+svg.appendChild(svgEl('rect', { x: '0', y: '0', width: String(cx), height: String(cy), fill: 'rgba(56,189,248,0.06)' }));
+svg.appendChild(svgEl('rect', { x: String(cx), y: String(cy), width: String(cx), height: String(cy), fill: 'rgba(129,140,248,0.06)' }));
+svg.appendChild(svgEl('rect', { x: '0', y: String(cy), width: String(cx), height: String(cy), fill: 'rgba(244,63,94,0.07)' }));
+svg.appendChild(svgEl('line', { x1: String(cx), y1: '10', x2: String(cx), y2: String(H - 10), stroke: '#333333', 'stroke-width': '1.2', 'stroke-dasharray': '4 4' }));
+svg.appendChild(svgEl('line', { x1: '10', y1: String(cy), x2: String(W - 10), y2: String(cy), stroke: '#333333', 'stroke-width': '1.2', 'stroke-dasharray': '4 4' }));
+svg.appendChild(svgEl('text', { x: String(W - 16), y: '22', 'text-anchor': 'end', fill: '#34d399', 'font-size': '11', 'font-weight': '700' }, 'LEADING (30D+ / 10D+)'));
+svg.appendChild(svgEl('text', { x: '16', y: '22', fill: '#38bdf8', 'font-size': '11', 'font-weight': '700' }, 'IMPROVING (30D- / 10D+)'));
+svg.appendChild(svgEl('text', { x: String(W - 16), y: String(H - 12), 'text-anchor': 'end', fill: '#a5b4fc', 'font-size': '11', 'font-weight': '700' }, 'WEAKENING (30D+ / 10D-)'));
+svg.appendChild(svgEl('text', { x: '16', y: String(H - 12), fill: '#fb7185', 'font-size': '11', 'font-weight': '700' }, 'LAGGING (30D- / 10D-)'));
+ALL_SECTORS.forEach(function (s) {
+var rx = Number(s.rs30 || 0), ry = Number(s.rs10 || 0);
+var tx = Number(s.rs30_t5 != null ? s.rs30_t5 : rx);
+var ty = Number(s.rs10_t5 != null ? s.rs10_t5 : ry);
+var px = cx + rx * scaleX, py = cy - ry * scaleY;
+var ptx = cx + tx * scaleX, pty = cy - ty * scaleY;
+var col = quadColor(s.regime);
+var dim = (ACTIVE_Q !== 'ALL' && s.regime !== ACTIVE_Q) ? '0.20' : '1';
+var g = svgEl('g', { opacity: dim });
+g.appendChild(svgEl('line', { x1: ptx.toFixed(1), y1: pty.toFixed(1), x2: px.toFixed(1), y2: py.toFixed(1), stroke: col, 'stroke-width': '1.6', 'stroke-opacity': '0.65' }));
+g.appendChild(svgEl('circle', { cx: ptx.toFixed(1), cy: pty.toFixed(1), r: '2.8', fill: col, 'fill-opacity': '0.55' }));
+g.appendChild(svgEl('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '6', fill: col, stroke: '#000', 'stroke-width': '1.5' }));
+g.appendChild(svgEl('text', { x: (px + 9).toFixed(1), y: (py + 4).toFixed(1), fill: '#f5f5f5', 'font-size': '11.5', 'font-weight': '700' }, s.sector.replace('NIFTY ', '')));
+svg.appendChild(g);
+});
+box.appendChild(svg);
 }
-
 fetch('/results.json?v=' + Date.now(), { cache: 'no-store' })
-  .then(function (r) { return r.json(); })
-  .then(function (store) {
-    ALL_SECTORS = store.sectors || [];
-    if (store.updated_ist) {
-      document.getElementById('spMeta').textContent = 'Institutional quadrant positioning across ' + ALL_SECTORS.length + ' NSE sectoral indices (Informational only - Updated: ' + store.updated_ist + ')';
-    }
-    var counts = { ALL: ALL_SECTORS.length, LEADING: 0, IMPROVING: 0, WEAKENING: 0, LAGGING: 0 };
-    ALL_SECTORS.forEach(function (s) { if (counts[s.regime] != null) counts[s.regime]++; });
-    document.querySelectorAll('#qPills .qpill').forEach(function (btn) {
-      var q = btn.getAttribute('data-q');
-      var label = q === 'ALL' ? 'All' : (q.charAt(0) + q.slice(1).toLowerCase());
-      btn.textContent = label + ': ' + (counts[q] || 0);
-      btn.onclick = function () {
-        ACTIVE_Q = q;
-        document.querySelectorAll('#qPills .qpill').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        renderGrid();
-        renderRRG();
-      };
-    });
-    renderGrid();
-    renderRRG();
-  })
-  .catch(function () { document.getElementById('secGrid').textContent = 'Unable to load sector rotation matrix.'; });
-  </script>
-  <script src="/site-shell.js?v=4"></script>
+.then(function (r) { return r.json(); })
+.then(function (store) {
+ALL_SECTORS = store.sectors || [];
+if (store.updated_ist) {
+document.getElementById('spMeta').textContent = 'Updated: ' + store.updated_ist;
+}
+var counts = { ALL: ALL_SECTORS.length, LEADING: 0, IMPROVING: 0, WEAKENING: 0, LAGGING: 0 };
+ALL_SECTORS.forEach(function (s) { if (counts[s.regime] != null) counts[s.regime]++; });
+document.querySelectorAll('#qPills .qpill').forEach(function (btn) {
+var q = btn.getAttribute('data-q');
+var label = q === 'ALL' ? 'All' : (q.charAt(0) + q.slice(1).toLowerCase());
+btn.textContent = label + ': ' + (counts[q] || 0);
+btn.onclick = function () {
+ACTIVE_Q = q;
+document.querySelectorAll('#qPills .qpill').forEach(function (b) { b.classList.remove('active'); });
+btn.classList.add('active');
+renderGrid();
+renderRRG();
+};
+});
+renderGrid();
+renderRRG();
+})
+.catch(function () { document.getElementById('secGrid').textContent = 'Unable to load sector rotation matrix.'; });
+</script>
+<script src="/site-shell.js?v=4"></script>
 </body>
 </html>

@@ -1,7 +1,9 @@
+import socket; socket.setdefaulttimeout(20)
 #!/usr/bin/env python3
 import argparse
 import json
 import os
+import pickle
 from datetime import datetime, timezone, timedelta
 from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 from universe import get_nifty500_map
@@ -42,12 +44,15 @@ def main():
 
     print(f"Step 1/3: Fetching Nifty 50 + 9 NSE Sectors + {len(tickers)}/{len(full_universe)} stocks [{session_mode}]...")
     raw_map = fetch_batches(benchmarks + tickers, period="2y")
+    if args.limit == 0 and raw_map:
+        with open("ohlcv_cache.pkl", "wb") as f:
+            pickle.dump(raw_map, f)
     nifty_df = raw_map.pop("^NSEI", None)
     sector_heatmap = compute_sector_heatmap(raw_map, nifty_df)
 
     print(f"Step 2/3: Computing indicators (Volume Scale: {vol_scale}x)...")
     processed = {
-        sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=vol_scale)
+        sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=vol_scale, nifty_df=nifty_df)
         for sym, df in raw_map.items()
     }
 

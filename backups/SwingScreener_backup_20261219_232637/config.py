@@ -9,9 +9,9 @@ MAX_DEBT_EQUITY = 150.0  # Max 1.5x Debt-to-Equity (Yahoo reports in %)
 
 # Multi-Horizon Strategy Matrix (Target >= 10% gain)
 HORIZONS = {
-    "SWING":      {"label": "2Ã¢â‚¬â€œ10 Days", "stop_atr": 1.5, "target_atr": 3.5, "max_hold": 10, "min_rs": 75, "min_target_pct": 10.0},
-    "MONTHLY":    {"label": "1 Month",   "stop_atr": 2.0, "target_atr": 4.5, "max_hold": 21, "min_rs": 80, "min_target_pct": 12.0},
-    "POSITIONAL": {"label": "3 Months",  "stop_atr": 3.0, "target_atr": 6.5, "max_hold": 63, "min_rs": 85, "min_target_pct": 18.0},
+    "SWING":      {"label": "2-15 Days", "stop_atr": 1.8, "target_atr": 3.5, "max_hold": 20, "min_rs": 75, "min_target_pct": 8.0},
+    "MONTHLY":    {"label": "1 Month",   "stop_atr": 2.0, "target_atr": 3.4, "max_hold": 28, "min_rs": 80, "min_target_pct": 10.0},
+    "POSITIONAL": {"label": "3 Months",  "stop_atr": 3.0, "target_atr": 4.8, "max_hold": 63, "min_rs": 85, "min_target_pct": 14.0},
 }
 
 # Anti-IP-Block Rate Limiting (Rule 7)

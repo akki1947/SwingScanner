@@ -1,0 +1,72 @@
+import socket; socket.setdefaulttimeout(20)
+#!/usr/bin/env python3
+import argparse
+import os
+import pickle
+import time
+from datetime import datetime, timezone, timedelta
+from config import MIN_PRICE_INR, MIN_TURNOVER_INR
+from universe import get_nifty500_map
+from fetcher import fetch_batches
+from fundamentals import fetch_fundamentals
+from indicators import compute_indicators
+from darvas_box import build_darvas_report
+from flat_base import build_flat_base_report
+from ascending_triangle import build_ascending_triangle_report
+from multiple_bottom import build_multiple_bottom_report
+from multiple_top import build_multiple_top_report
+from ascending_channel import build_ascending_channel_report
+from descending_channel import build_descending_channel_report
+from horizontal_channel import build_horizontal_channel_report
+from symmetrical_triangle import build_symmetrical_triangle_report
+from descending_triangle import build_descending_triangle_report
+from pattern_tracker import build_pattern_ledger
+
+def main():
+    parser = argparse.ArgumentParser(description="Single-Fetch Runner for All 10 Chart, Channel & Triangle Scanners")
+    parser.add_argument("--limit", type=int, default=0, help="Limit stock count for quick local check")
+    args = parser.parse_args()
+
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now_ist = datetime.now(ist)
+    updated_ist = now_ist.strftime("%d %b %Y, %I:%M %p IST")
+
+    sector_map = get_nifty500_map()
+    all_symbols = list(sector_map.keys())
+    symbols = all_symbols[: args.limit] if args.limit > 0 else all_symbols
+
+    if args.limit == 0 and os.path.exists("ohlcv_cache.pkl") and (time.time() - os.path.getmtime("ohlcv_cache.pkl")) < 6 * 3600:
+        print("Loading shared ohlcv_cache.pkl for all 10 pattern scanners...", flush=True)
+        with open("ohlcv_cache.pkl", "rb") as f:
+            cached = pickle.load(f)
+        raw_map = {k: v for k, v in cached.items() if k in sector_map}
+    else:
+        raw_map = fetch_batches(symbols, period="2y")
+    processed = {
+        sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0)
+        for sym, df in raw_map.items()
+    }
+    fund_map = fetch_fundamentals(list(processed.keys()))
+
+    builders = [
+        ("Darvas Box", build_darvas_report),
+        ("Flat Base", build_flat_base_report),
+        ("Ascending Triangle", build_ascending_triangle_report),
+        ("Multiple Bottom", build_multiple_bottom_report),
+        ("Multiple Top", build_multiple_top_report),
+        ("Ascending Channel", build_ascending_channel_report),
+        ("Descending Channel", build_descending_channel_report),
+        ("Horizontal Channel", build_horizontal_channel_report),
+        ("Symmetrical Triangle", build_symmetrical_triangle_report),
+        ("Descending Triangle", build_descending_triangle_report),
+    ]
+    for label, fn in builders:
+        rep = fn(processed, fund_map, sector_map, updated_ist, "EOD FINAL")
+        s = rep["summary"]
+        print(f"{label:22s} | Total: {s['total']:3d} | Near: {s['near_breakout']:3d} | Fresh: {s['fresh_breakout']:3d}")
+
+    build_pattern_ledger(raw_map, updated_ist)
+    print("PATTERN LEDGER UPDATED")
+
+if __name__ == "__main__":
+    main()

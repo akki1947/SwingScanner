@@ -1,5 +1,5 @@
 {
-  "updated_ist": "18 Dec 2026, 10:45 PM IST",
+  "updated_ist": "19 Dec 2026, 10:55 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Ascending Triangle",
@@ -23,7 +23,7 @@
       "exchange": "NSE",
       "sector": "FMCG",
       "rs_rank": 71,
-      "roe": 24.7,
+      "roe": 0.0,
       "stage": "DEVELOPING",
       "entry_band": "COIL",
       "box_days": 29,
@@ -50,7 +50,7 @@
       "exchange": "NSE",
       "sector": "CONSUMER",
       "rs_rank": 91,
-      "roe": 24.8,
+      "roe": 0.0,
       "stage": "REJECTED",
       "entry_band": "WATCH",
       "box_days": 23,
@@ -66,9 +66,9 @@
       "risk_pct": 9.98,
       "reward_pct": 15.29,
       "rr_ratio": 1.53,
-      "vol_ratio": 1.86,
+      "vol_ratio": 1.85,
       "gap_open_pct": 0.28,
-      "quality_score": 46,
+      "quality_score": 45,
       "box_start_date": "2026-11-16",
       "box_end_date": "2026-12-18"
     }

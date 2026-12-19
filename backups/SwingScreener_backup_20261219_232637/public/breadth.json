@@ -1,5 +1,5 @@
 {
-  "updated_ist": "18 Dec 2026, 10:10 PM IST",
+  "updated_ist": "20 Dec 2026, 12:48 AM IST",
   "session_mode": "EOD FINAL",
   "total_evaluated": 489,
   "rows": [
@@ -41,56 +41,56 @@
     },
     {
       "index_name": "LARGECAP",
-      "total": 129,
+      "total": 132,
       "pct": {
-        "rs55": 69,
-        "sma20": 47,
-        "sma50": 74,
-        "sma100": 64,
-        "sma200": 66
+        "rs55": 70,
+        "sma20": 46,
+        "sma50": 72,
+        "sma100": 63,
+        "sma200": 65
       },
       "count": {
-        "rs55": 89,
+        "rs55": 92,
         "sma20": 61,
         "sma50": 95,
         "sma100": 83,
-        "sma200": 85
+        "sma200": 86
       }
     },
     {
       "index_name": "MIDCAP",
-      "total": 183,
+      "total": 175,
       "pct": {
-        "rs55": 52,
-        "sma20": 47,
-        "sma50": 57,
-        "sma100": 46,
-        "sma200": 52
+        "rs55": 51,
+        "sma20": 48,
+        "sma50": 60,
+        "sma100": 47,
+        "sma200": 53
       },
       "count": {
-        "rs55": 95,
-        "sma20": 86,
+        "rs55": 90,
+        "sma20": 84,
         "sma50": 105,
-        "sma100": 84,
-        "sma200": 96
+        "sma100": 82,
+        "sma200": 93
       }
     },
     {
       "index_name": "SMALLCAP",
-      "total": 177,
+      "total": 182,
       "pct": {
-        "rs55": 34,
+        "rs55": 35,
         "sma20": 37,
-        "sma50": 45,
+        "sma50": 44,
         "sma100": 32,
         "sma200": 34
       },
       "count": {
-        "rs55": 61,
-        "sma20": 66,
+        "rs55": 63,
+        "sma20": 68,
         "sma50": 80,
-        "sma100": 57,
-        "sma200": 60
+        "sma100": 59,
+        "sma200": 62
       }
     },
     {
@@ -257,7 +257,7 @@
     }
   ],
   "commentary": {
-    "cap_flow": "Balanced Liquidity Participation: Largecaps (47% > SMA20), Midcaps (47%), and Smallcaps (37%) are moving in synchronized breadth alignment.",
+    "cap_flow": "Balanced Liquidity Participation: Largecaps (46% > SMA20), Midcaps (48%), and Smallcaps (37%) are moving in synchronized breadth alignment.",
     "rising": "PHARMA (77% > SMA20, 82% RS55>0), AUTO (57% > SMA20, 60% RS55>0)",
     "ready_to_rise": "No early bottom-up inflection divergence detected today.",
     "lagging": "REALTY (18% > SMA20), METAL (28% > SMA20), ENERGY (31% > SMA20)"

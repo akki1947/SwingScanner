@@ -1,3 +1,4 @@
+import socket; socket.setdefaulttimeout(20)
 #!/usr/bin/env python3
 import argparse
 from datetime import datetime, timezone, timedelta

@@ -1,5 +1,5 @@
 import socket; socket.setdefaulttimeout(20)
-﻿import os
+import os
 import pickle
 import time
 from datetime import datetime, timezone, timedelta

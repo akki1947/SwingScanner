@@ -6,10 +6,10 @@ from universe import get_nifty500_map
 from fetcher import fetch_batches
 from fundamentals import fetch_fundamentals
 from indicators import compute_indicators
-from horizontal_channel import build_horizontal_channel_report
+from ascending_channel import build_ascending_channel_report
 
 def main():
-    parser = argparse.ArgumentParser(description='Isolated Horizontal Channel End-of-Day Scanner')
+    parser = argparse.ArgumentParser(description='Isolated Ascending Channel End-of-Day Scanner')
     parser.add_argument('--limit', type=int, default=0, help='Limit stock count for quick local check')
     args = parser.parse_args()
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -20,9 +20,9 @@ def main():
     raw_map = fetch_batches(symbols, period='2y')
     processed = {sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0) for sym, df in raw_map.items()}
     fund_map = fetch_fundamentals(list(processed.keys()))
-    report = build_horizontal_channel_report(processed, fund_map, sector_map, now_ist.strftime('%d %b %Y, %I:%M %p IST'), 'EOD FINAL')
+    report = build_ascending_channel_report(raw_map, fund_map, sector_map, now_ist.strftime('%d %b %Y, %I:%M %p IST'), 'EOD FINAL')
     s = report['summary']
-    print(f"HORIZONTAL CHANNEL UPDATED | Total: {s['total']} | Near Breakout: {s['near_breakout']} | Fresh Breakout: {s['fresh_breakout']}")
+    print(f"ASCENDING CHANNEL UPDATED | Total: {s['total']} | Near Breakout: {s['near_breakout']} | Fresh Breakout: {s['fresh_breakout']}")
 
 if __name__ == '__main__':
     main()

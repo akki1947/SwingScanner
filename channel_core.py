@@ -32,6 +32,7 @@ def _calc_atr_series(highs, lows, closes, period=14):
     return atr
 
 def _find_pivots(vals, order=3, is_high=True, min_gap=6):
+    # vals is seg[:-1]; range(order, n - order) guarantees 3 completed bars to the right before today
     n, idxs = len(vals), list()
     for i in range(order, n - order):
         v = vals[i]
@@ -41,7 +42,7 @@ def _find_pivots(vals, order=3, is_high=True, min_gap=6):
         if cond and (not idxs or (i - idxs[-1]) >= min_gap): idxs.append(i)
     return idxs
 
-def _fit_channel(df, mode, nifty_ret_63=0.0):
+def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
     if df is None or not hasattr(df, "columns") or len(df) < 210: return None
     closes, highs, lows, opens, vols = _col(df, ("Close", "close")), _col(df, ("High", "high")), _col(df, ("Low", "low")), _col(df, ("Open", "open")), _col(df, ("Volume", "volume"))
     if closes is None or highs is None or lows is None or vols is None: return None
@@ -62,7 +63,9 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
     curr_rsi = float(rsi_arr[-1])
     sma20, sma50, sma200 = float(np.nanmean(closes[-20:])), float(np.nanmean(closes[-50:])), float(np.nanmean(closes[-200:]))
     stock_ret_63 = ((curr_close - float(closes[-64])) / float(closes[-64])) * 100.0 if len(closes) >= 65 and closes[-64] > 0 else 0.0
+    stock_ret_21 = ((curr_close - float(closes[-22])) / float(closes[-22])) * 100.0 if len(closes) >= 23 and closes[-22] > 0 else 0.0
     rs_excess = round(stock_ret_63 - nifty_ret_63, 1)
+    rs_excess_21 = round(stock_ret_21 - nifty_ret_21, 1)
     s25_log, _ = np.polyfit(np.arange(25, dtype=float), np.log(np.maximum(1e-6, closes[-26:-1])), 1)
     s25_pct = (np.exp(s25_log) - 1.0) * 100.0
     if mode == "ASC":
@@ -70,7 +73,7 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
     elif mode == "DESC":
         if curr_close < sma200 * 0.90 or not (sma20 <= sma50 * 1.005 and s25_pct <= -0.04): return None
     elif mode == "HORIZ":
-        if not (curr_close > sma50 * 0.98 and sma50 >= sma200 * 0.97 and abs(s25_pct) <= 0.08): return None
+        if not (curr_close > sma50 and sma50 >= sma200 * 0.99 and abs(s25_pct) <= 0.08): return None
     candidates = list()
     for win in WINDOWS:
         if len(closes) < win + 25: continue
@@ -81,7 +84,7 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
         hi_pivs = _find_pivots(seg_h[:-1], order=3, is_high=True, min_gap=6)
         lo_pivs = _find_pivots(seg_l[:-1], order=3, is_high=False, min_gap=6)
         if len(hi_pivs) < 2 or len(lo_pivs) < 2: continue
-        if (win - 1 - hi_pivs[-1]) > 26 or (win - 1 - lo_pivs[-1]) > 30: continue
+        if (win - 1 - hi_pivs[-1]) > 26 or (win - 1 - lo_pivs[-1]) > 36: continue
         m_hi_log, _ = np.polyfit(np.array(hi_pivs, dtype=float), np.log(np.maximum(1e-6, seg_h[hi_pivs])), 1)
         m_lo_log, _ = np.polyfit(np.array(lo_pivs, dtype=float), np.log(np.maximum(1e-6, seg_l[lo_pivs])), 1)
         sh_pct = (np.exp(m_hi_log) - 1.0) * 100.0
@@ -96,12 +99,12 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
         elif mode == "DESC":
             if not (-0.68 <= sh_pct <= -0.08 and -0.68 <= sl_pct <= -0.08): continue
             if seg_h[hi_pivs[-1]] >= seg_h[hi_pivs[0]] * 0.985 or seg_l[lo_pivs[-1]] >= seg_l[lo_pivs[0]] * 0.985: continue
-            # Graded active-bottom alignment (allows up to 4.5% early reversal bounce while blocking U-turns)
             if seg_l[lo_pivs[-1]] > np.min(seg_l[:-1]) * 1.045: continue
             slope_diff = abs(sh_pct - sl_pct) / abs(sh_pct)
             if slope_diff > 0.30: continue
         elif mode == "HORIZ":
-            if abs(sh_pct) > 0.06 and abs(sl_pct) > 0.06: continue
+            if abs(sh_pct) > 0.075 or abs(sl_pct) > 0.075: continue
+            if float(np.std(seg_h[hi_pivs])) > 1.60 * atr14 or float(np.std(seg_l[lo_pivs])) > 1.60 * atr14: continue
             half = (win - 1) // 2
             s1, _ = np.polyfit(np.arange(half, dtype=float), np.log(np.maximum(1e-6, seg_c[:half])), 1)
             s2, _ = np.polyfit(np.arange(win - 1 - half, dtype=float), np.log(np.maximum(1e-6, seg_c[half:-1])), 1)
@@ -153,12 +156,10 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
         vol_ratio = round(float(vols[-1]) / avg_vol20, 2)
         bar_rng = curr_high - curr_low
         c_str = ((curr_close - curr_low) / bar_rng) if bar_rng > 0 else 0.5
-        # Two-stage breakout retest: must have closed above upper rail within prior 4 bars and held retest above rail
         had_prior_brk = bool(np.any(seg_c[-5:-1] > upper_rail[-5:-1]))
         is_retest = (had_prior_brk and curr_close > curr_upper and curr_close > curr_open and c_str >= 0.55 and curr_low <= curr_upper + 0.35 * atr14 and curr_low >= curr_upper - 0.35 * atr14 and gap_u <= 4.5)
         if gap_u > 8.0: continue
-        # True structural stop below Lower Rail (never artificially tightened above invalidation)
-        struct_stop = round(curr_lower - 0.5 * atr14, 2)
+        struct_stop = round(max(curr_lower - 0.5 * atr14, min(float(seg_l[lo_pivs[-1]]) - 0.5 * atr14, curr_upper - 2.6 * atr14)), 2)
         if gap_u > 4.5 and not is_retest:
             stage, sub_stage = "EXTENDED", "EXTENDED"
             entry_px = round(curr_close, 2)
@@ -183,21 +184,24 @@ def _fit_channel(df, mode, nifty_ret_63=0.0):
             stop_px = round(curr_lower - 1.2 * atr14, 2)
             target_px = round(curr_upper, 2)
         else: continue
-        # Enforce structural risk cap (<= 3.2 * ATR14) & R:R >= 1.5 rather than distorting stop placement
-        if (entry_px - stop_px) > 3.2 * atr14: continue
+        if (entry_px - stop_px) > 5.5 * atr14: continue
         risk_pct = round(((entry_px - stop_px) / entry_px) * 100.0, 2) if entry_px > 0 else 0.0
         reward_pct = round(((target_px - entry_px) / entry_px) * 100.0, 2) if entry_px > 0 else 0.0
-        if risk_pct <= 0.5 or (reward_pct / risk_pct) < 1.5: continue
+        cost_pct = ROUND_TRIP_COST * 100.0
+        net_rr = round((reward_pct - cost_pct) / (risk_pct + cost_pct), 2) if risk_pct > 0.5 else 0.0
+        if risk_pct <= 0.5 or net_rr < 1.5:
+            continue
         pts_geom = min(35.0, (len(hi_pivs) + len(lo_pivs)) * 5.0 + max(0.0, 1.0 - slope_diff) * 12.0 + (4.0 if atr_stability <= 1.15 else 2.0))
         pts_vol = min(35.0, max(0.0, (1.15 - pb_rvol) * 35.0) + min(12.0, max(0.0, (uv_dv - 0.9) * 20.0)) + min(10.0, max(0.0, (rej_pct - 30.0) * 0.25)) - dist_days * 6.0)
         rsi_pts_desc = 10.0 if rsi_div >= 4.0 else (6.0 if rsi_div >= 1.5 else 3.0)
-        pts_trd = (8.0 if curr_close > sma20 else 3.0) + (8.0 if curr_close > sma50 else 0.0) + (rsi_pts_desc if mode == "DESC" else (7.0 if 45.0 <= curr_rsi <= 72.0 else 3.0)) + (7.0 if rs_excess >= 0.0 else 2.0)
+        rs_pts = 7.0 if (rs_excess >= 0.0 and rs_excess_21 >= 0.0) else (4.0 if rs_excess >= 0.0 else 1.5)
+        pts_trd = (8.0 if curr_close > sma20 else 3.0) + (8.0 if curr_close > sma50 else 0.0) + (rsi_pts_desc if mode == "DESC" else (7.0 if 45.0 <= curr_rsi <= 72.0 else 3.0)) + rs_pts
         pattern_score = round(min(100.0, max(0.0, pts_geom + pts_vol + pts_trd)), 1)
         if pattern_score < 64.0: continue
         edge_dist = abs(gap_l) if ("BOUNCE" in sub_stage or "LOWER" in sub_stage) else abs(gap_u)
         rsi_str = (f"DIV {rsi_div:+.1f}" if rsi_div >= 3.0 else f"STAB {rsi_div:+.1f}") if mode == "DESC" else f"RSI {curr_rsi:.0f}"
         fp_lbl = f"{sub_stage} | {dom_lbl} | Rej {rej_pct:.0f}% | PB {pb_rvol:.2f}x | UV/DV {uv_dv:.2f}x | {rsi_str}"
-        candidates.append((len(hi_pivs) + len(lo_pivs), pattern_score, -edge_dist, {"touches": len(hi_pivs) + len(lo_pivs), "upper_touches": len(hi_pivs), "lower_touches": len(lo_pivs), "r_squared": round(max(0.0, 1.0 - slope_diff), 3), "slope_pct_day": round(sl_pct, 3), "channel_pos_pct": round(((curr_close - curr_lower) / width) * 100.0, 1), "box_days": win, "close": round(curr_close, 2), "box_top": round(curr_upper, 2), "box_floor": round(curr_lower, 2), "mid_stop": stop_px, "entry": entry_px, "target": target_px, "box_height_pct": round(width_pct, 2), "gap_to_top_pct": round(gap_l if ("BOUNCE" in sub_stage or "LOWER" in sub_stage) else gap_u, 2), "risk_pct": risk_pct, "reward_pct": reward_pct, "rr_ratio": round(reward_pct / risk_pct, 2), "vol_ratio": vol_ratio, "gap_open_pct": round(((curr_open - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0, "absorption_pct": rej_pct, "pb_rvol": pb_rvol, "rsi_val": round(curr_rsi, 1), "up_down_ratio": uv_dv, "rs_excess": rs_excess, "dist_days": dist_days, "dom_regime": dom_lbl, "sub_stage": sub_stage, "footprint": fp_lbl, "inst_score": pattern_score, "stage": stage, "box_start_date": str(df.index[-win])[:10], "box_end_date": str(df.index[-1])[:10]}))
+        candidates.append((len(hi_pivs) + len(lo_pivs), pattern_score, -edge_dist, {"touches": len(hi_pivs) + len(lo_pivs), "upper_touches": len(hi_pivs), "lower_touches": len(lo_pivs), "r_squared": round(max(0.0, 1.0 - slope_diff), 3), "slope_pct_day": round(sl_pct, 3), "channel_pos_pct": round(((curr_close - curr_lower) / width) * 100.0, 1), "box_days": win, "close": round(curr_close, 2), "box_top": round(curr_upper, 2), "box_floor": round(curr_lower, 2), "mid_stop": stop_px, "entry": entry_px, "target": target_px, "box_height_pct": round(width_pct, 2), "gap_to_top_pct": round(gap_l if ("BOUNCE" in sub_stage or "LOWER" in sub_stage) else gap_u, 2), "risk_pct": risk_pct, "reward_pct": reward_pct, "rr_ratio": net_rr, "vol_ratio": vol_ratio, "gap_open_pct": round(((curr_open - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0, "absorption_pct": rej_pct, "pb_rvol": pb_rvol, "rsi_val": round(curr_rsi, 1), "up_down_ratio": uv_dv, "rs_excess": rs_excess, "dist_days": dist_days, "dom_regime": dom_lbl, "sub_stage": sub_stage, "footprint": fp_lbl, "inst_score": pattern_score, "stage": stage, "box_start_date": str(df.index[-win])[:10], "box_end_date": str(df.index[-1])[:10]}))
     if not candidates: return None
     candidates.sort(key=lambda x: x[:3], reverse=True)
     top = dict(candidates[0][3])
@@ -212,10 +216,11 @@ def _run_study(processed, mode):
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
     for sym, df in processed.items():
         if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 245: continue
-        for off in range(25, 225, 15):
-            n_ret = ((float(nifty_c[-off-1]) - float(nifty_c[-off-64])) / float(nifty_c[-off-64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off-64] > 0) else 0.0
-            det = _fit_channel(df.iloc[:-off], mode, n_ret)
-            if not det or det["dom_regime"] != "DEMAND" or not (det["stage"] == "CONFIRMED" or det["sub_stage"] == "BOUNCE CONF"): continue
+        for off in range(25, 225, 5):
+            n63 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-64])) / float(nifty_c[-off-64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off-64] > 0) else 0.0
+            n21 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-22])) / float(nifty_c[-off-22])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 23 and nifty_c[-off-22] > 0) else 0.0
+            det = _fit_channel(df.iloc[:-off], mode, n63, n21)
+            if not det or not (det["stage"] == "CONFIRMED" or det["sub_stage"] == "BOUNCE CONF"): continue
             fwd = df.iloc[-off : -off + 25]
             closes, lows, highs = _col(fwd, ("Close", "close")), _col(fwd, ("Low", "low")), _col(fwd, ("High", "high"))
             if closes is None or lows is None or highs is None or len(closes) < 5: continue
@@ -232,7 +237,8 @@ def _run_study(processed, mode):
 def _build_report(processed, fundamentals, sector_map, updated_ist, session_mode, mode, subcat, out_path):
     nifty_df = processed.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
-    nifty_ret_63 = ((float(nifty_c[-1]) - float(nifty_c[-64])) / float(nifty_c[-64])) * 100.0 if (nifty_c is not None and len(nifty_c) >= 65 and nifty_c[-64] > 0) else 0.0
+    n63 = ((float(nifty_c[-1]) - float(nifty_c[-64])) / float(nifty_c[-64])) * 100.0 if (nifty_c is not None and len(nifty_c) >= 65 and nifty_c[-64] > 0) else 0.0
+    n21 = ((float(nifty_c[-1]) - float(nifty_c[-22])) / float(nifty_c[-22])) * 100.0 if (nifty_c is not None and len(nifty_c) >= 23 and nifty_c[-22] > 0) else 0.0
     rs_scores = {}
     for sym, df in processed.items():
         if not sym.startswith("^") and df is not None and hasattr(df, "columns") and len(df) >= 65:
@@ -243,7 +249,7 @@ def _build_report(processed, fundamentals, sector_map, updated_ist, session_mode
     setups = list()
     for sym, df in processed.items():
         if sym.startswith("^"): continue
-        det = _fit_channel(df, mode, nifty_ret_63)
+        det = _fit_channel(df, mode, n63, n21)
         if not det: continue
         frec = fundamentals.get(sym) if isinstance(fundamentals, dict) else None
         roe = float(frec.get("roe", 0.0)) if isinstance(frec, dict) and frec.get("roe") is not None else 0.0

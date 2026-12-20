@@ -1,10 +1,10 @@
 {
-  "updated_ist": "21 Dec 2026, 03:28 AM IST",
+  "updated_ist": "21 Dec 2026, 03:48 AM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 25,
   "summary": {
-    "total": 31,
-    "open": 31,
+    "total": 32,
+    "open": 32,
     "closed": 0,
     "win_rate": 0.0,
     "avg_return_pct": 0.0
@@ -46,8 +46,8 @@
       "avg_return_pct": 0.0
     },
     "Ascending Channel": {
-      "total": 4,
-      "open": 4,
+      "total": 5,
+      "open": 5,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -224,6 +224,26 @@
       "bars_held": 0,
       "follow_through": "PENDING",
       "last_close": 8411.0,
+      "unrealized_pct": -0.55
+    },
+    {
+      "id": "Ascending Channel|HCLTECH|2026-12-18",
+      "pattern": "Ascending Channel",
+      "ticker": "HCLTECH",
+      "exchange": "NSE",
+      "sector": "IT",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1447.55,
+      "stop": 1381.47,
+      "target": 1647.61,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1446.1,
+      "quality_score": 90,
+      "gap_open_pct": 0.96,
       "unrealized_pct": -0.55
     },
     {

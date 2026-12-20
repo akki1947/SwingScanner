@@ -92,7 +92,7 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
         m_hi, b_hi = np.polyfit(np.array(hi_pivs, dtype=float), seg_h[hi_pivs], 1)
         m_lo, b_lo = np.polyfit(np.array(lo_pivs, dtype=float), seg_l[lo_pivs], 1)
         if mode == "ASC":
-            if not (0.10 <= sh_pct <= 0.65 and 0.10 <= sl_pct <= 0.65): continue
+            if not (0.10 <= sh_pct <= 0.85 and 0.10 <= sl_pct <= 0.85): continue
             if seg_h[hi_pivs[-1]] <= seg_h[hi_pivs[0]] * 1.015 or seg_l[lo_pivs[-1]] <= seg_l[lo_pivs[0]] * 1.015: continue
             slope_diff = abs(sh_pct - sl_pct) / sl_pct
             if slope_diff > 0.25: continue
@@ -176,7 +176,7 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
             entry_px = round(curr_upper * 1.001, 2)
             stop_px = struct_stop
             target_px = round(curr_upper + width, 2)
-        elif mode in ("ASC", "HORIZ") and -0.3 <= gap_l <= 2.4 and curr_close > curr_open:
+        elif mode in ("ASC", "HORIZ") and -0.5 <= gap_l <= 2.5 and (curr_close > curr_open or (curr_close > prev_close and c_str >= 0.65)):
             bounce_conf = (curr_close > prev_high or c_str >= 0.60) and gap_l <= 1.6
             stage = "DEVELOPING"
             sub_stage = "BOUNCE CONF" if bounce_conf else "LOWER WATCH"

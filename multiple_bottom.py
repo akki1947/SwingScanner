@@ -192,8 +192,9 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
         if span_days < MIN_SPAN_DAYS or span_days > MAX_SPAN_DAYS or (LOOKBACK_DAYS - 1 - cluster[-1]) > 42:
             continue
 
-        seg_l = win_l[cluster[0] :]
-        floor_val = float(np.nanmin(seg_l))
+        floor_val = float(min(win_l[idx] for idx in cluster))
+        if float(np.nanmin(win_l[cluster[0] :])) < floor_val * 0.992:
+            continue
         inter_h = win_h[cluster[0] : cluster[-1] + 1]
         if len(inter_h) < 5:
             continue
@@ -228,6 +229,8 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
         if inst_score < 68.0 or abs_pct < 40.0 or vol_decay_pct > 10.0 or up_dn_ratio < 1.05:
             continue
 
+        if gap_to_top_pct > 10.0:
+            continue
         if gap_to_top_pct > 5.0:
             stage = "EXTENDED"
             sub_stage = "EXTENDED"
@@ -239,9 +242,6 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
         elif gap_to_top_pct >= -6.5:
             stage = "DEVELOPING"
             sub_stage = "PRE-BREAKOUT"
-        elif gap_to_top_pct >= -10.0 and inst_score >= 74.0:
-            stage = "DEVELOPING"
-            sub_stage = "EARLY COIL"
         else:
             continue
 
@@ -360,9 +360,9 @@ def build_multiple_bottom_report(
         rs_rank = rs_rank_map.get(sym, 50)
         q_score = int(round(min(100.0, det["inst_score"] * 0.80 + (rs_rank / 100.0) * 20.0)))
         row = {
-            "ticker": sym,
+            "ticker": sym.replace(".NS", ""),
             "exchange": "NSE",
-            "sector": DISPLAY_SECTORS.get(sym, sector_map.get(sym, "OTHER")),
+            "sector": DISPLAY_SECTORS.get(sym.replace(".NS", ""), sector_map.get(sym, "OTHER")),
             "rs_rank": rs_rank,
             "roe": round(roe, 1),
             "quality_score": q_score,

@@ -255,27 +255,35 @@ var bySym = {};
 liveArr.forEach(function (it) { bySym[it.symbol] = it; });
 return baseArr.map(function (b) { return bySym[b.symbol] ? bySym[b.symbol] : b; });
 }
-function loadQuotes() {
-if (document.visibilityState === 'hidden') return;
-fetch('/results.json?v=' + Date.now(), { cache: 'no-store' })
-.then(function (r) { return r.ok ? r.json() : null; })
-.then(function (store) {
-var baseArr = (store && store.market_bubbles) ? store.market_bubbles : new Array(0);
-if (baseArr.length && !ITEMS.length) {
-updateValuesInPlace(baseArr);
+function mergeQuotes(baseArr, liveArr) {
+  if (!baseArr || !baseArr.length) return liveArr || new Array(0);
+  if (!liveArr || !liveArr.length) return baseArr;
+  var bySym = {};
+  liveArr.forEach(function (it) { bySym[it.symbol] = it; });
+  return baseArr.map(function (b) { return bySym[b.symbol] ? bySym[b.symbol] : b; });
 }
-return fetch('/api/live-quotes?v=' + Date.now(), { cache: 'no-store' })
-.then(function (r2) { return r2.ok ? r2.json() : null; })
-.then(function (liveData) {
-var liveArr = (liveData && liveData.bubbles) ? liveData.bubbles : new Array(0);
-var merged = mergeQuotes(baseArr, liveArr);
-if (merged.length) updateValuesInPlace(merged);
-})
-.catch(function () {
-if (baseArr.length) updateValuesInPlace(baseArr);
-});
-})
-.catch(function () {});
+
+function loadQuotes() {
+  if (document.visibilityState === 'hidden') return;
+  fetch('/results.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (store) {
+      var baseArr = (store && store.market_bubbles) ? store.market_bubbles : new Array(0);
+      if (baseArr.length && !ITEMS.length) {
+        updateValuesInPlace(baseArr);
+      }
+      return fetch('/api/live-quotes?v=' + Date.now(), { cache: 'no-store' })
+        .then(function (r2) { return r2.ok ? r2.json() : null; })
+        .then(function (liveData) {
+          var liveArr = (liveData && liveData.bubbles) ? liveData.bubbles : new Array(0);
+          var merged = mergeQuotes(baseArr, liveArr);
+          if (merged.length) updateValuesInPlace(merged);
+        })
+        .catch(function () {
+          if (baseArr.length) updateValuesInPlace(baseArr);
+        });
+    })
+    .catch(function () {});
 }
 document.querySelectorAll('#tfPills .tbtn').forEach(function (btn) {
 btn.onclick = function () {

@@ -1,7 +1,7 @@
 # Stock Scanner (`akki1947/SwingScanner`) — Project Blueprint & Engineering Standard
 
 **Presented by:** Faiz Akram  
-**Current Version:** `v4.26.0`  
+**Current Version:** `v4.29.0`  
 **Last Updated:** 20 Dec 2026  
 **Repository:** `https://github.com` (`main` -> Vercel auto-deploy)  
 **Local Workspace:** `C:\Users\hp\Documents\SwingScreener`
@@ -44,7 +44,7 @@ An automated end-of-day and intraday-assisted Indian equity (NSE/BSE Nifty 500) 
 ---
 
 ## 4. Planned Future Updates (Backlog)
-1. **Multiple Bottom & Multiple Top Scanner (`multiple-bottom.html`, `multiple-top.html`)**: Refine neckline breakout confirmation, pivot symmetry tolerance, and volume divergence rules.
+1. **[DONE v4.29.0] Multiple Bottom & Multiple Top Scanner (`multiple_bottom.py`, `multiple_top.py`, `multiple-bottom.html`, `multiple-top.html`)**: ATR-normalized horizontal zones, 100-pt Institutional Absorption/Exhaustion scoring (Wick Absorption/Rejection %, Touch Volume Decay %, RSI Divergence, Up/Down Volume Ratio), pure bearish breakdown/distribution logic on Multiple Top, and 11-column streamlined institutional UI.
 2. **Channel Scanners (`ascending-channel.html`, `descending-channel.html`, `horizontal-channel.html`)**: Audit parallel trendline slope tolerances, minimum touchpoints (`>= 4` alternating pivots), and breakout/breakdown triggers.
 3. **Triangle Scanners (`ascending-triangle.html`, `symmetrical-triangle.html`, `descending-triangle.html`)**: Fine-tune apex convergence ratios (`60%–85%` of triangle length), contraction volume profile, and false-breakout filters.
 4. **Pattern Ledger & Accuracy Tracking (`pattern_tracker.py`, `pattern-tracker.html`)**: Standardize post-signal forward return tracking across all chart pattern modules.

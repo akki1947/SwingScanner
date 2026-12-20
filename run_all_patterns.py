@@ -39,9 +39,9 @@ def main():
         print("Loading shared ohlcv_cache.pkl for all 10 pattern scanners...", flush=True)
         with open("ohlcv_cache.pkl", "rb") as f:
             cached = pickle.load(f)
-        raw_map = {k: v for k, v in cached.items() if k in sector_map}
+        raw_map = {k: v for k, v in cached.items() if k in sector_map or k == "^NSEI"}
     else:
-        raw_map = fetch_batches(symbols, period="2y")
+        raw_map = fetch_batches(symbols + ["^NSEI"], period="2y")
     processed = {
         sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0)
         for sym, df in raw_map.items()

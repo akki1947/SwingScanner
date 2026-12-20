@@ -47,6 +47,13 @@ def _get_pattern_summaries() -> list[dict]:
         ("Darvas Box", os.path.join("public", "darvas_box.json")),
         ("Flat Base", os.path.join("public", "flat_base.json")),
         ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
+        ("Symmetrical Triangle", os.path.join("public", "symmetrical_triangle.json")),
+        ("Descending Triangle", os.path.join("public", "descending_triangle.json")),
+        ("Multiple Bottom", os.path.join("public", "multiple_bottom.json")),
+        ("Multiple Top", os.path.join("public", "multiple_top.json")),
+        ("Ascending Channel", os.path.join("public", "ascending_channel.json")),
+        ("Descending Channel", os.path.join("public", "descending_channel.json")),
+        ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
     )
     rows = []
     for label, path in specs:
@@ -112,7 +119,8 @@ def _build_telegram_message(payload: dict) -> str:
     if pats:
         lines.append("")
         lines.append(_tag("b", "", "CHART PATTERNS"))
-        for p in pats:
+        active_pats = [p for p in pats if (p['confirmed'] + p['developing']) > 0] or pats[:3]
+        for p in active_pats:
             lines.append(
                 "  - " + _tag("b", "", _esc(p["name"]) + ":") + " "
                 f"{p['confirmed']} Confirmed  |  {p['developing']} Developing  |  {p['rejected']} Rejected"

@@ -1,5 +1,5 @@
 {
-  "updated_ist": "21 Dec 2026, 02:48 AM IST",
+  "updated_ist": "21 Dec 2026, 03:28 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Symmetrical Triangle",
@@ -47,7 +47,7 @@
       "atr_decay": 0.94,
       "rsi_val": 53.7,
       "up_down_ratio": 1.75,
-      "rs_excess": -17.2,
+      "rs_excess": -6.4,
       "dom_regime": "BALANCED",
       "sub_stage": "APEX COIL",
       "footprint": "APEX COIL | BALANCED | Apex 77% | VCP 1.07x | UV/DV 1.75x | RSI 54",

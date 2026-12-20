@@ -1,5 +1,5 @@
 {
-  "updated_ist": "19 Dec 2026, 10:55 PM IST",
+  "updated_ist": "21 Dec 2026, 03:28 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Ascending Triangle",
@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
+    "trades": 4,
     "win_rate": 0.0,
-    "avg_return_pct": -5.17,
+    "avg_return_pct": -6.34,
     "cost_pct": 0.45
   },
   "setups": [
@@ -22,8 +22,8 @@
       "ticker": "LGEINDIA",
       "exchange": "NSE",
       "sector": "FMCG",
-      "rs_rank": 71,
-      "roe": 0.0,
+      "rs_rank": 50,
+      "roe": 24.7,
       "stage": "DEVELOPING",
       "entry_band": "COIL",
       "box_days": 29,
@@ -39,7 +39,7 @@
       "risk_pct": 6.87,
       "reward_pct": 8.82,
       "rr_ratio": 1.28,
-      "vol_ratio": 0.22,
+      "vol_ratio": 0.41,
       "gap_open_pct": -0.17,
       "quality_score": 57,
       "box_start_date": "2026-11-05",
@@ -49,8 +49,8 @@
       "ticker": "KALYANKJIL",
       "exchange": "NSE",
       "sector": "CONSUMER",
-      "rs_rank": 91,
-      "roe": 0.0,
+      "rs_rank": 50,
+      "roe": 24.8,
       "stage": "REJECTED",
       "entry_band": "WATCH",
       "box_days": 23,
@@ -66,9 +66,9 @@
       "risk_pct": 9.98,
       "reward_pct": 15.29,
       "rr_ratio": 1.53,
-      "vol_ratio": 1.85,
+      "vol_ratio": 1.27,
       "gap_open_pct": 0.28,
-      "quality_score": 45,
+      "quality_score": 39,
       "box_start_date": "2026-11-16",
       "box_end_date": "2026-12-18"
     }

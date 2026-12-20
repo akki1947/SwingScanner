@@ -34,6 +34,13 @@ def _pattern_counts() -> list[tuple[str, int, int, int]]:
         ("Darvas Box", os.path.join("public", "darvas_box.json")),
         ("Flat Base", os.path.join("public", "flat_base.json")),
         ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
+        ("Symmetrical Triangle", os.path.join("public", "symmetrical_triangle.json")),
+        ("Descending Triangle", os.path.join("public", "descending_triangle.json")),
+        ("Multiple Bottom", os.path.join("public", "multiple_bottom.json")),
+        ("Multiple Top", os.path.join("public", "multiple_top.json")),
+        ("Ascending Channel", os.path.join("public", "ascending_channel.json")),
+        ("Descending Channel", os.path.join("public", "descending_channel.json")),
+        ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
     )
     out = []
     for label, path in specs:
@@ -49,6 +56,7 @@ def _pattern_counts() -> list[tuple[str, int, int, int]]:
             ))
         except Exception:
             pass
+    out.sort(key=lambda x: (x[1], x[2]), reverse=True)
     return out
 
 def _breadth_rows() -> tuple[dict, dict]:

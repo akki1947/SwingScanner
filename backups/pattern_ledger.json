@@ -1,25 +1,25 @@
 {
-  "updated_ist": "21 Dec 2026, 03:05 AM IST",
+  "updated_ist": "21 Dec 2026, 03:28 AM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 25,
   "summary": {
-    "total": 29,
-    "open": 29,
+    "total": 31,
+    "open": 31,
     "closed": 0,
     "win_rate": 0.0,
     "avg_return_pct": 0.0
   },
   "by_pattern": {
     "Darvas Box": {
-      "total": 2,
-      "open": 2,
+      "total": 3,
+      "open": 3,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
     },
     "Flat Base": {
-      "total": 11,
-      "open": 11,
+      "total": 12,
+      "open": 12,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -317,6 +317,26 @@
       "unrealized_pct": -3.29
     },
     {
+      "id": "Darvas Box|M&M|2026-12-18",
+      "pattern": "Darvas Box",
+      "ticker": "M&M",
+      "exchange": "NSE",
+      "sector": "AUTO",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 3573.57,
+      "stop": 3453.65,
+      "target": 3802.7,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 3462.0,
+      "quality_score": 52,
+      "gap_open_pct": -0.87,
+      "unrealized_pct": -3.57
+    },
+    {
       "id": "Descending Triangle|ATUL|2026-12-18",
       "pattern": "Descending Triangle",
       "ticker": "ATUL",
@@ -335,6 +355,26 @@
       "quality_score": 83,
       "gap_open_pct": 0.0,
       "unrealized_pct": -2.37
+    },
+    {
+      "id": "Flat Base|360ONE|2026-12-18",
+      "pattern": "Flat Base",
+      "ticker": "360ONE",
+      "exchange": "NSE",
+      "sector": "FINANCE",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 1298.2,
+      "stop": 1103.7,
+      "target": 1484.55,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1265.0,
+      "quality_score": 33,
+      "gap_open_pct": 0.43,
+      "unrealized_pct": -3.01
     },
     {
       "id": "Flat Base|BSE|2026-12-18",

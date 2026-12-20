@@ -36,7 +36,7 @@ def build_market_bubbles(nifty_df, raw_map: dict) -> list[dict]:
         if len(s_fx) >= 12:
             s_fx.index = s_fx.index.normalize()
             fx_c = s_fx[~s_fx.index.duplicated(keep="last")]
-    oz_to_g = 31.1034768
+    oz_to_g = 31.1034768 / 1.0918
 
     specs = [
         ("^NSEI", "NIFTY 50", "INDEX", "Rs ", "", False, 1.0),

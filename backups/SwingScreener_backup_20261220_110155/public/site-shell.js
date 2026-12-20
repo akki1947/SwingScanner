@@ -17,7 +17,7 @@
   var vis=(p==='/market-breadth.html')?[['Home','/home.html'],['Market Breadth','/market-breadth.html']]:(p==='/chart-patterns.html')?[['Home','/home.html'],['Chart Pattern','/chart-patterns.html']]:grp.items;
   var links=vis.map(function(it){var cls=p===it[1]?' class="on"':'';return L+'a href="'+it[1]+'"'+cls+G+it[0]+L+'/a'+G;}).join('');
   var hdr=document.createElement('header');hdr.id='ssHdr';
-  hdr.innerHTML=L+'div id="ssHdrIn"'+G+L+'a id="ssBrand" href="/home.html"'+G+'Stock Scanner'+L+'/a'+G+L+'div id="ssCats"'+G+links+L+'/div'+G+L+'/div'+G;
+  hdr.innerHTML=L+'div id="ssHdrIn"'+G+L+'a id="ssBrand" href="/index.html"'+G+'Stock Scanner'+L+'/a'+G+L+'div id="ssCats"'+G+links+L+'/div'+G+L+'/div'+G;
   document.body.insertBefore(hdr,document.body.firstChild);
   var foot=document.createElement('div');foot.id='ssFootRet';foot.style.gap='10px';foot.style.flexWrap='wrap';
   var fHtml='';

@@ -15,7 +15,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#000;color:#f5f5f
 .grp-lbl{font-size:11px;font-weight:700;color:#8a8a8a;padding:0 7px}
 .tbtn{cursor:pointer;background:transparent;border:1px solid transparent;color:#a3a3a3;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}
 .tbtn:hover,.tbtn.on{border-color:#404040;background:#171717;color:#fff}
-.orb{position:absolute;left:0;top:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:grab;will-change:transform}
+.orb{position:absolute;left:0;top:0;border-radius:50%;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:grab;will-change:transform}
 .orb:active{cursor:grabbing}
 .orb.bull{background:radial-gradient(circle at 35% 30%,rgba(34,197,94,.30),rgba(16,185,129,.12) 60%,rgba(6,78,59,.38) 100%);border:2px solid rgba(52,211,153,.82);box-shadow:0 0 36px rgba(16,185,129,.28),inset 0 0 24px rgba(52,211,153,.22)}
 .orb.bear{background:radial-gradient(circle at 35% 30%,rgba(244,63,94,.30),rgba(225,29,72,.12) 60%,rgba(136,19,55,.38) 100%);border:2px solid rgba(251,113,133,.82);box-shadow:0 0 36px rgba(244,63,94,.28),inset 0 0 24px rgba(251,113,133,.22)}
@@ -80,7 +80,7 @@ function calcRadius(it, arenaW, arenaH) {
   var idealR = Math.sqrt((area * 0.42) / (n * Math.PI));
   var mag = Math.min(Math.abs(getPct(it)), 8);
   var scale = 0.84 + Math.sqrt(mag) * 0.14;
-  return Math.max(38, Math.min(96, Math.round(idealR * scale * SIZE_MULT)));
+  return Math.max(46, Math.min(98, Math.round(idealR * scale * SIZE_MULT)));
 }
 
 function applyTypography(el, r) {
@@ -248,35 +248,34 @@ kids.item(3).textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
 applyTypography(nd.el, r);
 });
 }
+function mergeQuotes(baseArr, liveArr) {
+if (!baseArr || !baseArr.length) return liveArr || new Array(0);
+if (!liveArr || !liveArr.length) return baseArr;
+var bySym = {};
+liveArr.forEach(function (it) { bySym[it.symbol] = it; });
+return baseArr.map(function (b) { return bySym[b.symbol] ? bySym[b.symbol] : b; });
+}
 function loadQuotes() {
 if (document.visibilityState === 'hidden') return;
-var statusEl = { textContent: '' };
-fetch('/api/live-quotes?v=' + Date.now(), { cache: 'no-store' })
-.then(function (r) {
-if (!r.ok) throw new Error('fallback');
-return r.json();
-})
-.then(function (data) {
-if (data && data.bubbles && data.bubbles.length) {
-updateValuesInPlace(data.bubbles);
-var nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-statusEl.textContent = 'LIVE INR - ' + nowStr;
-return;
+fetch('/results.json?v=' + Date.now(), { cache: 'no-store' })
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (store) {
+var baseArr = (store && store.market_bubbles) ? store.market_bubbles : new Array(0);
+if (baseArr.length && !ITEMS.length) {
+updateValuesInPlace(baseArr);
 }
-throw new Error('empty');
+return fetch('/api/live-quotes?v=' + Date.now(), { cache: 'no-store' })
+.then(function (r2) { return r2.ok ? r2.json() : null; })
+.then(function (liveData) {
+var liveArr = (liveData && liveData.bubbles) ? liveData.bubbles : new Array(0);
+var merged = mergeQuotes(baseArr, liveArr);
+if (merged.length) updateValuesInPlace(merged);
 })
 .catch(function () {
-fetch('/results.json?v=' + Date.now(), { cache: 'no-store' })
-.then(function (r) { return r.json(); })
-.then(function (store) {
-var arr = store.market_bubbles || new Array(0);
-if (arr.length) {
-updateValuesInPlace(arr);
-statusEl.textContent = 'INR - ' + (store.updated_ist || 'EOD');
-}
-})
-.catch(function () { statusEl.textContent = 'OFFLINE'; });
+if (baseArr.length) updateValuesInPlace(baseArr);
 });
+})
+.catch(function () {});
 }
 document.querySelectorAll('#tfPills .tbtn').forEach(function (btn) {
 btn.onclick = function () {

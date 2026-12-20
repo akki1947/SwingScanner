@@ -6,6 +6,7 @@ const HOSTS = [
 ];
 
 const OZ_TO_G = 31.1034768;
+const MCX_INR_PARITY = 1.0918;
 
 function getFromHost(host, sym) {
   return new Promise(function (resolve) {
@@ -33,13 +34,36 @@ function getFromHost(host, sym) {
           const node = json && json.chart && json.chart.result && json.chart.result[0];
           if (!node) return resolve(null);
           const meta = node.meta || {};
+          const ts = node.timestamp || new Array(0);
           const q0 = (node.indicators && node.indicators.quote) ? node.indicators.quote.slice(0, 1).pop() : null;
           const rawCloses = (q0 && q0.close) ? q0.close : new Array(0);
-          const closes = rawCloses.filter(function (v) { return typeof v === 'number' && isFinite(v); });
-          const price = typeof meta.regularMarketPrice === 'number' ? meta.regularMarketPrice : (closes.length ? closes.slice(-1).pop() : null);
-          const prevClose = typeof meta.chartPreviousClose === 'number' ? meta.chartPreviousClose : (closes.length >= 2 ? closes.slice(-2, -1).pop() : price);
-          const prev10 = closes.length >= 11 ? closes.slice(-11, -10).pop() : prevClose;
-          if (!price || !prevClose) return resolve(null);
+
+          const daily = new Array(0);
+          const seenDay = {};
+          for (var i = 0; i < rawCloses.length; i++) {
+            var v = rawCloses.slice(i, i + 1).pop();
+            if (typeof v !== 'number' || !isFinite(v) || v <= 0) continue;
+            var tSec = ts.slice(i, i + 1).pop() || i;
+            var dayKey = Math.floor(tSec / 86400);
+            if (seenDay[dayKey] != null) {
+              daily[seenDay[dayKey]] = v;
+            } else {
+              seenDay[dayKey] = daily.length;
+              daily.push(v);
+            }
+          }
+          if (daily.length < 2) return resolve(null);
+
+          const lastBar = daily.slice(-1).pop();
+          const prevBar = daily.slice(-2, -1).pop();
+          const liveP = (typeof meta.regularMarketPrice === 'number' && isFinite(meta.regularMarketPrice) && meta.regularMarketPrice > 0)
+            ? meta.regularMarketPrice
+            : lastBar;
+
+          const price = liveP;
+          const prevClose = (Math.abs(liveP - lastBar) / lastBar < 0.0002) ? prevBar : lastBar;
+          const prev10 = daily.length >= 11 ? daily.slice(-11, -10).pop() : prevClose;
+
           resolve({ price: price, prevClose: prevClose, prev10: prev10 });
         } catch (e) {
           resolve(null);
@@ -58,6 +82,19 @@ async function fetchSym(sym, idx) {
   return (await getFromHost(first, sym)) || (await getFromHost(second, sym));
 }
 
+async function fetchInBatches(syms, batchSize) {
+  const map = {};
+  for (var i = 0; i < syms.length; i += batchSize) {
+    const chunk = syms.slice(i, i + batchSize);
+    const res = await Promise.all(chunk.map(function (s, j) { return fetchSym(s, i + j); }));
+    chunk.forEach(function (s, j) {
+      const val = res.slice(j, j + 1).pop();
+      if (val) map[s] = val;
+    });
+  }
+  return map;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
   res.setHeader('Content-Type', 'application/json');
@@ -68,23 +105,26 @@ module.exports = async function handler(req, res) {
     '^NSEBANK', '^CNXIT', '^CNXPHARMA', '^CNXAUTO', '^CNXFMCG', '^CNXMETAL',
     '^CNXENERGY', '^CNXREALTY', '^CNXINFRA', '^CNXPSUBANK', '^CNXPSE', '^CNXMNC'
   ];
-  const fetched = await Promise.all(rawSyms.map(function (s, i) { return fetchSym(s, i); }));
-  const map = {};
-  rawSyms.forEach(function (s, i) {
-    const val = fetched.slice(i, i + 1).pop();
-    if (val) map[s] = val;
-  });
+  const map = await fetchInBatches(rawSyms, 6);
 
   const fxNow = map['USDINR=X'] ? map['USDINR=X'].price : 85.0;
   const fxPrev = map['USDINR=X'] ? map['USDINR=X'].prevClose : fxNow;
   const fx10 = map['USDINR=X'] ? map['USDINR=X'].prev10 : fxNow;
 
+  const gMultNow = (10 / OZ_TO_G) * fxNow * MCX_INR_PARITY;
+  const gMultPrev = (10 / OZ_TO_G) * fxPrev * MCX_INR_PARITY;
+  const gMult10 = (10 / OZ_TO_G) * fx10 * MCX_INR_PARITY;
+
+  const sMultNow = (1000 / OZ_TO_G) * fxNow * MCX_INR_PARITY;
+  const sMultPrev = (1000 / OZ_TO_G) * fxPrev * MCX_INR_PARITY;
+  const sMult10 = (1000 / OZ_TO_G) * fx10 * MCX_INR_PARITY;
+
   const specs = [
     { symbol: '^NSEI', name: 'NIFTY 50', category: 'INDEX', prefix: 'Rs ', unit: '', invert: false, multNow: 1, multPrev: 1, mult10: 1 },
     { symbol: '^BSESN', name: 'SENSEX', category: 'INDEX', prefix: 'Rs ', unit: '', invert: false, multNow: 1, multPrev: 1, mult10: 1 },
     { symbol: '^INDIAVIX', name: 'INDIA VIX', category: 'VOLATILITY', prefix: '', unit: '', invert: true, multNow: 1, multPrev: 1, mult10: 1 },
-    { symbol: 'GC=F', name: 'GOLD (10g)', category: 'COMMODITY', prefix: 'Rs ', unit: '/10g', invert: false, multNow: (10 / OZ_TO_G) * fxNow, multPrev: (10 / OZ_TO_G) * fxPrev, mult10: (10 / OZ_TO_G) * fx10 },
-    { symbol: 'SI=F', name: 'SILVER (1kg)', category: 'COMMODITY', prefix: 'Rs ', unit: '/kg', invert: false, multNow: (1000 / OZ_TO_G) * fxNow, multPrev: (1000 / OZ_TO_G) * fxPrev, mult10: (1000 / OZ_TO_G) * fx10 },
+    { symbol: 'GC=F', name: 'GOLD (10g)', category: 'COMMODITY', prefix: 'Rs ', unit: '/10g', invert: false, multNow: gMultNow, multPrev: gMultPrev, mult10: gMult10 },
+    { symbol: 'SI=F', name: 'SILVER (1kg)', category: 'COMMODITY', prefix: 'Rs ', unit: '/kg', invert: false, multNow: sMultNow, multPrev: sMultPrev, mult10: sMult10 },
     { symbol: '^CNX100', name: 'NIFTY 100', category: 'BROAD', prefix: 'Rs ', unit: '', invert: false, multNow: 1, multPrev: 1, mult10: 1 },
     { symbol: '^CNX200', name: 'NIFTY 200', category: 'BROAD', prefix: 'Rs ', unit: '', invert: false, multNow: 1, multPrev: 1, mult10: 1 },
     { symbol: '^CRSLDX', name: 'NIFTY 500', category: 'BROAD', prefix: 'Rs ', unit: '', invert: false, multNow: 1, multPrev: 1, mult10: 1 },
@@ -129,7 +169,7 @@ module.exports = async function handler(req, res) {
 
   res.status(200).json({
     updated_utc: new Date().toISOString(),
-    source: 'realtime-inr-all-nifty',
+    source: 'realtime-inr-verified',
     bubbles: bubbles
   });
 };

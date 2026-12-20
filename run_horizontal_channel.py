@@ -20,7 +20,7 @@ def main():
     raw_map = fetch_batches(symbols, period='2y')
     processed = {sym: compute_indicators(df, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0) for sym, df in raw_map.items()}
     fund_map = fetch_fundamentals(list(processed.keys()))
-    report = build_horizontal_channel_report(processed, fund_map, sector_map, now_ist.strftime('%d %b %Y, %I:%M %p IST'), 'EOD FINAL')
+    report = build_horizontal_channel_report(raw_map, fund_map, sector_map, now_ist.strftime('%d %b %Y, %I:%M %p IST'), 'EOD FINAL')
     s = report['summary']
     print(f"HORIZONTAL CHANNEL UPDATED | Total: {s['total']} | Near Breakout: {s['near_breakout']} | Fresh Breakout: {s['fresh_breakout']}")
 

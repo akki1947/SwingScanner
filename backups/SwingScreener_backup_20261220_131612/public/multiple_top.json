@@ -1,5 +1,5 @@
 {
-  "updated_ist": "20 Dec 2026, 01:12 PM IST",
+  "updated_ist": "20 Dec 2026, 02:45 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Multiple Top",
@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 27,
-    "win_rate": 44.4,
-    "avg_return_pct": -1.37,
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_return_pct": -0.84,
     "cost_pct": 0.45
   },
   "setups": [

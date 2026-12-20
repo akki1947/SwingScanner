@@ -162,6 +162,7 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
     sma20 = float(np.nanmean(win_c[-20:]))
     sma50 = float(np.nanmean(win_c[-50:]))
     sma50_prev = float(np.nanmean(win_c[-60:-10]))
+    sma200 = float(np.nanmean(win_c[-200:]))
 
     swing_idx = _find_swing_highs(win_h, order=3)
     if len(swing_idx) < 2:
@@ -235,7 +236,7 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
             sub_stage = "EXTENDED"
             entry_px = round(curr_close, 2)
         elif curr_close < neckline * 0.998:
-            if vol_ratio < 1.20 or curr_close >= curr_open or curr_close >= sma50:
+            if not (-2.5 <= gap_to_neck_pct <= -0.2 and vol_ratio >= 1.25 and curr_close < curr_open and curr_close < sma20 and sma20 < sma50 and sma50 < sma50_prev and curr_close < sma200):
                 continue
             stage = "CONFIRMED"
             sub_stage = "BREAKDOWN"

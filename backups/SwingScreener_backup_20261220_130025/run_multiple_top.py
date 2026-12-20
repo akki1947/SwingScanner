@@ -27,7 +27,7 @@ def main():
     }
     fund_map = fetch_fundamentals(list(processed.keys()))
     report = build_multiple_top_report(
-        processed,
+        raw_map,
         fund_map,
         sector_map,
         now_ist.strftime("%d %b %Y, %I:%M %p IST"),

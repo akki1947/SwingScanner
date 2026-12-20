@@ -61,7 +61,7 @@ def main():
         ("Descending Triangle", build_descending_triangle_report),
     ]
     for label, fn in builders:
-        rep = fn(processed, fund_map, sector_map, updated_ist, "EOD FINAL")
+        rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")
         s = rep["summary"]
         print(f"{label:22s} | Total: {s['total']:3d} | Near: {s['near_breakout']:3d} | Fresh: {s['fresh_breakout']:3d}")
 

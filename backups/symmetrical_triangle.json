@@ -1,0 +1,61 @@
+{
+  "updated_ist": "21 Dec 2026, 02:48 AM IST",
+  "session_mode": "EOD FINAL",
+  "category": "Chart Patterns",
+  "subcategory": "Symmetrical Triangle",
+  "summary": {
+    "total": 1,
+    "confirmed": 0,
+    "developing": 1,
+    "rejected": 0,
+    "near_breakout": 1,
+    "fresh_breakout": 0
+  },
+  "study": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "avg_return_pct": -8.36,
+    "cost_pct": 0.45
+  },
+  "setups": [
+    {
+      "ticker": "DEVYANI",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "rs_rank": 34,
+      "roe": -1.6,
+      "quality_score": 58,
+      "touches": 7,
+      "upper_touches": 3,
+      "lower_touches": 4,
+      "convergence_pct": 76.6,
+      "box_days": 50,
+      "close": 127.92,
+      "box_top": 130.08,
+      "box_floor": 123.98,
+      "mid_stop": 119.12,
+      "entry": 130.21,
+      "target": 152.23,
+      "box_height_pct": 19.1,
+      "gap_to_top_pct": -1.66,
+      "risk_pct": 8.52,
+      "reward_pct": 16.91,
+      "rr_ratio": 1.84,
+      "vol_ratio": 0.71,
+      "gap_open_pct": 0.09,
+      "vol_decay": 1.07,
+      "atr_decay": 0.94,
+      "rsi_val": 53.7,
+      "up_down_ratio": 1.75,
+      "rs_excess": -17.2,
+      "dom_regime": "BALANCED",
+      "sub_stage": "APEX COIL",
+      "footprint": "APEX COIL | BALANCED | Apex 77% | VCP 1.07x | UV/DV 1.75x | RSI 54",
+      "inst_score": 63.8,
+      "stage": "DEVELOPING",
+      "box_start_date": "2026-10-07",
+      "box_end_date": "2026-12-18",
+      "win_consensus": 1
+    }
+  ]
+}

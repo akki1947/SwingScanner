@@ -20,11 +20,12 @@ DISPLAY_SECTORS = {
     "ASHOKLEY": "AUTO",
 }
 LOOKBACK_DAYS = 220
-MIN_SPAN_DAYS = 20
-MAX_SPAN_DAYS = 165
-MIN_DEPTH_PCT = 5.5
-MAX_DEPTH_PCT = 38.0
+MIN_SPAN_DAYS = 22
+MAX_SPAN_DAYS = 160
+MIN_DEPTH_PCT = 6.0
+MAX_DEPTH_PCT = 35.0
 MIN_PRIOR_DROP_PCT = 10.0
+MIN_TREND_ATR_MULT = 4.2
 
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
@@ -57,19 +58,21 @@ def _calc_rsi(closes: np.ndarray, period: int = 14) -> np.ndarray:
     return rsi
 
 
-def _calc_atr_pct(highs: np.ndarray, lows: np.ndarray, closes: np.ndarray, period: int = 14) -> float:
-    if len(closes) < period + 2:
-        return 2.2
+def _calc_atr_series(highs: np.ndarray, lows: np.ndarray, closes: np.ndarray, period: int = 14) -> np.ndarray:
+    n = len(closes)
+    atr = np.full(n, np.nan, dtype=float)
+    if n < period + 2:
+        return atr
     tr = np.maximum(
         highs[1:] - lows[1:],
         np.maximum(np.abs(highs[1:] - closes[:-1]), np.abs(lows[1:] - closes[:-1])),
     )
-    atr = float(np.nanmean(tr[-period:]))
-    last_c = float(closes[-1])
-    return (atr / last_c) * 100.0 if last_c > 0 else 2.2
+    for i in range(period, n):
+        atr[i] = float(np.nanmean(tr[i - period : i]))
+    return atr
 
 
-def _find_swing_lows(lows: np.ndarray, order: int = 3) -> list[int]:
+def _find_swing_lows(lows: np.ndarray, order: int = 4) -> list[int]:
     n = len(lows)
     idxs = list()
     for i in range(order, n - order):
@@ -79,7 +82,7 @@ def _find_swing_lows(lows: np.ndarray, order: int = 3) -> list[int]:
         left = lows[i - order : i]
         right = lows[i + 1 : i + order + 1]
         if val <= np.nanmin(left) and val <= np.nanmin(right):
-            if not idxs or (i - idxs[-1]) >= 5:
+            if not idxs or (i - idxs[-1]) >= 8:
                 idxs.append(i)
     return idxs
 
@@ -92,9 +95,9 @@ def _touch_metrics(
     vols: np.ndarray,
     rsi_arr: np.ndarray,
     cluster: list[int],
-) -> tuple[float, float, float]:
+) -> tuple[float, float, float, float]:
     wick_scores = list()
-    touch_vols = list()
+    touch_rvols = list()
     touch_rsis = list()
     n = len(closes)
     for idx in cluster:
@@ -113,19 +116,23 @@ def _touch_metrics(
                 best_bar = bar_score
         wick_scores.append(best_bar)
 
-        va = max(0, idx - 2)
-        vb = min(n, idx + 3)
-        v_slice = vols[va:vb]
-        touch_vols.append(float(np.nanmean(v_slice)) if len(v_slice) else 0.0)
-        touch_rsis.append(float(np.nanmin(rsi_arr[a:b])))
+        base_a = max(0, idx - 22)
+        base_b = max(1, idx - 2)
+        base_v = float(np.nanmean(vols[base_a:base_b])) if base_b > base_a else float(np.nanmean(vols[: idx + 1]))
+        va = max(0, idx - 1)
+        vb = min(n, idx + 2)
+        v_touch = float(np.nanmean(vols[va:vb])) if vb > va else 0.0
+        touch_rvols.append((v_touch / base_v) if base_v > 0 else 1.0)
+        touch_rsis.append(float(rsi_arr[idx]))
 
-    abs_pct = round(float(np.mean(wick_scores)) * 100.0, 1) if wick_scores else 0.0
-    if len(touch_vols) >= 2 and touch_vols[0] > 0:
-        decay_pct = round(((touch_vols[-1] - touch_vols[0]) / touch_vols[0]) * 100.0, 1)
+    rej_pct = round(float(np.mean(wick_scores)) * 100.0, 1) if wick_scores else 0.0
+    pass_ratio = (sum(1 for s in wick_scores if s >= 0.38) / len(wick_scores)) if wick_scores else 0.0
+    if len(touch_rvols) >= 2 and touch_rvols[0] > 0:
+        decay_pct = round(((touch_rvols[-1] - touch_rvols[0]) / touch_rvols[0]) * 100.0, 1)
     else:
         decay_pct = 0.0
     rsi_div = round(touch_rsis[-1] - touch_rsis[0], 1) if len(touch_rsis) >= 2 else 0.0
-    return abs_pct, decay_pct, rsi_div
+    return rej_pct, pass_ratio, decay_pct, rsi_div
 
 
 def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
@@ -149,6 +156,8 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
     curr_close = float(win_c[-1])
     prev_close = float(win_c[-2])
     curr_open = float(win_o[-1]) if np.isfinite(win_o[-1]) else prev_close
+    curr_high = float(win_h[-1])
+    curr_low = float(win_l[-1])
     if curr_close < MIN_PRICE_INR:
         return None
 
@@ -156,13 +165,18 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
     if avg_vol20 <= 0 or (curr_close * avg_vol20) < MIN_TURNOVER_INR:
         return None
 
-    atr_pct = _calc_atr_pct(win_h, win_l, win_c, 14)
-    zone_tol_pct = min(3.4, max(1.8, atr_pct * 1.15))
+    atr_series = _calc_atr_series(win_h, win_l, win_c, 14)
+    atr14 = float(atr_series[-1]) if np.isfinite(atr_series[-1]) else (curr_close * 0.022)
+    atr_pct = (atr14 / curr_close) * 100.0 if curr_close > 0 else 2.2
+    zone_tol_pct = min(3.4, max(1.6, atr_pct * 1.15))
+    atr_ratio_5_20 = float(np.nanmean(atr_series[-5:])) / float(np.nanmean(atr_series[-20:])) if np.nanmean(atr_series[-20:]) > 0 else 1.0
+
     rsi_arr = _calc_rsi(win_c, 14)
     sma20 = float(np.nanmean(win_c[-20:]))
     sma50 = float(np.nanmean(win_c[-50:]))
 
-    swing_idx = _find_swing_lows(win_l, order=3)
+    # Zero-lookahead: order=4 pivots are strictly confirmed at least 4 sessions before current bar
+    swing_idx = _find_swing_lows(win_l, order=4)
     if len(swing_idx) < 2:
         return None
 
@@ -177,75 +191,116 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
             continue
         prior_peak = float(np.nanmax(win_h[pre_start : i0 + 1]))
         base_low = float(win_l[i0])
-        if prior_peak <= 0:
+        atr_at_t1 = float(atr_series[i0]) if np.isfinite(atr_series[i0]) else atr14
+        if prior_peak <= 0 or atr_at_t1 <= 0:
             continue
         prior_drop_pct = ((prior_peak - base_low) / prior_peak) * 100.0
-        if prior_drop_pct < MIN_PRIOR_DROP_PCT:
+        trend_strength_atr = (prior_peak - base_low) / atr_at_t1
+        if prior_drop_pct < MIN_PRIOR_DROP_PCT or trend_strength_atr < MIN_TREND_ATR_MULT:
             continue
 
         band_hi = base_low * (1.0 + zone_tol_pct / 100.0)
         band_lo = base_low * (1.0 - zone_tol_pct / 100.0)
-        cluster = [idx for idx in swing_idx[anchor_pos:] if band_lo <= float(win_l[idx]) <= band_hi]
+        raw_cluster = [idx for idx in swing_idx[anchor_pos:] if band_lo <= float(win_l[idx]) <= band_hi]
+        if len(raw_cluster) < 2:
+            continue
+
+        cluster = [raw_cluster[0]]
+        running_neck = float(np.nanmax(win_h[raw_cluster[0] + 2 : raw_cluster[1] + 1])) if raw_cluster[1] > raw_cluster[0] + 2 else float(win_h[raw_cluster[1]])
+        for nxt in raw_cluster[1:]:
+            between_max_c = float(np.nanmax(win_c[cluster[-1] : nxt]))
+            if len(cluster) >= 2 and between_max_c > running_neck * 1.015:
+                break
+            cluster.append(nxt)
+            running_neck = float(np.nanmax(win_h[cluster[0] + 2 : nxt + 1])) if nxt > cluster[0] + 2 else float(win_h[nxt])
         if len(cluster) < 2:
             continue
+
         span_days = int(cluster[-1] - cluster[0])
         if span_days < MIN_SPAN_DAYS or span_days > MAX_SPAN_DAYS or (LOOKBACK_DAYS - 1 - cluster[-1]) > 42:
             continue
 
-        seg_l = win_l[cluster[0] :]
-        floor_val = float(np.nanmin(seg_l))
-        inter_h = win_h[cluster[0] : cluster[-1] + 1]
+        # Separate close-violation integrity (0% below floor) vs ATR wick penetration tolerance
+        floor_val = float(min(win_l[idx] for idx in cluster))
+        if float(np.nanmin(win_c[cluster[0] :])) < floor_val:
+            continue
+        if float(np.nanmin(win_l[cluster[0] :])) < floor_val - (0.75 * atr14):
+            continue
+
+        inter_h = win_h[cluster[0] + 2 : cluster[-1] + 1]
         if len(inter_h) < 5:
             continue
-        neckline = float(np.nanmax(inter_h))
+        # Cap single-candle outlier spikes at 98th percentile of rebound highs
+        neckline = float(min(np.nanmax(inter_h), np.nanpercentile(inter_h, 98)))
         depth_pct = ((neckline - floor_val) / neckline) * 100.0 if neckline > 0 else 0.0
         if depth_pct < MIN_DEPTH_PCT or depth_pct > MAX_DEPTH_PCT:
             continue
-        if curr_close < floor_val * 0.992:
+
+        rej_pct, pass_ratio, vol_decay_pct, rsi_div = _touch_metrics(win_o, win_h, win_l, win_c, win_v, rsi_arr, cluster)
+        if rsi_div < -0.5 or pass_ratio < 0.66 or rej_pct < 40.0 or vol_decay_pct > 10.0:
             continue
 
-        abs_pct, vol_decay_pct, rsi_div = _touch_metrics(win_o, win_h, win_l, win_c, win_v, rsi_arr, cluster)
-
+        # Chaikin Close Location Value (CLV) Volume Flow inside base
+        seg_h = win_h[cluster[0] :]
+        seg_l = win_l[cluster[0] :]
         seg_c = win_c[cluster[0] :]
         seg_v = win_v[cluster[0] :]
-        diffs = np.diff(seg_c)
-        v_tail = seg_v[1:]
-        up_vol = float(np.nansum(v_tail[diffs > 0]))
-        dn_vol = float(np.nansum(v_tail[diffs < 0]))
-        up_dn_ratio = round(up_vol / dn_vol, 2) if dn_vol > 0 else 1.5
+        seg_rng = seg_h - seg_l
+        valid_rng = seg_rng > 0
+        clv = np.zeros_like(seg_c)
+        clv[valid_rng] = ((seg_c[valid_rng] - seg_l[valid_rng]) - (seg_h[valid_rng] - seg_c[valid_rng])) / seg_rng[valid_rng]
+        tot_v = float(np.nansum(seg_v))
+        clv_flow = round(float(np.nansum(seg_v * clv)) / tot_v, 3) if tot_v > 0 else 0.0
+        if clv_flow < 0.02:
+            continue
 
         gap_to_top_pct = ((curr_close - neckline) / neckline) * 100.0
         vol_ratio = round(float(win_v[-1]) / avg_vol20, 2)
+        bar_rng = curr_high - curr_low
+        close_strength = ((curr_close - curr_low) / bar_rng) if bar_rng > 0 else 0.5
 
-        # 100-Point Institutional Accumulation & Absorption Score
-        pts_touch = 25.0 if len(cluster) >= 3 else 15.0
-        pts_vol_decay = 15.0 if vol_decay_pct <= -25.0 else (10.0 if vol_decay_pct <= 0.0 else (4.0 if vol_decay_pct <= 15.0 else 0.0))
-        pts_abs = min(15.0, max(0.0, (abs_pct - 25.0) * 0.38))
-        pts_rsi = 15.0 if rsi_div >= 5.0 else (10.0 if rsi_div >= 1.5 else (5.0 if rsi_div >= 0.0 else 0.0))
-        pts_obv = 15.0 if up_dn_ratio >= 1.25 else (10.0 if up_dn_ratio >= 1.05 else (5.0 if up_dn_ratio >= 0.95 else 0.0))
-        pts_dma = 15.0 if (curr_close > sma20 and curr_close > sma50) else (8.0 if curr_close > sma20 else 0.0)
-        inst_score = round(min(100.0, pts_touch + pts_vol_decay + pts_abs + pts_rsi + pts_obv + pts_dma), 1)
-        if inst_score < 68.0 or abs_pct < 40.0 or vol_decay_pct > 10.0 or up_dn_ratio < 1.05:
+        # 6-Pillar 100-Point Institutional Score (Independent Evidence)
+        pts_struct = 25.0 if len(cluster) >= 3 else 17.0
+        pts_rej = min(15.0, max(0.0, (rej_pct - 25.0) * 0.38))
+        pts_vol = min(20.0, max(0.0, (-vol_decay_pct) * 0.25) + min(10.0, clv_flow * 45.0))
+        pts_rsi = min(10.0, max(0.0, 4.0 + rsi_div * 0.8))
+        pts_dma = (5.0 if curr_close > sma20 else 0.0) + (5.0 if curr_close > sma50 else 0.0)
+        pts_comp = 10.0 if atr_ratio_5_20 <= 0.88 else (6.0 if atr_ratio_5_20 <= 1.02 else 2.0)
+        pts_ready = 10.0 if abs(gap_to_top_pct) <= 2.5 else (6.0 if abs(gap_to_top_pct) <= 5.0 else 2.0)
+        inst_score = round(min(100.0, pts_struct + pts_rej + pts_vol + pts_rsi + pts_dma + pts_comp + pts_ready), 1)
+        if inst_score < 68.0:
             continue
 
-        if gap_to_top_pct > 5.0:
+        is_retest_bounce = (
+            curr_close > neckline
+            and curr_close > curr_open
+            and close_strength >= 0.50
+            and curr_low <= neckline * 1.015
+            and curr_low >= neckline - (0.75 * atr14)
+            and gap_to_top_pct <= 7.0
+            and curr_close > sma50
+        )
+        if gap_to_top_pct > 9.0:
+            continue
+        if curr_close > neckline and (
+            (gap_to_top_pct <= 6.5 and vol_ratio >= 1.20 and curr_close > curr_open and close_strength >= 0.55 and curr_close > sma50 and sma20 >= sma50 * 0.99)
+            or is_retest_bounce
+        ):
+            stage = "CONFIRMED"
+            sub_stage = "RETEST" if is_retest_bounce and vol_ratio < 1.20 else "BREAKOUT"
+        elif gap_to_top_pct > 4.5:
             stage = "EXTENDED"
             sub_stage = "EXTENDED"
-        elif curr_close > neckline:
-            if vol_ratio < 1.20 or rsi_div < 0.0:
-                continue
-            stage = "CONFIRMED"
-            sub_stage = "BREAKOUT"
-        elif gap_to_top_pct >= -6.5:
+        elif curr_close <= neckline and gap_to_top_pct >= -6.0 and atr_ratio_5_20 <= 1.08:
             stage = "DEVELOPING"
             sub_stage = "PRE-BREAKOUT"
-        elif gap_to_top_pct >= -10.0 and inst_score >= 74.0:
-            stage = "DEVELOPING"
-            sub_stage = "EARLY COIL"
         else:
             continue
 
-        footprint_lbl = f"{sub_stage} | Abs {abs_pct:.0f}% | Vol {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | U/D {up_dn_ratio:.2f}x"
+        footprint_lbl = f"{sub_stage} | Rej {rej_pct:.0f}% | RVOL {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | CLV {clv_flow:+.2f}"
+        entry_px = round(curr_close if stage == "CONFIRMED" else neckline * 1.001, 2)
+        stop_px = round(max(floor_val - 0.5 * atr14, neckline - 2.3 * atr14), 2)
+        target_px = round(neckline + (neckline - floor_val), 2)
 
         cand = (len(cluster), inst_score, -abs(gap_to_top_pct), {
             "touches": len(cluster),
@@ -253,18 +308,18 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
             "close": round(curr_close, 2),
             "box_top": round(neckline, 2),
             "box_floor": round(floor_val, 2),
-            "mid_stop": round(floor_val * 0.995, 2),
-            "entry": round(curr_close if stage == "CONFIRMED" else neckline * 1.001, 2),
-            "target": round(neckline + (neckline - floor_val), 2),
+            "mid_stop": stop_px,
+            "entry": entry_px,
+            "target": target_px,
             "box_height_pct": round(depth_pct, 2),
             "gap_to_top_pct": round(gap_to_top_pct, 2),
             "vol_ratio": vol_ratio,
             "gap_open_pct": round(((curr_open - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0,
             "prior_move_pct": round(-prior_drop_pct, 1),
-            "absorption_pct": abs_pct,
+            "absorption_pct": rej_pct,
             "vol_decay_pct": vol_decay_pct,
             "rsi_div": rsi_div,
-            "up_down_ratio": up_dn_ratio,
+            "up_down_ratio": clv_flow,
             "sub_stage": sub_stage,
             "footprint": footprint_lbl,
             "inst_score": inst_score,
@@ -292,16 +347,16 @@ def _detect_multiple_bottom(df: pd.DataFrame) -> dict | None:
 def _backtest_study(processed: dict) -> dict:
     rets = list()
     wins = 0
-    offsets = (150, 125, 100, 75, 50, 25)
+    offsets = tuple(range(25, 225, 15))
     for df in processed.values():
-        if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 155:
+        if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 230:
             continue
         for off in offsets:
             sub = df.iloc[:-off]
             det = _detect_multiple_bottom(sub)
             if not det or det["stage"] != "CONFIRMED":
                 continue
-            fwd = df.iloc[-off : -off + 25] if off > 25 else df.iloc[-off:]
+            fwd = df.iloc[-off : -off + 25]
             closes = _col(fwd, ("Close", "close"))
             lows = _col(fwd, ("Low", "low"))
             highs = _col(fwd, ("High", "high"))
@@ -360,15 +415,15 @@ def build_multiple_bottom_report(
         rs_rank = rs_rank_map.get(sym, 50)
         q_score = int(round(min(100.0, det["inst_score"] * 0.80 + (rs_rank / 100.0) * 20.0)))
         row = {
-            "ticker": sym,
+            "ticker": sym.replace(".NS", ""),
             "exchange": "NSE",
-            "sector": DISPLAY_SECTORS.get(sym, sector_map.get(sym, "OTHER")),
+            "sector": DISPLAY_SECTORS.get(sym.replace(".NS", ""), sector_map.get(sym, "OTHER")),
             "rs_rank": rs_rank,
             "roe": round(roe, 1),
             "quality_score": q_score,
             **det,
         }
-        if q_score >= 78:
+        if q_score >= 76:
             setups.append(row)
 
     stage_order = {"CONFIRMED": 0, "DEVELOPING": 1, "EXTENDED": 2}

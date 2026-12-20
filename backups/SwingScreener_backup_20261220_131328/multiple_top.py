@@ -193,16 +193,15 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
         if span_days < MIN_SPAN_DAYS or span_days > MAX_SPAN_DAYS or (LOOKBACK_DAYS - 1 - cluster[-1]) > 45:
             continue
 
-        seg_h = win_h[cluster[0] :]
-        ceil_val = float(np.nanmax(seg_h))
+        ceil_val = float(max(win_h[idx] for idx in cluster))
+        if float(np.nanmax(win_h[cluster[0] :])) > ceil_val * 1.008:
+            continue
         inter_l = win_l[cluster[0] : cluster[-1] + 1]
         if len(inter_l) < 5:
             continue
         neckline = float(np.nanmin(inter_l))
         depth_pct = ((ceil_val - neckline) / ceil_val) * 100.0 if ceil_val > 0 else 0.0
         if depth_pct < MIN_DEPTH_PCT or depth_pct > MAX_DEPTH_PCT:
-            continue
-        if curr_close > ceil_val * 1.008:
             continue
 
         rej_pct, vol_decay_pct, rsi_div = _touch_metrics(win_o, win_h, win_l, win_c, win_v, rsi_arr, cluster)
@@ -218,7 +217,6 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
         gap_to_neck_pct = ((curr_close - neckline) / neckline) * 100.0
         vol_ratio = round(float(win_v[-1]) / avg_vol20, 2)
 
-        # 100-Point Institutional Distribution & Exhaustion Score
         pts_touch = 25.0 if len(cluster) >= 3 else 15.0
         pts_vol_decay = 15.0 if vol_decay_pct <= -25.0 else (10.0 if vol_decay_pct <= 0.0 else (4.0 if vol_decay_pct <= 15.0 else 0.0))
         pts_rej = min(15.0, max(0.0, (rej_pct - 25.0) * 0.38))
@@ -226,38 +224,43 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
         pts_obv = 15.0 if dn_up_ratio >= 1.25 else (10.0 if dn_up_ratio >= 1.05 else (5.0 if dn_up_ratio >= 0.95 else 0.0))
         pts_dma = 15.0 if (curr_close < sma20 and curr_close < sma50 and sma50 <= sma50_prev) else (8.0 if curr_close < sma20 else 0.0)
         inst_score = round(min(100.0, pts_touch + pts_vol_decay + pts_rej + pts_rsi + pts_obv + pts_dma), 1)
+
+        # Pure Bearish Multiple Top Distribution & Neckline Breakdown Logic
         if inst_score < 68.0 or rej_pct < 42.0 or vol_decay_pct > 5.0 or dn_up_ratio < 1.10:
             continue
-
-        if gap_to_neck_pct < -5.0:
+        if gap_to_neck_pct < -10.0:
+            continue
+        elif gap_to_neck_pct < -5.0:
             stage = "EXTENDED"
             sub_stage = "EXTENDED"
-        elif curr_close < neckline:
-            if vol_ratio < 1.20 or not (curr_close < sma50 and sma50 <= sma50_prev):
+            entry_px = round(curr_close, 2)
+        elif curr_close < neckline * 0.998:
+            if vol_ratio < 1.20 or curr_close >= curr_open or curr_close >= sma50:
                 continue
             stage = "CONFIRMED"
             sub_stage = "BREAKDOWN"
+            entry_px = round(curr_close, 2)
         elif gap_to_neck_pct <= 6.5:
             stage = "DEVELOPING"
             sub_stage = "PRE-BREAKDOWN"
-        elif gap_to_neck_pct <= 10.0 and inst_score >= 74.0:
-            stage = "DEVELOPING"
-            sub_stage = "EARLY DIST"
+            entry_px = round(neckline * 0.999, 2)
         else:
             continue
 
-        footprint_lbl = f"{sub_stage} | Rej {rej_pct:.0f}% | Vol {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | D/U {dn_up_ratio:.2f}x"
-        tight_stop = round(min(ceil_val * 1.005, neckline * 1.055), 2)
+        stop_px = round(min(ceil_val * 1.005, neckline * 1.055), 2)
+        target_px = round(max(1.0, neckline - (ceil_val - neckline)), 2)
 
-        cand = (len(cluster), inst_score, -abs(gap_to_neck_pct), {
+        footprint_lbl = f"{sub_stage} | Rej {rej_pct:.0f}% | Vol {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | D/U {dn_up_ratio:.2f}x"
+
+        cand = (1 if stage == "CONFIRMED" else 0, len(cluster), inst_score, {
             "touches": len(cluster),
             "box_days": span_days,
             "close": round(curr_close, 2),
             "box_top": round(ceil_val, 2),
             "box_floor": round(neckline, 2),
-            "mid_stop": tight_stop,
-            "entry": round(curr_close if stage == "CONFIRMED" else neckline * 0.999, 2),
-            "target": round(max(1.0, neckline - (ceil_val - neckline)), 2),
+            "mid_stop": stop_px,
+            "entry": entry_px,
+            "target": target_px,
             "box_height_pct": round(depth_pct, 2),
             "gap_to_top_pct": round(gap_to_neck_pct, 2),
             "vol_ratio": vol_ratio,
@@ -294,16 +297,16 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
 def _backtest_study(processed: dict) -> dict:
     rets = list()
     wins = 0
-    offsets = (150, 125, 100, 75, 50, 25)
+    offsets = tuple(range(25, 240, 10))
     for df in processed.values():
-        if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 155:
+        if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 245:
             continue
         for off in offsets:
             sub = df.iloc[:-off]
             det = _detect_multiple_top(sub)
             if not det or det["stage"] != "CONFIRMED":
                 continue
-            fwd = df.iloc[-off : -off + 25] if off > 25 else df.iloc[-off:]
+            fwd = df.iloc[-off : -off + 25]
             closes = _col(fwd, ("Close", "close"))
             lows = _col(fwd, ("Low", "low"))
             highs = _col(fwd, ("High", "high"))
@@ -360,19 +363,19 @@ def build_multiple_top_report(
         frec = fundamentals.get(sym) if isinstance(fundamentals, dict) else None
         roe = float(frec.get("roe", 0.0)) if isinstance(frec, dict) and frec.get("roe") is not None else 0.0
         rs_rank = rs_rank_map.get(sym, 50)
-        weak_rs_pts = ((100.0 - rs_rank) / 100.0) * 20.0
-        q_score = int(round(min(100.0, det["inst_score"] * 0.80 + weak_rs_pts)))
+        q_score = int(round(min(100.0, det["inst_score"] * 0.85 + 15.0)))
+        if det["stage"] != "CONFIRMED" and q_score < 72:
+            continue
         row = {
-            "ticker": sym,
+            "ticker": sym.replace(".NS", ""),
             "exchange": "NSE",
-            "sector": DISPLAY_SECTORS.get(sym, sector_map.get(sym, "OTHER")),
+            "sector": DISPLAY_SECTORS.get(sym.replace(".NS", ""), sector_map.get(sym, "OTHER")),
             "rs_rank": rs_rank,
             "roe": round(roe, 1),
             "quality_score": q_score,
             **det,
         }
-        if q_score >= 72:
-            setups.append(row)
+        setups.append(row)
 
     stage_order = {"CONFIRMED": 0, "DEVELOPING": 1, "EXTENDED": 2}
     setups.sort(key=lambda x: (stage_order.get(x["stage"], 9), -x["quality_score"], -x["touches"]))

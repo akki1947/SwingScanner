@@ -1,5 +1,5 @@
 {
-  "updated_ist": "21 Dec 2026, 12:13 AM IST",
+  "updated_ist": "21 Dec 2026, 01:31 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Horizontal Channel",
@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
+    "trades": 0,
     "win_rate": 0.0,
-    "avg_return_pct": -5.65,
+    "avg_return_pct": 0.0,
     "cost_pct": 0.45
   },
   "setups": []

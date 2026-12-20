@@ -15,6 +15,7 @@ FEEDS = (
     ("Flat Base", os.path.join("public", "flat_base.json")),
     ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
     ("Multiple Bottom", os.path.join("public", "multiple_bottom.json")),
+    ("Multiple Top", os.path.join("public", "multiple_top.json")),
     ("Ascending Channel", os.path.join("public", "ascending_channel.json")),
     ("Descending Channel", os.path.join("public", "descending_channel.json")),
     ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
@@ -157,6 +158,8 @@ def build_pattern_ledger(cache: dict[str, pd.DataFrame], updated_ist: str) -> di
                     "bars_held": 0,
                     "follow_through": "PENDING",
                     "last_close": float(s["close"]),
+                    "quality_score": s.get("quality_score"),
+                    "gap_open_pct": s.get("gap_open_pct"),
                     "unrealized_pct": 0.0,
                 }
 

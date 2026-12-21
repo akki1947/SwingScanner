@@ -1,16 +1,13 @@
-import re
-import json
-import os
-import pickle
+import re, json, os, pickle
 from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
 LEDGER_PATH = os.path.join("public", "pattern_ledger.json")
 ROUND_TRIP_COST = 0.0045
-MAX_HOLD_BARS = 25
+MAX_HOLD_BARS = 20
+MAX_TRIGGER_WAIT = 10
 SHORT_PATTERNS = {"Descending Triangle", "Multiple Top", "Descending Channel"}
-
 FEEDS = (
     ("Darvas Box", os.path.join("public", "darvas_box.json")),
     ("Flat Base", os.path.join("public", "flat_base.json")),
@@ -39,157 +36,146 @@ def _load_existing() -> list[dict]:
     except Exception:
         return list()
 
+def _calc_net(fill_px: float, exit_px: float, part_px: float, booked_half: bool, is_short: bool) -> float:
+    if booked_half:
+        leg1 = ((fill_px - part_px) / fill_px) if is_short else ((part_px - fill_px) / fill_px)
+        leg2 = ((fill_px - exit_px) / fill_px) if is_short else ((exit_px - fill_px) / fill_px)
+        gross = 0.5 * leg1 + 0.5 * leg2
+    else:
+        gross = ((fill_px - exit_px) / fill_px) if is_short else ((exit_px - fill_px) / fill_px)
+    return gross - ROUND_TRIP_COST
+
 def _resolve_trade(row: dict, cache: dict[str, pd.DataFrame]) -> dict:
     row.setdefault("follow_through", "PENDING")
-    if row.get("status") != "OPEN":
+    if row.get("status") != "OPEN" or row.get("outcome") == "EXPIRED":
         return row
     sym = row["ticker"] + (".BO" if row.get("exchange") == "BSE" else ".NS")
     df = cache.get(sym)
     if df is None or df.empty:
         return row
-    o = _col(df, ("open", "Open"))
-    h = _col(df, ("high", "High"))
-    l = _col(df, ("low", "Low"))
-    c = _col(df, ("close", "Close"))
+    o, h, l, c = _col(df, ("open", "Open")), _col(df, ("high", "High")), _col(df, ("low", "Low")), _col(df, ("close", "Close"))
     if o is None or h is None or l is None or c is None:
         return row
-
-    entry = float(row["entry"])
-    stop = float(row["stop"])
-    target = float(row["target"])
-    is_short = (row.get("pattern") in SHORT_PATTERNS) or (stop > entry)
-
+    trig_px, stop, target = float(row["entry"]), float(row["stop"]), float(row["target"])
+    is_short = (row.get("pattern") in SHORT_PATTERNS) or (stop > trig_px)
+    is_dev = (row.get("stage") == "DEVELOPING")
     dates = [str(idx)[:10] for idx in df.index]
-    sig_date = row["signal_date"]
-    after = [i for i, d in enumerate(dates) if d > sig_date]
+    after = [i for i, d in enumerate(dates) if d > row["signal_date"]]
     if not after:
-        last_c = float(c[-1])
-        row["last_close"] = round(last_c, 2)
-        row["bars_held"] = 0
-        raw_ret = ((entry - last_c) / entry) if is_short else ((last_c - entry) / entry)
-        row["unrealized_pct"] = round((raw_ret - ROUND_TRIP_COST) * 100.0, 2)
+        row["last_close"], row["bars_held"] = round(float(c[-1]), 2), 0
+        row["follow_through"] = "AWAITING_TRIGGER" if is_dev else row["follow_through"]
+        row["unrealized_pct"] = 0.0 if is_dev else round(_calc_net(trig_px, float(c[-1]), trig_px, False, is_short) * 100.0, 2)
         return row
-
-    window = after[:MAX_HOLD_BARS]
+    fill_bar = None
+    fill_px = trig_px
+    if is_dev:
+        wait_win = after[:MAX_TRIGGER_WAIT]
+        for idx_i in wait_win:
+            if is_short:
+                if l[idx_i] <= trig_px:
+                    cand_px = float(min(o[idx_i], trig_px)) if np.isfinite(o[idx_i]) else trig_px
+                    if ((trig_px - cand_px) / max(trig_px, 1e-6)) <= 0.025 and cand_px < stop:
+                        fill_bar, fill_px = idx_i, cand_px
+                        break
+            else:
+                if h[idx_i] >= trig_px:
+                    cand_px = float(max(o[idx_i], trig_px)) if np.isfinite(o[idx_i]) else trig_px
+                    if ((cand_px - trig_px) / max(trig_px, 1e-6)) <= 0.025 and cand_px > stop:
+                        fill_bar, fill_px = idx_i, cand_px
+                        break
+        if fill_bar is None:
+            row["last_close"] = round(float(c[after[-1]]), 2)
+            row["bars_held"] = 0
+            row["unrealized_pct"] = 0.0
+            if len(after) >= MAX_TRIGGER_WAIT:
+                row.update({"status": "CLOSED", "outcome": "EXPIRED", "follow_through": "NOT_TRIGGERED", "exit_date": dates[wait_win[-1]], "exit_price": round(float(c[wait_win[-1]]), 2), "net_return_pct": 0.0})
+            else:
+                row["follow_through"] = "AWAITING_TRIGGER"
+            return row
+        active_bars = [i for i in after if i >= fill_bar]
+    else:
+        first_i = after[0]
+        cand_px = float(o[first_i]) if (np.isfinite(o[first_i]) and o[first_i] > 0) else trig_px
+        bad_gap = (cand_px > trig_px * 1.002 or ((trig_px - cand_px) / max(trig_px, 1e-6)) > 0.025 or cand_px >= stop) if is_short else (cand_px < trig_px * 0.998 or ((cand_px - trig_px) / max(trig_px, 1e-6)) > 0.025 or cand_px <= stop)
+        if bad_gap:
+            row.update({"status": "CLOSED", "outcome": "EXPIRED", "follow_through": "GAP_INVALIDATED", "exit_date": dates[first_i], "exit_price": round(cand_px, 2), "net_return_pct": 0.0})
+            return row
+        fill_px = cand_px
+        active_bars = after
+    window = active_bars[:MAX_HOLD_BARS]
     row["bars_held"] = len(window)
     row["last_close"] = round(float(c[window[-1]]), 2)
     ft_bars = window[:3]
     if len(ft_bars) < 2:
         row["follow_through"] = "PENDING"
     elif is_short:
-        row["follow_through"] = "HOLDING" if float(c[ft_bars[-1]]) <= entry * 1.005 else "SLIPPED_BACK"
+        row["follow_through"] = "HOLDING" if float(c[ft_bars[-1]]) <= fill_px * 1.005 else "SLIPPED_BACK"
     else:
-        row["follow_through"] = "HOLDING" if float(c[ft_bars[-1]]) >= entry * 0.995 else "SLIPPED_BACK"
-
+        row["follow_through"] = "HOLDING" if float(c[ft_bars[-1]]) >= fill_px * 0.995 else "SLIPPED_BACK"
+    cur_stp = stop
+    booked_half = False
+    part_px = fill_px * (0.96 if is_short else 1.04)
     for j in window:
-        if (h[j] >= stop) if is_short else (l[j] <= stop):
-            exit_px = float(max(o[j], stop)) if is_short else float(min(o[j], stop))
-            net = (((entry - exit_px) / entry) if is_short else ((exit_px - entry) / entry)) - ROUND_TRIP_COST
-            row.update({
-                "status": "CLOSED",
-                "outcome": "STOP",
-                "exit_date": dates[j],
-                "exit_price": round(exit_px, 2),
-                "net_return_pct": round(net * 100.0, 2),
-            })
-            return row
+        same_fill_day = (is_dev and j == fill_bar)
+        if not same_fill_day:
+            if (h[j] >= cur_stp) if is_short else (l[j] <= cur_stp):
+                exit_px = float(max(o[j], cur_stp)) if is_short else float(min(o[j], cur_stp))
+                net = _calc_net(fill_px, exit_px, part_px, booked_half, is_short)
+                row.update({"status": "CLOSED", "outcome": "BE_TRAIL" if booked_half else "STOP", "exit_date": dates[j], "exit_price": round(exit_px, 2), "net_return_pct": round(net * 100.0, 2)})
+                return row
+        if not booked_half:
+            if (l[j] <= part_px) if is_short else (h[j] >= part_px):
+                booked_half = True
+                cur_stp = min(cur_stp, fill_px * 0.994) if is_short else max(cur_stp, fill_px * 1.006)
+                row["follow_through"] = "PARTIAL_BE_TRAIL"
         if (l[j] <= target) if is_short else (h[j] >= target):
             exit_px = (float(min(o[j], target)) if o[j] <= target else target) if is_short else (float(max(o[j], target)) if o[j] >= target else target)
-            net = (((entry - exit_px) / entry) if is_short else ((exit_px - entry) / entry)) - ROUND_TRIP_COST
-            row.update({
-                "status": "CLOSED",
-                "outcome": "TARGET",
-                "exit_date": dates[j],
-                "exit_price": round(exit_px, 2),
-                "net_return_pct": round(net * 100.0, 2),
-            })
+            net = _calc_net(fill_px, exit_px, part_px, booked_half, is_short)
+            row.update({"status": "CLOSED", "outcome": "TARGET", "exit_date": dates[j], "exit_price": round(exit_px, 2), "net_return_pct": round(net * 100.0, 2)})
             return row
-
-    if len(after) >= MAX_HOLD_BARS:
+    if len(active_bars) >= MAX_HOLD_BARS:
         last_j = window[-1]
         exit_px = float(c[last_j])
-        net = (((entry - exit_px) / entry) if is_short else ((exit_px - entry) / entry)) - ROUND_TRIP_COST
-        row.update({
-            "status": "CLOSED",
-            "outcome": "TIME_EXIT",
-            "exit_date": dates[last_j],
-            "exit_price": round(exit_px, 2),
-            "net_return_pct": round(net * 100.0, 2),
-        })
+        net = _calc_net(fill_px, exit_px, part_px, booked_half, is_short)
+        row.update({"status": "CLOSED", "outcome": "TIME_EXIT", "exit_date": dates[last_j], "exit_price": round(exit_px, 2), "net_return_pct": round(net * 100.0, 2)})
         return row
-
     last_w = float(c[window[-1]])
-    raw_ret = ((entry - last_w) / entry) if is_short else ((last_w - entry) / entry)
-    row["unrealized_pct"] = round((raw_ret - ROUND_TRIP_COST) * 100.0, 2)
+    row["unrealized_pct"] = round(_calc_net(fill_px, last_w, part_px, booked_half, is_short) * 100.0, 2)
     return row
 
 def _stats(rows: list[dict]) -> dict:
-    closed = [r for r in rows if r.get("status") == "CLOSED"]
+    valid = [r for r in rows if r.get("outcome") != "EXPIRED"]
+    closed = [r for r in valid if r.get("status") == "CLOSED"]
     rets = [float(r["net_return_pct"]) for r in closed]
     wins = sum(1 for x in rets if x > 0)
-    return {
-        "total": len(rows),
-        "open": len(rows) - len(closed),
-        "closed": len(closed),
-        "win_rate": round((wins / len(closed)) * 100.0, 1) if closed else 0.0,
-        "avg_return_pct": round(float(np.mean(rets)), 2) if closed else 0.0,
-    }
+    return {"total": len(valid), "open": len(valid) - len(closed), "closed": len(closed), "win_rate": round((wins / len(closed)) * 100.0, 1) if closed else 0.0, "avg_return_pct": round(float(np.mean(rets)), 2) if closed else 0.0}
 
 def build_pattern_ledger(cache: dict[str, pd.DataFrame], updated_ist: str) -> dict:
     existing = _load_existing()
-    by_id = {r["id"]: r for r in existing if "id" in r}
-
+    by_id = {r["id"]: r for r in existing if "id" in r and not str(r.get("ticker", "")).startswith("^")}
     for pattern_name, path in FEEDS:
         if not os.path.exists(path):
             continue
         feed = json.loads(open(path, encoding="utf-8").read())
         for s in feed.get("setups", list()):
+            tkr = str(s.get("ticker", ""))
+            if not tkr or tkr.startswith("^"):
+                continue
             stage = s.get("stage", "")
             if stage not in ("CONFIRMED", "DEVELOPING"):
                 continue
             raw_d = str(s.get("box_end_date") or "")[:10]
-            sym_k = s["ticker"] + (".BO" if s.get("exchange") == "BSE" else ".NS")
+            sym_k = tkr + (".BO" if s.get("exchange") == "BSE" else ".NS")
             cdf = cache.get(sym_k)
             fallback_d = str(cdf.index[-1])[:10] if (cdf is not None and not cdf.empty) else datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
             sig_date = raw_d if re.match(r"^\d{4}-\d{2}-\d{2}$", raw_d) else fallback_d
-            tkr = s["ticker"]
             rid = f"{pattern_name}|{tkr}|{sig_date}"
             if rid not in by_id:
-                by_id[rid] = {
-                    "id": rid,
-                    "pattern": pattern_name,
-                    "ticker": s["ticker"],
-                    "exchange": s.get("exchange", "NSE"),
-                    "sector": s.get("sector", "OTHER"),
-                    "stage": stage,
-                    "signal_date": sig_date,
-                    "entry": float(s["entry"]),
-                    "stop": float(s["mid_stop"]),
-                    "target": float(s["target"]),
-                    "status": "OPEN",
-                    "outcome": "OPEN",
-                    "bars_held": 0,
-                    "follow_through": "PENDING",
-                    "last_close": float(s["close"]),
-                    "quality_score": s.get("quality_score"),
-                    "gap_open_pct": s.get("gap_open_pct"),
-                    "unrealized_pct": 0.0,
-                }
-
+                by_id[rid] = {"id": rid, "pattern": pattern_name, "ticker": tkr, "exchange": s.get("exchange", "NSE"), "sector": s.get("sector", "OTHER"), "stage": stage, "signal_date": sig_date, "entry": float(s["entry"]), "stop": float(s["mid_stop"]), "target": float(s["target"]), "status": "OPEN", "outcome": "OPEN", "bars_held": 0, "follow_through": "AWAITING_TRIGGER" if stage == "DEVELOPING" else "PENDING", "last_close": float(s["close"]), "quality_score": s.get("quality_score"), "gap_open_pct": s.get("gap_open_pct"), "unrealized_pct": 0.0}
     trades = [_resolve_trade(r, cache) for r in by_id.values()]
     trades.sort(key=lambda r: (0 if r["status"] == "OPEN" else 1, r["signal_date"], r["pattern"], r["ticker"]), reverse=False)
-    by_pattern = {
-        name: _stats([r for r in trades if r["pattern"] == name])
-        for name, _ in FEEDS
-    }
-    payload = {
-        "updated_ist": updated_ist,
-        "cost_pct": 0.45,
-        "max_hold_bars": MAX_HOLD_BARS,
-        "summary": _stats(trades),
-        "by_pattern": by_pattern,
-        "trades": trades,
-    }
+    by_pattern = {name: _stats([r for r in trades if r["pattern"] == name]) for name, _ in FEEDS}
+    payload = {"updated_ist": updated_ist, "cost_pct": 0.45, "max_hold_bars": MAX_HOLD_BARS, "summary": _stats(trades), "by_pattern": by_pattern, "trades": trades}
     os.makedirs("public", exist_ok=True)
     with open(LEDGER_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)

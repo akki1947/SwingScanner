@@ -1,61 +1,21 @@
 {
-  "updated_ist": "21 Dec 2026, 10:40 PM IST",
+  "updated_ist": "21 Dec 2026, 05:30 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Descending Triangle",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "rejected": 0,
     "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
-    "win_rate": 100.0,
-    "avg_return_pct": 12.87,
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_return_pct": 0.33,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "HDBFS",
-      "exchange": "NSE",
-      "sector": "BANKING",
-      "rs_rank": 6,
-      "roe": 0.0,
-      "quality_score": 81,
-      "touches": 6,
-      "upper_touches": 3,
-      "lower_touches": 3,
-      "convergence_pct": 78.4,
-      "box_days": 50,
-      "close": 511.7,
-      "box_top": 527.81,
-      "box_floor": 495.55,
-      "mid_stop": 538.79,
-      "entry": 495.05,
-      "target": 390.32,
-      "box_height_pct": 19.99,
-      "gap_to_top_pct": 3.26,
-      "risk_pct": 8.84,
-      "reward_pct": 21.16,
-      "rr_ratio": 2.23,
-      "vol_ratio": 0.56,
-      "gap_open_pct": 0.03,
-      "vol_decay": 0.38,
-      "atr_decay": 0.79,
-      "rsi_val": 40.1,
-      "up_down_ratio": 0.54,
-      "rs_excess": -34.5,
-      "dom_regime": "SUPPLY",
-      "sub_stage": "FLOOR COIL",
-      "footprint": "FLOOR COIL | SUPPLY | Apex 78% | VCP 0.38x | UV/DV 0.54x | RSI 40",
-      "inst_score": 100.0,
-      "stage": "DEVELOPING",
-      "box_start_date": "2026-10-08",
-      "box_end_date": "2026-12-21",
-      "win_consensus": 2
-    }
-  ]
+  "setups": []
 }

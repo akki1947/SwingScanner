@@ -12,16 +12,16 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 0,
-    "win_rate": 0.0,
-    "avg_return_pct": 0.0,
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_return_pct": 0.25,
     "cost_pct": 0.45
   },
   "setups": [
     {
       "ticker": "DLF",
       "exchange": "NSE",
-      "sector": "OTHER",
+      "sector": "REALTY",
       "rs_rank": 94,
       "roe": 0.0,
       "quality_score": 82,
@@ -67,7 +67,7 @@
     {
       "ticker": "TITAN",
       "exchange": "NSE",
-      "sector": "OTHER",
+      "sector": "FMCG",
       "rs_rank": 39,
       "roe": 0.0,
       "quality_score": 62,

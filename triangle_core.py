@@ -285,7 +285,7 @@ def _run_tri_study(processed, mode):
     wins = 0
     nifty_df = processed.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
-    hold_days = 20 if mode == "ASC_TRI" else 25
+    hold_days = 20
     for sym, df in processed.items():
         if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 255:
             continue
@@ -299,8 +299,7 @@ def _run_tri_study(processed, mode):
         n = len(closes)
         atr_s = _calc_atr_series(highs, lows, closes, 14)
         last_exit_t = -1
-        step = 1 if mode == "ASC_TRI" else 2
-        for t in range(250, n - hold_days - 1, step):
+        for t in range(250, n - hold_days - 1):
             if t <= last_exit_t:
                 continue
             c0, o0 = float(closes[t]), float(opens[t])
@@ -317,8 +316,10 @@ def _run_tri_study(processed, mode):
             atr14 = float(atr_s[t])
             if not np.isfinite(atr14) or atr14 <= 0:
                 continue
-            if mode == "ASC_TRI":
-                if not (c0 > sma50 and sma50 > sma200 and rvol >= 1.25 and c0 > o0 and cstr >= 0.60):
+            if mode in ("ASC_TRI", "SYM"):
+                r_min = 1.25 if mode == "ASC_TRI" else 1.15
+                c_min = 0.60 if mode == "ASC_TRI" else 0.55
+                if not (c0 > sma50 and sma50 > sma200 and rvol >= r_min and c0 > o0 and cstr >= c_min):
                     continue
                 if nifty_c is not None and len(nifty_c) > t and t >= 63:
                     if float(nifty_c[t]) < float(np.nanmean(nifty_c[t - 49 : t + 1])):
@@ -333,33 +334,55 @@ def _run_tri_study(processed, mode):
                     lp = _find_pivots(sl[:-1], order=2, is_high=False, min_gap=4)
                     if len(hp) < 2 or len(lp) < 2:
                         continue
-                    ceil_px = float(np.max(sh[hp]))
-                    if len([p for p in hp if (ceil_px - float(sh[p])) <= 0.65 * atr14]) < 2 or float(np.max(sc[:-1])) > ceil_px * 1.001:
-                        continue
                     m_lo, b_lo = np.polyfit(np.array(lp, dtype=float), sl[lp], 1)
                     m_lo_log, _ = np.polyfit(np.array(lp, dtype=float), np.log(np.maximum(1e-6, sl[lp])), 1)
                     sl_pct = (np.exp(m_lo_log) - 1.0) * 100.0
-                    if not (0.07 <= sl_pct <= 0.70):
-                        continue
-                    lo_rail = m_lo * np.arange(win, dtype=float) + b_lo
-                    if float(np.median(np.abs(sl[lp] - lo_rail[lp]))) / atr14 > 0.75:
-                        continue
-                    w0, w1 = ceil_px - float(lo_rail[0]), ceil_px - float(lo_rail[-1])
+                    x = np.arange(win, dtype=float)
+                    lo_rail = m_lo * x + b_lo
+                    if mode == "ASC_TRI":
+                        if not (0.07 <= sl_pct <= 0.70):
+                            continue
+                        cu = float(np.max(sh[hp]))
+                        if len([p for p in hp if (cu - float(sh[p])) <= 0.65 * atr14]) < 2 or float(np.max(sc[:-1])) > cu * 1.001:
+                            continue
+                        ur = np.full(win, cu)
+                        if float(np.median(np.abs(sl[lp] - lo_rail[lp]))) / atr14 > 0.75:
+                            continue
+                        ap = (win - 1) / ((cu - b_lo) / m_lo) if m_lo > 1e-6 else 0.0
+                        if ap < 0.35 or ap > 0.88:
+                            continue
+                        half = win // 2
+                        if np.any(sc[half:-1] < lo_rail[half:-1] - 0.35 * atr14):
+                            continue
+                        if float(np.nanmedian(sv[half:-1])) / max(1e-6, float(np.nanmedian(sv[:half]))) > 1.05:
+                            continue
+                    else:
+                        m_hi, b_hi = np.polyfit(np.array(hp, dtype=float), sh[hp], 1)
+                        m_hi_log, _ = np.polyfit(np.array(hp, dtype=float), np.log(np.maximum(1e-6, sh[hp])), 1)
+                        sh_pct = (np.exp(m_hi_log) - 1.0) * 100.0
+                        if not (-0.85 <= sh_pct <= -0.025 and 0.025 <= sl_pct <= 0.85 and (m_hi - m_lo) < -1e-6):
+                            continue
+                        ap = (win - 1) / ((b_lo - b_hi) / (m_hi - m_lo))
+                        if ap < 0.35 or ap > 0.92:
+                            continue
+                        ur = m_hi * x + b_hi
+                        cu = float(ur[-1])
+                        if float(np.median(np.abs(sh[hp] - ur[hp]))) / atr14 > 0.85 or float(np.median(np.abs(sl[lp] - lo_rail[lp]))) / atr14 > 0.85:
+                            continue
+                        in_m = (sc[:-1] <= ur[:-1] + 0.45 * atr14) & (sc[:-1] >= lo_rail[:-1] - 0.35 * atr14)
+                        if float(np.mean(in_m)) < 0.85:
+                            continue
+                    w0, w1 = float(ur[0] - lo_rail[0]), cu - float(lo_rail[-1])
                     if w0 < 1.5 * atr14 or w0 > 9.5 * atr14 or w1 <= 0 or (w1 / w0) > 0.72:
                         continue
-                    half = win // 2
-                    if np.any(sc[half:-1] < lo_rail[half:-1] - 0.35 * atr14):
-                        continue
-                    if float(np.nanmedian(sv[half:-1])) / max(1e-6, float(np.nanmedian(sv[:half]))) > 1.05:
-                        continue
-                    gap_u = ((c0 - ceil_px) / ceil_px) * 100.0
-                    if not (0.15 <= gap_u <= 4.5 and (c0 - ceil_px) / atr14 <= 1.8):
+                    gap_u = ((c0 - cu) / cu) * 100.0
+                    if not (0.15 <= gap_u <= 4.5 and (c0 - cu) / atr14 <= 1.8):
                         continue
                     en = float(opens[t + 1])
-                    if en < ceil_px * 0.998 or ((en - c0) / c0) > 0.025:
+                    if en < cu * 0.998 or ((en - c0) / c0) > 0.025:
                         continue
-                    stp = max(float(lo_rail[-1]) - 0.5 * atr14, ceil_px - 1.6 * atr14)
-                    tgt = ceil_px + 0.65 * w0
+                    stp = max(float(lo_rail[-1]) - 0.5 * atr14, cu - 1.6 * atr14)
+                    tgt = cu + 0.65 * w0
                     rk, rw = ((en - stp) / en) * 100.0, ((tgt - en) / en) * 100.0
                     if rk <= 0.5 or (rw - 0.45) / (rk + 0.45) < 1.40:
                         continue
@@ -384,10 +407,82 @@ def _run_tri_study(processed, mode):
                         break
                 gross = (0.5 * ((part_px - entry) / entry) + 0.5 * ((exit_px - entry) / entry)) if booked_half else ((exit_px - entry) / entry)
                 net = gross - ROUND_TRIP_COST
-                rets.append(net * 100.0)
-                if net > 0:
-                    wins += 1
-                last_exit_t = ex_j
+            else:
+                if not (c0 < sma50 and sma50 < sma200 and rvol >= 1.20 and c0 < o0):
+                    continue
+                if nifty_c is not None and len(nifty_c) > t and t >= 63 and closes[t - 63] > 0 and nifty_c[t - 63] > 0:
+                    if (((c0 / closes[t - 63]) - 1.0) - ((float(nifty_c[t]) / float(nifty_c[t - 63])) - 1.0)) * 100.0 > -10.0:
+                        continue
+                matched = None
+                for win in (24, 34, 46, 60):
+                    s = t - win + 1
+                    sh, sl, sc, sv = highs[s : t + 1], lows[s : t + 1], closes[s : t + 1], vols[s : t + 1]
+                    hp = _find_pivots(sh[:-1], order=2, is_high=True, min_gap=4)
+                    lp = _find_pivots(sl[:-1], order=2, is_high=False, min_gap=4)
+                    if len(hp) < 2 or len(lp) < 2:
+                        continue
+                    m_hi_log, _ = np.polyfit(np.array(hp, dtype=float), np.log(np.maximum(1e-6, sh[hp])), 1)
+                    if not (-0.75 <= (np.exp(m_hi_log) - 1.0) * 100.0 <= -0.07):
+                        continue
+                    flr_px = float(np.min(sl[lp]))
+                    if len([p for p in lp if (float(sl[p]) - flr_px) <= 0.65 * atr14]) < 2:
+                        continue
+                    if not (float(sc[-2]) < flr_px and float(np.min(sc[:-2])) >= flr_px * 0.999):
+                        continue
+                    m_hi, b_hi = np.polyfit(np.array(hp, dtype=float), sh[hp], 1)
+                    if m_hi >= -1e-6:
+                        continue
+                    ap = (win - 1) / ((flr_px - b_hi) / m_hi)
+                    if ap < 0.35 or ap > 0.88:
+                        continue
+                    ur = m_hi * np.arange(win, dtype=float) + b_hi
+                    if float(np.median(np.abs(sh[hp] - ur[hp]))) / atr14 > 0.75:
+                        continue
+                    w0, w1 = float(ur[0]) - flr_px, float(ur[-1]) - flr_px
+                    if w0 < 1.5 * atr14 or w0 > 9.5 * atr14 or w1 <= 0 or (w1 / w0) > 0.72:
+                        continue
+                    diffs = np.diff(sc)
+                    v_tail = sv[1:]
+                    r_tail = diffs / np.maximum(1e-6, sc[:-1])
+                    dvp = float(np.nansum(v_tail * r_tail)) / max(1e-6, float(np.nansum(v_tail * np.abs(r_tail))))
+                    if dvp > -0.20:
+                        continue
+                    gap_l = ((c0 - flr_px) / flr_px) * 100.0
+                    if not (-5.5 <= gap_l <= -0.20 and (flr_px - c0) / atr14 <= 2.2):
+                        continue
+                    en = float(opens[t + 1])
+                    if en > flr_px * 1.002 or ((c0 - en) / c0) > 0.025:
+                        continue
+                    stp = min(float(ur[-1]) + 0.5 * atr14, flr_px + 1.4 * atr14)
+                    tgt = max(1.0, flr_px - 0.65 * w0)
+                    rk, rw = ((stp - en) / en) * 100.0, ((en - tgt) / en) * 100.0
+                    if rk <= 0.5 or (rw - 0.45) / (rk + 0.45) < 1.40:
+                        continue
+                    matched = (en, stp, tgt)
+                    break
+                if matched is None:
+                    continue
+                entry, stop, target = matched
+                ej = min(t + hold_days, n - 1)
+                exit_px, ex_j, cur_stp, booked_half, part_px = float(closes[ej]), ej, stop, False, entry * 0.96
+                for j in range(t + 1, ej + 1):
+                    if highs[j] >= cur_stp:
+                        exit_px = float(max(opens[j], cur_stp)) if np.isfinite(opens[j]) else cur_stp
+                        ex_j = j
+                        break
+                    if not booked_half and lows[j] <= part_px:
+                        booked_half = True
+                        cur_stp = min(cur_stp, entry * 0.994)
+                    if lows[j] <= target:
+                        exit_px = float(min(opens[j], target)) if (np.isfinite(opens[j]) and opens[j] <= target) else target
+                        ex_j = j
+                        break
+                gross = (0.5 * ((entry - part_px) / entry) + 0.5 * ((entry - exit_px) / entry)) if booked_half else ((entry - exit_px) / entry)
+                net = gross - ROUND_TRIP_COST
+            rets.append(net * 100.0)
+            if net > 0:
+                wins += 1
+            last_exit_t = ex_j
     cnt = len(rets)
     return {"trades": cnt, "win_rate": round((wins / cnt) * 100.0, 1) if cnt else 0.0, "avg_return_pct": round(float(np.mean(rets)), 2) if cnt else 0.0, "cost_pct": round(ROUND_TRIP_COST * 100.0, 2)}
 

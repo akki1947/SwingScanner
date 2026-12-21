@@ -1,1 +1,173 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="ascii"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Candle Pattern | SwingScanner</title><style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#000;color:#f5f5f5;line-height:1.45}.wrap{max-width:1140px;margin:0 auto;padding:22px 18px 48px}nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:1px solid #262626;margin-bottom:20px}nav a{color:#a3a3a3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid #262626}nav a.active{color:#f5f5f5;background:#141414;border-color:#f5f5f5}h1{margin:0 0 6px;font-size:26px}.sub{margin:0 0 22px;color:#a3a3a3;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:780px){.grid{grid-template-columns:1fr}}.card{display:block;text-decoration:none;color:#f5f5f5;background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:18px 20px}.card h2{margin:4px 0 8px;font-size:19px}.desc{margin:0 0 12px;color:#a3a3a3;font-size:13px}.cta{font-size:12px;font-weight:700;color:#f5f5f5}</style><link rel="stylesheet" href="/site-shell.css?v=2"></head><body><div class="wrap"><nav><a href="/home.html">Home</a><a href="/market-breadth.html">Market Breadth</a><a href="/screener.html">Swing Trade</a><a href="/momentum.html" class="active">Candle Pattern</a><a href="/chart-patterns.html">Chart Pattern</a><a href="/disclaimer.html">Disclaimer</a></nav><span class="cat-tag tag-mom">Candle Pattern Category</span><h1>Candle Pattern</h1><p class="sub">Multi-layer bullish candlestick reversals, liquidity sweeps, and VCP coils at Stage-2 institutional support.</p><div class="grid"><a class="card" href="/confluence-screener.html"><span class="cat-tag tag-mom">CONFLUENCE ENGINE</span><h2>Multi-Layer Confluence Screener</h2><p class="desc">Liquidity sweeps, Bullish Engulfing, Morning Star, and VCP coils at Stage-2 support (Score 70-100).</p><div class="cta" id="mConf">Open Confluence Screener</div></a><a class="card" href="/tweezer-bottom.html"><span class="cat-tag tag-mom">REVERSAL PATTERN</span><h2>Tweezers Bottom Screener</h2><p class="desc">Two-candle equal-low defense (Wick Ratio &gt;= 25%, upper 60% close) at Stage-2 support with breakout confirmation.</p><div class="cta" id="mTwz">Open Tweezers Bottom Screener</div></a></div></div><script>fetch("/confluence.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var n=(d.setups||[]).length;document.getElementById("mConf").textContent="Open Confluence Screener ("+n+" active setups)";}).catch(function(){});fetch("/tweezer_bottom.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var n=(d.setups||[]).length;document.getElementById("mTwz").textContent="Open Tweezers Bottom ("+n+" active setups)";}).catch(function(){});</script><script src="/site-shell.js?v=6"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candle Pattern | SwingScanner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#000;color:#f5f5f5;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 48px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:1px solid #262626;margin-bottom:20px}
+nav a{color:#a3a3a3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid #262626}
+nav a.active{color:#f5f5f5;background:#141414;border-color:#f5f5f5}
+h1{margin:4px 0 6px;font-size:26px}
+.sub{margin:0 0 20px;color:#a3a3a3;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:26px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{display:block;text-decoration:none;color:#f5f5f5;background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:18px 20px;transition:border-color .15s}
+.card:hover{border-color:#525252}
+.card h2{margin:4px 0 8px;font-size:19px}
+.desc{margin:0 0 12px;color:#a3a3a3;font-size:13px}
+.cta{font-size:12px;font-weight:700;color:#60a5fa}
+.sec-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding-top:18px;border-top:1px solid #262626;margin-bottom:14px}
+.sec-hdr h2{margin:0;font-size:20px}
+.meta-tag{font-size:12px;color:#9ca3af;background:#0a0a0a;border:1px solid #262626;padding:5px 10px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:780px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:12px 14px}
+.klbl{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.kval{font-size:21px;font-weight:800;margin-top:3px;color:#f9fafb}
+.ksub{font-size:11px;color:#9ca3af;margin-top:2px}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:780px){.cmp-grid{grid-template-columns:1fr}}
+.cmp{background:#090d16;border:1px solid #1e3a8a;border-radius:9px;padding:12px 14px}
+.cmp-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:#dbeafe;margin-bottom:6px}
+.cmp-stats{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#bfdbfe}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pill{background:#0a0a0a;color:#a3a3a3;border:1px solid #262626;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.pill.on{color:#f5f5f5;background:#172033;border-color:#3b82f6}
+.bar select{background:#0a0a0a;color:#f5f5f5;border:1px solid #374151;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;margin-left:auto}
+.tbl-wrap{overflow-x:auto;background:#0a0a0a;border:1px solid #262626;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{background:#111;color:#9ca3af;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:9px 10px;text-align:left;border-bottom:1px solid #262626}
+td{padding:9px 10px;border-bottom:1px solid #1a1a1a;color:#e5e7eb}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sym{color:#60a5fa;font-weight:700;text-decoration:none}
+.b-open{background:#1e3a8a;color:#93c5fd;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.b-win{background:#065f46;color:#a7f3d0;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.b-loss{background:#7f1d1d;color:#fecaca;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.b-exp{background:#262626;color:#a3a3a3;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.pos{color:#34d399;font-weight:700}.neg{color:#f87171;font-weight:700}.neu{color:#9ca3af}
+.toast{position:fixed;bottom:18px;right:18px;background:#111827;color:#f9fafb;border:1px solid #3b82f6;padding:8px 13px;border-radius:8px;font-size:12px;display:none;z-index:9999}
+</style>
+<link rel="stylesheet" href="/site-shell.css?v=2">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/home.html">Home</a><a href="/market-breadth.html">Market Breadth</a><a href="/screener.html">Swing Trade</a><a href="/momentum.html" class="active">Candle Pattern</a><a href="/chart-patterns.html">Chart Pattern</a><a href="/disclaimer.html">Disclaimer</a></nav>
+<span class="cat-tag tag-mom">Candle Pattern Category</span>
+<h1>Candle Pattern</h1>
+<p class="sub">Multi-layer bullish candlestick reversals, liquidity sweeps, and VCP coils at Stage-2 institutional support.</p>
+<div class="grid">
+<a class="card" href="/confluence-screener.html"><span class="cat-tag tag-mom">CONFLUENCE ENGINE</span><h2>Multi-Layer Confluence Screener</h2><p class="desc">Liquidity sweeps, Bullish Engulfing, Morning Star, and VCP coils at Stage-2 support (Score 70-100).</p><div class="cta" id="mConf">Open Confluence Screener</div></a>
+<a class="card" href="/tweezer-bottom.html"><span class="cat-tag tag-mom">REVERSAL PATTERN</span><h2>Tweezers Bottom Screener</h2><p class="desc">Two-candle equal-low defense (Wick Ratio &gt;= 25%, upper 60% close) at EMA50/EMA200/Swing Low support.</p><div class="cta" id="mTwz">Open Tweezers Bottom Screener</div></a>
+</div>
+<div class="sec-hdr"><div><h2>Candle Pattern Performance Tracker</h2><div style="font-size:12px;color:#9ca3af;margin-top:2px">Live forward ledger &amp; out-of-sample benchmark across Multi-Layer Confluence and Tweezers Bottom (20d hold, +4.0% partial + BE trail, 0.45% cost).</div></div><div class="meta-tag" id="trkMeta">Loading ledger...</div></div>
+<div class="kpis">
+<div class="kpi"><div class="klbl">Live Tracked Signals</div><div class="kval" id="kTot">0</div><div class="ksub" id="kSub">Open 0 | Closed 0</div></div>
+<div class="kpi"><div class="klbl">Live Closed Win Rate</div><div class="kval" id="kWr">-</div><div class="ksub">Triggered entries only</div></div>
+<div class="kpi"><div class="klbl">Live Avg Net Return</div><div class="kval" id="kAvg">-</div><div class="ksub">After 0.45% round-trip cost</div></div>
+<div class="kpi"><div class="klbl">Walk-Forward Study</div><div class="kval" id="kWf">72.2%</div><div class="ksub" id="kWfSub">54 trades | PF 1.85</div></div>
+</div>
+<div class="cmp-grid">
+<div class="cmp"><div class="cmp-top"><span>Multi-Layer Confluence</span><span id="c1Wf">WF: 70.5% Win | PF 1.63</span></div><div class="cmp-stats" id="c1Live">Live: Loading...</div></div>
+<div class="cmp"><div class="cmp-top"><span>Tweezers Bottom</span><span id="c2Wf">WF: 80.0% Win | PF 3.32</span></div><div class="cmp-stats" id="c2Live">Live: Loading...</div></div>
+</div>
+<div class="bar">
+<button class="pill on" data-pat="ALL">All Candle Signals</button>
+<button class="pill" data-pat="Multi-Layer Confluence">Multi-Layer Confluence</button>
+<button class="pill" data-pat="Tweezers Bottom">Tweezers Bottom</button>
+<select id="fStatus"><option value="ALL">Status: All (Excl. Expired)</option><option value="OPEN">Open / Active</option><option value="CLOSED">Closed Only</option><option value="EXPIRED">Expired / Untriggered</option></select>
+</div>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Ticker</th><th>Scanner</th><th>Stage</th><th>Signal Date</th><th class="num">Entry</th><th class="num">Stop</th><th class="num">Target</th><th class="num">Last Close</th><th class="num">Bars</th><th>Follow-Through</th><th>Outcome</th><th class="num">Net / Unrl %</th>
+</tr></thead><tbody id="trkBody"><tr><td colspan="12">Loading tracked signals...</td></tr></tbody></table></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var allRows=[],patFilter="ALL";
+  function fmt(v){return(v===null||v===undefined||isNaN(v))?"-":Number(v).toFixed(2);}
+  function tip(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(window._tm);window._tm=setTimeout(function(){t.style.display="none";},1800);}
+  function draw(){
+    var st=document.getElementById("fStatus").value;
+    var xs=allRows.filter(function(r){
+      if(patFilter!=="ALL"&&r.pattern!==patFilter)return false;
+      if(st==="ALL")return r.outcome!=="EXPIRED";
+      if(st==="EXPIRED")return r.outcome==="EXPIRED";
+      return r.status===st&&r.outcome!=="EXPIRED";
+    });
+    var tb=document.getElementById("trkBody");
+    if(!xs.length){tb.innerHTML="<tr><td colspan=12>No tracked signals match current filter.</td></tr>";return;}
+    tb.innerHTML=xs.map(function(r){
+      var isClosed=r.status==="CLOSED";
+      var pct=isClosed?Number(r.net_return_pct||0):Number(r.unrealized_pct||0);
+      var pCls=r.outcome==="EXPIRED"?"neu":(pct>0?"pos":(pct<0?"neg":"neu"));
+      var pTxt=r.outcome==="EXPIRED"?"0.00%":((pct>=0?"+":"")+pct.toFixed(2)+"%");
+      var out=r.outcome||r.status;
+      var bCls=out==="EXPIRED"?"b-exp":(!isClosed?"b-open":(pct>0?"b-win":"b-loss"));
+      var ft=String(r.follow_through||"PENDING").split("_").join(" ");
+      return "<tr>"+
+        "<td><a class=sym href=https://nseindia.in target=_blank rel=noopener data-s="+r.ticker+">"+r.ticker+"</a></td>"+
+        "<td>"+r.pattern+"</td>"+
+        "<td>"+r.stage+"</td>"+
+        "<td>"+r.signal_date+"</td>"+
+        "<td class=num>"+fmt(r.entry)+"</td>"+
+        "<td class=num>"+fmt(r.stop)+"</td>"+
+        "<td class=num>"+fmt(r.target)+"</td>"+
+        "<td class=num>"+fmt(r.last_close)+"</td>"+
+        "<td class=num>"+(r.bars_held||0)+"</td>"+
+        "<td>"+ft+"</td>"+
+        "<td><span class="+bCls+">"+out+"</span></td>"+
+        "<td class=\"num "+pCls+"\">"+pTxt+"</td>"+
+      "</tr>";
+    }).join("");
+    Array.prototype.forEach.call(tb.querySelectorAll("a.sym"),function(a){a.addEventListener("click",function(){var s=a.getAttribute("data-s");if(navigator.clipboard)navigator.clipboard.writeText(s).catch(function(){});tip("Copied "+s+" - opening NSE Chart");});});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".pill"),function(b){
+    b.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".pill"),function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      patFilter=b.getAttribute("data-pat");
+      draw();
+    });
+  });
+  document.getElementById("fStatus").addEventListener("change",draw);
+  fetch("/confluence.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    var n=(d.setups||[]).length;document.getElementById("mConf").textContent="Open Confluence Screener ("+n+" active setups)";
+    var st=d.study||{};if(st.trades)document.getElementById("c1Wf").textContent="WF: "+Number(st.win_rate).toFixed(1)+"% Win | +"+Number(st.avg_return_pct).toFixed(2)+"% | PF "+Number(st.profit_factor).toFixed(2);
+  }).catch(function(){});
+  fetch("/tweezer_bottom.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    var n=(d.setups||[]).length;document.getElementById("mTwz").textContent="Open Tweezers Bottom ("+n+" active setups)";
+    var st=d.study||{};if(st.trades)document.getElementById("c2Wf").textContent="WF: "+Number(st.win_rate).toFixed(1)+"% Win | +"+Number(st.avg_return_pct).toFixed(2)+"% | PF "+Number(st.profit_factor).toFixed(2);
+  }).catch(function(){});
+  fetch("/pattern_ledger.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    document.getElementById("trkMeta").textContent="Updated: "+(d.updated_ist||"-")+" | Max Hold: "+(d.max_hold_bars||20)+"d";
+    allRows=(d.trades||[]).filter(function(r){return r.pattern==="Multi-Layer Confluence"||r.pattern==="Tweezers Bottom";});
+    var valid=allRows.filter(function(r){return r.outcome!=="EXPIRED";});
+    var closed=valid.filter(function(r){return r.status==="CLOSED";});
+    var open=valid.filter(function(r){return r.status==="OPEN";});
+    document.getElementById("kTot").textContent=String(valid.length);
+    document.getElementById("kSub").textContent="Open "+open.length+" | Closed "+closed.length;
+    if(closed.length>0){
+      var wins=closed.filter(function(r){return Number(r.net_return_pct)>0;}).length;
+      var avg=closed.reduce(function(acc,r){return acc+Number(r.net_return_pct||0);},0)/closed.length;
+      document.getElementById("kWr").textContent=((wins/closed.length)*100).toFixed(1)+"%";
+      document.getElementById("kAvg").textContent=(avg>=0?"+":"")+avg.toFixed(2)+"%";
+    }else{
+      document.getElementById("kWr").textContent="Pending";
+      document.getElementById("kAvg").textContent="Awaiting Exit";
+    }
+    var bp=d.by_pattern||{};
+    var s1=bp["Multi-Layer Confluence"]||{open:0,closed:0,win_rate:0,avg_return_pct:0};
+    var s2=bp["Tweezers Bottom"]||{open:0,closed:0,win_rate:0,avg_return_pct:0};
+    document.getElementById("c1Live").innerHTML="<span>Open: <b>"+s1.open+"</b></span><span>Closed: <b>"+s1.closed+"</b></span><span>Win Rate: <b>"+(s1.closed?s1.win_rate+"%":"Pending")+"</b></span><span>Avg Net: <b>"+(s1.closed?(s1.avg_return_pct>=0?"+":"")+s1.avg_return_pct+"%":"-")+"</b></span>";
+    document.getElementById("c2Live").innerHTML="<span>Open: <b>"+s2.open+"</b></span><span>Closed: <b>"+s2.closed+"</b></span><span>Win Rate: <b>"+(s2.closed?s2.win_rate+"%":"Pending")+"</b></span><span>Avg Net: <b>"+(s2.closed?(s2.avg_return_pct>=0?"+":"")+s2.avg_return_pct+"%":"-")+"</b></span>";
+    draw();
+  }).catch(function(){document.getElementById("trkBody").innerHTML="<tr><td colspan=12>Unable to load /pattern_ledger.json</td></tr>";});
+})();
+</script>
+<script src="/site-shell.js?v=6"></script>
+</body>
+</html>

@@ -24,7 +24,6 @@ MAX_BOX_DAYS = 60
 WICK_TOL = 0.0030
 STOP_FRAC = 0.50
 
-
 def _separated_touches(seg_h, level: float, min_gap: int = 3) -> int:
     hits = 0
     last = -min_gap
@@ -36,20 +35,20 @@ def _separated_touches(seg_h, level: float, min_gap: int = 3) -> int:
 
 def _fund_state(fundamentals: dict, sym: str) -> str:
     rec = fundamentals.get(sym)
-    if not isinstance(rec, dict) or 'pass' not in rec or rec['pass'] is None:
-        return 'UNKNOWN'
-    return 'PASS' if rec['pass'] is True else 'FAIL'
+    if not isinstance(rec, dict) or "pass" not in rec or rec["pass"] is None:
+        return "UNKNOWN"
+    return "PASS" if rec["pass"] is True else "FAIL"
 
-
-def _quality_score(stage: str, depth_pct: float, last10_ratio: float, vol_ratio: float, candle_pos: float, rs_rank: float = 50.0) -> int:
-    tight = max(0.0, min(1.0, (16.0 - depth_pct) / 12.0)) * 30.0
-    contr = max(0.0, min(1.0, (1.05 - last10_ratio) / 0.50)) * 20.0
-    rs_pts = max(0.0, min(1.0, rs_rank / 100.0)) * 25.0
-    brk = (max(0.0, min(1.0, (vol_ratio - 0.8) / 1.7)) * 0.55 + max(0.0, min(1.0, candle_pos)) * 0.45) * 25.0
-    if stage == 'DEVELOPING':
-        score = tight * 1.15 + contr * 1.20 + rs_pts + brk * 0.45
+def _quality_score(stage: str, depth_pct: float, last10_ratio: float, vol_ratio: float, candle_pos: float, rs_rank: float = 50.0, dvp: float = 0.0) -> int:
+    tight = max(0.0, min(1.0, (16.0 - depth_pct) / 12.0)) * 28.0
+    contr = max(0.0, min(1.0, (1.05 - last10_ratio) / 0.50)) * 18.0
+    rs_pts = max(0.0, min(1.0, rs_rank / 100.0)) * 24.0
+    dvp_pts = max(0.0, min(1.0, (dvp + 0.10) / 0.50)) * 10.0
+    brk = (max(0.0, min(1.0, (vol_ratio - 0.8) / 1.7)) * 0.55 + max(0.0, min(1.0, candle_pos)) * 0.45) * 20.0
+    if stage == "DEVELOPING":
+        score = tight * 1.15 + contr * 1.15 + rs_pts + dvp_pts + brk * 0.45
     else:
-        score = tight * 0.85 + contr * 0.80 + rs_pts + brk * 1.30
+        score = tight * 0.85 + contr * 0.80 + rs_pts + dvp_pts + brk * 1.25
     return int(round(max(0.0, min(100.0, score))))
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
@@ -58,9 +57,7 @@ def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
             return df[name].astype(float).values
     return None
 
-def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
-    if df is None or len(df) < 140:
-        return None
+def _prep(df: pd.DataFrame):
     o = _col(df, ("open", "Open"))
     h = _col(df, ("high", "High"))
     l = _col(df, ("low", "Low"))
@@ -69,23 +66,24 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         return None
     vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
     v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
-
-    t = len(c) - 1
-    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
-    if lc < MIN_PRICE_INR:
-        return None
-    if vcol in ("volume", "Volume", "vol"):
-        if float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
-            return None
-
     cs = pd.Series(c)
     ema20 = cs.ewm(span=20, adjust=False).mean().values
     ema50 = cs.ewm(span=50, adjust=False).mean().values
+    prev_c = np.roll(c, 1)
+    prev_c[0] = c[0]
+    tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
+    atr14 = pd.Series(tr).rolling(14).mean().values
+    v20 = pd.Series(v).shift(1).rolling(20).mean().values
+    return o, h, l, c, v, vcol, ema20, ema50, atr14, v20
+
+def _detect_darvas_at_bar(o, h, l, c, v, ema20, ema50, atr14, v20, t: int, rs_rank: float = 50.0) -> dict | None:
+    if t < 130 or np.isnan(atr14[t]) or atr14[t] <= 0 or np.isnan(v20[t]) or v20[t] <= 0:
+        return None
+    lc, lh, ll = float(c[t]), float(h[t]), float(l[t])
     if not (lc > ema20[t] and lc > ema50[t] and ema50[t] > ema50[t - 5]):
         return None
     if ((c[t] / c[t - 63]) - 1.0) <= 0.0:
         return None
-
     win_start = max(0, t - MAX_BOX_DAYS)
     win_end = t - 3
     if win_end <= win_start:
@@ -94,7 +92,6 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
     box_days = t - top_idx
     if box_days < MIN_BOX_DAYS or box_days > MAX_BOX_DAYS:
         return None
-
     box_top = float(h[top_idx])
     if box_top < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
         return None
@@ -104,17 +101,10 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         return None
     if float(np.max(inner_c)) > box_top * 1.001:
         return None
-
     box_floor = float(np.min(l[top_idx:t]))
     height = box_top - box_floor
-    if box_floor <= 0 or height <= 0:
-        return None
-
-    prev_c = np.roll(c, 1)
-    prev_c[0] = c[0]
-    tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
-    atr14 = float(np.mean(tr[t - 13 : t + 1]))
-    if atr14 <= 0 or not (1.5 <= height / atr14 <= 8.5):
+    atr = float(atr14[t])
+    if box_floor <= 0 or height <= 0 or not (1.5 <= height / atr <= 8.5):
         return None
     if _separated_touches(h[top_idx:t], box_top * 0.99, 3) < 2:
         return None
@@ -123,33 +113,37 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         return None
     if float(np.min(l[mid_i:t])) > box_floor + 0.30 * height:
         return None
-    if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[top_idx:t])):
+    last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[top_idx:t])), 1e-6)
+    if last10_ratio > 0.85:
         return None
-
-    avg_v20 = float(np.mean(v[t - 20 : t]))
-    vol_ratio = float(v[t] / avg_v20) if avg_v20 > 0 else 1.0
+    sc, sv = c[top_idx:t], v[top_idx:t]
+    diffs = np.diff(sc)
+    vt = sv[1:]
+    rt = diffs / np.maximum(1e-6, sc[:-1])
+    dvp = float(np.nansum(vt * rt)) / max(1e-6, float(np.nansum(vt * np.abs(rt))))
+    if dvp < 0.0:
+        return None
+    vol_ratio = float(v[t] / v20[t])
     candle_pos = (lc - ll) / max(lh - ll, 1e-6)
     gap_pct = ((lc - box_top) / box_top) * 100.0
-
-    last10_ratio = float(np.mean(v[t - 10 : t])) / max(float(np.mean(v[top_idx:t])), 1e-6)
-    if 1.5 <= gap_pct <= 3.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
+    if 0.50 <= gap_pct <= 3.5 and vol_ratio >= 1.45 and candle_pos >= 0.65 and lc > float(o[t]):
         stage, entry = ("CONFIRMED", round(lc, 2)) if ema20[t] > ema50[t] else ("DEVELOPING", round(box_top * 1.001, 2))
-    elif 3.0 < gap_pct <= 6.0 and vol_ratio >= 1.5 and candle_pos >= 0.65 and last10_ratio <= 0.85:
-        stage, entry = 'EXTENDED', round(lc, 2)
+    elif 3.5 < gap_pct <= 6.5 and vol_ratio >= 1.45 and candle_pos >= 0.65:
+        stage, entry = "EXTENDED", round(lc, 2)
     elif (lh > box_top or h[t - 1] > box_top) and (lc < box_top or candle_pos < 0.50):
         stage, entry = "REJECTED", round(box_top * 1.001, 2)
-    elif -3.5 <= gap_pct < 1.5 and lc >= box_floor + 0.50 * height:
+    elif -3.5 <= gap_pct < 0.50 and lc >= box_floor + 0.50 * height:
         stage, entry = "DEVELOPING", round(box_top * 1.001, 2)
     else:
         return None
-
-    mid_stop = round(box_floor + STOP_FRAC * height, 2)
+    mid_stop = round(max(box_floor + STOP_FRAC * height, box_top - 1.6 * atr), 2)
     target = round(box_top + height, 2)
     risk_pct = ((entry - mid_stop) / entry) * 100.0
     reward_pct = ((target - entry) / entry) * 100.0
-    if risk_pct <= 0.5 or reward_pct < 5.0:
+    net_rr = (reward_pct - 0.45) / (risk_pct + 0.45) if risk_pct > 0.5 else 0.0
+    if risk_pct <= 0.5 or net_rr < 1.40:
         return None
-
+    h_pct = round((height / box_floor) * 100.0, 2)
     return {
         "stage": stage,
         "box_days": int(box_days),
@@ -159,87 +153,74 @@ def find_latest_darvas_box(df: pd.DataFrame) -> dict | None:
         "mid_stop": mid_stop,
         "entry": entry,
         "target": target,
-        "box_height_pct": round((height / box_floor) * 100.0, 2),
+        "box_height_pct": h_pct,
         "gap_to_top_pct": round(gap_pct, 2),
         "risk_pct": round(risk_pct, 2),
         "reward_pct": round(reward_pct, 2),
-        "rr_ratio": round(reward_pct / risk_pct, 2),
+        "rr_ratio": round(net_rr, 2),
         "vol_ratio": round(vol_ratio, 2),
-        "gap_open_pct": round(((float(o[t]) - float(c[t - 1])) / max(float(c[t - 1]), 1e-6)) * 100.0, 2) if "o" in locals() else 0.0,
-        "quality_score": _quality_score(stage, round((height / box_floor) * 100.0, 2) if "height" in locals() else depth_pct, last10_ratio, vol_ratio, candle_pos),
-        "box_start_date": str(df.index[top_idx])[:10],
-        "box_end_date": str(df.index[t])[:10],
+        "gap_open_pct": round(((float(o[t]) - float(c[t - 1])) / max(float(c[t - 1]), 1e-6)) * 100.0, 2),
+        "quality_score": _quality_score(stage, h_pct, last10_ratio, vol_ratio, candle_pos, rs_rank, dvp),
+        "top_idx": top_idx,
     }
+
+def find_latest_darvas_box(df: pd.DataFrame, rs_rank: float = 50.0) -> dict | None:
+    if df is None or len(df) < 140:
+        return None
+    prepped = _prep(df)
+    if prepped is None:
+        return None
+    o, h, l, c, v, vcol, ema20, ema50, atr14, v20 = prepped
+    t = len(c) - 1
+    if float(c[t]) < MIN_PRICE_INR:
+        return None
+    if vcol in ("volume", "Volume", "vol") and float(np.mean(c[-20:] * v[-20:])) < MIN_TURNOVER_INR:
+        return None
+    det = _detect_darvas_at_bar(o, h, l, c, v, ema20, ema50, atr14, v20, t, rs_rank)
+    if not det:
+        return None
+    ti = det.pop("top_idx")
+    det["box_start_date"] = str(df.index[ti])[:10]
+    det["box_end_date"] = str(df.index[t])[:10]
+    return det
 
 def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 25) -> dict:
     rets = []
-    for df in processed.values():
-        if df is None or len(df) < 160:
+    for sym, df in processed.items():
+        if sym.startswith("^"): continue
+        if sym.startswith("^") or df is None or len(df) < 160:
             continue
-        o = _col(df, ("open", "Open"))
-        h = _col(df, ("high", "High"))
-        l = _col(df, ("low", "Low"))
-        c = _col(df, ("close", "Close"))
-        if o is None or h is None or l is None or c is None:
+        prepped = _prep(df)
+        if prepped is None:
             continue
-        vcol = next((k for k in ("volume", "Volume", "vol", "vol_ratio") if k in df.columns), None)
-        v = df[vcol].astype(float).values if vcol else np.ones(len(c), dtype=float)
-        cs = pd.Series(c)
-        ema20 = cs.ewm(span=20, adjust=False).mean().values
-        ema50 = cs.ewm(span=50, adjust=False).mean().values
-        prev_c = np.roll(c, 1)
-        prev_c[0] = c[0]
-        tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
-        atr14 = pd.Series(tr).rolling(14).mean().values
-        v20 = pd.Series(v).shift(1).rolling(20).mean().values
+        o, h, l, c, v, vcol, ema20, ema50, atr14, v20 = prepped
         last_exit = -1
-        for t in range(130, len(c) - 2):
-            if t <= last_exit or np.isnan(atr14[t]) or np.isnan(v20[t]) or v20[t] <= 0:
+        for t in range(200, len(c) - max_hold - 1):
+            if t <= last_exit or float(c[t]) < MIN_PRICE_INR:
                 continue
-            if not (c[t] > ema20[t] and c[t] > ema50[t] and ema50[t] > ema50[t - 5]):
+            if vcol in ("volume", "Volume", "vol") and float(np.mean(c[t - 19 : t + 1] * v[t - 19 : t + 1])) < MIN_TURNOVER_INR:
                 continue
-            ws, we = max(0, t - MAX_BOX_DAYS), t - 3
-            if we <= ws:
-                continue
-            ti = ws + int(np.argmax(h[ws:we]))
-            bd = t - ti
-            if bd < MIN_BOX_DAYS or bd > MAX_BOX_DAYS:
-                continue
-            bt = float(h[ti])
-            if bt < 0.92 * float(np.max(h[max(0, t - 251) : t + 1])):
-                continue
-            ih, ic = h[ti + 1 : t], c[ti:t]
-            if len(ih) < 3 or float(np.max(ih)) > bt * (1.0 + WICK_TOL) or float(np.max(ic)) > bt * 1.001:
-                continue
-            bf = float(np.min(l[ti:t]))
-            ht = bt - bf
-            if bf <= 0 or ht <= 0 or not (1.5 <= ht / atr14[t] <= 8.5):
-                continue
-            if _separated_touches(h[ti:t], bt * 0.99, 3) < 2:
-                continue
-            mi = ti + max(1, (t - ti) // 2)
-            if float(np.min(l[ti:mi])) > bf + 0.30 * ht or float(np.min(l[mi:t])) > bf + 0.30 * ht:
-                continue
-            if float(np.mean(v[t - 10 : t])) > 0.85 * float(np.mean(v[ti:t])):
-                continue
-            gp = ((c[t] - bt) / bt) * 100.0
-            cp = (c[t] - l[t]) / max(h[t] - l[t], 1e-6)
-            if not (1.5 <= gp <= 3.0 and (v[t] / v20[t]) >= 1.5 and cp >= 0.65):
+            det = _detect_darvas_at_bar(o, h, l, c, v, ema20, ema50, atr14, v20, t)
+            if not det or det["stage"] != "CONFIRMED":
                 continue
             en = float(o[t + 1])
-            if en <= 0 or (en - c[t]) / c[t] > 0.025:
+            if en < float(det["box_top"]) * 0.998 or (en - c[t]) / c[t] > 0.025:
                 continue
-            stp, tgt = bf + STOP_FRAC * ht, bt + ht
+            stp, tgt = float(det["mid_stop"]), float(det["target"])
             ej = min(t + 1 + max_hold, len(c) - 1)
-            ex, ex_j = float(c[ej]), ej
+            ex, ex_j, cur_stp, booked_half, part_px = float(c[ej]), ej, stp, False, en * 1.04
             for j in range(t + 1, ej + 1):
-                if l[j] <= stp:
-                    ex, ex_j = float(min(o[j], stp)), j
+                if l[j] <= cur_stp:
+                    ex, ex_j = float(min(o[j], cur_stp)), j
                     break
+                if not booked_half and h[j] >= part_px:
+                    booked_half = True
+                    cur_stp = max(cur_stp, en * 1.006)
                 if h[j] >= tgt:
                     ex, ex_j = (float(max(o[j], tgt)) if o[j] >= tgt else float(tgt)), j
                     break
-            rets.append(((ex - en) / en) - ROUND_TRIP_COST)
+            gross = (0.5 * ((part_px - en) / en) + 0.5 * ((ex - en) / en)) if booked_half else ((ex - en) / en)
+            rets.append(gross - ROUND_TRIP_COST)
             last_exit = ex_j
     if not rets:
         return {"trades": 0, "win_rate": 0.0, "avg_return_pct": 0.0, "cost_pct": 0.45}
@@ -251,32 +232,33 @@ def backtest_darvas_history(processed: dict[str, pd.DataFrame], max_hold: int = 
         "cost_pct": 0.45,
     }
 
-def build_darvas_report(
-    processed: dict[str, pd.DataFrame],
-    fundamentals: dict[str, dict],
-    sector_map: dict[str, str],
-    updated_ist: str,
-    session_mode: str,
-) -> dict:
-    r63 = {
-        s: float(d["ret63"].iloc[-1])
-        for s, d in processed.items()
-        if d is not None and not d.empty and "ret63" in d.columns
-    }
+def build_darvas_report(processed, fundamentals, sector_map, updated_ist, session_mode) -> dict:
+    r63 = {}
+    for s, d in processed.items():
+        if not s.startswith("^") and d is not None and not d.empty:
+            if "ret63" in d.columns:
+                r63[s] = float(d["ret63"].iloc[-1])
+            else:
+                cc = _col(d, ("close", "Close"))
+                if cc is not None and len(cc) >= 64 and cc[-64] > 0:
+                    r63[s] = (cc[-1] - cc[-64]) / cc[-64]
     ranks = pd.Series(r63).rank(pct=True) * 100.0 if r63 else pd.Series(dtype=float)
     order = {"CONFIRMED": 0, "EXTENDED": 1, "DEVELOPING": 2, "REJECTED": 3}
     rows = []
     for sym, df in processed.items():
+        if sym.startswith("^"): continue
         if _fund_state(fundamentals, sym) != "PASS":
             continue
         fd = fundamentals[sym]
-        setup = find_latest_darvas_box(df)
+        rs_rk = float(ranks.get(sym, 50.0))
+        setup = find_latest_darvas_box(df, rs_rk)
         if setup:
+            clean = sym.replace(".NS", "").replace(".BO", "")
             rows.append({
-                "ticker": sym.replace(".NS", "").replace(".BO", ""),
+                "ticker": clean,
                 "exchange": "BSE" if sym.endswith(".BO") else "NSE",
-                "sector": DISPLAY_SECTORS.get(sym.replace(".NS", "").replace(".BO", ""), sector_map.get(sym, "OTHER")),
-                "rs_rank": int(round(float(ranks.get(sym, 50.0)))),
+                "sector": DISPLAY_SECTORS.get(clean, sector_map.get(sym, "OTHER")),
+                "rs_rank": int(round(rs_rk)),
                 "roe": round(float(fd.get("roe", 0.0)), 1),
                 **setup,
             })
@@ -289,14 +271,7 @@ def build_darvas_report(
         "session_mode": session_mode,
         "category": "Chart Patterns",
         "subcategory": "Darvas Box",
-        "summary": {
-            "total": len(rows),
-            "confirmed": conf,
-            "developing": dev,
-            "rejected": rej,
-            "near_breakout": dev,
-            "fresh_breakout": conf,
-        },
+        "summary": {"total": len(rows), "confirmed": conf, "developing": dev, "rejected": rej, "near_breakout": dev, "fresh_breakout": conf},
         "study": backtest_darvas_history(processed),
         "setups": rows,
     }

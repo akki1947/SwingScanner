@@ -107,7 +107,7 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0, nifty_bull=True)
         piv_gap = 4 if mode == "ASC_TRI" else 5
         hi_pivs = [p for p in _find_pivots(seg_h[:-1], order=piv_ord, is_high=True, min_gap=piv_gap) if (p + piv_ord) <= (win - 2)]
         lo_pivs = [p for p in _find_pivots(seg_l[:-1], order=piv_ord, is_high=False, min_gap=piv_gap) if (p + piv_ord) <= (win - 2)]
-        if len(hi_pivs) < 2 or len(lo_pivs) < 2:
+        if len(hi_pivs) < 2 or len(lo_pivs) < 2 or (len(hi_pivs) + len(lo_pivs)) < 5:
             continue
         if (win - 1 - hi_pivs[-1]) > 24 or (win - 1 - lo_pivs[-1]) > 24:
             continue
@@ -208,7 +208,7 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0, nifty_bull=True)
         c_str = ((curr_close - curr_low) / bar_rng) if bar_rng > 0 else 0.5
         cost_pct = ROUND_TRIP_COST * 100.0
         if mode in ("SYM", "ASC_TRI"):
-            if dist_score >= 2.0 or curr_close < curr_lower - 0.30 * atr14:
+            if dist_score >= 2.0 or curr_close < curr_lower * 0.999:
                 continue
             gap_u = ((curr_close - curr_upper) / curr_upper) * 100.0
             ext_atr = (curr_close - curr_upper) / atr14

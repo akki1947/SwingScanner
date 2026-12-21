@@ -1,14 +1,14 @@
 {
-  "updated_ist": "21 Dec 2026, 03:28 AM IST",
+  "updated_ist": "21 Dec 2026, 10:40 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Darvas Box",
   "summary": {
-    "total": 2,
+    "total": 0,
     "confirmed": 0,
-    "developing": 2,
+    "developing": 0,
     "rejected": 0,
-    "near_breakout": 2,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
@@ -17,56 +17,5 @@
     "avg_return_pct": 0.45,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "LGEINDIA",
-      "exchange": "NSE",
-      "sector": "FMCG",
-      "rs_rank": 50,
-      "roe": 24.7,
-      "stage": "DEVELOPING",
-      "box_days": 29,
-      "close": 1785.7,
-      "box_top": 1836.0,
-      "box_floor": 1672.0,
-      "mid_stop": 1754.0,
-      "entry": 1837.84,
-      "target": 2000.0,
-      "box_height_pct": 9.81,
-      "gap_to_top_pct": -2.74,
-      "risk_pct": 4.56,
-      "reward_pct": 8.82,
-      "rr_ratio": 1.93,
-      "vol_ratio": 0.41,
-      "gap_open_pct": -0.17,
-      "quality_score": 57,
-      "box_start_date": "2026-11-05",
-      "box_end_date": "2026-12-18"
-    },
-    {
-      "ticker": "M&M",
-      "exchange": "NSE",
-      "sector": "AUTO",
-      "rs_rank": 50,
-      "roe": 20.3,
-      "stage": "DEVELOPING",
-      "box_days": 19,
-      "close": 3462.0,
-      "box_top": 3570.0,
-      "box_floor": 3337.3,
-      "mid_stop": 3453.65,
-      "entry": 3573.57,
-      "target": 3802.7,
-      "box_height_pct": 6.97,
-      "gap_to_top_pct": -3.03,
-      "risk_pct": 3.36,
-      "reward_pct": 6.41,
-      "rr_ratio": 1.91,
-      "vol_ratio": 0.96,
-      "gap_open_pct": -0.87,
-      "quality_score": 52,
-      "box_start_date": "2026-11-20",
-      "box_end_date": "2026-12-18"
-    }
-  ]
+  "setups": []
 }

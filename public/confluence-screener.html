@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Layer Bullish Confluence Screener | SwingScanner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#000;color:#f5f5f5;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 18px 48px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:1px solid #262626;margin-bottom:18px}
+nav a{color:#a3a3a3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid #262626}
+nav a.active{color:#f5f5f5;background:#141414;border-color:#f5f5f5}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+h1{margin:4px 0 4px;font-size:25px}
+.sub{margin:0;color:#a3a3a3;font-size:13px}
+.badge{background:#111827;border:1px solid #374151;color:#e5e7eb;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:780px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:12px 14px}
+.klbl{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.kval{font-size:22px;font-weight:800;margin-top:3px;color:#f9fafb}
+.study{background:#090d16;border:1px solid #1e3a8a;border-radius:9px;padding:10px 14px;font-size:12px;color:#bfdbfe;margin-bottom:14px}
+.insp{background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+@media(max-width:860px){.insp{grid-template-columns:1fr}}
+.insp h3{margin:0 0 6px;font-size:15px;color:#f9fafb}
+.clist{margin:0;padding-left:18px;font-size:12px;color:#d1d5db}
+.clist li{margin-bottom:3px}
+.inv{margin-top:8px;font-size:12px;color:#fca5a5;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar select{background:#0a0a0a;color:#f5f5f5;border:1px solid #374151;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600}
+.tbl-wrap{overflow-x:auto;background:#0a0a0a;border:1px solid #262626;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{background:#111;color:#9ca3af;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:9px 10px;text-align:left;border-bottom:1px solid #262626;cursor:help}
+td{padding:9px 10px;border-bottom:1px solid #1a1a1a;color:#e5e7eb}
+tr:hover td{background:#12161f;cursor:pointer}
+tr.sel td{background:#172033}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sym{color:#60a5fa;font-weight:700;text-decoration:none}
+.sc-hi{background:#064e3b;color:#6ee7b7;padding:2px 7px;border-radius:5px;font-weight:800}
+.sc-md{background:#1e3a8a;color:#93c5fd;padding:2px 7px;border-radius:5px;font-weight:800}
+.st-CONFIRMED{background:#065f46;color:#a7f3d0;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.st-DEVELOPING{background:#78350f;color:#fde68a;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.pos{color:#34d399;font-weight:700}.neg{color:#f87171;font-weight:700}
+.tip{position:fixed;z-index:9999;pointer-events:none;display:none;max-width:260px;background:#090d16;color:#e5e7eb;border:1px solid #3b82f6;padding:6px 9px;border-radius:6px;font-size:11px}
+.toast{position:fixed;bottom:18px;right:18px;background:#111827;color:#f9fafb;border:1px solid #3b82f6;padding:8px 13px;border-radius:8px;font-size:12px;display:none;z-index:9999}
+</style>
+<link rel="stylesheet" href="/site-shell.css?v=2">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/home.html">Home</a><a href="/market-breadth.html">Market Breadth</a><a href="/screener.html">Swing Trade</a><a href="/momentum.html" class="active">Candle Pattern</a><a href="/chart-patterns.html">Chart Pattern</a><a href="/disclaimer.html">Disclaimer</a></nav>
+<div class="top"><div><span class="cat-tag tag-mom">Candle Pattern / Multi-Layer Confluence</span><h1>Multi-Layer Bullish Confluence Screener</h1><p class="sub">Stage-2 Nifty 500 liquidity sweeps, Bullish Engulfing, Morning Star, and VCP coils at institutional support (1D + 1W aligned).</p></div><div class="badge" id="metaBadge">Loading...</div></div>
+<div class="kpis">
+<div class="kpi"><div class="klbl">Active Setups (70+)</div><div class="kval" id="kTotal">0</div></div>
+<div class="kpi"><div class="klbl">Strong Confluence (80+)</div><div class="kval" id="kStrong">0</div></div>
+<div class="kpi"><div class="klbl">Confirmed Signals</div><div class="kval" id="kConf">0</div></div>
+<div class="kpi"><div class="klbl">Walk-Forward Win Rate</div><div class="kval" id="kWin">-</div></div>
+</div>
+<div class="study" id="studyNote">Loading walk-forward study...</div>
+<div class="insp" id="inspBox"><div><h3 id="inspTitle">Select any row to inspect multi-layer confirmations</h3><ul class="clist" id="inspPresent"></ul><div class="inv" id="inspInv"></div></div><div><h3>Missing / Watch Items &amp; Multi-Target Plan</h3><ul class="clist" id="inspMissing"></ul></div></div>
+<div class="bar">
+<select id="fPat"><option value="ALL">Pattern: All</option><option value="Liquidity Sweep Hammer">Liquidity Sweep Hammer</option><option value="Bullish Engulfing">Bullish Engulfing</option><option value="Morning Star">Morning Star</option><option value="Support VCP Coil">Support VCP Coil</option></select>
+<select id="fStage"><option value="ALL">Status: All</option><option value="CONFIRMED">Confirmed Only</option><option value="DEVELOPING">Developing Coils</option></select>
+<select id="fScore"><option value="70">Min Score: 70+</option><option value="80">Min Score: 80+ (Strong)</option><option value="90">Min Score: 90+ (Exceptional)</option></select>
+<select id="fSort"><option value="score">Sort: Highest Score</option><option value="rr">Sort: Best Net R:R</option><option value="rvol">Sort: Strongest RVOL</option><option value="dvp">Sort: Highest DVP</option></select>
+</div>
+<div class="tbl-wrap"><table><thead><tr>
+<th data-tip="NSE/BSE symbol. Click to copy ticker and open chart.">Symbol</th>
+<th data-tip="Primary entry timeframe + Weekly 1W trend alignment.">TF</th>
+<th data-tip="Detected bullish candlestick or VCP coil pattern at support.">Pattern</th>
+<th class="num" data-tip="0-100 multi-layer confluence score (not a guaranteed win probability).">Score</th>
+<th data-tip="Detected Market Structure Shift (MSS), Liquidity Sweep, or Pullback Coil.">Structure</th>
+<th data-tip="Dynamic EMA20/EMA50 or horizontal swing-low support zone.">Support</th>
+<th class="num" data-tip="RSI(14) momentum reading.">RSI</th>
+<th class="num" data-tip="Relative volume vs 20-day average and Directional Volume Pressure.">RVOL / DVP</th>
+<th class="num" data-tip="Suggested confirmation or trigger entry price.">Entry</th>
+<th class="num" data-tip="Structural stop loss below pattern low with ATR buffer.">Stop Loss</th>
+<th class="num" data-tip="TP1 (+4.0%): Book 50% partial profit and trail stop to breakeven (+0.6%).">TP1 (50%)</th>
+<th class="num" data-tip="TP2: Primary structural target (2.0R or 40d swing high).">TP2</th>
+<th class="num" data-tip="TP3: Extended 3.0R runner target.">TP3</th>
+<th class="num" data-tip="Net reward-to-risk ratio at TP2 after 0.45% round-trip costs.">Net R:R</th>
+<th data-tip="Confirmed candle close vs Developing trigger coil.">Status</th>
+</tr></thead><tbody id="tb"><tr><td colspan="15">Loading setups...</td></tr></tbody></table></div>
+</div>
+<div class="tip" id="hdrTip"></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+  var rows = [], selIdx = 0;
+  function fmt(v){ return (v === null || v === undefined || isNaN(v)) ? "-" : Number(v).toFixed(2); }
+  function tipMsg(m){ var t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(window._tm); window._tm = setTimeout(function(){ t.style.display = "none"; }, 1800); }
+  function renderInspector(r){
+    if (!r){
+      document.getElementById("inspTitle").textContent = "No setups match active filters";
+      document.getElementById("inspPresent").innerHTML = "";
+      document.getElementById("inspMissing").innerHTML = "";
+      document.getElementById("inspInv").textContent = "";
+      return;
+    }
+    document.getElementById("inspTitle").textContent = r.ticker + " (" + r.sector + ") - " + r.pattern + " | Score " + r.signal_score + "/100 (" + r.tier + ")";
+    document.getElementById("inspPresent").innerHTML = (r.present_confirmations || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    var miss = (r.missing_confirmations || []).map(function(x){ return "<li>" + x + "</li>"; });
+    miss.push("<li>Plan: Entry Rs." + fmt(r.entry) + " | SL Rs." + fmt(r.mid_stop) + " | TP1 Rs." + fmt(r.tp1) + " | TP2 Rs." + fmt(r.tp2) + " | TP3 Rs." + fmt(r.tp3) + "</li>");
+    document.getElementById("inspMissing").innerHTML = miss.join("");
+    document.getElementById("inspInv").textContent = "Invalidation: " + (r.invalidation || "-");
+  }
+  function draw(){
+    var fp = document.getElementById("fPat").value;
+    var fs = document.getElementById("fStage").value;
+    var fsc = Number(document.getElementById("fScore").value || 70);
+    var srt = document.getElementById("fSort").value;
+    var xs = rows.filter(function(r){ return (fp === "ALL" || r.pattern === fp) && (fs === "ALL" || r.stage === fs) && Number(r.signal_score || 0) >= fsc; });
+    xs.sort(function(a, b){
+      if (srt === "rr") return Number(b.rr_ratio) - Number(a.rr_ratio);
+      if (srt === "rvol") return Number(b.vol_ratio) - Number(a.vol_ratio);
+      if (srt === "dvp") return Number(b.dvp) - Number(a.dvp);
+      return Number(b.signal_score) - Number(a.signal_score);
+    });
+    var tb = document.getElementById("tb");
+    if (!xs.length){ tb.innerHTML = "<tr><td colspan=\"15\">No setups match current filters.</td></tr>"; renderInspector(null); return; }
+    if (selIdx >= xs.length) selIdx = 0;
+    renderInspector(xs[selIdx]);
+    tb.innerHTML = xs.map(function(r, idx){
+      var scCls = Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md";
+      var sel = idx === selIdx ? " class=\"sel\"" : "";
+      return "<tr data-i=\"" + idx + "\"" + sel + ">" +
+        "<td><a class=\"sym\" href=\"https://nseindia.in\" target=\"_blank\" rel=\"noopener\" data-sym=\"" + r.ticker + "\">" + r.ticker + "</a></td>" +
+        "<td>" + (r.timeframe || "1D+1W") + "</td>" +
+        "<td>" + r.pattern + "</td>" +
+        "<td class=\"num\"><span class=\"" + scCls + "\">" + r.signal_score + "</span></td>" +
+        "<td>" + (r.market_structure || "-") + "</td>" +
+        "<td>" + (r.support_zone || "-") + "</td>" +
+        "<td class=\"num\">" + fmt(r.rsi) + "</td>" +
+        "<td class=\"num\">" + fmt(r.vol_ratio) + "x / " + (Number(r.dvp) >= 0 ? "+" : "") + fmt(r.dvp) + "</td>" +
+        "<td class=\"num\">" + fmt(r.entry) + "</td>" +
+        "<td class=\"num neg\">" + fmt(r.mid_stop) + "</td>" +
+        "<td class=\"num pos\">" + fmt(r.tp1) + "</td>" +
+        "<td class=\"num pos\">" + fmt(r.tp2) + "</td>" +
+        "<td class=\"num pos\">" + fmt(r.tp3) + "</td>" +
+        "<td class=\"num\">" + fmt(r.rr_ratio) + "</td>" +
+        "<td><span class=\"st-" + r.stage + "\">" + r.stage + "</span></td>" +
+      "</tr>";
+    }).join("");
+    Array.prototype.forEach.call(tb.querySelectorAll("tr[data-i]"), function(tr){ tr.addEventListener("click", function(){ selIdx = Number(tr.getAttribute("data-i")); draw(); }); });
+    Array.prototype.forEach.call(tb.querySelectorAll("a.sym"), function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); var s = a.getAttribute("data-sym"); if (navigator.clipboard) navigator.clipboard.writeText(s).catch(function(){}); tipMsg("Copied " + s + " - opening NSE Chart"); }); });
+  }
+  ["fPat","fStage","fScore","fSort"].forEach(function(id){ document.getElementById(id).addEventListener("change", function(){ selIdx = 0; draw(); }); });
+  var tipEl = document.getElementById("hdrTip");
+  Array.prototype.forEach.call(document.querySelectorAll("th[data-tip]"), function(th){
+    th.addEventListener("mouseenter", function(e){ tipEl.textContent = th.getAttribute("data-tip"); tipEl.style.display = "block"; tipEl.style.left = (e.clientX + 12) + "px"; tipEl.style.top = (e.clientY + 12) + "px"; });
+    th.addEventListener("mousemove", function(e){ tipEl.style.left = (e.clientX + 12) + "px"; tipEl.style.top = (e.clientY + 12) + "px"; });
+    th.addEventListener("mouseleave", function(){ tipEl.style.display = "none"; });
+  });
+  fetch("/confluence.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      rows = d.setups || [];
+      document.getElementById("metaBadge").textContent = (d.updated_ist || "-") + " | " + (d.session_mode || "EOD");
+      var s = d.summary || {};
+      document.getElementById("kTotal").textContent = s.total || 0;
+      document.getElementById("kStrong").textContent = s.strong_80_plus || 0;
+      document.getElementById("kConf").textContent = s.confirmed || 0;
+      var st = d.study || {};
+      document.getElementById("kWin").textContent = st.trades > 0 ? (Number(st.win_rate).toFixed(1) + "%") : "-";
+      document.getElementById("studyNote").textContent = "Out-of-Sample Walk-Forward Study (20d hold, 50% partial booking at +4.0% + breakeven trail): " + (st.trades || 0) + " trades | Win Rate: " + Number(st.win_rate || 0).toFixed(1) + "% | Avg Net Return: +" + Number(st.avg_return_pct || 0).toFixed(2) + "% | Profit Factor: " + Number(st.profit_factor || 0).toFixed(2) + " (after " + Number(st.cost_pct || 0.45).toFixed(2) + "% round-trip costs). Note: 70-100 technical scores reflect confluence, not guaranteed probability.";
+      draw();
+    })
+    .catch(function(){ document.getElementById("tb").innerHTML = "<tr><td colspan=\"15\">Unable to load /confluence.json</td></tr>"; });
+})();
+</script>
+<script src="/site-shell.js?v=6"></script>
+</body>
+</html>

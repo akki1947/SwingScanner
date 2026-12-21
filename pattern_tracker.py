@@ -19,6 +19,7 @@ FEEDS = (
     ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
     ("Symmetrical Triangle", os.path.join("public", "symmetrical_triangle.json")),
     ("Descending Triangle", os.path.join("public", "descending_triangle.json")),
+    ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

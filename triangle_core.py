@@ -2,7 +2,7 @@ import json, os, numpy as np, pandas as pd
 from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 
 ROUND_TRIP_COST = 0.0045
-WINDOWS = (28, 38, 50, 65, 80)
+WINDOWS = (24, 34, 46, 60, 75)
 
 def _col(df, names):
     if not hasattr(df, "columns"):
@@ -52,8 +52,8 @@ def _find_pivots(vals, order=3, is_high=True, min_gap=5):
             idxs.append(i)
     return idxs
 
-def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
-    if df is None or not hasattr(df, "columns") or len(df) < 210:
+def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0, nifty_bull=True):
+    if df is None or not hasattr(df, "columns") or len(df) < 225:
         return None
     closes = _col(df, ("Close", "close"))
     highs = _col(df, ("High", "high"))
@@ -84,6 +84,11 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
     rs_excess_21 = round(stock_ret_21 - nifty_ret_21, 1)
     if mode == "SYM" and not (curr_close >= sma50 * 0.94 and sma50 >= sma200 * 0.96):
         return None
+    if mode == "ASC_TRI":
+        if not (curr_close >= sma50 * 0.98 and sma50 > sma200):
+            return None
+        if rs_excess <= 0.0:
+            return None
     if mode == "DESC_TRI" and curr_close > sma50 * 1.03:
         return None
     candidates = list()
@@ -98,8 +103,10 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
         seg_atr = atr14_s[-win:]
         if not (np.all(np.isfinite(seg_c)) and np.all(np.isfinite(seg_h)) and np.all(np.isfinite(seg_l))):
             continue
-        hi_pivs = _find_pivots(seg_h[:-1], order=3, is_high=True, min_gap=5)
-        lo_pivs = _find_pivots(seg_l[:-1], order=3, is_high=False, min_gap=5)
+        piv_ord = 2 if mode == "ASC_TRI" else 3
+        piv_gap = 4 if mode == "ASC_TRI" else 5
+        hi_pivs = [p for p in _find_pivots(seg_h[:-1], order=piv_ord, is_high=True, min_gap=piv_gap) if (p + piv_ord) <= (win - 2)]
+        lo_pivs = [p for p in _find_pivots(seg_l[:-1], order=piv_ord, is_high=False, min_gap=piv_gap) if (p + piv_ord) <= (win - 2)]
         if len(hi_pivs) < 2 or len(lo_pivs) < 2:
             continue
         if (win - 1 - hi_pivs[-1]) > 24 or (win - 1 - lo_pivs[-1]) > 24:
@@ -115,25 +122,37 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
                 continue
             if abs(sh_pct + sl_pct) / max(abs(sh_pct), abs(sl_pct)) > 0.72:
                 continue
+        elif mode == "ASC_TRI":
+            if not (0.07 <= sl_pct <= 0.70):
+                continue
+            ceil_px = float(np.max(seg_h[hi_pivs]))
+            near_ceil = [p for p in hi_pivs if (ceil_px - float(seg_h[p])) <= 0.65 * atr14]
+            if len(near_ceil) < 2 or float(np.max(seg_c[:-1])) > ceil_px * 1.001:
+                continue
+            m_hi = 0.0
+            b_hi = ceil_px
         elif mode == "DESC_TRI":
             if not (-0.80 <= sh_pct <= -0.07 and abs(sl_pct) <= 0.065):
                 continue
             if float(np.percentile(seg_l[lo_pivs], 90) - np.percentile(seg_l[lo_pivs], 10)) > 1.25 * atr14:
                 continue
+            m_lo = 0.0
+            b_lo = float(np.median(seg_l[lo_pivs]))
         if (m_hi - m_lo) >= -1e-6:
             continue
         apex_x = (b_lo - b_hi) / (m_hi - m_lo)
-        if apex_x <= (win - 1):
+        rem_bars = apex_x - (win - 1)
+        if rem_bars < 2.5:
             continue
         apex_prog = (win - 1) / apex_x
-        if apex_prog < 0.38 or apex_prog > 0.86:
+        if apex_prog < 0.35 or apex_prog > 0.88:
             continue
         x = np.arange(win, dtype=float)
-        upper_rail = m_hi * x + b_hi
-        lower_rail = np.full(win, float(np.median(seg_l[lo_pivs]))) if mode == "DESC_TRI" else (m_lo * x + b_lo)
-        err_hi = float(np.mean(np.abs(seg_h[hi_pivs] - upper_rail[hi_pivs]))) / atr14
-        err_lo = float(np.mean(np.abs(seg_l[lo_pivs] - lower_rail[lo_pivs]))) / atr14
-        if err_hi > 0.85 or err_lo > 0.85:
+        upper_rail = np.full(win, b_hi) if mode == "ASC_TRI" else (m_hi * x + b_hi)
+        lower_rail = np.full(win, b_lo) if mode == "DESC_TRI" else (m_lo * x + b_lo)
+        mad_hi = float(np.median(np.abs(seg_h[hi_pivs] - upper_rail[hi_pivs]))) / atr14
+        mad_lo = float(np.median(np.abs(seg_l[lo_pivs] - lower_rail[lo_pivs]))) / atr14
+        if mad_hi > 0.85 or mad_lo > 0.85:
             continue
         w_start = float(upper_rail[0] - lower_rail[0])
         curr_upper = float(upper_rail[-1])
@@ -141,63 +160,83 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
         if w_start <= 0 or (curr_upper - curr_lower) <= 0:
             continue
         base_pct = (w_start / float(upper_rail[0])) * 100.0 if upper_rail[0] > 0 else 0.0
-        if base_pct < 4.0 or base_pct > 30.0 or w_start < 1.6 * atr14 or w_start > 10.0 * atr14:
+        if base_pct < 4.0 or base_pct > 30.0 or w_start < 1.5 * atr14 or w_start > 9.5 * atr14:
             continue
+        half = win // 2
         inside_mask = (seg_c[:-1] <= upper_rail[:-1] + 0.30 * atr14) & (seg_c[:-1] >= lower_rail[:-1] - 0.30 * atr14)
         if float(np.mean(inside_mask)) < 0.85:
             continue
-        half = win // 2
-        v1 = float(np.nanmean(seg_v[:half]))
-        v2 = float(np.nanmean(seg_v[half:-1]))
-        vol_decay = round(v2 / v1, 2) if v1 > 0 else 1.0
-        a1 = float(np.nanmean(seg_atr[:half]))
-        a2 = float(np.nanmean(seg_atr[half:-1]))
-        atr_decay = round(a2 / a1, 2) if (np.isfinite(a1) and a1 > 0 and np.isfinite(a2)) else 1.0
-        if vol_decay > 1.18 or atr_decay > 1.10:
+        if mode == "ASC_TRI" and np.any(seg_c[half:-1] < lower_rail[half:-1] - 0.35 * atr14):
             continue
+        v1 = float(np.nanmedian(seg_v[:half]))
+        v2 = float(np.nanmedian(seg_v[half:-1]))
+        vol_decay = round(v2 / v1, 2) if v1 > 0 else 1.0
+        a1 = float(np.nanmedian(seg_atr[:half]))
+        a2 = float(np.nanmedian(seg_atr[half:-1]))
+        atr_decay = round(a2 / a1, 2) if (np.isfinite(a1) and a1 > 0 and np.isfinite(a2)) else 1.0
+        if vol_decay > (1.05 if mode == "ASC_TRI" else 1.18) or atr_decay > 1.10:
+            continue
+        t1, t2 = win // 3, (2 * win) // 3
+        ntr = (seg_h[:-1] - seg_l[:-1]) / np.maximum(1e-6, seg_c[:-1])
+        ntr_1 = float(np.nanmedian(ntr[:t1])) if t1 > 0 else 0.02
+        ntr_3 = float(np.nanmedian(ntr[t2:])) if len(ntr[t2:]) > 0 else ntr_1
+        prog_tight = round(ntr_3 / max(1e-6, ntr_1), 2)
         diffs = np.diff(seg_c)
         v_tail = seg_v[1:]
+        r_tail = diffs / np.maximum(1e-6, seg_c[:-1])
         up_v = float(np.nansum(v_tail[diffs > 0]))
         dn_v = float(np.nansum(v_tail[diffs < 0]))
         uv_dv = round(up_v / dn_v, 2) if dn_v > 0 else 1.5
+        dvp_num = float(np.nansum(v_tail * r_tail))
+        dvp_den = float(np.nansum(v_tail * np.abs(r_tail)))
+        dvp = round(dvp_num / dvp_den, 2) if dvp_den > 0 else 0.0
+        rng_all = np.maximum(1e-6, seg_h[:-1] - seg_l[:-1])
+        clv_arr = ((seg_c[:-1] - seg_l[:-1]) - (seg_h[:-1] - seg_c[:-1])) / rng_all
+        vw_clv = round(float(np.nansum(clv_arr * seg_v[:-1])) / max(1e-6, float(np.nansum(seg_v[:-1]))), 2)
         dist_days = 0
+        dist_score = 0.0
         for k in range(1, win - 1):
             r_k = float(seg_h[k] - seg_l[k])
             if r_k <= 0:
                 continue
             c_loc = (float(seg_c[k]) - float(seg_l[k])) / r_k
-            if seg_v[k] >= avg_vol20 * 1.50 and seg_c[k] < seg_o[k] and c_loc <= 0.30 and r_k >= atr14:
+            if seg_v[k] >= avg_vol20 * 1.45 and r_k >= atr14 and c_loc <= 0.35 and (seg_c[k] < seg_o[k] or seg_c[k] < seg_c[k - 1]):
                 dist_days += 1
+                dist_score += (1.5 if k >= t2 else (1.0 if k >= t1 else 0.6))
         vol_ratio = round(float(vols[-1]) / avg_vol20, 2)
         bar_rng = curr_high - curr_low
         c_str = ((curr_close - curr_low) / bar_rng) if bar_rng > 0 else 0.5
         cost_pct = ROUND_TRIP_COST * 100.0
-        if mode == "SYM":
-            if dist_days >= 2 or curr_close < curr_lower - 0.30 * atr14:
+        if mode in ("SYM", "ASC_TRI"):
+            if dist_score >= 2.0 or curr_close < curr_lower - 0.30 * atr14:
                 continue
             gap_u = ((curr_close - curr_upper) / curr_upper) * 100.0
-            if gap_u > 8.0:
+            ext_atr = (curr_close - curr_upper) / atr14
+            if gap_u > 8.0 or ext_atr > 2.2:
                 continue
             had_prior_brk = bool(np.any(seg_c[-5:-1] > upper_rail[-5:-1]))
             is_retest = (had_prior_brk and curr_close > curr_upper and curr_close > curr_open and c_str >= 0.55 and curr_low <= curr_upper + 0.35 * atr14 and curr_low >= curr_upper - 0.35 * atr14 and gap_u <= 4.5)
-            if gap_u > 4.5 and not is_retest:
+            coil_lbl = "CEILING COIL" if mode == "ASC_TRI" else "APEX COIL"
+            if (gap_u > 4.5 or ext_atr > 1.8) and not is_retest:
                 stage, sub_stage, entry_px = "EXTENDED", "EXTENDED", round(curr_close, 2)
-            elif curr_close > curr_upper and ((vol_ratio >= 1.20 and curr_close > curr_open and c_str >= 0.55) or is_retest):
+            elif curr_close > curr_upper and ((vol_ratio >= 1.25 and curr_close > curr_open and c_str >= 0.60 and (mode != "ASC_TRI" or (curr_close > sma50 and nifty_bull))) or is_retest):
                 stage = "CONFIRMED"
-                sub_stage = "RETEST" if (is_retest and vol_ratio < 1.20) else "BREAKOUT"
+                sub_stage = "RETEST" if (is_retest and vol_ratio < 1.25) else "BREAKOUT"
                 entry_px = round(curr_close, 2)
-            elif -3.8 <= gap_u <= 0.0:
-                stage, sub_stage, entry_px = "DEVELOPING", "APEX COIL", round(curr_upper * 1.001, 2)
+            elif -3.5 <= gap_u <= 0.0:
+                stage, sub_stage, entry_px = "DEVELOPING", coil_lbl, round(curr_upper * 1.001, 2)
             else:
                 continue
-            stop_px = round(min(curr_lower - 0.5 * atr14, float(seg_l[lo_pivs[-1]]) - 0.5 * atr14), 2)
-            target_px = round(curr_upper + 0.85 * w_start, 2)
-            if (entry_px - stop_px) > 3.8 * atr14:
+            raw_stp = min(curr_lower - 0.5 * atr14, float(seg_l[lo_pivs[-1]]) - 0.5 * atr14)
+            stop_px = round(max(raw_stp, curr_upper - 1.6 * atr14), 2) if mode == "ASC_TRI" else round(raw_stp, 2)
+            tgt_mult = 0.65 if mode == "ASC_TRI" else 0.85
+            target_px = round(curr_upper + tgt_mult * w_start, 2)
+            if (entry_px - stop_px) > 3.6 * atr14:
                 continue
             risk_pct = round(((entry_px - stop_px) / entry_px) * 100.0, 2) if entry_px > 0 else 0.0
             reward_pct = round(((target_px - entry_px) / entry_px) * 100.0, 2) if entry_px > 0 else 0.0
             gap_trig = round(gap_u, 2)
-            dom_lbl = "DEMAND" if (uv_dv >= 1.15 and dist_days == 0) else "BALANCED"
+            dom_lbl = "DEMAND" if (dvp >= 0.12 and vw_clv >= 0.08 and dist_days == 0) else "BALANCED"
         else:
             if curr_close > curr_upper * 1.004:
                 continue
@@ -221,78 +260,143 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
             gap_trig = round(gap_l, 2)
             dom_lbl = "SUPPLY" if (uv_dv <= 0.90 or dist_days >= 1) else "NEUTRAL"
         net_rr = round((reward_pct - cost_pct) / (risk_pct + cost_pct), 2) if risk_pct > 0.5 else 0.0
-        if risk_pct <= 0.5 or net_rr < 1.5:
+        min_rr = 1.40 if mode == "ASC_TRI" else 1.50
+        if risk_pct <= 0.5 or net_rr < min_rr:
             continue
-        pts_geom = min(35.0, (len(hi_pivs) + len(lo_pivs)) * 5.0 + max(0.0, 1.0 - (err_hi + err_lo) * 0.5) * 15.0)
-        pts_vcp = min(35.0, max(0.0, (1.02 - vol_decay) * 50.0) + max(0.0, (1.06 - atr_decay) * 40.0) + (8.0 if dom_lbl in ("DEMAND", "SUPPLY") else 3.0))
-        rs_ok = (rs_excess >= 0.0 and rs_excess_21 >= 0.0) if mode == "SYM" else (rs_excess <= 0.0 and rs_excess_21 <= 0.0)
-        pts_trd = (15.0 if (0.45 <= apex_prog <= 0.82) else 9.0) + (15.0 if rs_ok else 6.0)
-        pattern_score = round(min(100.0, max(0.0, pts_geom + pts_vcp + pts_trd)), 1)
+        geom_score = int(round(min(100.0, max(0.0, (len(hi_pivs) + len(lo_pivs)) * 12.0 + max(0.0, 1.0 - (mad_hi + mad_lo) * 0.65) * 45.0))))
+        readiness_score = int(round(min(100.0, max(0.0, max(0.0, (1.05 - vol_decay) * 85.0) + max(0.0, (1.05 - atr_decay) * 75.0) + max(0.0, dvp * 45.0) + (18.0 if dom_lbl in ("DEMAND", "SUPPLY") else 6.0) + (12.0 if (0.45 <= apex_prog <= 0.82) else 5.0)))))
+        rs_ok = (rs_excess >= 0.0 and rs_excess_21 >= 0.0) if mode in ("SYM", "ASC_TRI") else (rs_excess <= 0.0 and rs_excess_21 <= 0.0)
+        exec_score = int(round(min(100.0, max(0.0, min(45.0, net_rr * 18.0) + (30.0 if rs_ok else 12.0) + (25.0 if stage == "CONFIRMED" else 16.0)))))
+        pattern_score = round(geom_score * 0.35 + readiness_score * 0.40 + exec_score * 0.25, 1)
         if pattern_score < 56.0:
             continue
-        fp_lbl = f"{sub_stage} | {dom_lbl} | Apex {apex_prog*100:.0f}% | VCP {vol_decay:.2f}x | UV/DV {uv_dv:.2f}x | RSI {curr_rsi:.0f}"
-        candidates.append((len(hi_pivs) + len(lo_pivs), pattern_score, -abs(gap_trig), {"touches": len(hi_pivs) + len(lo_pivs), "upper_touches": len(hi_pivs), "lower_touches": len(lo_pivs), "convergence_pct": round(apex_prog * 100.0, 1), "box_days": win, "close": round(curr_close, 2), "box_top": round(curr_upper, 2), "box_floor": round(curr_lower, 2), "mid_stop": stop_px, "entry": entry_px, "target": target_px, "box_height_pct": round(base_pct, 2), "gap_to_top_pct": gap_trig, "risk_pct": risk_pct, "reward_pct": reward_pct, "rr_ratio": net_rr, "vol_ratio": vol_ratio, "gap_open_pct": round(((curr_open - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0, "vol_decay": vol_decay, "atr_decay": atr_decay, "rsi_val": round(curr_rsi, 1), "up_down_ratio": uv_dv, "rs_excess": rs_excess, "dom_regime": dom_lbl, "sub_stage": sub_stage, "footprint": fp_lbl, "inst_score": pattern_score, "stage": stage, "box_start_date": str(df.index[-win])[:10], "box_end_date": str(df.index[-1])[:10]}))
+        fp_lbl = f"{sub_stage} | {dom_lbl} | DVP {dvp:+.2f} | CLV {vw_clv:+.2f} | VCP {vol_decay:.2f}x | Apex {apex_prog*100:.0f}%"
+        candidates.append((len(hi_pivs) + len(lo_pivs), pattern_score, -abs(gap_trig), {"touches": len(hi_pivs) + len(lo_pivs), "upper_touches": len(hi_pivs), "lower_touches": len(lo_pivs), "convergence_pct": round(apex_prog * 100.0, 1), "rem_bars_apex": round(rem_bars, 1), "box_days": win, "close": round(curr_close, 2), "box_top": round(curr_upper, 2), "box_floor": round(curr_lower, 2), "mid_stop": stop_px, "entry": entry_px, "target": target_px, "box_height_pct": round(base_pct, 2), "gap_to_top_pct": gap_trig, "risk_pct": risk_pct, "reward_pct": reward_pct, "rr_ratio": net_rr, "vol_ratio": vol_ratio, "gap_open_pct": round(((curr_open - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0, "vol_decay": vol_decay, "atr_decay": atr_decay, "prog_tight": prog_tight, "rsi_val": round(curr_rsi, 1), "up_down_ratio": uv_dv, "dvp": dvp, "vw_clv": vw_clv, "rs_excess": rs_excess, "dom_regime": dom_lbl, "sub_stage": sub_stage, "footprint": fp_lbl, "geom_score": geom_score, "readiness_score": readiness_score, "exec_score": exec_score, "inst_score": pattern_score, "stage": stage, "box_start_date": str(df.index[-win])[:10], "box_end_date": str(df.index[-1])[:10]}))
     if not candidates:
         return None
     candidates.sort(key=lambda x: x[:3], reverse=True)
     top = dict(candidates[0][3])
     top["win_consensus"] = len(candidates)
+    top["geom_score"] = min(100, top["geom_score"] + min(10, (len(candidates) - 1) * 5))
     top["inst_score"] = round(min(100.0, top["inst_score"] + min(5.0, (len(candidates) - 1) * 2.5)), 1)
     return top
-
 def _run_tri_study(processed, mode):
     rets = list()
     wins = 0
     nifty_df = processed.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
+    hold_days = 20 if mode == "ASC_TRI" else 25
     for sym, df in processed.items():
-        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 245:
+        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 255:
             continue
-        for off in range(25, 225, 5):
-            n63 = ((float(nifty_c[-off - 1]) - float(nifty_c[-off - 64])) / float(nifty_c[-off - 64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off - 64] > 0) else 0.0
-            n21 = ((float(nifty_c[-off - 1]) - float(nifty_c[-off - 22])) / float(nifty_c[-off - 22])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 23 and nifty_c[-off - 22] > 0) else 0.0
-            det = _fit_triangle(df.iloc[:-off], mode, n63, n21)
-            if not det or det["stage"] != "CONFIRMED":
+        closes = _col(df, ("Close", "close"))
+        highs = _col(df, ("High", "high"))
+        lows = _col(df, ("Low", "low"))
+        opens = _col(df, ("Open", "open"))
+        vols = _col(df, ("Volume", "volume"))
+        if closes is None or highs is None or lows is None or opens is None or vols is None:
+            continue
+        n = len(closes)
+        atr_s = _calc_atr_series(highs, lows, closes, 14)
+        last_exit_t = -1
+        step = 1 if mode == "ASC_TRI" else 2
+        for t in range(250, n - hold_days - 1, step):
+            if t <= last_exit_t:
                 continue
-            fwd = df.iloc[-off : -off + 25]
-            closes = _col(fwd, ("Close", "close"))
-            lows = _col(fwd, ("Low", "low"))
-            highs = _col(fwd, ("High", "high"))
-            if closes is None or lows is None or highs is None or len(closes) < 5:
+            c0, o0 = float(closes[t]), float(opens[t])
+            if c0 < MIN_PRICE_INR:
                 continue
-            entry = det["entry"]
-            stop = det["mid_stop"]
-            target = det["target"]
-            exit_px = float(closes[-1])
-            if mode == "SYM":
-                for lo, hi in zip(lows, highs):
-                    if lo <= stop:
-                        exit_px = stop
+            av20 = float(np.nanmean(vols[t - 20 : t]))
+            if av20 <= 0 or (c0 * av20) < MIN_TURNOVER_INR:
+                continue
+            rvol = float(vols[t]) / av20
+            rng = float(highs[t] - lows[t])
+            cstr = (c0 - float(lows[t])) / rng if rng > 0 else 0.5
+            sma50 = float(np.nanmean(closes[t - 49 : t + 1]))
+            sma200 = float(np.nanmean(closes[t - 199 : t + 1]))
+            atr14 = float(atr_s[t])
+            if not np.isfinite(atr14) or atr14 <= 0:
+                continue
+            if mode == "ASC_TRI":
+                if not (c0 > sma50 and sma50 > sma200 and rvol >= 1.25 and c0 > o0 and cstr >= 0.60):
+                    continue
+                if nifty_c is not None and len(nifty_c) > t and t >= 63:
+                    if float(nifty_c[t]) < float(np.nanmean(nifty_c[t - 49 : t + 1])):
+                        continue
+                    if closes[t - 63] > 0 and nifty_c[t - 63] > 0 and ((c0 / closes[t - 63]) - 1.0) <= ((float(nifty_c[t]) / float(nifty_c[t - 63])) - 1.0):
+                        continue
+                matched = None
+                for win in (24, 34, 46, 60):
+                    s = t - win + 1
+                    sh, sl, sc, sv = highs[s : t + 1], lows[s : t + 1], closes[s : t + 1], vols[s : t + 1]
+                    hp = _find_pivots(sh[:-1], order=2, is_high=True, min_gap=4)
+                    lp = _find_pivots(sl[:-1], order=2, is_high=False, min_gap=4)
+                    if len(hp) < 2 or len(lp) < 2:
+                        continue
+                    ceil_px = float(np.max(sh[hp]))
+                    if len([p for p in hp if (ceil_px - float(sh[p])) <= 0.65 * atr14]) < 2 or float(np.max(sc[:-1])) > ceil_px * 1.001:
+                        continue
+                    m_lo, b_lo = np.polyfit(np.array(lp, dtype=float), sl[lp], 1)
+                    m_lo_log, _ = np.polyfit(np.array(lp, dtype=float), np.log(np.maximum(1e-6, sl[lp])), 1)
+                    sl_pct = (np.exp(m_lo_log) - 1.0) * 100.0
+                    if not (0.07 <= sl_pct <= 0.70):
+                        continue
+                    lo_rail = m_lo * np.arange(win, dtype=float) + b_lo
+                    if float(np.median(np.abs(sl[lp] - lo_rail[lp]))) / atr14 > 0.75:
+                        continue
+                    w0, w1 = ceil_px - float(lo_rail[0]), ceil_px - float(lo_rail[-1])
+                    if w0 < 1.5 * atr14 or w0 > 9.5 * atr14 or w1 <= 0 or (w1 / w0) > 0.72:
+                        continue
+                    half = win // 2
+                    if np.any(sc[half:-1] < lo_rail[half:-1] - 0.35 * atr14):
+                        continue
+                    if float(np.nanmedian(sv[half:-1])) / max(1e-6, float(np.nanmedian(sv[:half]))) > 1.05:
+                        continue
+                    gap_u = ((c0 - ceil_px) / ceil_px) * 100.0
+                    if not (0.15 <= gap_u <= 4.5 and (c0 - ceil_px) / atr14 <= 1.8):
+                        continue
+                    en = float(opens[t + 1])
+                    if en < ceil_px * 0.998 or ((en - c0) / c0) > 0.025:
+                        continue
+                    stp = max(float(lo_rail[-1]) - 0.5 * atr14, ceil_px - 1.6 * atr14)
+                    tgt = ceil_px + 0.65 * w0
+                    rk, rw = ((en - stp) / en) * 100.0, ((tgt - en) / en) * 100.0
+                    if rk <= 0.5 or (rw - 0.45) / (rk + 0.45) < 1.40:
+                        continue
+                    matched = (en, stp, tgt)
+                    break
+                if matched is None:
+                    continue
+                entry, stop, target = matched
+                ej = min(t + hold_days, n - 1)
+                exit_px, ex_j, cur_stp, booked_half, part_px = float(closes[ej]), ej, stop, False, entry * 1.04
+                for j in range(t + 1, ej + 1):
+                    if lows[j] <= cur_stp:
+                        exit_px = float(min(opens[j], cur_stp)) if np.isfinite(opens[j]) else cur_stp
+                        ex_j = j
                         break
-                    if hi >= target:
-                        exit_px = target
+                    if not booked_half and highs[j] >= part_px:
+                        booked_half = True
+                        cur_stp = max(cur_stp, entry * 1.006)
+                    if highs[j] >= target:
+                        exit_px = float(max(opens[j], target)) if (np.isfinite(opens[j]) and opens[j] >= target) else target
+                        ex_j = j
                         break
-                net = ((exit_px - entry) / entry) - ROUND_TRIP_COST
-            else:
-                for lo, hi in zip(lows, highs):
-                    if hi >= stop:
-                        exit_px = stop
-                        break
-                    if lo <= target:
-                        exit_px = target
-                        break
-                net = ((entry - exit_px) / entry) - ROUND_TRIP_COST
-            rets.append(net * 100.0)
-            if net > 0:
-                wins += 1
-    n = len(rets)
-    return {"trades": n, "win_rate": round((wins / n) * 100.0, 1) if n else 0.0, "avg_return_pct": round(float(np.mean(rets)), 2) if n else 0.0, "cost_pct": round(ROUND_TRIP_COST * 100.0, 2)}
+                gross = (0.5 * ((part_px - entry) / entry) + 0.5 * ((exit_px - entry) / entry)) if booked_half else ((exit_px - entry) / entry)
+                net = gross - ROUND_TRIP_COST
+                rets.append(net * 100.0)
+                if net > 0:
+                    wins += 1
+                last_exit_t = ex_j
+    cnt = len(rets)
+    return {"trades": cnt, "win_rate": round((wins / cnt) * 100.0, 1) if cnt else 0.0, "avg_return_pct": round(float(np.mean(rets)), 2) if cnt else 0.0, "cost_pct": round(ROUND_TRIP_COST * 100.0, 2)}
 
 def _build_tri_report(processed, fundamentals, sector_map, updated_ist, session_mode, mode, subcat, out_path):
     nifty_df = processed.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
     n63 = ((float(nifty_c[-1]) - float(nifty_c[-64])) / float(nifty_c[-64])) * 100.0 if (nifty_c is not None and len(nifty_c) >= 65 and nifty_c[-64] > 0) else 0.0
     n21 = ((float(nifty_c[-1]) - float(nifty_c[-22])) / float(nifty_c[-22])) * 100.0 if (nifty_c is not None and len(nifty_c) >= 23 and nifty_c[-22] > 0) else 0.0
+    n_bull = (float(nifty_c[-1]) >= float(np.nanmean(nifty_c[-50:]))) if (nifty_c is not None and len(nifty_c) >= 50) else True
     rs_scores = {}
     for sym, df in processed.items():
         if not sym.startswith("^") and df is not None and hasattr(df, "columns") and len(df) >= 65:
@@ -305,7 +409,7 @@ def _build_tri_report(processed, fundamentals, sector_map, updated_ist, session_
     for sym, df in processed.items():
         if sym.startswith("^"):
             continue
-        det = _fit_triangle(df, mode, n63, n21)
+        det = _fit_triangle(df, mode, n63, n21, n_bull)
         if not det:
             continue
         frec = fundamentals.get(sym) if isinstance(fundamentals, dict) else None

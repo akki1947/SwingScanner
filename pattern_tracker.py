@@ -20,6 +20,7 @@ FEEDS = (
     ("Symmetrical Triangle", os.path.join("public", "symmetrical_triangle.json")),
     ("Descending Triangle", os.path.join("public", "descending_triangle.json")),
     ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
+    ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

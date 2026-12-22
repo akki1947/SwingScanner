@@ -15,6 +15,7 @@ from engine import get_market_pulse, scan_multi_horizon, run_multi_backtest
 from notifier import dispatch_alerts
 from tracker import update_ledger
 from breadth import compute_breadth
+from industry_pulse import compute_industry_pulse
 
 def get_session_guard(now_ist: datetime) -> tuple[float, str]:
     if now_ist.weekday() >= 5:
@@ -157,6 +158,7 @@ def main():
 
     ledger = update_ledger(payload, raw_map)
     breadth = compute_breadth(raw_map, sector_map, payload["updated_ist"], session_mode)
+    ind_pulse = compute_industry_pulse(raw_map, sector_map, payload["updated_ist"], session_mode)
     print(f"BREADTH UPDATED | Evaluated: {breadth['total_evaluated']} | Nifty 500 > SMA50: {breadth['rows'][0]['pct']['sma50'] if breadth['rows'] else 0}%")
     print(f"LEDGER UPDATED | Total Tracked: {ledger['summary']['ALL']['total']} | Open: {ledger['summary']['ALL']['open']} | Closed: {ledger['summary']['ALL']['closed']}")
 

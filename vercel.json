@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(results|ledger|breadth|breadth_history|sector_lab|darvas_box|flat_base|ascending_triangle|symmetrical_triangle|descending_triangle|confluence|tweezer_bottom|vcp|multi_year_flat_base|pattern_ledger).json",
+      "source": "/(results|ledger|breadth|breadth_history|sector_lab|darvas_box|flat_base|ascending_triangle|symmetrical_triangle|descending_triangle|confluence|tweezer_bottom|vcp|multi_year_flat_base|industry_pulse|pattern_ledger).json",
       "headers": [
         {
           "key": "Cache-Control",

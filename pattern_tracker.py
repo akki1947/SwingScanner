@@ -22,6 +22,7 @@ FEEDS = (
     ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
     ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
     ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
+    ("Multi-Year Flat Base", os.path.join("public", "multi_year_flat_base.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

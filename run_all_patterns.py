@@ -23,6 +23,7 @@ from descending_triangle import build_descending_triangle_report
 from confluence_screener import build_confluence_report
 from tweezer_bottom import build_tweezer_bottom_report
 from vcp_screener import build_vcp_report
+from multi_year_flat_base import build_my_flat_base_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -65,6 +66,7 @@ def main():
         ("Multi-Layer Confluence", build_confluence_report),
         ("Tweezers Bottom", build_tweezer_bottom_report),
         ("VCP Tightening Pivot", build_vcp_report),
+        ("Multi-Year Flat Base", build_my_flat_base_report),
     ]
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")

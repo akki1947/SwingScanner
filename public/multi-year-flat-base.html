@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Year Flat Base Screener | Strategic Scan</title>
+<style>
+:root{--bg:#06080f;--surface:rgba(15,23,42,.76);--border:rgba(148,163,184,.16);--txt:#f8fafc;--mut:#94a3b8;--acc:#818cf8;--cyan:#38bdf8;--grn:#34d399;--red:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:radial-gradient(circle at 15% 0%,rgba(79,70,229,.12),transparent 40%),var(--bg);color:var(--txt);line-height:1.45}
+.wrap{max-width:1300px;margin:0 auto;padding:22px 18px 48px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.32);padding:4px 10px;border-radius:999px}
+h1{margin:8px 0 10px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.badge{background:var(--surface);border:1px solid var(--border);color:#e2e8f0;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:780px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:13px 15px}
+.klbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.kval{font-size:22px;font-weight:800;margin-top:4px;color:var(--txt);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar select{background:var(--surface);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600}
+.tbl-wrap{overflow-x:auto;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{background:rgba(15,23,42,.95);color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px;text-align:left;border-bottom:1px solid var(--border);cursor:help}
+td{padding:10px;border-bottom:1px solid rgba(148,163,184,.08);color:#e2e8f0}
+tr:hover td{background:rgba(56,189,248,.06)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sym{color:var(--cyan);font-weight:700;text-decoration:none}
+.sc-hi{background:rgba(16,185,129,.18);color:#6ee7b7;padding:2px 8px;border-radius:6px;font-weight:800}
+.sc-md{background:rgba(99,102,241,.2);color:#a5b4fc;padding:2px 8px;border-radius:6px;font-weight:800}
+.st-CONFIRMED{background:rgba(16,185,129,.18);color:#6ee7b7;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px}
+.st-DEVELOPING{background:rgba(245,158,11,.18);color:#fcd34d;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px}
+.pos{color:var(--grn);font-weight:700}.neg{color:var(--red);font-weight:700}
+.tip{position:fixed;z-index:9999;pointer-events:none;display:none;max-width:260px;background:#090d16;color:#e5e7eb;border:1px solid #6366f1;padding:6px 9px;border-radius:6px;font-size:11px}
+.toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#f8fafc;border:1px solid #38bdf8;padding:8px 13px;border-radius:8px;font-size:12px;display:none;z-index:9999}
+</style>
+<link rel="stylesheet" href="/site-shell.css?v=2">
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div>
+    <span class="eyebrow">Strategic Scan / Multi-Year Flat Base</span>
+    <h1>Multi-Year Flat Base Screener</h1>
+    <div class="badge" id="metaBadge">Loading...</div>
+  </div>
+  <svg viewBox="0 0 460 150" width="460" height="150" style="max-width:100%;border:1px solid rgba(148,163,184,.2);border-radius:12px;background:#0b1120;flex-shrink:0">
+    <rect x="292" y="18" width="150" height="42" fill="rgba(52,211,153,.16)"/>
+    <rect x="292" y="60" width="150" height="44" fill="rgba(248,113,113,.14)"/>
+    <line x1="16" y1="18" x2="442" y2="18" stroke="#34d399" stroke-dasharray="4 3"/>
+    <line x1="16" y1="60" x2="442" y2="60" stroke="#38bdf8" stroke-width="1.6"/>
+    <line x1="16" y1="104" x2="442" y2="104" stroke="#f87171" stroke-dasharray="4 3"/>
+    <line x1="16" y1="132" x2="290" y2="132" stroke="#94a3b8" stroke-width="1.3"/>
+    <line x1="145" y1="60" x2="145" y2="130" stroke="#f87171" stroke-width="1.6"/><rect x="140" y="68" width="10" height="54" rx="1.5" fill="#f87171"/>
+    <line x1="171" y1="74" x2="171" y2="128" stroke="#34d399" stroke-width="1.6"/><rect x="166" y="80" width="10" height="42" rx="1.5" fill="#34d399"/>
+    <line x1="197" y1="60" x2="197" y2="112" stroke="#f87171" stroke-width="1.6"/><rect x="192" y="64" width="10" height="42" rx="1.5" fill="#f87171"/>
+    <line x1="223" y1="64" x2="223" y2="96" stroke="#34d399" stroke-width="1.6"/><rect x="218" y="68" width="10" height="24" rx="1.5" fill="#34d399"/>
+    <line x1="248" y1="61" x2="248" y2="82" stroke="#34d399" stroke-width="1.6"/><rect x="243" y="64" width="10" height="14" rx="1.5" fill="#34d399"/>
+    <line x1="274" y1="32" x2="274" y2="64" stroke="#34d399" stroke-width="1.8"/><rect x="269" y="36" width="10" height="24" rx="1.5" fill="#34d399"/>
+    <text x="20" y="13" fill="#34d399" font-size="10" font-weight="700">TP1 (+8%) / TP2 (+20%)</text>
+    <text x="20" y="55" fill="#38bdf8" font-size="10" font-weight="700">2-5Y Flat Ceiling</text>
+    <text x="20" y="99" fill="#f87171" font-size="10" font-weight="700">Right-Side Coil Stop</text>
+    <text x="20" y="143" fill="#94a3b8" font-size="10" font-weight="700">Multi-Year Base Floor</text>
+    <text x="304" y="87" fill="#f8fafc" font-size="11" font-weight="700">2-5Y Macro Flat Base</text>
+  </svg>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="klbl">Active Macro Bases</div><div class="kval" id="kTotal">0</div></div>
+<div class="kpi"><div class="klbl">Confirmed Breakouts</div><div class="kval" id="kConf">0</div></div>
+<div class="kpi"><div class="klbl">Developing Coils</div><div class="kval" id="kDev">0</div></div>
+<div class="kpi"><div class="klbl">Walk-Forward Win Rate</div><div class="kval" id="kWin">-</div></div>
+</div>
+<div class="bar">
+<select id="fStage"><option value="ALL">Stage: All</option><option value="CONFIRMED">Confirmed Breakout</option><option value="DEVELOPING">Developing Macro Coil</option></select>
+<select id="fSort"><option value="score">Sort: Highest Score</option><option value="years">Sort: Longest Base (Years)</option><option value="roce">Sort: Highest ROCE %</option><option value="rr">Sort: Best Net R:R</option></select>
+</div>
+<div class="tbl-wrap"><table><thead><tr>
+<th data-tip="NSE/BSE symbol. Click to copy ticker and open chart.">Symbol</th>
+<th data-tip="Market sector.">Sector</th>
+<th class="num" data-tip="0-100 multi-year technical + fundamental score.">Score</th>
+<th class="num" data-tip="Consolidation duration in years and weeks.">Base Span</th>
+<th class="num" data-tip="Macro box depth from multi-year ceiling to floor (%).">Depth %</th>
+<th class="num" data-tip="Return on Equity (%) from fundamental screen.">ROE %</th>
+<th class="num" data-tip="Return on Capital Employed (%) from fundamental screen.">ROCE %</th>
+<th class="num" data-tip="Multi-year flat ceiling resistance price.">Ceiling</th>
+<th class="num" data-tip="Breakout or trigger entry price.">Entry</th>
+<th class="num" data-tip="Structural stop below 12-week coil floor.">Stop Loss</th>
+<th class="num" data-tip="TP1 (+8%): Partial profit booking + breakeven trail.">TP1 (50%)</th>
+<th class="num" data-tip="TP2 (+20% / measured target).">TP2</th>
+<th class="num" data-tip="Net reward-to-risk ratio after 0.45% round-trip costs.">Net R:R</th>
+<th data-tip="Confirmed multi-year breakout vs Developing macro coil.">Status</th>
+</tr></thead><tbody id="tb"><tr><td colspan="14">Loading setups...</td></tr></tbody></table></div>
+</div>
+<div class="tip" id="hdrTip"></div><div class="toast" id="toast"></div>
+<script src="/multi-year-flat-base.js?v=1"></script>
+<script src="/site-shell.js?v=7"></script>
+</body>
+</html>

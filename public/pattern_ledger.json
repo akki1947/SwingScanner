@@ -1,10 +1,10 @@
 {
-  "updated_ist": "22 Dec 2026, 10:29 PM IST",
+  "updated_ist": "23 Dec 2026, 01:18 AM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 20,
   "summary": {
-    "total": 52,
-    "open": 51,
+    "total": 53,
+    "open": 52,
     "closed": 1,
     "win_rate": 0.0,
     "avg_return_pct": -6.59
@@ -97,6 +97,13 @@
     "VCP Tightening Pivot": {
       "total": 9,
       "open": 9,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Multi-Year Flat Base": {
+      "total": 1,
+      "open": 1,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -1121,6 +1128,26 @@
       "last_close": 2540.0,
       "quality_score": 77,
       "gap_open_pct": 0.09,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Multi-Year Flat Base|PETRONET|2026-12-25",
+      "pattern": "Multi-Year Flat Base",
+      "ticker": "PETRONET",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-25",
+      "entry": 351.61,
+      "stop": 315.55,
+      "target": 421.93,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 340.05,
+      "quality_score": 65,
+      "gap_open_pct": null,
       "unrealized_pct": 0.0
     },
     {

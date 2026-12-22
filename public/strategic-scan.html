@@ -4,68 +4,12 @@
 <meta charset="ascii">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strategic Scan | SwingScanner</title>
-<style>
-:root{--bg:#06080f;--surface:rgba(15,23,42,.74);--surface-hi:rgba(30,41,59,.88);--border:rgba(148,163,184,.16);--border-hi:rgba(99,102,241,.55);--txt:#f8fafc;--mut:#94a3b8;--acc:#818cf8;--cyan:#38bdf8;--grn:#34d399}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,Segoe UI,system-ui,sans-serif;background:radial-gradient(circle at 18% 0%,rgba(79,70,229,.14),transparent 42%),var(--bg);color:var(--txt);line-height:1.5}
-.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 56px}
-.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.32);padding:4px 10px;border-radius:999px}
-h1{margin:8px 0 4px;font-size:28px;font-weight:800;letter-spacing:-.02em}
-.sub{margin:0;color:var(--mut);font-size:14px}
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:860px){.bento{grid-template-columns:1fr}}
-.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.card:hover{transform:translateY(-2px);border-color:var(--border-hi);background:var(--surface-hi)}
-.card.soon{opacity:.68;cursor:default}
-.card.soon:hover{transform:none;border-color:var(--border);background:var(--surface)}
-.pill-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:6px;background:rgba(56,189,248,.12);color:var(--cyan);border:1px solid rgba(56,189,248,.28)}
-.tag.next{background:rgba(148,163,184,.1);color:var(--mut);border-color:var(--border)}
-.wf{font-size:11px;font-weight:700;color:var(--grn);font-variant-numeric:tabular-nums}
-.card h2{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.01em}
-.card p{margin:0 0 18px;font-size:13px;color:var(--mut)}
-.cta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);font-size:13px;font-weight:700;color:var(--cyan)}
-</style>
 <link rel="stylesheet" href="/site-shell.css?v=2">
 </head>
-<body>
-<div class="wrap">
-<div class="hero">
-  <div>
-    <span class="eyebrow">Strategic Scan Hub</span>
-    <h1>Multi-Year Institutional Breakouts</h1>
-    <p class="sub">2-5 year macro consolidation structures paired with fundamental capital-efficiency filters.</p>
-  </div>
-</div>
-<div class="bento">
-  <a class="card" href="/multi-year-flat-base.html">
-    <div>
-      <div class="pill-row"><span class="tag">ACTIVE SCREENER</span><span class="wf" id="wfMyFb">WF: 100.0% Win</span></div>
-      <h2>Multi-Year Flat Base</h2>
-      <p>1.5-5.0 year horizontal ceiling resistance with upper-half right-side coiling and ROE/ROCE quality filters.</p>
-    </div>
-    <div class="cta"><span id="cntMyFb">Open Multi-Year Flat Base</span><span>-&gt;</span></div>
-  </a>
-  <div class="card soon">
-    <div>
-      <div class="pill-row"><span class="tag next">NEXT PIPELINE</span><span class="wf">PLANNED</span></div>
-      <h2>Multi-Year Ascending Base</h2>
-      <p>2-5 year flat resistance ceiling with progressively higher macro swing lows and earnings acceleration.</p>
-    </div>
-    <div class="cta" style="color:var(--mut)"><span>Scheduled Next</span><span>--</span></div>
-  </div>
-  <div class="card soon">
-    <div>
-      <div class="pill-row"><span class="tag next">NEXT PIPELINE</span><span class="wf">PLANNED</span></div>
-      <h2>Decade Cup &amp; Handle</h2>
-      <p>Rounded multi-year institutional accumulation with low-volume handle contraction at all-time highs.</p>
-    </div>
-    <div class="cta" style="color:var(--mut)"><span>Scheduled Next</span><span>--</span></div>
-  </div>
-</div>
-</div>
+<body style="margin:0;background:#07090f;color:#f8fafc">
+<div id="root"></div>
+<script src="/vendor/react18.min.js"></script>
 <script src="/strategic-scan.js?v=1"></script>
-<script src="/site-shell.js?v=7"></script>
+<script src="/site-shell.js?v=8"></script>
 </body>
 </html>

@@ -117,6 +117,12 @@ def _detect_my_flat_base_at_bar(wdf: pd.DataFrame, t: int, fund_rec: dict | None
     depth = (early_hi - base_lo) / early_hi
     if depth < 0.12 or depth > 0.425:
         return None
+    seg_f = span_w // 3
+    if seg_f >= 16:
+        fl1, fl2, fl3 = float(np.min(l[early_idx:early_idx+seg_f])), float(np.min(l[early_idx+seg_f:early_idx+2*seg_f])), float(np.min(l[early_idx+2*seg_f:t]))
+        stair_rise = (fl3 - fl1) / early_hi
+        if fl2 > fl1 * 1.02 and fl3 > fl2 * 1.02 and stair_rise >= 0.14:
+            return None
     lo12 = float(np.min(l[t - 12 : t]))
     if lo12 < base_lo + 0.20 * (early_hi - base_lo):
         return None

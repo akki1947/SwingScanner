@@ -71,9 +71,11 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
     if mode == "ASC":
         if curr_rsi > 78.0 or not (curr_close > sma50 and sma20 >= sma50 * 0.995 and sma50 >= sma200 * 0.98 and s25_pct >= 0.08): return None
     elif mode == "DESC":
+        if curr_close < sma200 * 0.96 or rs_excess < 0.0: return None
         if curr_close < sma200 * 0.90 or not (sma20 <= sma50 * 1.005 and s25_pct <= -0.04): return None
     elif mode == "HORIZ":
-        if not (curr_close > sma50 and sma50 >= sma200 * 0.99 and abs(s25_pct) <= 0.08): return None
+        if rs_excess < 0.0: return None
+        if not (curr_close > sma50 and sma50 >= sma200 * 0.98 and abs(s25_pct) <= 0.14): return None
     candidates = list()
     for win in WINDOWS:
         if len(closes) < win + 25: continue
@@ -97,13 +99,15 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
             slope_diff = abs(sh_pct - sl_pct) / sl_pct
             if slope_diff > 0.25: continue
         elif mode == "DESC":
+            if curr_close < sma200 * 0.96 or rs_excess < 0.0: return None
             if not (-0.68 <= sh_pct <= -0.08 and -0.68 <= sl_pct <= -0.08): continue
             if seg_h[hi_pivs[-1]] >= seg_h[hi_pivs[0]] * 0.985 or seg_l[lo_pivs[-1]] >= seg_l[lo_pivs[0]] * 0.985: continue
             if seg_l[lo_pivs[-1]] > np.min(seg_l[:-1]) * 1.045: continue
             slope_diff = abs(sh_pct - sl_pct) / abs(sh_pct)
-            if slope_diff > 0.30: continue
+            if slope_diff > 0.40: continue
         elif mode == "HORIZ":
-            if abs(sh_pct) > 0.075 or abs(sl_pct) > 0.075: continue
+            if rs_excess < 0.0: return None
+            if abs(sh_pct) > 0.12 or abs(sl_pct) > 0.12: continue
             if float(np.std(seg_h[hi_pivs])) > 1.60 * atr14 or float(np.std(seg_l[lo_pivs])) > 1.60 * atr14: continue
             half = (win - 1) // 2
             s1, _ = np.polyfit(np.arange(half, dtype=float), np.log(np.maximum(1e-6, seg_c[:half])), 1)
@@ -149,7 +153,7 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
         uv_dv = round(up_v / dn_v, 2) if dn_v > 0 else 1.5
         dn_vols = v_tail[diffs < 0]
         pb_rvol = round(float(np.nanmean(dn_vols)) / avg_vol20, 2) if len(dn_vols) else 1.0
-        if pb_rvol > 1.12: continue
+        if pb_rvol > (1.25 if mode == "DESC" else 1.15): continue
         dom_lbl = "DEMAND" if (uv_dv >= 1.15 and dist_days == 0) else "BALANCED"
         gap_u = ((curr_close - curr_upper) / curr_upper) * 100.0
         gap_l = ((curr_close - curr_lower) / curr_lower) * 100.0
@@ -164,18 +168,18 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
             stage, sub_stage = "EXTENDED", "EXTENDED"
             entry_px = round(curr_close, 2)
             stop_px = struct_stop
-            target_px = round(curr_upper + width, 2)
+            target_px = round(curr_upper + 0.75 * width, 2)
         elif curr_close > curr_upper and ((vol_ratio >= 1.20 and curr_close > curr_open and c_str >= 0.55) or is_retest):
             stage = "CONFIRMED"
             sub_stage = "RETEST" if (is_retest and vol_ratio < 1.20) else "BREAKOUT"
             entry_px = round(curr_close, 2)
             stop_px = struct_stop
-            target_px = round(curr_upper + width, 2)
+            target_px = round(curr_upper + 0.75 * width, 2)
         elif -3.8 <= gap_u <= 0.0:
             stage, sub_stage = "DEVELOPING", "UPPER COIL"
             entry_px = round(curr_upper * 1.001, 2)
             stop_px = struct_stop
-            target_px = round(curr_upper + width, 2)
+            target_px = round(curr_upper + 0.75 * width, 2)
         elif mode in ("ASC", "HORIZ") and -0.5 <= gap_l <= 2.5 and (curr_close > curr_open or (curr_close > prev_close and c_str >= 0.65)):
             bounce_conf = (curr_close > prev_high or c_str >= 0.60) and gap_l <= 1.6
             stage = "DEVELOPING"
@@ -216,19 +220,24 @@ def _run_study(processed, mode):
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
     for sym, df in processed.items():
         if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 245: continue
-        for off in range(25, 225, 5):
+        for off in range(25, 225, 25):
             n63 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-64])) / float(nifty_c[-off-64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off-64] > 0) else 0.0
             n21 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-22])) / float(nifty_c[-off-22])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 23 and nifty_c[-off-22] > 0) else 0.0
             det = _fit_channel(df.iloc[:-off], mode, n63, n21)
             if not det or not (det["stage"] == "CONFIRMED" or det["sub_stage"] == "BOUNCE CONF"): continue
-            fwd = df.iloc[-off : -off + 25]
-            closes, lows, highs = _col(fwd, ("Close", "close")), _col(fwd, ("Low", "low")), _col(fwd, ("High", "high"))
-            if closes is None or lows is None or highs is None or len(closes) < 5: continue
-            entry, stop, target, exit_px = det["entry"], det["mid_stop"], det["target"], float(closes[-1])
-            for lo, hi in zip(lows, highs):
-                if lo <= stop: exit_px = stop; break
-                if hi >= target: exit_px = target; break
-            net = ((exit_px - entry) / entry) - ROUND_TRIP_COST
+            if det["rs_excess"] < 0.0: continue
+            fwd = df.iloc[-off : -off + 22]
+            opens, closes, lows, highs = _col(fwd, ("Open", "open")), _col(fwd, ("Close", "close")), _col(fwd, ("Low", "low")), _col(fwd, ("High", "high"))
+            if opens is None or closes is None or lows is None or highs is None or len(closes) < 5: continue
+            en = float(opens[0])
+            if en < float(det["close"]) * 0.996 or (en - float(det["close"])) / float(det["close"]) > 0.025: continue
+            cur_stp, target, part_px, bh_flag, exit_px = float(det["mid_stop"]), float(det["target"]), en * 1.04, False, float(closes[-1])
+            for op, lo, hi in zip(opens, lows, highs):
+                if lo <= cur_stp: exit_px = float(min(op, cur_stp)); break
+                if not bh_flag and hi >= part_px: bh_flag = True; cur_stp = max(cur_stp, en * 1.006)
+                if hi >= target: exit_px = float(max(op, target)) if op >= target else target; break
+            gross = (0.5 * ((part_px - en) / en) + 0.5 * ((exit_px - en) / en)) if bh_flag else ((exit_px - en) / en)
+            net = gross - ROUND_TRIP_COST
             rets.append(net * 100.0)
             if net > 0: wins += 1
     n = len(rets)

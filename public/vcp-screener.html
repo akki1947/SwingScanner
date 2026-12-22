@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="ascii">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCP Tightening Pivot Screener | SwingScanner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#000;color:#f5f5f5;line-height:1.45}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 18px 48px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:14px;border-bottom:1px solid #262626;margin-bottom:18px}
+nav a{color:#a3a3a3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 11px;border-radius:6px;border:1px solid #262626}
+nav a.active{color:#f5f5f5;background:#141414;border-color:#f5f5f5}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+h1{margin:4px 0 4px;font-size:25px}
+.sub{margin:0;color:#a3a3a3;font-size:13px}
+.badge{background:#111827;border:1px solid #374151;color:#e5e7eb;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:780px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:12px 14px}
+.klbl{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.kval{font-size:22px;font-weight:800;margin-top:3px;color:#f9fafb}
+.study{background:#090d16;border:1px solid #1e3a8a;border-radius:9px;padding:10px 14px;font-size:12px;color:#bfdbfe;margin-bottom:14px}
+.insp{background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+@media(max-width:860px){.insp{grid-template-columns:1fr}}
+.insp h3{margin:0 0 6px;font-size:15px;color:#f9fafb}
+.clist{margin:0;padding-left:18px;font-size:12px;color:#d1d5db}
+.clist li{margin-bottom:3px}
+.inv{margin-top:8px;font-size:12px;color:#fca5a5;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar select{background:#0a0a0a;color:#f5f5f5;border:1px solid #374151;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600}
+.tbl-wrap{overflow-x:auto;background:#0a0a0a;border:1px solid #262626;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{background:#111;color:#9ca3af;font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:9px 10px;text-align:left;border-bottom:1px solid #262626;cursor:help}
+td{padding:9px 10px;border-bottom:1px solid #1a1a1a;color:#e5e7eb}
+tr:hover td{background:#12161f;cursor:pointer}
+tr.sel td{background:#172033}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sym{color:#60a5fa;font-weight:700;text-decoration:none}
+.sc-hi{background:#064e3b;color:#6ee7b7;padding:2px 7px;border-radius:5px;font-weight:800}
+.sc-md{background:#1e3a8a;color:#93c5fd;padding:2px 7px;border-radius:5px;font-weight:800}
+.st-CONFIRMED{background:#065f46;color:#a7f3d0;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.st-DEVELOPING{background:#78350f;color:#fde68a;padding:2px 7px;border-radius:5px;font-weight:700;font-size:11px}
+.pos{color:#34d399;font-weight:700}.neg{color:#f87171;font-weight:700}
+.tip{position:fixed;z-index:9999;pointer-events:none;display:none;max-width:260px;background:#090d16;color:#e5e7eb;border:1px solid #3b82f6;padding:6px 9px;border-radius:6px;font-size:11px}
+.toast{position:fixed;bottom:18px;right:18px;background:#111827;color:#f9fafb;border:1px solid #3b82f6;padding:8px 13px;border-radius:8px;font-size:12px;display:none;z-index:9999}
+</style>
+<link rel="stylesheet" href="/site-shell.css?v=2">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="/home.html">Home</a><a href="/market-breadth.html">Market Breadth</a><a href="/screener.html">Swing Trade</a><a href="/momentum.html" class="active">Candle Pattern</a><a href="/chart-patterns.html">Chart Pattern</a><a href="/disclaimer.html">Disclaimer</a></nav>
+<div class="top" style="align-items:center">
+  <div>
+    <span class="cat-tag tag-mom">Candle Pattern / VCP Tightening Pivot</span>
+    <h1 style="margin:6px 0 10px">VCP Tightening Pivot Screener</h1>
+    <div class="badge" id="metaBadge" style="display:inline-block">Loading...</div>
+  </div>
+  <svg viewBox="0 0 460 150" width="460" height="150" style="max-width:100%;border:1px solid #262626;border-radius:10px;background:#0d141e;flex-shrink:0">
+    <rect x="290" y="18" width="152" height="44" fill="rgba(34,197,94,.16)"/>
+    <rect x="290" y="62" width="152" height="64" fill="rgba(239,68,68,.14)"/>
+    <line x1="16" y1="18" x2="442" y2="18" stroke="#22c55e" stroke-dasharray="4 3"/>
+    <line x1="16" y1="62" x2="442" y2="62" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="16" y1="112" x2="442" y2="112" stroke="#93a4ba" stroke-width="1.3"/>
+    <line x1="16" y1="126" x2="442" y2="126" stroke="#ef4444" stroke-dasharray="4 3"/>
+    <line x1="188" y1="40" x2="188" y2="112" stroke="#ef4444" stroke-width="2"/>
+    <rect x="180" y="50" width="16" height="48" rx="2" fill="#ef4444"/>
+    <line x1="226" y1="58" x2="226" y2="112" stroke="#22c55e" stroke-width="2"/>
+    <rect x="218" y="65" width="16" height="26" rx="2" fill="#22c55e"/>
+    <line x1="264" y1="30" x2="264" y2="74" stroke="#22c55e" stroke-width="2"/>
+    <rect x="256" y="38" width="16" height="28" rx="2" fill="#22c55e"/>
+    <text x="20" y="13" fill="#22c55e" font-size="10" font-weight="700">TP1 / TP2 Target</text>
+    <text x="20" y="57" fill="#38bdf8" font-size="10" font-weight="700">VCP Pivot Ceiling</text>
+    <text x="20" y="107" fill="#93a4ba" font-size="10" font-weight="700">Base Low (ATR &amp; Vol Dry-Up)</text>
+    <text x="20" y="140" fill="#ef4444" font-size="10" font-weight="700">Stop Loss</text>
+    <text x="302" y="96" fill="#e6edf6" font-size="11" font-weight="700">7-Stage VCP Breakout</text>
+  </svg>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="klbl">Active VCP Setups (70+)</div><div class="kval" id="kTotal">0</div></div>
+<div class="kpi"><div class="klbl">Strong VCP (80+)</div><div class="kval" id="kStrong">0</div></div>
+<div class="kpi"><div class="klbl">Stage-6 Breakouts</div><div class="kval" id="kConf">0</div></div>
+<div class="kpi"><div class="klbl">Walk-Forward Win Rate</div><div class="kval" id="kWin">-</div></div>
+</div>
+
+
+<div class="bar">
+<select id="fStage"><option value="ALL">Status: All</option><option value="CONFIRMED">Stage 6: Confirmed Breakout</option><option value="DEVELOPING">Stage 5: Pivot Coil</option></select>
+<select id="fScore"><option value="70">Min Score: 70+</option><option value="80">Min Score: 80+ (Strong)</option></select>
+<select id="fSort"><option value="score">Sort: Highest Score</option><option value="wick">Sort: Tightest ATR Contraction</option><option value="rr">Sort: Best Net R:R</option></select>
+</div>
+<div class="tbl-wrap"><table><thead><tr>
+<th data-tip="NSE/BSE symbol. Click to copy ticker and open chart.">Symbol</th>
+<th data-tip="Market sector.">Sector</th>
+<th class="num" data-tip="0-100 multi-layer confluence score.">Score</th>
+<th data-tip="Market structure shift or sweep context.">Structure</th>
+<th data-tip="Dynamic EMA20/EMA50 or swing-low support zone.">Support</th>
+<th class="num" data-tip="Candle 2 lower wick ratio: (min(O2,C2)-L2)/(H2-L2) >= 25%.">Wick Ratio</th>
+<th class="num" data-tip="Equal-low precision spread in ATR14 units (<= 0.18 ATR).">Low Spread</th>
+<th class="num" data-tip="RSI(14) momentum reading.">RSI</th>
+<th class="num" data-tip="Relative volume vs 20-day average.">RVOL</th>
+<th class="num" data-tip="Confirmed close or breakout trigger above 2-candle high.">Entry</th>
+<th class="num" data-tip="Stop loss below Tweezers equal-low buffer.">Stop Loss</th>
+<th class="num" data-tip="TP1 (+4.0%): Book 50% partial profit and trail stop to breakeven.">TP1 (50%)</th>
+<th class="num" data-tip="TP2: 2.0R primary structural target.">TP2</th>
+<th class="num" data-tip="Net reward-to-risk ratio at TP2 after 0.45% round-trip costs.">Net R:R</th>
+<th data-tip="Confirmed close above 2-candle high vs Developing equal-low base.">Status</th>
+</tr></thead><tbody id="tb"><tr><td colspan="15">Loading setups...</td></tr></tbody></table></div>
+</div>
+<div class="tip" id="hdrTip"></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+  var rows = [], selIdx = 0;
+  function fmt(v){ return (v === null || v === undefined || isNaN(v)) ? "-" : Number(v).toFixed(2); }
+  function tipMsg(m){ var t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(window._tm); window._tm = setTimeout(function(){ t.style.display = "none"; }, 1800); }
+  
+  function draw(){
+    var fs = document.getElementById("fStage").value;
+    var fsc = Number(document.getElementById("fScore").value || 70);
+    var srt = document.getElementById("fSort").value;
+    var xs = rows.filter(function(r){ return (fs === "ALL" || r.stage === fs) && Number(r.signal_score || 0) >= fsc; });
+    xs.sort(function(a, b){
+      if (srt === "wick") return Number(a.atr_contraction) - Number(b.atr_contraction);
+      if (srt === "rr") return Number(b.rr_ratio) - Number(a.rr_ratio);
+      return Number(b.signal_score) - Number(a.signal_score);
+    });
+    var tb = document.getElementById("tb");
+    if (!xs.length){ tb.innerHTML = "<tr><td colspan=\"15\">No Tweezers Bottom setups match current filters.</td></tr>"; return; }
+    if (selIdx >= xs.length) selIdx = 0;
+    
+    tb.innerHTML = xs.map(function(r, idx){
+      var scCls = Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md";
+      var sel = idx === selIdx ? " class=\"sel\"" : "";
+      return "<tr data-i=\"" + idx + "\"" + sel + ">" +
+        "<td><a class=\"sym\" href=\"https://nseindia.in\" target=\"_blank\" rel=\"noopener\" data-sym=\"" + r.ticker + "\">" + r.ticker + "</a></td>" +
+        "<td>" + (r.sector || "OTHER") + "</td>" +
+        "<td class=\"num\"><span class=\"" + scCls + "\">" + r.signal_score + "</span></td>" +
+        "<td>" + (r.vcp_stage || "-") + "</td>" +
+        "<td>" + (r.rs_rank || "-") + "</td>" +
+        "<td class=\"num pos\">" + Number(r.wick_ratio_pct || 0).toFixed(1) + "%</td>" +
+        "<td class=\"num\">" + fmt(r.low_diff_atr) + " ATR</td>" +
+        "<td class=\"num\">" + fmt(r.vol_dryup) + "x" + "</td>" +
+        "<td class=\"num\">" + fmt(r.vol_ratio) + "x</td>" +
+        "<td class=\"num\">" + fmt(r.entry) + "</td>" +
+        "<td class=\"num neg\">" + fmt(r.mid_stop) + "</td>" +
+        "<td class=\"num pos\">" + fmt(r.tp1) + "</td>" +
+        "<td class=\"num pos\">" + fmt(r.tp2) + "</td>" +
+        "<td class=\"num\">" + fmt(r.rr_ratio) + "</td>" +
+        "<td><span class=\"st-" + r.stage + "\">" + r.stage + "</span></td>" +
+      "</tr>";
+    }).join("");
+
+    Array.prototype.forEach.call(tb.querySelectorAll("a.sym"), function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); var s = a.getAttribute("data-sym"); if (navigator.clipboard) navigator.clipboard.writeText(s).catch(function(){}); tipMsg("Copied " + s + " - opening NSE Chart"); }); });
+  }
+  ["fStage","fScore","fSort"].forEach(function(id){ document.getElementById(id).addEventListener("change", function(){ selIdx = 0; draw(); }); });
+  var tipEl = document.getElementById("hdrTip");
+  Array.prototype.forEach.call(document.querySelectorAll("th[data-tip]"), function(th){
+    th.addEventListener("mouseenter", function(e){ tipEl.textContent = th.getAttribute("data-tip"); tipEl.style.display = "block"; tipEl.style.left = (e.clientX + 12) + "px"; tipEl.style.top = (e.clientY + 12) + "px"; });
+    th.addEventListener("mousemove", function(e){ tipEl.style.left = (e.clientX + 12) + "px"; tipEl.style.top = (e.clientY + 12) + "px"; });
+    th.addEventListener("mouseleave", function(){ tipEl.style.display = "none"; });
+  });
+  fetch("/vcp.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      rows = d.setups || [];
+      document.getElementById("metaBadge").textContent = (d.updated_ist || "-") + " | " + (d.session_mode || "EOD");
+      var s = d.summary || {};
+      document.getElementById("kTotal").textContent = s.total || 0;
+      document.getElementById("kStrong").textContent = s.strong_80_plus || 0;
+      document.getElementById("kConf").textContent = s.confirmed || 0;
+      var st = d.study || {};
+      document.getElementById("kWin").textContent = st.trades > 0 ? (Number(st.win_rate).toFixed(1) + "%") : "-";
+      draw();
+    })
+    .catch(function(){ document.getElementById("tb").innerHTML = "<tr><td colspan=\"15\">Unable to load /vcp.json</td></tr>"; });
+})();
+</script>
+<script src="/site-shell.js?v=6"></script>
+</body>
+</html>

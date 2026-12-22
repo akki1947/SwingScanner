@@ -56,6 +56,7 @@ def _get_pattern_summaries() -> list[dict]:
         ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
         ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
         ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
+        ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
     )
     rows = []
     for label, path in specs:

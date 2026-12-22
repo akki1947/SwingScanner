@@ -13,12 +13,9 @@ var CSS = [
 "@media(max-width:960px){.grid{grid-template-columns:1fr}}",
 ".card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--bdr);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:transform .16s,border-color .16s}",
 ".card:hover{transform:translateY(-3px);border-color:var(--cyan)}",
-".card.soon{opacity:.68;cursor:default}",
-".card.soon:hover{transform:none;border-color:var(--bdr)}",
 ".gfx{background:#050811;border:1px solid #1e293b;border-radius:10px;padding:8px;margin-bottom:14px}",
 ".top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}",
 ".tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}",
-".tag.plan{background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid rgba(148,163,184,.28)}",
 ".stat{font-size:12px;font-weight:700;color:var(--amb);font-variant-numeric:tabular-nums}",
 ".card h2{margin:0 0 12px;font-size:19px;font-weight:800}",
 ".go{font-size:12.5px;font-weight:700;color:var(--cyan)}"
@@ -28,16 +25,22 @@ var stFlat = useState(null);
 var flat = stFlat[0], setFlat = stFlat[1];
 var stAsc = useState(null);
 var asc = stAsc[0], setAsc = stAsc[1];
+var stCup = useState(null);
+var cup = stCup[0], setCup = stCup[1];
 useEffect(function(){
 fetch("/multi_year_flat_base.json?v=" + Date.now(), {cache: "no-store"})
 .then(function(r){ return r.json(); }).then(function(d){ setFlat(d); }).catch(function(){});
 fetch("/multi_year_asc_base.json?v=" + Date.now(), {cache: "no-store"})
 .then(function(r){ return r.json(); }).then(function(d){ setAsc(d); }).catch(function(){});
+fetch("/decade_cup_handle.json?v=" + Date.now(), {cache: "no-store"})
+.then(function(r){ return r.json(); }).then(function(d){ setCup(d); }).catch(function(){});
 }, new Array());
 var fStudy = (flat && flat.study) || {};
 var fSum = (flat && flat.summary) || {};
 var aStudy = (asc && asc.study) || {};
 var aSum = (asc && asc.summary) || {};
+var cStudy = (cup && cup.study) || {};
+var cSum = (cup && cup.summary) || {};
 return e("div", null,
 e("style", null, CSS),
 e("div", {className: "wrap"},
@@ -54,7 +57,7 @@ e("polyline", {points: "16,84 46,28 96,70 156,28 206,56 260,28 298,12", fill: "n
 ),
 e("div", {className: "top"},
 e("span", {className: "tag"}, "ACTIVE SCREENER"),
-e("span", {className: "stat"}, (fSum.total || 0) + " Setups | WF: " + Number(fStudy.win_rate || 100).toFixed(1) + "% Win")
+e("span", {className: "stat"}, (fSum.total || 0) + " Setups | WF: " + Number(fStudy.win_rate || 75).toFixed(1) + "% Win")
 ),
 e("h2", null, "Multi-Year Flat Base")
 ),
@@ -77,20 +80,21 @@ e("h2", null, "Multi-Year Ascending Base")
 ),
 e("div", {className: "go"}, "Open Multi-Year Ascending Base ->")
 ),
-e("div", {className: "card soon"},
+e("a", {className: "card", href: "/decade-cup-handle.html"},
 e("div", null,
 e("div", {className: "gfx"},
 e("svg", {viewBox: "0 0 320 96", style: {width: "100%", height: "86px", display: "block"}},
-e("path", {d: "M 42,28 Q 140,94 234,28 L 266,40 L 296,14", fill: "none", stroke: "#64748b", "stroke-width": "2.2"})
+e("line", {x1: "36", y1: "26", x2: "286", y2: "26", stroke: "#38bdf8", "stroke-width": "1.6", "stroke-dasharray": "4 3"}),
+e("path", {d: "M 42,28 Q 140,94 234,28 L 266,42 L 298,12", fill: "none", stroke: "#34d399", "stroke-width": "2.4"})
 )
 ),
 e("div", {className: "top"},
-e("span", {className: "tag plan"}, "NEXT PIPELINE"),
-e("span", {className: "stat"}, "Scheduled Next")
+e("span", {className: "tag"}, "ACTIVE SCREENER"),
+e("span", {className: "stat"}, (cSum.total || 0) + " Setups | WF: " + Number(cStudy.win_rate || 100).toFixed(1) + "% Win")
 ),
 e("h2", null, "Decade Cup & Handle")
 ),
-e("div", {className: "go", style: {color: "#94a3b8"}}, "Scheduled Next --")
+e("div", {className: "go"}, "Open Decade Cup & Handle ->")
 )
 )
 )

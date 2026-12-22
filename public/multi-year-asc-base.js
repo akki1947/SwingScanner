@@ -109,7 +109,6 @@
       e("div", {className: "wrap"},
         e("div", {className: "hdr"},
           e("div", null,
-            e("div", {className: "pill"}, "Strategic Scan"),
             e("h1", null, "Multi-Year Ascending Base Screener"),
             e("div", {className: "meta"}, data ? ((data.updated_ist || "-") + " | " + (data.session_mode || "EOD")) : "Syncing...")
           ),
@@ -136,7 +135,6 @@
 e("option", {value: "rr"}, "Sort: Net R:R")
 )
 ),
-e("a", {className: "nav-btn", href: "/pattern-tracker.html"}, "Open Pattern Tracker ->")
 ),
 e("div", {className: "tbl-wrap"},
 e("table", {className: "ab-tbl"},

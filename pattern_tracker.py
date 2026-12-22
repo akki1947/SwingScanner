@@ -24,6 +24,7 @@ FEEDS = (
     ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
     ("Multi-Year Flat Base", os.path.join("public", "multi_year_flat_base.json")),
     ("Multi-Year Ascending Base", os.path.join("public", "multi_year_asc_base.json")),
+    ("Decade Cup & Handle", os.path.join("public", "decade_cup_handle.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

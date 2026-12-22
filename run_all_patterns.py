@@ -25,6 +25,7 @@ from tweezer_bottom import build_tweezer_bottom_report
 from vcp_screener import build_vcp_report
 from multi_year_flat_base import build_my_flat_base_report
 from multi_year_asc_base import build_my_asc_base_report
+from decade_cup_handle import build_decade_cup_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -69,6 +70,7 @@ def main():
         ("VCP Tightening Pivot", build_vcp_report),
         ("Multi-Year Flat Base", build_my_flat_base_report),
         ("Multi-Year Ascending Base", build_my_asc_base_report),
+        ("Decade Cup & Handle", build_decade_cup_report),
     ]
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")

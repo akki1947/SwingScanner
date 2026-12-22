@@ -172,8 +172,16 @@ def _build_cohort_rows(buckets: dict[str, list[dict]]) -> tuple[list[dict], int]
         green4 = bool(r1d > 0.0 and r1w > 0.0 and r1m > 0.0 and r3m > 0.0)
         red4 = bool(r1d < 0.0 and r1w < 0.0 and r1m < 0.0 and r3m < 0.0)
         stks = sorted(items, key=lambda z: -z["r1d"])
+        pct20 = round((sum(1 for x in items if x.get("ab20")) / n) * 100.0, 1)
+        pct50 = round((sum(1 for x in items if x.get("ab50")) / n) * 100.0, 1)
+        med_bull = bool(pct50 >= 50.0 or r1m > 0.0)
+        near_bull = bool(pct20 >= 50.0 and (r1w > 0.0 or r1d > 0.0))
+        regime = "LEADING" if (med_bull and near_bull) else ("EMERGING" if ((not med_bull) and (pct20 >= 50.0 or (r1w > 0.0 and r1d > 0.0))) else ("WEAKENING" if (med_bull and (not near_bull)) else "LAGGING"))
         out.append({
             "name": name,
+            "regime": regime,
+            "pct_sma20": pct20,
+            "pct_sma50": pct50,
             "up": up_n,
             "total": n,
             "up_label": f"{up_n} of {n}",
@@ -185,7 +193,7 @@ def _build_cohort_rows(buckets: dict[str, list[dict]]) -> tuple[list[dict], int]
             "green_all_4": green4,
             "red_all_4": red4,
             "_comp": comp,
-            "stocks": [{"ticker": z["ticker"], "close": z["close"], "r1d": z["r1d"], "r1w": z["r1w"], "r1m": z["r1m"], "r3m": z["r3m"]} for z in stks],
+            "stocks": [{"ticker": z["ticker"], "close": z["close"], "r1d": z["r1d"], "r1w": z["r1w"], "r1m": z["r1m"], "r3m": z["r3m"], "ab20": bool(z.get("ab20")), "ab50": bool(z.get("ab50"))} for z in stks],
         })
     if out:
         s_comp = pd.Series([x["_comp"] for x in out])
@@ -214,7 +222,9 @@ def compute_industry_pulse(raw_map: dict[str, pd.DataFrame], sector_map: dict[st
         r1m = round(((c[-1] / c[-22]) - 1.0) * 100.0, 2)
         r3m = round(((c[-1] / c[-64]) - 1.0) * 100.0, 2)
         clean = sym.replace(".NS", "").replace(".BO", "")
-        rec = {"ticker": clean, "close": round(float(c[-1]), 2), "r1d": r1d, "r1w": r1w, "r1m": r1m, "r3m": r3m}
+        ab20 = bool(c[-1] > float(np.mean(c[-20:])))
+        ab50 = bool(c[-1] > float(np.mean(c[-50:])))
+        rec = {"ticker": clean, "close": round(float(c[-1]), 2), "r1d": r1d, "r1w": r1w, "r1m": r1m, "r3m": r3m, "ab20": ab20, "ab50": ab50}
         macro_lbl, sub_lbl = tax.get(sym, ("Diversified Industrials", "Midcap Diversified Leaders"))
         if clean in SUB_OVERRIDES: sub_lbl = SUB_OVERRIDES[clean]
         ind_buckets.setdefault(macro_lbl, []).append(rec)

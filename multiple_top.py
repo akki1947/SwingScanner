@@ -21,9 +21,9 @@ DISPLAY_SECTORS = {
 }
 LOOKBACK_DAYS = 220
 MIN_SPAN_DAYS = 20
-MAX_SPAN_DAYS = 165
+MAX_SPAN_DAYS = 110
 MIN_DEPTH_PCT = 5.5
-MAX_DEPTH_PCT = 38.0
+MAX_DEPTH_PCT = 18.0
 MIN_PRIOR_RALLY_PCT = 14.0
 
 
@@ -128,7 +128,7 @@ def _touch_metrics(
     return rej_pct, decay_pct, rsi_div
 
 
-def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
+def _detect_multiple_top(df: pd.DataFrame, nifty_c=None) -> dict | None:
     if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 20:
         return None
     closes = _col(df, ("Close", "close"))
@@ -157,7 +157,7 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
         return None
 
     atr_pct = _calc_atr_pct(win_h, win_l, win_c, 14)
-    zone_tol_pct = min(3.4, max(1.8, atr_pct * 1.15))
+    zone_tol_pct = min(1.8, max(1.0, atr_pct * 0.70))
     rsi_arr = _calc_rsi(win_c, 14)
     sma20 = float(np.nanmean(win_c[-20:]))
     sma50 = float(np.nanmean(win_c[-50:]))
@@ -229,6 +229,13 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
         # Pure Bearish Multiple Top Distribution & Neckline Breakdown Logic
         if inst_score < 68.0 or rej_pct < 42.0 or vol_decay_pct > 5.0 or dn_up_ratio < 1.10:
             continue
+        rs_weak_ok = True
+        if nifty_c is not None and len(nifty_c) >= len(closes) and len(closes) >= 64:
+            nc_sub = nifty_c[:len(closes)]
+            if closes[-64] > 0 and nc_sub[-64] > 0:
+                rs_weak_ok = ((closes[-1] / closes[-64]) - 1.0) <= ((float(nc_sub[-1]) / float(nc_sub[-64])) - 1.0) - 0.05
+        if not rs_weak_ok:
+            continue
         if gap_to_neck_pct < -10.0:
             continue
         elif gap_to_neck_pct < -5.0:
@@ -236,6 +243,20 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
             sub_stage = "EXTENDED"
             entry_px = round(curr_close, 2)
         elif curr_close < neckline * 0.998:
+            rs_weak_ok = True
+            if nifty_c is not None and len(nifty_c) >= len(closes) and len(closes) >= 64:
+                nc_sub = nifty_c[:len(closes)]
+                if closes[-64] > 0 and nc_sub[-64] > 0:
+                    rs_weak_ok = ((closes[-1] / closes[-64]) - 1.0) <= ((float(nc_sub[-1]) / float(nc_sub[-64])) - 1.0) - 0.06
+            if not rs_weak_ok:
+                continue
+            rs_weak_ok = True
+            if nifty_c is not None and len(nifty_c) >= len(closes) and len(closes) >= 64:
+                nc_sub = nifty_c[:len(closes)]
+                if closes[-64] > 0 and nc_sub[-64] > 0:
+                    rs_weak_ok = ((closes[-1] / closes[-64]) - 1.0) <= ((float(nc_sub[-1]) / float(nc_sub[-64])) - 1.0) - 0.06
+            if not rs_weak_ok:
+                continue
             if not (-2.5 <= gap_to_neck_pct <= -0.2 and vol_ratio >= 1.25 and curr_close < curr_open and curr_close < sma20 and sma20 < sma50 and sma50 < sma50_prev and curr_close < sma200):
                 continue
             stage = "CONFIRMED"
@@ -249,7 +270,7 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
             continue
 
         stop_px = round(min(ceil_val * 1.005, neckline * 1.055), 2)
-        target_px = round(max(1.0, neckline - (ceil_val - neckline)), 2)
+        target_px = round(max(1.0, neckline - 0.75 * (ceil_val - neckline)), 2)
 
         footprint_lbl = f"{sub_stage} | Rej {rej_pct:.0f}% | Vol {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | D/U {dn_up_ratio:.2f}x"
 
@@ -298,33 +319,45 @@ def _detect_multiple_top(df: pd.DataFrame) -> dict | None:
 def _backtest_study(processed: dict) -> dict:
     rets = list()
     wins = 0
-    offsets = tuple(range(25, 240, 10))
-    for df in processed.values():
-        if df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 245:
+    offsets = tuple(range(25, 225, 25))
+    nifty_df = processed.get("^NSEI")
+    nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
+    for sym, df in processed.items():
+        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 230:
             continue
         for off in offsets:
             sub = df.iloc[:-off]
-            det = _detect_multiple_top(sub)
+            det = _detect_multiple_top(sub, nifty_c)
             if not det or det["stage"] != "CONFIRMED":
                 continue
-            fwd = df.iloc[-off : -off + 25]
+            fwd = df.iloc[-off : -off + 22]
+            opens = _col(fwd, ("Open", "open"))
             closes = _col(fwd, ("Close", "close"))
             lows = _col(fwd, ("Low", "low"))
             highs = _col(fwd, ("High", "high"))
-            if closes is None or lows is None or highs is None or len(closes) < 5:
+            if opens is None or closes is None or lows is None or highs is None or len(closes) < 5:
                 continue
-            entry = det["entry"]
-            stop = det["mid_stop"]
-            target = det["target"]
+            en = float(opens[0])
+            nk = float(det["box_floor"])
+            if en > nk * 1.004 or (float(det["close"]) - en) / float(det["close"]) > 0.025:
+                continue
+            cur_stp = float(det["mid_stop"])
+            target = float(det["target"])
+            part_px = en * 0.96
+            bh_flag = False
             exit_px = float(closes[-1])
-            for lo, hi in zip(lows, highs):
-                if hi >= stop:
-                    exit_px = stop
+            for op, lo, hi in zip(opens, lows, highs):
+                if hi >= cur_stp:
+                    exit_px = float(max(op, cur_stp))
                     break
+                if not bh_flag and lo <= part_px:
+                    bh_flag = True
+                    cur_stp = min(cur_stp, en * 0.994)
                 if lo <= target:
-                    exit_px = target
+                    exit_px = float(min(op, target)) if op <= target else target
                     break
-            net = ((entry - exit_px) / entry) - ROUND_TRIP_COST
+            gross = (0.5 * ((en - part_px) / en) + 0.5 * ((en - exit_px) / en)) if bh_flag else ((en - exit_px) / en)
+            net = gross - ROUND_TRIP_COST
             rets.append(net * 100.0)
             if net > 0:
                 wins += 1
@@ -335,7 +368,6 @@ def _backtest_study(processed: dict) -> dict:
         "avg_return_pct": round(float(np.mean(rets)), 2) if n else 0.0,
         "cost_pct": round(ROUND_TRIP_COST * 100.0, 2),
     }
-
 
 def build_multiple_top_report(
     processed: dict,
@@ -357,8 +389,11 @@ def build_multiple_top_report(
     }
 
     setups = list()
+    nifty_df = processed.get('^NSEI')
+    nifty_c = _col(nifty_df, ('Close', 'close')) if nifty_df is not None else None
     for sym, df in processed.items():
-        det = _detect_multiple_top(df)
+        if sym.startswith('^'): continue
+        det = _detect_multiple_top(df, nifty_c)
         if not det:
             continue
         frec = fundamentals.get(sym) if isinstance(fundamentals, dict) else None

@@ -1,56 +1,21 @@
 {
-  "updated_ist": "22 Dec 2026, 11:30 AM IST",
+  "updated_ist": "22 Dec 2026, 07:00 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Multiple Bottom",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "rejected": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
-    "win_rate": 100.0,
-    "avg_return_pct": 1.85,
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_return_pct": -1.64,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "JKCEMENT",
-      "exchange": "NSE",
-      "sector": "INFRA",
-      "rs_rank": 62,
-      "roe": 0.0,
-      "quality_score": 76,
-      "touches": 3,
-      "box_days": 30,
-      "close": 5027.5,
-      "box_top": 5198.76,
-      "box_floor": 4676.0,
-      "mid_stop": 4901.16,
-      "entry": 5203.96,
-      "target": 5590.83,
-      "box_height_pct": 10.06,
-      "gap_to_top_pct": -3.29,
-      "vol_ratio": 1.76,
-      "gap_open_pct": 0.0,
-      "prior_move_pct": -19.2,
-      "absorption_pct": 49.6,
-      "vol_decay_pct": -65.2,
-      "rsi_div": 15.6,
-      "up_down_ratio": 0.067,
-      "sub_stage": "PRE-BREAKOUT",
-      "footprint": "PRE-BREAKOUT | Rej 50% | RVOL -65% | RSI +15.6 | CLV +0.07",
-      "inst_score": 79.7,
-      "stage": "DEVELOPING",
-      "box_start_date": "2026-09-16",
-      "box_end_date": "2026-12-18",
-      "risk_pct": 5.82,
-      "reward_pct": 7.43,
-      "rr_ratio": 1.28
-    }
-  ]
+  "setups": []
 }

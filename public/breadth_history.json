@@ -1,6 +1,159 @@
 {
-  "updated_ist": "21 Dec 2026, 10:39 PM IST",
+  "updated_ist": "22 Dec 2026, 06:59 PM IST",
   "snapshots": [
+    {
+      "date": "22 Dec 2026",
+      "updated_ist": "22 Dec 2026, 06:59 PM IST",
+      "session_mode": "EOD FINAL",
+      "commentary": {
+        "cap_flow": "Balanced Liquidity Participation: Largecaps (26% > SMA20), Midcaps (31%), and Smallcaps (10%) are moving in synchronized breadth alignment.",
+        "rising": "PHARMA (70% > SMA20, 82% RS55>0)",
+        "ready_to_rise": "No early bottom-up inflection divergence detected today.",
+        "lagging": "METAL (6% > SMA20), BANKING (16% > SMA20), REALTY (18% > SMA20)"
+      },
+      "cohorts": {
+        "NIFTY 50": {
+          "total": 50,
+          "pct": {
+            "rs55": 76,
+            "sma20": 30,
+            "sma50": 70,
+            "sma100": 68,
+            "sma200": 66
+          }
+        },
+        "NIFTY 100": {
+          "total": 99,
+          "pct": {
+            "rs55": 65,
+            "sma20": 26,
+            "sma50": 60,
+            "sma100": 55,
+            "sma200": 56
+          }
+        },
+        "LARGECAP": {
+          "total": 101,
+          "pct": {
+            "rs55": 64,
+            "sma20": 26,
+            "sma50": 59,
+            "sma100": 54,
+            "sma200": 55
+          }
+        },
+        "MIDCAP": {
+          "total": 368,
+          "pct": {
+            "rs55": 44,
+            "sma20": 31,
+            "sma50": 44,
+            "sma100": 36,
+            "sma200": 42
+          }
+        },
+        "SMALLCAP": {
+          "total": 20,
+          "pct": {
+            "rs55": 35,
+            "sma20": 10,
+            "sma50": 30,
+            "sma100": 25,
+            "sma200": 30
+          }
+        },
+        "BANKING": {
+          "total": 98,
+          "pct": {
+            "rs55": 47,
+            "sma20": 16,
+            "sma50": 38,
+            "sma100": 32,
+            "sma200": 38
+          }
+        },
+        "IT": {
+          "total": 24,
+          "pct": {
+            "rs55": 71,
+            "sma20": 33,
+            "sma50": 50,
+            "sma100": 54,
+            "sma200": 58
+          }
+        },
+        "PHARMA": {
+          "total": 44,
+          "pct": {
+            "rs55": 82,
+            "sma20": 70,
+            "sma50": 84,
+            "sma100": 82,
+            "sma200": 82
+          }
+        },
+        "AUTO": {
+          "total": 40,
+          "pct": {
+            "rs55": 60,
+            "sma20": 38,
+            "sma50": 62,
+            "sma100": 55,
+            "sma200": 62
+          }
+        },
+        "ENERGY": {
+          "total": 35,
+          "pct": {
+            "rs55": 34,
+            "sma20": 26,
+            "sma50": 37,
+            "sma100": 29,
+            "sma200": 29
+          }
+        },
+        "METAL": {
+          "total": 18,
+          "pct": {
+            "rs55": 6,
+            "sma20": 6,
+            "sma50": 11,
+            "sma100": 6,
+            "sma200": 6
+          }
+        },
+        "FMCG": {
+          "total": 67,
+          "pct": {
+            "rs55": 55,
+            "sma20": 25,
+            "sma50": 54,
+            "sma100": 43,
+            "sma200": 51
+          }
+        },
+        "REALTY": {
+          "total": 11,
+          "pct": {
+            "rs55": 73,
+            "sma20": 18,
+            "sma50": 73,
+            "sma100": 64,
+            "sma200": 64
+          }
+        },
+        "INFRA": {
+          "total": 103,
+          "pct": {
+            "rs55": 28,
+            "sma20": 29,
+            "sma50": 32,
+            "sma100": 23,
+            "sma200": 28
+          }
+        }
+      }
+    },
     {
       "date": "21 Dec 2026",
       "updated_ist": "21 Dec 2026, 10:39 PM IST",

@@ -1,9 +1,10 @@
 import json
 import os
-BREADTH_HISTORY_PATH = os.path.join("public", "breadth_history.json")
+import numpy as np
 import pandas as pd
 from universe import get_universe_bundle
 
+BREADTH_HISTORY_PATH = os.path.join("public", "breadth_history.json")
 BREADTH_PATH = os.path.join("public", "breadth.json")
 FUND_CACHE_PATH = "fund_cache.json"
 SECTOR_LIST = ["BANKING", "IT", "PHARMA", "AUTO", "ENERGY", "METAL", "FMCG", "REALTY", "INFRA"]
@@ -81,12 +82,13 @@ def compute_breadth(
 
     metrics_by_sym = {}
     for sym, df in raw_map.items():
-        if df is None or len(df) < 205:
+        if sym.startswith("^") or df is None or len(df) < 205:
             continue
-        c = df["Close"]
+        c = pd.to_numeric(df["Close"], errors="coerce").dropna()
+        if len(c) < 205:
+            continue
         last_c = float(c.iloc[-1])
         mcap = mcap_map.get(sym, 0.0)
-
         if sym in n100_set or mcap >= 85000:
             cap_tier = "LARGECAP"
         elif mcap >= 25000 or mcap == 0.0:
@@ -94,17 +96,44 @@ def compute_breadth(
         else:
             cap_tier = "SMALLCAP"
 
+        r1d = round(((last_c / float(c.iloc[-2])) - 1.0) * 100.0, 2)
+        r1w = round(((last_c / float(c.iloc[-6])) - 1.0) * 100.0, 2)
+        r10 = float(c.pct_change(10).iloc[-1]) * 100.0
+        r30 = float(c.pct_change(30).iloc[-1]) * 100.0
+        r10_t5 = float(c.pct_change(10).iloc[-6]) * 100.0
+        r30_t5 = float(c.pct_change(30).iloc[-6]) * 100.0
+        r1m = round(float(c.pct_change(21).iloc[-1]) * 100.0, 2)
+        r3m = round(float(c.pct_change(63).iloc[-1]) * 100.0, 2)
+        ab20 = bool(last_c > float(c.rolling(20).mean().iloc[-1]))
+        ab50 = bool(last_c > float(c.rolling(50).mean().iloc[-1]))
+
         metrics_by_sym[sym] = {
+            "ticker": sym.replace(".NS", "").replace(".BO", ""),
+            "close": round(last_c, 2),
             "in_n50": sym in n50_set,
             "in_n100": sym in n100_set,
             "cap_tier": cap_tier,
             "sector": sector_map.get(sym, "OTHER"),
             "rs55": float(c.pct_change(55).iloc[-1]) > 0,
-            "sma20": last_c > float(c.rolling(20).mean().iloc[-1]),
-            "sma50": last_c > float(c.rolling(50).mean().iloc[-1]),
+            "sma20": ab20,
+            "sma50": ab50,
             "sma100": last_c > float(c.rolling(100).mean().iloc[-1]),
             "sma200": last_c > float(c.rolling(200).mean().iloc[-1]),
+            "r1d": r1d,
+            "r1w": r1w,
+            "r1m": r1m,
+            "r3m": r3m,
+            "r10": r10,
+            "r30": r30,
+            "r10_t5": r10_t5,
+            "r30_t5": r30_t5,
         }
+
+    n50_items = [m for m in metrics_by_sym.values() if m["in_n50"]] or list(metrics_by_sym.values())
+    base_r10 = float(np.mean([m["r10"] for m in n50_items])) if n50_items else 0.0
+    base_r30 = float(np.mean([m["r30"] for m in n50_items])) if n50_items else 0.0
+    base_r10_t5 = float(np.mean([m["r10_t5"] for m in n50_items])) if n50_items else 0.0
+    base_r30_t5 = float(np.mean([m["r30_t5"] for m in n50_items])) if n50_items else 0.0
 
     cohorts = [
         ("NIFTY 50", [m for m in metrics_by_sym.values() if m["in_n50"]]),
@@ -124,9 +153,27 @@ def compute_breadth(
         c_50 = sum(1 for m in items if m["sma50"])
         c_100 = sum(1 for m in items if m["sma100"])
         c_200 = sum(1 for m in items if m["sma200"])
+        rs10 = round(float(np.mean([m["r10"] for m in items])) - base_r10, 2)
+        rs30 = round(float(np.mean([m["r30"] for m in items])) - base_r30, 2)
+        rs10_t5 = round(float(np.mean([m["r10_t5"] for m in items])) - base_r10_t5, 2)
+        rs30_t5 = round(float(np.mean([m["r30_t5"] for m in items])) - base_r30_t5, 2)
+        if rs30 >= 0 and rs10 >= 0:
+            regime = "LEADING"
+        elif rs30 < 0 and rs10 >= 0:
+            regime = "IMPROVING"
+        elif rs30 >= 0 and rs10 < 0:
+            regime = "WEAKENING"
+        else:
+            regime = "LAGGING"
+        stks = sorted(items, key=lambda z: -z["r1d"])
         rows.append({
             "index_name": label,
             "total": n,
+            "regime": regime,
+            "rs10": rs10,
+            "rs30": rs30,
+            "rs10_t5": rs10_t5,
+            "rs30_t5": rs30_t5,
             "pct": {
                 "rs55": round((c_rs / n) * 100),
                 "sma20": round((c_20 / n) * 100),
@@ -141,6 +188,7 @@ def compute_breadth(
                 "sma100": c_100,
                 "sma200": c_200,
             },
+            "stocks": [{"ticker": z["ticker"], "close": z["close"], "r1d": z["r1d"], "r1w": z["r1w"], "r1m": z["r1m"], "r3m": z["r3m"], "ab20": z["sma20"], "ab50": z["sma50"]} for z in stks[:40]],
         })
 
     out = {
@@ -159,22 +207,18 @@ def compute_breadth(
         try:
             with open(BREADTH_HISTORY_PATH, "r", encoding="utf-8") as f:
                 loaded = json.load(f)
-            if isinstance(loaded.get("snapshots"), list):
+            if isinstance(loaded, dict) and isinstance(loaded.get("snapshots"), list):
                 hist["snapshots"] = loaded["snapshots"]
         except Exception:
             pass
-
-    scan_day = updated_ist.split(",")[0].strip()
+    day_key = updated_ist.split(",")[0].strip()
     snap = {
-        "date": scan_day,
+        "date": day_key,
         "updated_ist": updated_ist,
-        "session_mode": session_mode,
-        "commentary": out["commentary"],
-        "cohorts": {r["index_name"]: {"total": r["total"], "pct": r["pct"]} for r in rows},
+        "rows": [{"index_name": r["index_name"], "total": r["total"], "pct": r["pct"]} for r in rows],
     }
-    hist["snapshots"] = [s for s in hist["snapshots"] if s.get("date") != scan_day]
-    hist["snapshots"].insert(0, snap)
-    hist["snapshots"] = hist["snapshots"][:180]
+    hist["snapshots"] = [s for s in hist["snapshots"] if s.get("date") != day_key] + [snap]
+    hist["snapshots"] = hist["snapshots"][-90:]
     with open(BREADTH_HISTORY_PATH, "w", encoding="utf-8") as f:
         json.dump(hist, f, indent=2)
 

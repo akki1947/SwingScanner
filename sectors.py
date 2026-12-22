@@ -1,5 +1,6 @@
 import json
 import os
+import numpy as np
 import pandas as pd
 
 SECTOR_INDICES = {
@@ -19,12 +20,29 @@ SECTOR_INDICES = {
     "^CNXREALTY": "NIFTY Realty",
 }
 
+SECTOR_CONSTITUENTS = {
+    "NIFTY Pharma": ("SUNPHARMA.NS", "CIPLA.NS", "DRREDDY.NS", "DIVISLAB.NS", "LUPIN.NS", "AUROPHARMA.NS", "TORNTPHARM.NS", "ZYDUSLIFE.NS", "ALKEM.NS", "MANKIND.NS", "GLENMARK.NS", "BIOCON.NS", "LAURUSLABS.NS", "GRANULES.NS", "IPCALAB.NS", "GLAND.NS", "APOLLOHOSP.NS", "MAXHEALTH.NS", "FORTIS.NS", "LALPATHLAB.NS"),
+    "NIFTY Auto": ("MARUTI.NS", "M&M.NS", "TATAMOTORS.NS", "BAJAJ-AUTO.NS", "EICHERMOT.NS", "TVSMOTOR.NS", "HEROMOTOCO.NS", "ASHOKLEY.NS", "BHARATFORG.NS", "MOTHERSON.NS", "BOSCHLTD.NS", "UNOMINDA.NS", "SONACOMS.NS", "MRF.NS", "BALKRISIND.NS", "APOLLOTYRE.NS", "EXIDEIND.NS", "ESCORTS.NS"),
+    "NIFTY PSE": ("NTPC.NS", "POWERGRID.NS", "ONGC.NS", "COALINDIA.NS", "BEL.NS", "HAL.NS", "PFC.NS", "RECLTD.NS", "NHPC.NS", "GAIL.NS", "IOC.NS", "BPCL.NS", "HINDPETRO.NS", "BHEL.NS", "SAIL.NS", "NMDC.NS", "IRFC.NS", "CONCOR.NS"),
+    "NIFTY Media": ("ZEEL.NS", "SUNTV.NS", "PVRINOX.NS", "TV18BRDCST.NS", "NETWORK18.NS", "NAZARA.NS", "SAREGAMA.NS", "DBCORP.NS", "JAGRAN.NS"),
+    "NIFTY Cmdty": ("RELIANCE.NS", "TATASTEEL.NS", "JSWSTEEL.NS", "HINDALCO.NS", "ULTRACEMCO.NS", "GRASIM.NS", "VEDL.NS", "AMBUJACEM.NS", "PIDILITIND.NS", "SRF.NS", "ADANIPORTS.NS", "SHREECEM.NS", "DALBHARAT.NS", "PIIND.NS", "UPL.NS", "DEEPAKNTR.NS"),
+    "NIFTY FMCG": ("HINDUNILVR.NS", "ITC.NS", "NESTLEIND.NS", "BRITANNIA.NS", "TATACONSUM.NS", "GODREJCP.NS", "DABUR.NS", "MARICO.NS", "COLPAL.NS", "VBL.NS", "UNITDSPR.NS", "UBL.NS", "RADICO.NS", "EMAMILTD.NS", "PGHH.NS"),
+    "NIFTY PSU Bk": ("SBIN.NS", "BANKBARODA.NS", "PNB.NS", "CANBK.NS", "UNIONBANK.NS", "INDIANB.NS", "BANKINDIA.NS", "MAHABANK.NS", "IOB.NS", "CENTRALBK.NS", "UCOBANK.NS"),
+    "NIFTY Bank": ("HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "KOTAKBANK.NS", "AXISBANK.NS", "INDUSINDBK.NS", "BANKBARODA.NS", "PNB.NS", "FEDERALBNK.NS", "IDFCFIRSTB.NS", "AUBANK.NS", "BANDHANBNK.NS"),
+    "NIFTY IT": ("TCS.NS", "INFY.NS", "HCLTECH.NS", "WIPRO.NS", "TECHM.NS", "LTIM.NS", "PERSISTENT.NS", "COFORGE.NS", "MPHASIS.NS", "LTTS.NS", "KPITTECH.NS", "TATAELXSI.NS", "CYIENT.NS", "BSOFT.NS"),
+    "NIFTY MNC": ("HINDUNILVR.NS", "NESTLEIND.NS", "MARUTI.NS", "SIEMENS.NS", "ABB.NS", "BOSCHLTD.NS", "BRITANNIA.NS", "COLPAL.NS", "CUMMINSIND.NS", "HONAUT.NS", "ABBOTINDIA.NS", "SCHAEFFLER.NS", "3MINDIA.NS", "PGHH.NS", "WHIRLPOOL.NS"),
+    "NIFTY Infra": ("LT.NS", "BHARTIARTL.NS", "NTPC.NS", "POWERGRID.NS", "ULTRACEMCO.NS", "ADANIPORTS.NS", "GRASIM.NS", "INDIGO.NS", "SIEMENS.NS", "ABB.NS", "DLF.NS", "GAIL.NS", "TRENT.NS", "INDHOTEL.NS", "CUMMINSIND.NS", "CGPOWER.NS", "POLYCAB.NS"),
+    "NIFTY Energy": ("RELIANCE.NS", "NTPC.NS", "ONGC.NS", "POWERGRID.NS", "COALINDIA.NS", "TATAPOWER.NS", "ADANIGREEN.NS", "ADANIPOWER.NS", "JSWENERGY.NS", "IOC.NS", "BPCL.NS", "HINDPETRO.NS", "GAIL.NS", "PETRONET.NS", "NHPC.NS", "OIL.NS"),
+    "NIFTY Metal": ("TATASTEEL.NS", "JSWSTEEL.NS", "HINDALCO.NS", "VEDL.NS", "JINDALSTEL.NS", "NMDC.NS", "SAIL.NS", "NATIONALUM.NS", "HINDZINC.NS", "APLAPOLLO.NS", "JSL.NS", "WELCORP.NS", "RATNAMANI.NS"),
+    "NIFTY Realty": ("DLF.NS", "LODHA.NS", "GODREJPROP.NS", "OBEROIRLTY.NS", "PRESTIGE.NS", "PHOENIXLTD.NS", "BRIGADE.NS", "SOBHA.NS", "MAHLIFE.NS", "SUNTECK.NS"),
+}
+
 BASKET_FALLBACKS = {
-    "NIFTY PSE": ("NTPC.NS", "POWERGRID.NS", "ONGC.NS", "COALINDIA.NS", "BEL.NS", "HAL.NS", "PFC.NS", "RECLTD.NS", "NHPC.NS", "GAIL.NS"),
-    "NIFTY Media": ("ZEEL.NS", "SUNTV.NS", "PVRINOX.NS", "TV18BRDCST.NS", "NETWORK18.NS", "NAZARA.NS", "SAREGAMA.NS"),
-    "NIFTY Cmdty": ("RELIANCE.NS", "TATASTEEL.NS", "JSWSTEEL.NS", "HINDALCO.NS", "ULTRACEMCO.NS", "GRASIM.NS", "VEDL.NS", "AMBUJACEM.NS", "PIDILITIND.NS", "SRF.NS"),
-    "NIFTY PSU Bk": ("SBIN.NS", "BANKBARODA.NS", "PNB.NS", "CANBK.NS", "UNIONBANK.NS", "INDIANB.NS", "BANKINDIA.NS", "MAHABANK.NS"),
-    "NIFTY MNC": ("HINDUNILVR.NS", "NESTLEIND.NS", "MARUTI.NS", "SIEMENS.NS", "ABB.NS", "BOSCHLTD.NS", "BRITANNIA.NS", "COLPAL.NS", "CUMMINSIND.NS", "HONAUT.NS"),
+    "NIFTY PSE": SECTOR_CONSTITUENTS["NIFTY PSE"],
+    "NIFTY Media": SECTOR_CONSTITUENTS["NIFTY Media"],
+    "NIFTY Cmdty": SECTOR_CONSTITUENTS["NIFTY Cmdty"],
+    "NIFTY PSU Bk": SECTOR_CONSTITUENTS["NIFTY PSU Bk"],
+    "NIFTY MNC": SECTOR_CONSTITUENTS["NIFTY MNC"],
 }
 
 QUADRANT_ORDER = {"LEADING": 0, "IMPROVING": 1, "WEAKENING": 2, "LAGGING": 3}
@@ -57,8 +75,42 @@ def _cap_weighted_close(raw_map: dict[str, pd.DataFrame], tickers: tuple[str, ..
     aligned = pd.concat(parts, axis=1).ffill().dropna(how="all")
     return (aligned.sum(axis=1) / sum(weights)) if len(aligned) >= 55 else None
 
+def _build_sector_stocks(raw_map: dict[str, pd.DataFrame], tickers: tuple[str, ...]) -> tuple[list[dict], str, float, float]:
+    stks = []
+    for sym in tickers:
+        df = raw_map.get(sym)
+        if df is None or "Close" not in df.columns:
+            continue
+        c = pd.to_numeric(df["Close"], errors="coerce").dropna().to_numpy(dtype=float)
+        if len(c) < 65 or c[-1] <= 0 or c[-2] <= 0 or c[-6] <= 0 or c[-22] <= 0 or c[-64] <= 0:
+            continue
+        r1d = round(((c[-1] / c[-2]) - 1.0) * 100.0, 2)
+        r1w = round(((c[-1] / c[-6]) - 1.0) * 100.0, 2)
+        r1m = round(((c[-1] / c[-22]) - 1.0) * 100.0, 2)
+        r3m = round(((c[-1] / c[-64]) - 1.0) * 100.0, 2)
+        ab20 = bool(c[-1] > float(np.mean(c[-20:])))
+        ab50 = bool(c[-1] > float(np.mean(c[-50:])))
+        stks.append({
+            "ticker": sym.replace(".NS", "").replace(".BO", ""),
+            "close": round(float(c[-1]), 2),
+            "r1d": r1d,
+            "r1w": r1w,
+            "r1m": r1m,
+            "r3m": r3m,
+            "ab20": ab20,
+            "ab50": ab50,
+        })
+    stks.sort(key=lambda z: -z["r1d"])
+    n = len(stks)
+    if n == 0:
+        return [], "0 of 0", 0.0, 0.0
+    up_n = sum(1 for x in stks if x["r1d"] > 0.0)
+    pct20 = round((sum(1 for x in stks if x["ab20"]) / n) * 100.0, 1)
+    pct50 = round((sum(1 for x in stks if x["ab50"]) / n) * 100.0, 1)
+    return stks, f"{up_n} of {n}", pct20, pct50
+
 def compute_sector_heatmap(raw_map: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None) -> list[dict]:
-    """Computes institutional 14-sector NSE Rotation Matrix (EMA-smoothed 10D vs 30D RS + 5D tail)."""
+    """Computes institutional 14-sector NSE Rotation Matrix with constituent stock breakdowns."""
     mcap_map = _load_mcap_map()
     nc = nifty_df["Close"] if (nifty_df is not None and len(nifty_df) >= 55) else None
     nc_s = nc.ewm(span=3, adjust=False).mean() if nc is not None else None
@@ -116,6 +168,8 @@ def compute_sector_heatmap(raw_map: dict[str, pd.DataFrame], nifty_df: pd.DataFr
             regime = "LAGGING"
             sublabel = "30D- & 10D- Underperformer"
 
+        stks, up_lbl, pct20, pct50 = _build_sector_stocks(raw_map, SECTOR_CONSTITUENTS.get(name, ()))
+
         heatmap.append({
             "sector": name,
             "ticker": ticker,
@@ -132,6 +186,10 @@ def compute_sector_heatmap(raw_map: dict[str, pd.DataFrame], nifty_df: pd.DataFr
             "abs_trend": abs_trend,
             "regime": regime,
             "sublabel": sublabel,
+            "up_label": up_lbl,
+            "pct_sma20": pct20,
+            "pct_sma50": pct50,
+            "stocks": stks,
         })
 
     return sorted(

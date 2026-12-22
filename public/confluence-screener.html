@@ -50,15 +50,39 @@ tr.sel td{background:#172033}
 <body>
 <div class="wrap">
 <nav><a href="/home.html">Home</a><a href="/market-breadth.html">Market Breadth</a><a href="/screener.html">Swing Trade</a><a href="/momentum.html" class="active">Candle Pattern</a><a href="/chart-patterns.html">Chart Pattern</a><a href="/disclaimer.html">Disclaimer</a></nav>
-<div class="top"><div><span class="cat-tag tag-mom">Candle Pattern / Multi-Layer Confluence</span><h1>Multi-Layer Bullish Confluence Screener</h1><p class="sub">Stage-2 Nifty 500 liquidity sweeps, Bullish Engulfing, Morning Star, and VCP coils at institutional support (1D + 1W aligned).</p></div><div class="badge" id="metaBadge">Loading...</div></div>
+<div class="top" style="align-items:center">
+  <div>
+    <span class="cat-tag tag-mom">Candle Pattern / Multi-Layer Confluence</span>
+    <h1 style="margin:6px 0 10px">Multi-Layer Bullish Confluence Screener</h1>
+    <div class="badge" id="metaBadge" style="display:inline-block">Loading...</div>
+  </div>
+  <svg viewBox="0 0 460 150" width="460" height="150" style="max-width:100%;border:1px solid #262626;border-radius:10px;background:#0d141e;flex-shrink:0">
+    <rect x="290" y="18" width="152" height="44" fill="rgba(34,197,94,.16)"/>
+    <rect x="290" y="62" width="152" height="64" fill="rgba(239,68,68,.14)"/>
+    <line x1="16" y1="18" x2="442" y2="18" stroke="#22c55e" stroke-dasharray="4 3"/>
+    <line x1="16" y1="62" x2="442" y2="62" stroke="#38bdf8" stroke-width="1.5"/>
+    <line x1="16" y1="110" x2="442" y2="110" stroke="#93a4ba" stroke-width="1.3"/>
+    <line x1="16" y1="126" x2="442" y2="126" stroke="#ef4444" stroke-dasharray="4 3"/>
+    <path d="M 165 92 Q 220 114 278 106" fill="none" stroke="#8b5cf6" stroke-width="1.8"/>
+    <line x1="202" y1="74" x2="202" y2="120" stroke="#ef4444" stroke-width="2"/>
+    <rect x="194" y="80" width="16" height="28" rx="2" fill="#ef4444"/>
+    <line x1="244" y1="54" x2="244" y2="115" stroke="#22c55e" stroke-width="2"/>
+    <rect x="236" y="62" width="16" height="44" rx="2" fill="#22c55e"/>
+    <text x="20" y="13" fill="#22c55e" font-size="10" font-weight="700">TP1 / TP2 Target</text>
+    <text x="20" y="57" fill="#38bdf8" font-size="10" font-weight="700">Confirmation Entry</text>
+    <text x="20" y="105" fill="#93a4ba" font-size="10" font-weight="700">EMA20 / Swing Low Sweep</text>
+    <text x="20" y="140" fill="#ef4444" font-size="10" font-weight="700">Stop Loss</text>
+    <text x="302" y="96" fill="#e6edf6" font-size="11" font-weight="700">Stage-2 Support Confluence</text>
+  </svg>
+</div>
 <div class="kpis">
 <div class="kpi"><div class="klbl">Active Setups (70+)</div><div class="kval" id="kTotal">0</div></div>
 <div class="kpi"><div class="klbl">Strong Confluence (80+)</div><div class="kval" id="kStrong">0</div></div>
 <div class="kpi"><div class="klbl">Confirmed Signals</div><div class="kval" id="kConf">0</div></div>
 <div class="kpi"><div class="klbl">Walk-Forward Win Rate</div><div class="kval" id="kWin">-</div></div>
 </div>
-<div class="study" id="studyNote">Loading walk-forward study...</div>
-<div class="insp" id="inspBox"><div><h3 id="inspTitle">Select any row to inspect multi-layer confirmations</h3><ul class="clist" id="inspPresent"></ul><div class="inv" id="inspInv"></div></div><div><h3>Missing / Watch Items &amp; Multi-Target Plan</h3><ul class="clist" id="inspMissing"></ul></div></div>
+
+
 <div class="bar">
 <select id="fPat"><option value="ALL">Pattern: All</option><option value="Liquidity Sweep Hammer">Liquidity Sweep Hammer</option><option value="Bullish Engulfing">Bullish Engulfing</option><option value="Morning Star">Morning Star</option><option value="Support VCP Coil">Support VCP Coil</option></select>
 <select id="fStage"><option value="ALL">Status: All</option><option value="CONFIRMED">Confirmed Only</option><option value="DEVELOPING">Developing Coils</option></select>
@@ -89,21 +113,7 @@ tr.sel td{background:#172033}
   var rows = [], selIdx = 0;
   function fmt(v){ return (v === null || v === undefined || isNaN(v)) ? "-" : Number(v).toFixed(2); }
   function tipMsg(m){ var t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(window._tm); window._tm = setTimeout(function(){ t.style.display = "none"; }, 1800); }
-  function renderInspector(r){
-    if (!r){
-      document.getElementById("inspTitle").textContent = "No setups match active filters";
-      document.getElementById("inspPresent").innerHTML = "";
-      document.getElementById("inspMissing").innerHTML = "";
-      document.getElementById("inspInv").textContent = "";
-      return;
-    }
-    document.getElementById("inspTitle").textContent = r.ticker + " (" + r.sector + ") - " + r.pattern + " | Score " + r.signal_score + "/100 (" + r.tier + ")";
-    document.getElementById("inspPresent").innerHTML = (r.present_confirmations || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
-    var miss = (r.missing_confirmations || []).map(function(x){ return "<li>" + x + "</li>"; });
-    miss.push("<li>Plan: Entry Rs." + fmt(r.entry) + " | SL Rs." + fmt(r.mid_stop) + " | TP1 Rs." + fmt(r.tp1) + " | TP2 Rs." + fmt(r.tp2) + " | TP3 Rs." + fmt(r.tp3) + "</li>");
-    document.getElementById("inspMissing").innerHTML = miss.join("");
-    document.getElementById("inspInv").textContent = "Invalidation: " + (r.invalidation || "-");
-  }
+  
   function draw(){
     var fp = document.getElementById("fPat").value;
     var fs = document.getElementById("fStage").value;
@@ -117,9 +127,9 @@ tr.sel td{background:#172033}
       return Number(b.signal_score) - Number(a.signal_score);
     });
     var tb = document.getElementById("tb");
-    if (!xs.length){ tb.innerHTML = "<tr><td colspan=\"15\">No setups match current filters.</td></tr>"; renderInspector(null); return; }
+    if (!xs.length){ tb.innerHTML = "<tr><td colspan=\"15\">No setups match current filters.</td></tr>"; return; }
     if (selIdx >= xs.length) selIdx = 0;
-    renderInspector(xs[selIdx]);
+    
     tb.innerHTML = xs.map(function(r, idx){
       var scCls = Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md";
       var sel = idx === selIdx ? " class=\"sel\"" : "";
@@ -141,7 +151,7 @@ tr.sel td{background:#172033}
         "<td><span class=\"st-" + r.stage + "\">" + r.stage + "</span></td>" +
       "</tr>";
     }).join("");
-    Array.prototype.forEach.call(tb.querySelectorAll("tr[data-i]"), function(tr){ tr.addEventListener("click", function(){ selIdx = Number(tr.getAttribute("data-i")); draw(); }); });
+
     Array.prototype.forEach.call(tb.querySelectorAll("a.sym"), function(a){ a.addEventListener("click", function(e){ e.stopPropagation(); var s = a.getAttribute("data-sym"); if (navigator.clipboard) navigator.clipboard.writeText(s).catch(function(){}); tipMsg("Copied " + s + " - opening NSE Chart"); }); });
   }
   ["fPat","fStage","fScore","fSort"].forEach(function(id){ document.getElementById(id).addEventListener("change", function(){ selIdx = 0; draw(); }); });
@@ -162,7 +172,6 @@ tr.sel td{background:#172033}
       document.getElementById("kConf").textContent = s.confirmed || 0;
       var st = d.study || {};
       document.getElementById("kWin").textContent = st.trades > 0 ? (Number(st.win_rate).toFixed(1) + "%") : "-";
-      document.getElementById("studyNote").textContent = "Out-of-Sample Walk-Forward Study (20d hold, 50% partial booking at +4.0% + breakeven trail): " + (st.trades || 0) + " trades | Win Rate: " + Number(st.win_rate || 0).toFixed(1) + "% | Avg Net Return: +" + Number(st.avg_return_pct || 0).toFixed(2) + "% | Profit Factor: " + Number(st.profit_factor || 0).toFixed(2) + " (after " + Number(st.cost_pct || 0.45).toFixed(2) + "% round-trip costs). Note: 70-100 technical scores reflect confluence, not guaranteed probability.";
       draw();
     })
     .catch(function(){ document.getElementById("tb").innerHTML = "<tr><td colspan=\"15\">Unable to load /confluence.json</td></tr>"; });

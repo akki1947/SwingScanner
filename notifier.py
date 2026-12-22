@@ -54,6 +54,8 @@ def _get_pattern_summaries() -> list[dict]:
         ("Ascending Channel", os.path.join("public", "ascending_channel.json")),
         ("Descending Channel", os.path.join("public", "descending_channel.json")),
         ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
+        ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
+        ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
     )
     rows = []
     for label, path in specs:
@@ -353,3 +355,11 @@ def send_resend_email(payload: dict) -> bool:
 def dispatch_alerts(payload: dict) -> None:
     send_telegram(payload)
     send_resend_email(payload)
+
+if __name__ == "__main__":
+    res_path = os.path.join("public", "results.json")
+    if os.path.exists(res_path):
+        with open(res_path, "r", encoding="utf-8") as f:
+            dispatch_alerts(json.load(f))
+    else:
+        print("Notifier: public/results.json not found.")

@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import csv
 import io
 import json
@@ -11,6 +11,8 @@ CACHE_FILE = "nifty500_sector_cache.json"
 CACHE_TTL_SEC = 30 * 86400
 
 URLS_B64 = {
+    "NTM_A":  "aHR0cHM6Ly9uc2VhcmNoaXZlcy5uc2VpbmRpYS5jb20vY29udGVudC9pbmRpY2VzL2luZF9uaWZ0eXRvdGFsbWFya2V0X2xpc3QuY3N2",
+    "NTM_B":  "aHR0cHM6Ly93d3cubmlmdHlpbmRpY2VzLmNvbS9JbmRleENvbnN0aXR1ZW50L2luZF9uaWZ0eXRvdGFsbWFya2V0X2xpc3QuY3N2",
     "N500_A": "aHR0cHM6Ly9uc2VhcmNoaXZlcy5uc2VpbmRpYS5jb20vY29udGVudC9pbmRpY2VzL2luZF9uaWZ0eTUwMGxpc3QuY3N2",
     "N500_B": "aHR0cHM6Ly93d3cubmlmdHlpbmRpY2VzLmNvbS9JbmRleENvbnN0aXR1ZW50L2luZF9uaWZ0eTUwMGxpc3QuY3N2",
     "N100_A": "aHR0cHM6Ly9uc2VhcmNoaXZlcy5uc2VpbmRpYS5jb20vY29udGVudC9pbmRpY2VzL2luZF9uaWZ0eTEwMGxpc3QuY3N2",
@@ -55,20 +57,20 @@ def _fetch_csv_rows(b64_key: str) -> list[dict]:
     return []
 
 def get_universe_bundle() -> dict:
-    """Returns {'sector_map': {sym: sec}, 'nifty50': [...], 'nifty100': [...]} with 30-day cache."""
+    """Returns {'sector_map': {sym: sec}, 'nifty50': [...], 'nifty100': [...]} with 30-day cache (750 Nifty Total Market)."""
     now = time.time()
     if os.path.exists(CACHE_FILE):
         try:
             with open(CACHE_FILE, "r", encoding="utf-8") as f:
                 cached = json.load(f)
-            if cached.get("map") and len(cached["map"]) >= 400 and cached.get("nifty50") and (now - cached.get("ts", 0)) < CACHE_TTL_SEC:
+            if cached.get("map") and len(cached["map"]) >= 650 and cached.get("nifty50") and (now - cached.get("ts", 0)) < CACHE_TTL_SEC:
                 return {"sector_map": cached["map"], "nifty50": cached["nifty50"], "nifty100": cached.get("nifty100", [])}
         except Exception:
             pass
 
-    rows_500 = _fetch_csv_rows("N500_A") or _fetch_csv_rows("N500_B")
+    rows_main = _fetch_csv_rows("NTM_A") or _fetch_csv_rows("NTM_B") or _fetch_csv_rows("N500_A") or _fetch_csv_rows("N500_B")
     mapping = {}
-    for row in rows_500:
+    for row in rows_main:
         sym = (row.get("Symbol") or "").strip()
         series = (row.get("Series") or "EQ").strip()
         ind = (row.get("Industry") or "").strip()

@@ -1,7 +1,7 @@
 import json, os, pickle, time
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from fetcher import fetch_batches
 from config import MIN_PRICE_INR, MIN_TURNOVER_INR
 
 MY_FLAT_BASE_PATH = os.path.join("public", "multi_year_flat_base.json")

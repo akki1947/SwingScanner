@@ -6,11 +6,12 @@ on:
     - cron: '37 10 * * 1-5'
     - cron: '19 11 * * 1-5'
     - cron: '05 13 * * 1-5'
+    - cron: '23 14 * * 1-5'
   workflow_dispatch:
 
 concurrency:
   group: daily-swing-scan
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -18,7 +19,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,22 +30,24 @@ jobs:
           cache: 'pip'
       - uses: actions/cache@v4
         with:
-          path: fund_cache.json
-          key: fund-cache-${{ github.run_id }}
+          path: |
+            ohlcv_5y_cache.pkl
+            ohlcv_cache.pkl
+          key: ohlcv-caches-${{ github.run_id }}
           restore-keys: |
-            fund-cache-
+            ohlcv-caches-
       - run: pip install -r requirements.txt
       - name: 1/3 Multi-Horizon Scan (main.py)
         run: python main.py
       - name: 2/3 Sector Lab (run_lab.py)
         run: python run_lab.py
-      - name: 3/3 All 10 Chart, Channel & Triangle Scanners
+      - name: 3/3 All 17 Chart, Channel, Triangle & Strategic Scanners
         run: python run_all_patterns.py
       - id: git_push
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add public/results.json public/ledger.json public/breadth.json public/breadth_history.json public/sector_lab.json public/darvas_box.json public/flat_base.json public/ascending_triangle.json public/multiple_bottom.json public/multiple_top.json public/ascending_channel.json public/descending_channel.json public/horizontal_channel.json public/symmetrical_triangle.json public/descending_triangle.json public/confluence.json public/tweezer_bottom.json public/vcp.json public/multi_year_flat_base.json public/multi_year_asc_base.json public/decade_cup_handle.json public/smallcap_turnaround_base.json public/industry_pulse.json public/pattern_ledger.json
+          git add fund_cache.json nifty500_sector_cache.json public/results.json public/ledger.json public/breadth.json public/breadth_history.json public/sector_lab.json public/darvas_box.json public/flat_base.json public/ascending_triangle.json public/multiple_bottom.json public/multiple_top.json public/ascending_channel.json public/descending_channel.json public/horizontal_channel.json public/symmetrical_triangle.json public/descending_triangle.json public/confluence.json public/tweezer_bottom.json public/vcp.json public/multi_year_flat_base.json public/multi_year_asc_base.json public/decade_cup_handle.json public/smallcap_turnaround_base.json public/industry_pulse.json public/pattern_ledger.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update NSE/BSE daily signals"
             git pull --rebase --autostash origin main
@@ -63,3 +66,10 @@ jobs:
           ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
         run: |
           python notifier.py
+      - name: Alert on EOD Failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -c "import os, requests; t=os.getenv('TELEGRAM_BOT_TOKEN',''); c=os.getenv('TELEGRAM_CHAT_ID',''); t and c and requests.post(f'https://api.telegram.org/bot{t}/sendMessage', json={'chat_id':c,'text':'ALERT: NSE/BSE Daily Swing Scan failed on GitHub Actions. Check Actions logs.'})"

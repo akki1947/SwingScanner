@@ -5,11 +5,10 @@ __pycache__/
 .vercel
 .env*
 
-fund_cache.json
 
 nifty500_cache.json
 
-nifty500_sector_cache.json
 
 ohlcv_cache.pkl
 public/slides/
+ohlcv_5y_cache.pkl

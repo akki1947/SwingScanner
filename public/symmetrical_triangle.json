@@ -1,5 +1,5 @@
 {
-  "updated_ist": "22 Dec 2026, 07:00 PM IST",
+  "updated_ist": "23 Dec 2026, 09:06 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Symmetrical Triangle",
@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 2,
-    "win_rate": 50.0,
-    "avg_return_pct": 0.25,
+    "trades": 5,
+    "win_rate": 60.0,
+    "avg_return_pct": 0.78,
     "cost_pct": 0.45
   },
   "setups": []

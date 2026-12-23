@@ -1,0 +1,6925 @@
+{
+  "RELIANCE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1661795.0,
+    "roe": 8.9,
+    "roce": 10.3,
+    "pass": false
+  },
+  "TCS.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 909479.0,
+    "roe": 51.8,
+    "roce": 63.0,
+    "pass": true
+  },
+  "HDFCBANK.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 1340454.0,
+    "roe": 13.6,
+    "roce": 7.0,
+    "pass": true
+  },
+  "ICICIBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1168592.0,
+    "roe": 15.9,
+    "roce": 7.2,
+    "pass": true
+  },
+  "INFY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 448473.0,
+    "roe": 35.7,
+    "roce": 45.6,
+    "pass": true
+  },
+  "BHARTIARTL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 1258910.0,
+    "roe": 20.3,
+    "roce": 17.6,
+    "pass": true
+  },
+  "SBIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 999323.0,
+    "roe": 16.2,
+    "roce": 6.1,
+    "pass": true
+  },
+  "LICI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 510491.0,
+    "roe": 37.8,
+    "roce": 35.1,
+    "pass": true
+  },
+  "ITC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 379749.0,
+    "roe": 29.6,
+    "roce": 38.6,
+    "pass": true
+  },
+  "HINDUNILVR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 507817.0,
+    "roe": 31.0,
+    "roce": 28.1,
+    "pass": true
+  },
+  "LT.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 589167.0,
+    "roe": 15.9,
+    "roce": 14.6,
+    "pass": true
+  },
+  "BAJFINANCE.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 688433.0,
+    "roe": 18.2,
+    "roce": 10.9,
+    "pass": true
+  },
+  "HCLTECH.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 393943.0,
+    "roe": 23.8,
+    "roce": 30.4,
+    "pass": true
+  },
+  "MARUTI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 419503.0,
+    "roe": 14.4,
+    "roce": 19.0,
+    "pass": true
+  },
+  "SUNPHARMA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 518460.0,
+    "roe": 16.0,
+    "roce": 20.5,
+    "pass": true
+  },
+  "ADANIENT.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 306660.0,
+    "roe": 4.5,
+    "roce": 5.8,
+    "pass": false
+  },
+  "KOTAKBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 506316.0,
+    "roe": 11.7,
+    "roce": 6.4,
+    "pass": true
+  },
+  "TITAN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 428685.0,
+    "roe": 25.2,
+    "roce": 18.7,
+    "pass": true
+  },
+  "ONGC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 272300.0,
+    "roe": 11.6,
+    "roce": 14.2,
+    "pass": true
+  },
+  "TMPV.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 92500.0,
+    "roe": 75.7,
+    "roce": 2.7,
+    "pass": true
+  },
+  "NTPC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 307869.0,
+    "roe": 13.9,
+    "roce": 8.5,
+    "pass": true
+  },
+  "AXISBANK.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 433929.0,
+    "roe": 13.1,
+    "roce": 6.2,
+    "pass": true
+  },
+  "ADANIPORTS.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 418445.0,
+    "roe": 16.4,
+    "roce": 14.1,
+    "pass": true
+  },
+  "ULTRACEMCO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 349494.0,
+    "roe": 10.3,
+    "roce": 12.6,
+    "pass": true
+  },
+  "ASIANPAINT.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 244595.0,
+    "roe": 21.8,
+    "roce": 26.3,
+    "pass": true
+  },
+  "COALINDIA.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 238436.0,
+    "roe": 28.2,
+    "roce": 35.0,
+    "pass": true
+  },
+  "BAJAJFINSV.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 293978.0,
+    "roe": 13.2,
+    "roce": 10.6,
+    "pass": true
+  },
+  "WIPRO.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "M&M.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 432841.0,
+    "roe": 23.1,
+    "roce": 30.1,
+    "pass": true
+  },
+  "POWERGRID.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 248187.0,
+    "roe": 15.3,
+    "roce": 9.1,
+    "pass": true
+  },
+  "NESTLEIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 248656.0,
+    "roe": 74.2,
+    "roce": 85.3,
+    "pass": true
+  },
+  "IOC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 205252.0,
+    "roe": 20.5,
+    "roce": 18.7,
+    "pass": true
+  },
+  "JIOFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 139461.0,
+    "roe": 1.2,
+    "roce": 1.9,
+    "pass": false
+  },
+  "TRENT.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 170488.0,
+    "roe": 27.7,
+    "roce": 28.3,
+    "pass": true
+  },
+  "HAL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 385382.0,
+    "roe": 24.0,
+    "roce": 32.0,
+    "pass": true
+  },
+  "BEL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 311506.0,
+    "roe": 27.5,
+    "roce": 36.4,
+    "pass": true
+  },
+  "DLF.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 195822.0,
+    "roe": 9.6,
+    "roce": 6.3,
+    "pass": false
+  },
+  "SIEMENS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 133757.0,
+    "roe": 19.2,
+    "roce": 21.4,
+    "pass": true
+  },
+  "VBL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 143099.0,
+    "roe": 16.4,
+    "roce": 19.7,
+    "pass": true
+  },
+  "INDIGO.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 215838.0,
+    "roe": -27.1,
+    "roce": 5.2,
+    "pass": false
+  },
+  "TATASTEEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 199299.0,
+    "roe": 12.9,
+    "roce": 14.0,
+    "pass": true
+  },
+  "GRASIM.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 211634.0,
+    "roe": 5.0,
+    "roce": 8.0,
+    "pass": false
+  },
+  "HINDALCO.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 206745.0,
+    "roe": 13.0,
+    "roce": 13.2,
+    "pass": true
+  },
+  "TECHM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 181745.0,
+    "roe": 18.2,
+    "roce": 24.3,
+    "pass": true
+  },
+  "DIVISLAB.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 334490.0,
+    "roe": 16.5,
+    "roce": 22.0,
+    "pass": true
+  },
+  "DRREDDY.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 110844.0,
+    "roe": 11.2,
+    "roce": 13.0,
+    "pass": true
+  },
+  "CIPLA.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 123252.0,
+    "roe": 11.6,
+    "roce": 15.5,
+    "pass": true
+  },
+  "EICHERMOT.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 229604.0,
+    "roe": 24.0,
+    "roce": 30.5,
+    "pass": true
+  },
+  "BPCL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 128854.0,
+    "roe": 28.8,
+    "roce": 25.6,
+    "pass": true
+  },
+  "ABB.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 159673.0,
+    "roe": 22.4,
+    "roce": 29.9,
+    "pass": true
+  },
+  "ADANIPOWER.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 360296.0,
+    "roe": 21.1,
+    "roce": 17.2,
+    "pass": true
+  },
+  "ADANIGREEN.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 180316.0,
+    "roe": 11.4,
+    "roce": 7.4,
+    "pass": true
+  },
+  "AMBUJACEM.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 80570.0,
+    "roe": 8.8,
+    "roce": 5.6,
+    "pass": false
+  },
+  "APOLLOHOSP.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 137976.0,
+    "roe": 21.5,
+    "roce": 17.4,
+    "pass": true
+  },
+  "AUROPHARMA.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 111577.0,
+    "roe": 10.1,
+    "roce": 12.9,
+    "pass": true
+  },
+  "BAJAJ-AUTO.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 285246.0,
+    "roe": 29.2,
+    "roce": 28.2,
+    "pass": true
+  },
+  "BANKBARODA.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 149427.0,
+    "roe": 12.7,
+    "roce": 5.6,
+    "pass": true
+  },
+  "BHEL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 157529.0,
+    "roe": 6.2,
+    "roce": 9.1,
+    "pass": false
+  },
+  "BOSCHLTD.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 166948.0,
+    "roe": 16.4,
+    "roce": 21.5,
+    "pass": true
+  },
+  "BRITANNIA.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 116508.0,
+    "roe": 53.5,
+    "roce": 56.0,
+    "pass": true
+  },
+  "CANBK.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 112630.0,
+    "roe": 16.1,
+    "roce": 6.5,
+    "pass": true
+  },
+  "CHOLAFIN.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 149504.0,
+    "roe": 19.4,
+    "roce": 9.7,
+    "pass": true
+  },
+  "COLPAL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 45830.0,
+    "roe": 158.0,
+    "roce": 179.0,
+    "pass": true
+  },
+  "CONCOR.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 30488.0,
+    "roe": 9.8,
+    "roce": 12.6,
+    "pass": false
+  },
+  "CUMMINSIND.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 120058.0,
+    "roe": 30.2,
+    "roce": 39.5,
+    "pass": true
+  },
+  "DABUR.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 68701.0,
+    "roe": 17.0,
+    "roce": 20.3,
+    "pass": true
+  },
+  "GAIL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 122626.0,
+    "roe": 8.7,
+    "roce": 9.7,
+    "pass": false
+  },
+  "GODREJCP.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 89655.0,
+    "roe": 16.1,
+    "roce": 18.8,
+    "pass": true
+  },
+  "HAVELLS.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 66026.0,
+    "roe": 19.0,
+    "roce": 24.9,
+    "pass": true
+  },
+  "HDFCLIFE.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 128265.0,
+    "roe": 11.3,
+    "roce": 10.3,
+    "pass": true
+  },
+  "HEROMOTOCO.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 106366.0,
+    "roe": 28.1,
+    "roce": 35.2,
+    "pass": true
+  },
+  "HINDPETRO.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 83038.0,
+    "roe": 30.9,
+    "roce": 22.2,
+    "pass": true
+  },
+  "ICICIGI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 82568.0,
+    "roe": 16.6,
+    "roce": 21.9,
+    "pass": true
+  },
+  "IDFCFIRSTB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 69819.0,
+    "roe": 3.8,
+    "roce": 6.0,
+    "pass": false
+  },
+  "INDHOTEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 125547.0,
+    "roe": 15.4,
+    "roce": 17.1,
+    "pass": true
+  },
+  "INDUSTOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 96728.0,
+    "roe": 19.1,
+    "roce": 19.5,
+    "pass": true
+  },
+  "IRCTC.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 34640.0,
+    "roe": 34.7,
+    "roce": 46.1,
+    "pass": true
+  },
+  "IRFC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 100954.0,
+    "roe": 12.8,
+    "roce": 5.6,
+    "pass": true
+  },
+  "JINDALSTEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 111190.0,
+    "roe": 8.2,
+    "roce": 9.7,
+    "pass": false
+  },
+  "JSWSTEEL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 317664.0,
+    "roe": 10.2,
+    "roce": 11.0,
+    "pass": true
+  },
+  "LUPIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 97643.0,
+    "roe": 21.9,
+    "roce": 26.2,
+    "pass": true
+  },
+  "MANKIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 116552.0,
+    "roe": 13.8,
+    "roce": 13.7,
+    "pass": true
+  },
+  "MARICO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 124348.0,
+    "roe": 37.0,
+    "roce": 41.8,
+    "pass": true
+  },
+  "MAXHEALTH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 107776.0,
+    "roe": 14.7,
+    "roce": 14.7,
+    "pass": true
+  },
+  "MOTHERSON.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 176064.0,
+    "roe": 11.2,
+    "roce": 13.4,
+    "pass": true
+  },
+  "MUTHOOTFIN.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 98910.0,
+    "roe": 30.9,
+    "roce": 15.8,
+    "pass": true
+  },
+  "NAUKRI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 77943.0,
+    "roe": 3.9,
+    "roce": 4.8,
+    "pass": false
+  },
+  "NHPC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 77156.0,
+    "roe": 12.8,
+    "roce": 8.2,
+    "pass": true
+  },
+  "OBEROIRLTY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 65018.0,
+    "roe": 14.6,
+    "roce": 17.3,
+    "pass": true
+  },
+  "OFSS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 84589.0,
+    "roe": 32.6,
+    "roce": 45.3,
+    "pass": true
+  },
+  "PERSISTENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 103364.0,
+    "roe": 26.8,
+    "roce": 35.6,
+    "pass": true
+  },
+  "PFC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 100109.0,
+    "roe": 20.7,
+    "roce": 9.7,
+    "pass": true
+  },
+  "PIDILITIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 161925.0,
+    "roe": 23.9,
+    "roce": 31.0,
+    "pass": true
+  },
+  "PNB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 163200.0,
+    "roe": 12.5,
+    "roce": 6.1,
+    "pass": true
+  },
+  "POLYCAB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 107638.0,
+    "roe": 23.3,
+    "roce": 32.9,
+    "pass": true
+  },
+  "RECLTD.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 73559.0,
+    "roe": 20.1,
+    "roce": 9.7,
+    "pass": true
+  },
+  "SBILIFE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 174667.0,
+    "roe": 13.7,
+    "roce": 15.0,
+    "pass": true
+  },
+  "SHREECEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 79360.0,
+    "roe": 7.6,
+    "roce": 10.3,
+    "pass": false
+  },
+  "SHRIRAMFIN.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SOLARINDS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 177127.0,
+    "roe": 33.5,
+    "roce": 43.6,
+    "pass": true
+  },
+  "SRF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 73484.0,
+    "roe": 14.8,
+    "roce": 15.9,
+    "pass": true
+  },
+  "SUZLON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 42724.0,
+    "roe": 38.1,
+    "roce": 35.5,
+    "pass": true
+  },
+  "TATACONSUM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 113480.0,
+    "roe": 7.3,
+    "roce": 9.2,
+    "pass": false
+  },
+  "TATAPOWER.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 101572.0,
+    "roe": 10.2,
+    "roce": 10.5,
+    "pass": true
+  },
+  "TORNTPHARM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 193921.0,
+    "roe": 27.6,
+    "roce": 19.8,
+    "pass": true
+  },
+  "TVSMOTOR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 201722.0,
+    "roe": 33.6,
+    "roce": 17.4,
+    "pass": true
+  },
+  "UNIONBANK.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "UNITDSPR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 100593.0,
+    "roe": 22.0,
+    "roce": 28.5,
+    "pass": true
+  },
+  "VEDL.NS": {
+    "ts": 1797854484.6625423,
+    "mcap_cr": 88081.0,
+    "roe": 17.3,
+    "roce": 2.7,
+    "pass": true
+  },
+  "YESBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 57480.0,
+    "roe": 7.0,
+    "roce": 6.0,
+    "pass": false
+  },
+  "ZYDUSLIFE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 131995.0,
+    "roe": 21.2,
+    "roce": 21.1,
+    "pass": true
+  },
+  "360ONE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 54813.0,
+    "roe": 14.4,
+    "roce": 12.1,
+    "pass": true
+  },
+  "ACC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19823.0,
+    "roe": 11.3,
+    "roce": 11.5,
+    "pass": true
+  },
+  "ACMESOLAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28329.0,
+    "roe": 10.4,
+    "roce": 8.9,
+    "pass": true
+  },
+  "AIAENG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29467.0,
+    "roe": 17.5,
+    "roce": 21.8,
+    "pass": true
+  },
+  "APLAPOLLO.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 44650.0,
+    "roe": 25.4,
+    "roce": 31.8,
+    "pass": true
+  },
+  "AUBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 76555.0,
+    "roe": 22.3,
+    "roce": 12.4,
+    "pass": true
+  },
+  "AWL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 20080.0,
+    "roe": 10.7,
+    "roce": 18.3,
+    "pass": true
+  },
+  "AADHARHFC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17295.0,
+    "roe": 15.9,
+    "roce": 11.4,
+    "pass": true
+  },
+  "AARTIIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16282.0,
+    "roe": 7.2,
+    "roce": 6.9,
+    "pass": false
+  },
+  "AAVAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8814.0,
+    "roe": 13.9,
+    "roce": 9.9,
+    "pass": true
+  },
+  "ABBOTINDIA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 56780.0,
+    "roe": 34.4,
+    "roce": 44.8,
+    "pass": true
+  },
+  "ACE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 15720.0,
+    "roe": 22.8,
+    "roce": 31.6,
+    "pass": true
+  },
+  "ACUTAAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 37153.0,
+    "roe": 24.0,
+    "roce": 31.6,
+    "pass": true
+  },
+  "ADANIENSOL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 150699.0,
+    "roe": 9.4,
+    "roce": 9.7,
+    "pass": false
+  },
+  "ATGL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 54034.0,
+    "roe": 14.4,
+    "roce": 15.3,
+    "pass": true
+  },
+  "ABCAPITAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 109485.0,
+    "roe": 12.0,
+    "roce": 8.7,
+    "pass": true
+  },
+  "ABREL.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 14114.0,
+    "roe": -2.6,
+    "roce": -4.5,
+    "pass": false
+  },
+  "ABSLAMC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25219.0,
+    "roe": 25.2,
+    "roce": 32.2,
+    "pass": true
+  },
+  "CPPLUS.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AEGISLOG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 58944.0,
+    "roe": 16.5,
+    "roce": 13.3,
+    "pass": true
+  },
+  "AEGISVOPAK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 35173.0,
+    "roe": 11.0,
+    "roce": 7.6,
+    "pass": true
+  },
+  "AETHER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 26547.0,
+    "roe": 9.7,
+    "roce": 11.9,
+    "pass": false
+  },
+  "AFCONS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 6962.0,
+    "roe": 5.6,
+    "roce": 13.9,
+    "pass": false
+  },
+  "AFFLE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 21977.0,
+    "roe": 13.8,
+    "roce": 16.8,
+    "pass": true
+  },
+  "AJANTPHARM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 41586.0,
+    "roe": 27.1,
+    "roce": 34.5,
+    "pass": true
+  },
+  "ALKEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 63667.0,
+    "roe": 18.9,
+    "roce": 21.2,
+    "pass": true
+  },
+  "ABDL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 23363.0,
+    "roe": 14.3,
+    "roce": 18.4,
+    "pass": true
+  },
+  "ARE&M.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12677.0,
+    "roe": 9.0,
+    "roce": 12.2,
+    "pass": false
+  },
+  "AMBER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 22508.0,
+    "roe": 6.1,
+    "roce": 10.2,
+    "pass": false
+  },
+  "ANANDRATHI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 41245.0,
+    "roe": 45.3,
+    "roce": 57.5,
+    "pass": true
+  },
+  "ANANTRAJ.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15063.0,
+    "roe": 11.2,
+    "roce": 12.1,
+    "pass": true
+  },
+  "ANGELONE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 34770.0,
+    "roe": 15.6,
+    "roce": 14.8,
+    "pass": true
+  },
+  "ANTHEM.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 60507.0,
+    "roe": 22.3,
+    "roce": 30.4,
+    "pass": true
+  },
+  "ANURAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15359.0,
+    "roe": 5.5,
+    "roce": 7.4,
+    "pass": false
+  },
+  "APARINDS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 63791.0,
+    "roe": 20.3,
+    "roce": 31.8,
+    "pass": true
+  },
+  "APOLLOTYRE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 27627.0,
+    "roe": 13.1,
+    "roce": 13.9,
+    "pass": true
+  },
+  "APTUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7993.0,
+    "roe": 20.1,
+    "roce": 15.4,
+    "pass": true
+  },
+  "ASAHIINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29818.0,
+    "roe": 10.4,
+    "roce": 11.5,
+    "pass": true
+  },
+  "ASHOKLEY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 83291.0,
+    "roe": 27.4,
+    "roce": 13.6,
+    "pass": true
+  },
+  "ASTERDM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 75095.0,
+    "roe": 9.4,
+    "roce": 10.9,
+    "pass": false
+  },
+  "ASTRAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 30991.0,
+    "roe": 15.7,
+    "roce": 21.9,
+    "pass": true
+  },
+  "ATHERENERG.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 87426.0,
+    "roe": -19.9,
+    "roce": -19.9,
+    "pass": false
+  },
+  "ATUL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14309.0,
+    "roe": 11.5,
+    "roce": 14.9,
+    "pass": true
+  },
+  "AIIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 43221.0,
+    "roe": 12.8,
+    "roce": 13.3,
+    "pass": true
+  },
+  "AVANTIFEED.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11009.0,
+    "roe": 19.6,
+    "roce": 26.1,
+    "pass": true
+  },
+  "DMART.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 225460.0,
+    "roe": 13.5,
+    "roce": 17.5,
+    "pass": true
+  },
+  "AZAD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18356.0,
+    "roe": 9.1,
+    "roce": 11.9,
+    "pass": false
+  },
+  "BEML.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 20114.0,
+    "roe": 5.1,
+    "roce": 7.9,
+    "pass": false
+  },
+  "BLS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11704.0,
+    "roe": 102.0,
+    "roce": 58.9,
+    "pass": true
+  },
+  "BSE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 175268.0,
+    "roe": 50.0,
+    "roce": 66.2,
+    "pass": true
+  },
+  "BAJAJHLDNG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 128200.0,
+    "roe": 11.9,
+    "roce": 11.0,
+    "pass": true
+  },
+  "BAJAJHFL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 64284.0,
+    "roe": 12.1,
+    "roce": 8.8,
+    "pass": true
+  },
+  "BALKRISIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 44765.0,
+    "roe": 10.4,
+    "roce": 11.2,
+    "pass": true
+  },
+  "BALRAMCHIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13545.0,
+    "roe": 9.3,
+    "roce": 9.0,
+    "pass": false
+  },
+  "BANDHANBNK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 24184.0,
+    "roe": 4.9,
+    "roce": 6.4,
+    "pass": false
+  },
+  "BANKINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 74800.0,
+    "roe": 12.4,
+    "roce": 5.9,
+    "pass": true
+  },
+  "MAHABANK.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 68616.0,
+    "roe": 22.6,
+    "roce": 6.0,
+    "pass": true
+  },
+  "BATAINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7506.0,
+    "roe": 10.6,
+    "roce": 12.8,
+    "pass": true
+  },
+  "BELRISE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 27312.0,
+    "roe": 12.6,
+    "roce": 14.5,
+    "pass": true
+  },
+  "BERGEPAINT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 50692.0,
+    "roe": 17.3,
+    "roce": 21.6,
+    "pass": true
+  },
+  "BHARATCOAL.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BDL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 41295.0,
+    "roe": 10.2,
+    "roce": 13.9,
+    "pass": true
+  },
+  "BHARATFORG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 91772.0,
+    "roe": 12.0,
+    "roce": 12.6,
+    "pass": true
+  },
+  "BHARTIHEXA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 74178.0,
+    "roe": 26.2,
+    "roce": 21.4,
+    "pass": true
+  },
+  "GROWW.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BIOCON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 69979.0,
+    "roe": 0.9,
+    "roce": 1.6,
+    "pass": false
+  },
+  "BSOFT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7400.0,
+    "roe": 14.1,
+    "roce": 21.2,
+    "pass": true
+  },
+  "BBOX.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 19153.0,
+    "roe": 25.7,
+    "roce": 21.6,
+    "pass": true
+  },
+  "BLUESTARCO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 33436.0,
+    "roe": 17.2,
+    "roce": 21.2,
+    "pass": true
+  },
+  "FIRSTCRY.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 8378.0,
+    "roe": -2.4,
+    "roce": 0.6,
+    "pass": false
+  },
+  "BRIGADE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18207.0,
+    "roe": 10.5,
+    "roce": 10.5,
+    "pass": true
+  },
+  "CCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12487.0,
+    "roe": 22.4,
+    "roce": 20.6,
+    "pass": true
+  },
+  "CESC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 17140.0,
+    "roe": 12.0,
+    "roce": 10.9,
+    "pass": true
+  },
+  "CGPOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 123475.0,
+    "roe": 21.6,
+    "roce": 28.8,
+    "pass": true
+  },
+  "CIEINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14421.0,
+    "roe": 11.8,
+    "roce": 14.7,
+    "pass": true
+  },
+  "CRISIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28667.0,
+    "roe": 25.8,
+    "roce": 32.6,
+    "pass": true
+  },
+  "CANFINHOME.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9960.0,
+    "roe": 19.7,
+    "roce": 9.1,
+    "pass": true
+  },
+  "CANHLIFE.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "CAPLIPOINT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15030.0,
+    "roe": 20.9,
+    "roce": 24.2,
+    "pass": true
+  },
+  "CGCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 24336.0,
+    "roe": 16.5,
+    "roce": 11.7,
+    "pass": true
+  },
+  "CARBORUNIV.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19584.0,
+    "roe": 6.9,
+    "roce": 10.5,
+    "pass": false
+  },
+  "CARTRADE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12072.0,
+    "roe": 9.7,
+    "roce": 11.8,
+    "pass": false
+  },
+  "CASTROLIND.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 18749.0,
+    "roe": 45.9,
+    "roce": 60.3,
+    "pass": true
+  },
+  "CEATLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13985.0,
+    "roe": 16.1,
+    "roce": 19.2,
+    "pass": true
+  },
+  "CEMPRO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25894.0,
+    "roe": 27.8,
+    "roce": 32.8,
+    "pass": true
+  },
+  "CENTRALBK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28693.0,
+    "roe": 11.9,
+    "roce": 5.6,
+    "pass": true
+  },
+  "CDSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28836.0,
+    "roe": 24.5,
+    "roce": 32.0,
+    "pass": true
+  },
+  "CHAMBLFERT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13392.0,
+    "roe": 20.0,
+    "roce": 25.2,
+    "pass": true
+  },
+  "CHENNPETRO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17452.0,
+    "roe": 32.0,
+    "roce": 34.9,
+    "pass": true
+  },
+  "CHOICEIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16360.0,
+    "roe": 16.1,
+    "roce": 17.9,
+    "pass": true
+  },
+  "CHOLAHLDNG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25348.0,
+    "roe": 17.5,
+    "roce": 9.8,
+    "pass": true
+  },
+  "CUB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19484.0,
+    "roe": 13.2,
+    "roce": 6.7,
+    "pass": true
+  },
+  "CLEAN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6451.0,
+    "roe": 15.3,
+    "roce": 20.7,
+    "pass": true
+  },
+  "COCHINSHIP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28284.0,
+    "roe": 12.5,
+    "roce": 16.2,
+    "pass": true
+  },
+  "COFORGE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 101156.0,
+    "roe": 21.4,
+    "roce": 23.5,
+    "pass": true
+  },
+  "COHANCE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 22843.0,
+    "roe": 4.9,
+    "roce": 5.8,
+    "pass": false
+  },
+  "CAMS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 18210.0,
+    "roe": 37.4,
+    "roce": 47.0,
+    "pass": true
+  },
+  "CONCORDBIO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11679.0,
+    "roe": 12.9,
+    "roce": 17.1,
+    "pass": true
+  },
+  "COROMANDEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 60721.0,
+    "roe": 17.3,
+    "roce": 24.6,
+    "pass": true
+  },
+  "CRAFTSMAN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 34895.0,
+    "roe": 12.5,
+    "roce": 13.9,
+    "pass": true
+  },
+  "CREDITACC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14151.0,
+    "roe": 10.5,
+    "roce": 10.0,
+    "pass": true
+  },
+  "CROMPTON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14179.0,
+    "roe": 10.6,
+    "roce": 18.1,
+    "pass": true
+  },
+  "CUPID.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 54997.0,
+    "roe": 27.6,
+    "roce": 33.9,
+    "pass": true
+  },
+  "CYIENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16860.0,
+    "roe": 8.6,
+    "roce": 12.3,
+    "pass": false
+  },
+  "DOMS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14207.0,
+    "roe": 20.7,
+    "roce": 24.3,
+    "pass": true
+  },
+  "DALBHARAT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25021.0,
+    "roe": 6.1,
+    "roce": 7.6,
+    "pass": false
+  },
+  "DATAPATTNS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 29061.0,
+    "roe": 15.9,
+    "roce": 21.9,
+    "pass": true
+  },
+  "DEEPAKFERT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16979.0,
+    "roe": 11.1,
+    "roce": 11.4,
+    "pass": true
+  },
+  "DEEPAKNTR.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 21995.0,
+    "roe": 9.8,
+    "roce": 11.4,
+    "pass": false
+  },
+  "DELHIVERY.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 35454.0,
+    "roe": -0.2,
+    "roce": 1.0,
+    "pass": false
+  },
+  "DEVYANI.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 15772.0,
+    "roe": -1.6,
+    "roce": 4.8,
+    "pass": false
+  },
+  "DIXON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 75878.0,
+    "roe": 25.2,
+    "roce": 29.2,
+    "pass": true
+  },
+  "LALPATHLAB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32561.0,
+    "roe": 22.3,
+    "roce": 28.0,
+    "pass": true
+  },
+  "EIDPARRY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11033.0,
+    "roe": 7.8,
+    "roce": 17.0,
+    "pass": false
+  },
+  "EIHOTEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 22010.0,
+    "roe": 14.5,
+    "roce": 20.7,
+    "pass": true
+  },
+  "ELECON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9314.0,
+    "roe": 16.4,
+    "roce": 20.9,
+    "pass": true
+  },
+  "ELGIEQUIP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16985.0,
+    "roe": 19.8,
+    "roce": 22.1,
+    "pass": true
+  },
+  "EMAMILTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17794.0,
+    "roe": 26.2,
+    "roce": 28.1,
+    "pass": true
+  },
+  "EMCURE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 42523.0,
+    "roe": 22.3,
+    "roce": 23.7,
+    "pass": true
+  },
+  "EMMVEE.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ENDURANCE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 40860.0,
+    "roe": 15.7,
+    "roce": 21.1,
+    "pass": true
+  },
+  "ENGINERSIN.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 18241.0,
+    "roe": 23.5,
+    "roce": 30.4,
+    "pass": true
+  },
+  "ESCORTS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 27468.0,
+    "roe": 19.5,
+    "roce": 14.1,
+    "pass": true
+  },
+  "ETERNAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 392480.0,
+    "roe": 0.9,
+    "roce": 2.5,
+    "pass": false
+  },
+  "EXIDEIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 34276.0,
+    "roe": 6.0,
+    "roce": 8.5,
+    "pass": false
+  },
+  "NYKAA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 107532.0,
+    "roe": 15.3,
+    "roce": 17.2,
+    "pass": true
+  },
+  "FEDERALBNK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 83388.0,
+    "roe": 11.6,
+    "roce": 6.4,
+    "pass": true
+  },
+  "FACT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 52154.0,
+    "roe": 1.6,
+    "roce": 8.7,
+    "pass": false
+  },
+  "FINCABLES.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 15650.0,
+    "roe": 12.3,
+    "roce": 16.0,
+    "pass": true
+  },
+  "FSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 21236.0,
+    "roe": 17.6,
+    "roce": 16.8,
+    "pass": true
+  },
+  "FIVESTAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10156.0,
+    "roe": 16.0,
+    "roce": 17.0,
+    "pass": true
+  },
+  "FORCEMOT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 35207.0,
+    "roe": 29.2,
+    "roce": 36.0,
+    "pass": true
+  },
+  "FORTIS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 68550.0,
+    "roe": 2.2,
+    "roce": 4.0,
+    "pass": false
+  },
+  "GVT&D.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 105534.0,
+    "roe": 57.4,
+    "roce": 77.4,
+    "pass": true
+  },
+  "GMRAIRPORT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 97121.0,
+    "roe": 1.0,
+    "roce": 11.6,
+    "pass": false
+  },
+  "GABRIEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 27789.0,
+    "roe": 20.2,
+    "roce": 25.6,
+    "pass": true
+  },
+  "GALLANTT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12707.0,
+    "roe": 15.6,
+    "roce": 18.2,
+    "pass": true
+  },
+  "GRSE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 24857.0,
+    "roe": 31.7,
+    "roce": 42.8,
+    "pass": true
+  },
+  "GICRE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 56878.0,
+    "roe": 13.7,
+    "roce": 17.6,
+    "pass": true
+  },
+  "GILLETTE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 24051.0,
+    "roe": 66.5,
+    "roce": 90.7,
+    "pass": true
+  },
+  "GLAND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 55206.0,
+    "roe": 10.7,
+    "roce": 15.1,
+    "pass": true
+  },
+  "GLAXO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 46370.0,
+    "roe": 45.4,
+    "roce": 61.3,
+    "pass": true
+  },
+  "GLENMARK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 94235.0,
+    "roe": 3.9,
+    "roce": 6.5,
+    "pass": false
+  },
+  "MEDANTA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 42188.0,
+    "roe": 13.2,
+    "roce": 16.4,
+    "pass": true
+  },
+  "GPIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14147.0,
+    "roe": 15.3,
+    "roce": 20.5,
+    "pass": true
+  },
+  "GODFRYPHLP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25477.0,
+    "roe": 24.5,
+    "roce": 30.2,
+    "pass": true
+  },
+  "GODREJIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 35570.0,
+    "roe": 10.3,
+    "roce": 8.2,
+    "pass": true
+  },
+  "GODREJPROP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 54463.0,
+    "roe": 9.4,
+    "roce": 7.6,
+    "pass": false
+  },
+  "GRANULES.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 23238.0,
+    "roe": 13.8,
+    "roce": 15.5,
+    "pass": true
+  },
+  "GRAPHITE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15571.0,
+    "roe": 3.1,
+    "roce": 4.6,
+    "pass": false
+  },
+  "GRAVITA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 10031.0,
+    "roe": 15.5,
+    "roce": 18.3,
+    "pass": true
+  },
+  "GESHIP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 22928.0,
+    "roe": 15.9,
+    "roce": 15.8,
+    "pass": true
+  },
+  "FLUOROCHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 61345.0,
+    "roe": 7.8,
+    "roce": 9.6,
+    "pass": false
+  },
+  "GMDCLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13666.0,
+    "roe": 8.6,
+    "roce": 10.8,
+    "pass": false
+  },
+  "HBLENGINE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 19659.0,
+    "roe": 45.3,
+    "roce": 59.3,
+    "pass": true
+  },
+  "HDBFS.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "HDFCAMC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 113763.0,
+    "roe": 32.9,
+    "roce": 42.9,
+    "pass": true
+  },
+  "HEGAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11122.0,
+    "roe": 4.5,
+    "roce": 6.0,
+    "pass": false
+  },
+  "HFCL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 26441.0,
+    "roe": 7.0,
+    "roce": 10.8,
+    "pass": false
+  },
+  "HEXT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28672.0,
+    "roe": 26.6,
+    "roce": 33.5,
+    "pass": true
+  },
+  "HSCL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 28004.0,
+    "roe": 17.8,
+    "roce": 22.1,
+    "pass": true
+  },
+  "HINDCOPPER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 36297.0,
+    "roe": 32.9,
+    "roce": 42.4,
+    "pass": true
+  },
+  "HINDZINC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 222886.0,
+    "roe": 76.8,
+    "roce": 69.5,
+    "pass": true
+  },
+  "POWERINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 136523.0,
+    "roe": 21.9,
+    "roce": 29.4,
+    "pass": true
+  },
+  "HOMEFIRST.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 9433.0,
+    "roe": 15.7,
+    "roce": 11.1,
+    "pass": true
+  },
+  "HONASA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18810.0,
+    "roe": 15.7,
+    "roce": 19.2,
+    "pass": true
+  },
+  "HONAUT.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "HUDCO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29468.0,
+    "roe": 20.0,
+    "roce": 8.4,
+    "pass": true
+  },
+  "HYUNDAI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 149796.0,
+    "roe": 29.9,
+    "roce": 38.4,
+    "pass": true
+  },
+  "ICICILIFE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 64654.0,
+    "roe": 10.0,
+    "roce": 8.4,
+    "pass": true
+  },
+  "ICICIAMC.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "IDBI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 77933.0,
+    "roe": 14.1,
+    "roce": 5.9,
+    "pass": true
+  },
+  "IFCI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13676.0,
+    "roe": 2.0,
+    "roce": 4.9,
+    "pass": false
+  },
+  "IIFL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19625.0,
+    "roe": 12.6,
+    "roce": 10.9,
+    "pass": true
+  },
+  "INOXINDIA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 24884.0,
+    "roe": 26.1,
+    "roce": 33.5,
+    "pass": true
+  },
+  "IRB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19156.0,
+    "roe": 6.5,
+    "roce": 7.3,
+    "pass": false
+  },
+  "IRCON.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 10068.0,
+    "roe": 8.6,
+    "roce": 9.3,
+    "pass": false
+  },
+  "ITCHOTELS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 41208.0,
+    "roe": 7.9,
+    "roce": 11.2,
+    "pass": false
+  },
+  "ITI.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 23790.0,
+    "roe": -8.9,
+    "roce": 2.1,
+    "pass": false
+  },
+  "INDIACEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7986.0,
+    "roe": 0.5,
+    "roce": 1.4,
+    "pass": false
+  },
+  "INDIAMART.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8649.0,
+    "roe": 20.7,
+    "roce": 28.0,
+    "pass": true
+  },
+  "INDIANB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 118257.0,
+    "roe": 16.5,
+    "roce": 6.3,
+    "pass": true
+  },
+  "IEX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9572.0,
+    "roe": 39.4,
+    "roce": 51.8,
+    "pass": true
+  },
+  "IOB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 53187.0,
+    "roe": 14.9,
+    "roce": 6.1,
+    "pass": true
+  },
+  "IREDA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32812.0,
+    "roe": 15.6,
+    "roce": 8.7,
+    "pass": true
+  },
+  "IGL.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "INDUSINDBK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 77007.0,
+    "roe": 1.4,
+    "roce": 5.7,
+    "pass": false
+  },
+  "INOXWIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8773.0,
+    "roe": 7.5,
+    "roce": 10.6,
+    "pass": false
+  },
+  "INTELLECT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6990.0,
+    "roe": 10.9,
+    "roce": 14.7,
+    "pass": true
+  },
+  "IGIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 20426.0,
+    "roe": 55.8,
+    "roce": 69.2,
+    "pass": true
+  },
+  "IKS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 25035.0,
+    "roe": 31.4,
+    "roce": 31.5,
+    "pass": true
+  },
+  "IPCALAB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 45593.0,
+    "roe": 15.7,
+    "roce": 17.0,
+    "pass": true
+  },
+  "JKCEMENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 38307.0,
+    "roe": 15.6,
+    "roce": 15.1,
+    "pass": true
+  },
+  "JBMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11557.0,
+    "roe": 11.2,
+    "roce": 13.3,
+    "pass": true
+  },
+  "JKTYRE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9802.0,
+    "roe": 17.6,
+    "roce": 16.6,
+    "pass": true
+  },
+  "JMFINANCIL.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "JSWCEMENT.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "JSWENERGY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 88411.0,
+    "roe": 7.6,
+    "roce": 8.2,
+    "pass": false
+  },
+  "JSWINFRA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 75981.0,
+    "roe": 3.3,
+    "roce": 8.8,
+    "pass": false
+  },
+  "JAINREC.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "JPPOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7580.0,
+    "roe": 3.6,
+    "roce": 7.0,
+    "pass": false
+  },
+  "J&KBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14646.0,
+    "roe": 15.2,
+    "roce": 5.8,
+    "pass": true
+  },
+  "JINDALSAW.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 14715.0,
+    "roe": 8.2,
+    "roce": 10.4,
+    "pass": false
+  },
+  "JSL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 58021.0,
+    "roe": 17.7,
+    "roce": 19.3,
+    "pass": true
+  },
+  "JUBLFOOD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 27410.0,
+    "roe": 21.0,
+    "roce": 14.8,
+    "pass": true
+  },
+  "JUBLINGREA.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "JWL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8456.0,
+    "roe": 6.3,
+    "roce": 9.0,
+    "pass": false
+  },
+  "JYOTICNC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 27236.0,
+    "roe": 18.2,
+    "roce": 21.3,
+    "pass": true
+  },
+  "KPRMILL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 42429.0,
+    "roe": 14.4,
+    "roce": 18.0,
+    "pass": true
+  },
+  "KEI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 33980.0,
+    "roe": 14.7,
+    "roce": 20.0,
+    "pass": true
+  },
+  "KPITTECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15226.0,
+    "roe": 27.9,
+    "roce": 33.2,
+    "pass": true
+  },
+  "KSB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 10711.0,
+    "roe": 18.4,
+    "roce": 24.7,
+    "pass": true
+  },
+  "KAJARIACER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17657.0,
+    "roe": 17.9,
+    "roce": 23.4,
+    "pass": true
+  },
+  "KPIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 22646.0,
+    "roe": 13.7,
+    "roce": 18.3,
+    "pass": true
+  },
+  "KALYANKJIL.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "KARURVYSYA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29340.0,
+    "roe": 19.1,
+    "roce": 7.6,
+    "pass": true
+  },
+  "KAYNES.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18086.0,
+    "roe": 6.6,
+    "roce": 10.0,
+    "pass": false
+  },
+  "KEC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8355.0,
+    "roe": 6.4,
+    "roce": 12.5,
+    "pass": false
+  },
+  "KFINTECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17036.0,
+    "roe": 21.6,
+    "roce": 29.2,
+    "pass": true
+  },
+  "KIRLOSBROS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12841.0,
+    "roe": 17.3,
+    "roce": 20.4,
+    "pass": true
+  },
+  "KIRLOSENG.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 23639.0,
+    "roe": 14.9,
+    "roce": 18.7,
+    "pass": true
+  },
+  "KIMS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 32194.0,
+    "roe": 11.3,
+    "roce": 9.5,
+    "pass": true
+  },
+  "LTF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 64458.0,
+    "roe": 11.2,
+    "roce": 8.4,
+    "pass": true
+  },
+  "LTTS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 50059.0,
+    "roe": 21.6,
+    "roce": 26.8,
+    "pass": true
+  },
+  "LGEINDIA.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "LICHSGFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29882.0,
+    "roe": 14.4,
+    "roce": 8.6,
+    "pass": true
+  },
+  "LTFOODS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14255.0,
+    "roe": 14.8,
+    "roce": 17.6,
+    "pass": true
+  },
+  "LTM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 123323.0,
+    "roe": 23.8,
+    "roce": 30.4,
+    "pass": true
+  },
+  "LAURUSLABS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 154429.0,
+    "roe": 18.3,
+    "roce": 17.8,
+    "pass": true
+  },
+  "LEMONTREE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 9044.0,
+    "roe": 19.2,
+    "roce": 14.1,
+    "pass": true
+  },
+  "LENSKART.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "LINDEINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 52187.0,
+    "roe": 13.8,
+    "roce": 18.2,
+    "pass": true
+  },
+  "LLOYDSME.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 89620.0,
+    "roe": 35.1,
+    "roce": 35.9,
+    "pass": true
+  },
+  "LODHA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 124716.0,
+    "roe": 13.9,
+    "roce": 14.5,
+    "pass": true
+  },
+  "MMTC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7288.0,
+    "roe": 5.2,
+    "roce": 8.7,
+    "pass": false
+  },
+  "MRF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 54902.0,
+    "roe": 12.4,
+    "roce": 16.4,
+    "pass": true
+  },
+  "MTARTECH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 22390.0,
+    "roe": 12.4,
+    "roce": 15.1,
+    "pass": true
+  },
+  "MGL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10999.0,
+    "roe": 12.8,
+    "roce": 17.0,
+    "pass": true
+  },
+  "M&MFIN.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 35394.0,
+    "roe": 12.3,
+    "roce": 8.7,
+    "pass": true
+  },
+  "MANAPPURAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 23183.0,
+    "roe": 7.0,
+    "roce": 8.2,
+    "pass": false
+  },
+  "MRPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 26280.0,
+    "roe": 14.5,
+    "roce": 18.0,
+    "pass": true
+  },
+  "MFSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 48406.0,
+    "roe": 1.5,
+    "roce": 2.9,
+    "pass": false
+  },
+  "MAZDOCK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 76221.0,
+    "roe": 29.2,
+    "roce": 36.0,
+    "pass": true
+  },
+  "MEESHO.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 124895.0,
+    "roe": -46.2,
+    "roce": -40.0,
+    "pass": false
+  },
+  "MINDACORP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 20158.0,
+    "roe": 11.7,
+    "roce": 12.1,
+    "pass": true
+  },
+  "MSUMI.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "MOTILALOFS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 79035.0,
+    "roe": 15.5,
+    "roce": 12.7,
+    "pass": true
+  },
+  "MPHASIS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 45264.0,
+    "roe": 22.3,
+    "roce": 28.2,
+    "pass": true
+  },
+  "MCX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 101895.0,
+    "roe": 43.4,
+    "roce": 57.9,
+    "pass": true
+  },
+  "NATCOPHARM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16963.0,
+    "roe": 17.1,
+    "roce": 17.4,
+    "pass": true
+  },
+  "NBCC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19562.0,
+    "roe": 23.3,
+    "roce": 30.3,
+    "pass": true
+  },
+  "NCC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 7092.0,
+    "roe": 9.2,
+    "roce": 16.8,
+    "pass": false
+  },
+  "NLCINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 30707.0,
+    "roe": 13.9,
+    "roce": 8.4,
+    "pass": true
+  },
+  "NMDC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 57200.0,
+    "roe": 23.4,
+    "roce": 27.6,
+    "pass": true
+  },
+  "NSLNISP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10251.0,
+    "roe": 0.5,
+    "roce": 3.1,
+    "pass": false
+  },
+  "NTPCGREEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 66475.0,
+    "roe": 2.2,
+    "roce": 4.3,
+    "pass": false
+  },
+  "NH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 40633.0,
+    "roe": 20.5,
+    "roce": 15.5,
+    "pass": true
+  },
+  "NATIONALUM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 53529.0,
+    "roe": 29.2,
+    "roce": 39.2,
+    "pass": true
+  },
+  "NAVA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14454.0,
+    "roe": 14.2,
+    "roce": 16.5,
+    "pass": true
+  },
+  "NAVINFLUOR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 60532.0,
+    "roe": 15.5,
+    "roce": 20.8,
+    "pass": true
+  },
+  "NETWEB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 25884.0,
+    "roe": 32.8,
+    "roce": 37.5,
+    "pass": true
+  },
+  "NEULANDLAB.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 30461.0,
+    "roe": 21.3,
+    "roce": 26.5,
+    "pass": true
+  },
+  "NAM-INDIA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 63428.0,
+    "roe": 34.5,
+    "roce": 43.8,
+    "pass": true
+  },
+  "NUVAMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32315.0,
+    "roe": 28.2,
+    "roce": 23.7,
+    "pass": true
+  },
+  "NUVOCO.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "OIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 67935.0,
+    "roe": 9.4,
+    "roce": 10.4,
+    "pass": false
+  },
+  "OLAELEC.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 14986.0,
+    "roe": -43.2,
+    "roce": -19.9,
+    "pass": false
+  },
+  "OLECTRA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8483.0,
+    "roe": 15.6,
+    "roce": 21.0,
+    "pass": true
+  },
+  "PAYTM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 106788.0,
+    "roe": 3.7,
+    "roce": 3.8,
+    "pass": false
+  },
+  "ONESOURCE.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 15794.0,
+    "roe": -1.1,
+    "roce": 0.6,
+    "pass": false
+  },
+  "POLICYBZR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 55890.0,
+    "roe": 0.3,
+    "roce": 0.4,
+    "pass": false
+  },
+  "PCBL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 9439.0,
+    "roe": 6.3,
+    "roce": 8.5,
+    "pass": false
+  },
+  "PGEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15580.0,
+    "roe": 4.8,
+    "roce": 6.6,
+    "pass": false
+  },
+  "PIIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19614.0,
+    "roe": 14.2,
+    "roce": 18.0,
+    "pass": true
+  },
+  "PNBHOUSING.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28323.0,
+    "roe": 12.7,
+    "roce": 9.4,
+    "pass": true
+  },
+  "PTCIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 42418.0,
+    "roe": 7.2,
+    "roce": 8.6,
+    "pass": false
+  },
+  "PVRINOX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15947.0,
+    "roe": 2.6,
+    "roce": 6.7,
+    "pass": false
+  },
+  "PAGEIND.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 33131.0,
+    "roe": 54.3,
+    "roce": 64.4,
+    "pass": true
+  },
+  "PARADEEP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15178.0,
+    "roe": 16.2,
+    "roce": 15.4,
+    "pass": true
+  },
+  "PATANJALI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32426.0,
+    "roe": 16.0,
+    "roce": 12.1,
+    "pass": true
+  },
+  "PETRONET.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 50385.0,
+    "roe": 18.4,
+    "roce": 22.6,
+    "pass": true
+  },
+  "PHOENIXLTD.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 81517.0,
+    "roe": 11.0,
+    "roce": 12.4,
+    "pass": true
+  },
+  "PWL.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 42098.0,
+    "roe": -0.6,
+    "roce": 4.0,
+    "pass": false
+  },
+  "PINELABS.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "PIRAMALFIN.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "PPLPHARMA.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 36448.0,
+    "roe": -3.8,
+    "roce": 2.5,
+    "pass": false
+  },
+  "POLYMED.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19912.0,
+    "roe": 9.8,
+    "roce": 12.5,
+    "pass": false
+  },
+  "POONAWALLA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 50800.0,
+    "roe": 5.9,
+    "roce": 7.5,
+    "pass": false
+  },
+  "PREMIERENE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32212.0,
+    "roe": 41.5,
+    "roce": 32.7,
+    "pass": true
+  },
+  "PRESTIGE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 71516.0,
+    "roe": 7.5,
+    "roce": 10.4,
+    "pass": false
+  },
+  "PFOCUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19115.0,
+    "roe": 15.7,
+    "roce": 11.3,
+    "pass": true
+  },
+  "PRIVISCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16224.0,
+    "roe": 28.2,
+    "roce": 26.6,
+    "pass": true
+  },
+  "RRKABEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17701.0,
+    "roe": 21.3,
+    "roce": 28.1,
+    "pass": true
+  },
+  "RBLBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 63672.0,
+    "roe": 5.1,
+    "roce": 5.8,
+    "pass": false
+  },
+  "RHIM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7176.0,
+    "roe": 2.8,
+    "roce": 6.5,
+    "pass": false
+  },
+  "RITES.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "RADICO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 57267.0,
+    "roe": 20.6,
+    "roce": 24.5,
+    "pass": true
+  },
+  "RVNL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 38385.0,
+    "roe": 9.0,
+    "roce": 10.8,
+    "pass": false
+  },
+  "RAILTEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7549.0,
+    "roe": 17.1,
+    "roce": 22.8,
+    "pass": true
+  },
+  "RAINBOW.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13395.0,
+    "roe": 16.7,
+    "roce": 17.4,
+    "pass": true
+  },
+  "RKFORGE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16507.0,
+    "roe": 2.9,
+    "roce": 6.2,
+    "pass": false
+  },
+  "REDINGTON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 25165.0,
+    "roe": 25.1,
+    "roce": 26.4,
+    "pass": true
+  },
+  "RPOWER.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 6588.0,
+    "roe": -0.9,
+    "roce": 6.1,
+    "pass": false
+  },
+  "RUBICON.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SBICARD.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 51103.0,
+    "roe": 14.7,
+    "roce": 10.1,
+    "pass": true
+  },
+  "SJVN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 26282.0,
+    "roe": 7.0,
+    "roce": 10.2,
+    "pass": false
+  },
+  "SHRIPISTON.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 20879.0,
+    "roe": 21.4,
+    "roce": 20.8,
+    "pass": true
+  },
+  "SAGILITY.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SAILIFE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 46202.0,
+    "roe": 15.4,
+    "roce": 19.6,
+    "pass": true
+  },
+  "SAMMAANCAP.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 15859.0,
+    "roe": -3.2,
+    "roce": 4.9,
+    "pass": false
+  },
+  "SANSERA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 33296.0,
+    "roe": 11.8,
+    "roce": 14.5,
+    "pass": true
+  },
+  "SARDAEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16084.0,
+    "roe": 15.6,
+    "roce": 16.9,
+    "pass": true
+  },
+  "SCHAEFFLER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 58155.0,
+    "roe": 20.8,
+    "roce": 27.9,
+    "pass": true
+  },
+  "SCHNEIDER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 24895.0,
+    "roe": 38.2,
+    "roce": 29.6,
+    "pass": true
+  },
+  "SCI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10287.0,
+    "roe": 15.8,
+    "roce": 14.5,
+    "pass": true
+  },
+  "SHYAMMETL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 35282.0,
+    "roe": 9.7,
+    "roce": 13.0,
+    "pass": false
+  },
+  "ENRIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 119653.0,
+    "roe": 35.2,
+    "roce": 45.9,
+    "pass": true
+  },
+  "SIGNATURE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 11558.0,
+    "roe": 2.2,
+    "roce": 2.4,
+    "pass": false
+  },
+  "SOBHA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13367.0,
+    "roe": 6.5,
+    "roce": 9.5,
+    "pass": false
+  },
+  "SONACOMS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 60915.0,
+    "roe": 11.7,
+    "roce": 15.1,
+    "pass": true
+  },
+  "STARHEALTH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 37673.0,
+    "roe": 7.6,
+    "roce": 9.7,
+    "pass": false
+  },
+  "SAIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 63238.0,
+    "roe": 6.6,
+    "roce": 7.9,
+    "pass": false
+  },
+  "SUMICHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17565.0,
+    "roe": 16.2,
+    "roce": 22.1,
+    "pass": true
+  },
+  "SUNTV.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 21815.0,
+    "roe": 12.2,
+    "roce": 16.4,
+    "pass": true
+  },
+  "SUNDARMFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 45103.0,
+    "roe": 15.0,
+    "roce": 9.4,
+    "pass": true
+  },
+  "SUPREMEIND.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 37274.0,
+    "roe": 17.1,
+    "roce": 22.6,
+    "pass": true
+  },
+  "SWANCORP.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 8521.0,
+    "roe": -1.9,
+    "roce": -0.6,
+    "pass": false
+  },
+  "SWIGGY.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 58795.0,
+    "roe": -29.1,
+    "roce": -24.1,
+    "pass": false
+  },
+  "SYNGENE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17675.0,
+    "roe": 7.7,
+    "roce": 9.9,
+    "pass": false
+  },
+  "SYRMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32785.0,
+    "roe": 14.0,
+    "roce": 16.8,
+    "pass": true
+  },
+  "TBOTEK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16443.0,
+    "roe": 17.5,
+    "roce": 18.3,
+    "pass": true
+  },
+  "TDPOWERSYS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 20113.0,
+    "roe": 24.7,
+    "roce": 34.0,
+    "pass": true
+  },
+  "TATACAP.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "TATACHEM.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 16404.0,
+    "roe": 1.3,
+    "roce": 3.4,
+    "pass": false
+  },
+  "TATACOMM.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 48220.0,
+    "roe": 7.3,
+    "roce": 8.6,
+    "pass": false
+  },
+  "TATAELXSI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 23511.0,
+    "roe": 23.6,
+    "roce": 30.0,
+    "pass": true
+  },
+  "TATAINVEST.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 29360.0,
+    "roe": 1.4,
+    "roce": 1.6,
+    "pass": false
+  },
+  "TMCV.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "TATATECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 26578.0,
+    "roe": 16.3,
+    "roce": 20.9,
+    "pass": true
+  },
+  "TTML.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5810.0,
+    "roe": 10.0,
+    "roce": -12.7,
+    "pass": true
+  },
+  "TECHNOE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11004.0,
+    "roe": 12.6,
+    "roce": 15.2,
+    "pass": true
+  },
+  "TEGA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10493.0,
+    "roe": 6.8,
+    "roce": 9.0,
+    "pass": false
+  },
+  "TEJASNET.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 6908.0,
+    "roe": -26.8,
+    "roce": -14.6,
+    "pass": false
+  },
+  "TENNIND.NS": {
+    "ts": 1797873054.5255983,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "THANGAMAYL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10544.0,
+    "roe": 28.1,
+    "roce": 25.5,
+    "pass": true
+  },
+  "NIACL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 22742.0,
+    "roe": 4.9,
+    "roce": 4.3,
+    "pass": false
+  },
+  "RAMCOCEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16858.0,
+    "roe": 3.3,
+    "roce": 6.2,
+    "pass": false
+  },
+  "THERMAX.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 32285.0,
+    "roe": 12.0,
+    "roce": 13.9,
+    "pass": true
+  },
+  "TIMKEN.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 23176.0,
+    "roe": 14.3,
+    "roce": 19.0,
+    "pass": true
+  },
+  "TITAGARH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 9542.0,
+    "roe": 7.9,
+    "roce": 12.1,
+    "pass": false
+  },
+  "TORNTPOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 58193.0,
+    "roe": 12.8,
+    "roce": 13.7,
+    "pass": true
+  },
+  "TARIL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8202.0,
+    "roe": 19.1,
+    "roce": 23.3,
+    "pass": true
+  },
+  "TRIDENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12557.0,
+    "roe": 8.0,
+    "roce": 9.8,
+    "pass": false
+  },
+  "TRITURBINE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15337.0,
+    "roe": 29.1,
+    "roce": 39.2,
+    "pass": true
+  },
+  "TIINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 38740.0,
+    "roe": 15.1,
+    "roce": 19.6,
+    "pass": true
+  },
+  "UCOBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 28277.0,
+    "roe": 8.6,
+    "roce": 5.5,
+    "pass": false
+  },
+  "UNOMINDA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 77311.0,
+    "roe": 19.3,
+    "roce": 19.6,
+    "pass": true
+  },
+  "UPL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 40782.0,
+    "roe": 6.4,
+    "roce": 8.7,
+    "pass": false
+  },
+  "UTIAMC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 10489.0,
+    "roe": 10.3,
+    "roce": 15.6,
+    "pass": true
+  },
+  "UBL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 32963.0,
+    "roe": 8.4,
+    "roce": 10.7,
+    "pass": false
+  },
+  "URBANCO.NS": {
+    "ts": 1797660465.9397058,
+    "mcap_cr": 35113.0,
+    "roe": -12.0,
+    "roce": -7.8,
+    "pass": false
+  },
+  "USHAMART.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 13272.0,
+    "roe": 20.9,
+    "roce": 28.6,
+    "pass": true
+  },
+  "VTL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14347.0,
+    "roe": 7.2,
+    "roce": 8.7,
+    "pass": false
+  },
+  "VIJAYA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16001.0,
+    "roe": 20.0,
+    "roce": 21.5,
+    "pass": true
+  },
+  "VMM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 39231.0,
+    "roe": 12.2,
+    "roce": 15.2,
+    "pass": true
+  },
+  "IDEA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 117010.0,
+    "roe": 10.0,
+    "roce": -1.7,
+    "pass": true
+  },
+  "VOLTAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 38548.0,
+    "roe": 4.4,
+    "roce": 5.8,
+    "pass": false
+  },
+  "WAAREEENER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 56082.0,
+    "roe": 32.5,
+    "roce": 38.4,
+    "pass": true
+  },
+  "WELCORP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 60718.0,
+    "roe": 19.4,
+    "roce": 22.9,
+    "pass": true
+  },
+  "WELSPUNLIV.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 25338.0,
+    "roe": 4.5,
+    "roce": 6.3,
+    "pass": false
+  },
+  "WHIRLPOOL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9504.0,
+    "roe": 7.7,
+    "roce": 10.7,
+    "pass": false
+  },
+  "WOCKPHARMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 37307.0,
+    "roe": 6.1,
+    "roce": 7.5,
+    "pass": false
+  },
+  "ZFCVINDIA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 21964.0,
+    "roe": 14.6,
+    "roce": 19.4,
+    "pass": true
+  },
+  "ZEEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5754.0,
+    "roe": 2.4,
+    "roce": 2.7,
+    "pass": false
+  },
+  "ZENTEC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17552.0,
+    "roe": 8.3,
+    "roce": 11.2,
+    "pass": false
+  },
+  "ZENSARTECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12503.0,
+    "roe": 20.9,
+    "roce": 26.0,
+    "pass": true
+  },
+  "ZYDUSWELL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14077.0,
+    "roe": 1.1,
+    "roce": 1.7,
+    "pass": false
+  },
+  "ECLERX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15659.0,
+    "roe": 34.9,
+    "roce": 40.9,
+    "pass": true
+  },
+  "^NSEI": {
+    "ts": 1797842030.0527225,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "GC=F": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "USDINR=X": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^BSESN": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^NSMIDCP": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNX100": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXCONSUM": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SI=F": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^INDIAVIX": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^NSEMDCP50": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNX200": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXPSE": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXPHARMA": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CRSLDX": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXAUTO": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXFMCG": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXPSUBANK": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^NSEBANK": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXIT": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXMETAL": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXREALTY": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXENERGY": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXMNC": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "^CNXINFRA": {
+    "ts": 1797855104.5769174,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AEROFLEX.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6817.0,
+    "roe": 14.1,
+    "roce": 18.9,
+    "pass": true
+  },
+  "ADVENZYMES.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 3308.0,
+    "roe": 10.5,
+    "roce": 14.0,
+    "pass": true
+  },
+  "AARTIPHARM.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 10799.0,
+    "roe": 8.6,
+    "roce": 10.7,
+    "pass": false
+  },
+  "AKUMS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 15059.0,
+    "roe": 8.4,
+    "roce": 14.9,
+    "pass": false
+  },
+  "AXISCADES.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 7633.0,
+    "roe": 11.5,
+    "roce": 15.4,
+    "pass": true
+  },
+  "ABLBL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 8664.0,
+    "roe": 14.9,
+    "roce": 15.0,
+    "pass": true
+  },
+  "ABFRL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4086.0,
+    "roe": -13.6,
+    "roce": -3.8,
+    "pass": false
+  },
+  "AVL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6195.0,
+    "roe": 18.7,
+    "roce": 17.1,
+    "pass": true
+  },
+  "ARVINDFASN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4093.0,
+    "roe": 14.1,
+    "roce": 19.6,
+    "pass": true
+  },
+  "ARVIND.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 15073.0,
+    "roe": 10.8,
+    "roce": 14.7,
+    "pass": true
+  },
+  "APOLLO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 15407.0,
+    "roe": 11.8,
+    "roce": 14.5,
+    "pass": true
+  },
+  "ASHAPURMIN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 3894.0,
+    "roe": 28.0,
+    "roce": 20.9,
+    "pass": true
+  },
+  "ALKYLAMINE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 7534.0,
+    "roe": 41.4,
+    "roce": 41.3,
+    "pass": true
+  },
+  "ACI.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 7062.0,
+    "roe": 5.4,
+    "roce": 7.4,
+    "pass": false
+  },
+  "ASHOKA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 2866.0,
+    "roe": 15.1,
+    "roce": 26.4,
+    "pass": false
+  },
+  "ASTRAMICRO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 17162.0,
+    "roe": 16.0,
+    "roce": 20.3,
+    "pass": true
+  },
+  "AVALON.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 16343.0,
+    "roe": 16.7,
+    "roce": 19.3,
+    "pass": true
+  },
+  "BANCOINDIA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 9975.0,
+    "roe": 31.1,
+    "roce": 30.9,
+    "pass": true
+  },
+  "BALUFORGE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5926.0,
+    "roe": 19.6,
+    "roce": 22.7,
+    "pass": true
+  },
+  "AURIONPRO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 3032.0,
+    "roe": 13.2,
+    "roce": 16.3,
+    "pass": true
+  },
+  "BAJAJCON.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4598.0,
+    "roe": 24.7,
+    "roce": 30.0,
+    "pass": true
+  },
+  "BALAMINES.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5571.0,
+    "roe": 8.8,
+    "roce": 11.0,
+    "pass": false
+  },
+  "BLACKBUCK.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 9862.0,
+    "roe": 12.2,
+    "roce": 12.8,
+    "pass": true
+  },
+  "BIRLACORPN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6095.0,
+    "roe": 7.8,
+    "roce": 9.8,
+    "pass": false
+  },
+  "BORORENEW.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5190.0,
+    "roe": 25.7,
+    "roce": 25.3,
+    "pass": true
+  },
+  "MAPMYINDIA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4317.0,
+    "roe": 13.9,
+    "roce": 19.1,
+    "pass": true
+  },
+  "CAMPUS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6663.0,
+    "roe": 29.5,
+    "roce": 31.8,
+    "pass": true
+  },
+  "BLUEJET.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 9210.0,
+    "roe": 52.1,
+    "roce": 57.3,
+    "pass": true
+  },
+  "CEIGALL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6615.0,
+    "roe": 15.3,
+    "roce": 17.0,
+    "pass": true
+  },
+  "CMSINFO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 3292.0,
+    "roe": 12.8,
+    "roce": 17.9,
+    "pass": true
+  },
+  "CELLO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 7818.0,
+    "roe": 13.2,
+    "roce": 17.4,
+    "pass": true
+  },
+  "CENTUM.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 7952.0,
+    "roe": -12.5,
+    "roce": 25.5,
+    "pass": false
+  },
+  "CHALET.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 20447.0,
+    "roe": 19.0,
+    "roce": 17.0,
+    "pass": true
+  },
+  "CERA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5967.0,
+    "roe": 18.2,
+    "roce": 22.4,
+    "pass": true
+  },
+  "DBL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5672.0,
+    "roe": 9.6,
+    "roce": 13.1,
+    "pass": false
+  },
+  "DATAMATICS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 3872.0,
+    "roe": 16.0,
+    "roce": 20.4,
+    "pass": true
+  },
+  "DIACABS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 23728.0,
+    "roe": 1.0,
+    "roce": 11.8,
+    "pass": false
+  },
+  "CSBBANK.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4623.0,
+    "roe": 13.5,
+    "roce": 7.0,
+    "pass": true
+  },
+  "DCBBANK.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6686.0,
+    "roe": 12.0,
+    "roce": 7.4,
+    "pass": true
+  },
+  "EPL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 6539.0,
+    "roe": 16.1,
+    "roce": 17.8,
+    "pass": true
+  },
+  "DYNAMATECH.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 10244.0,
+    "roe": 6.7,
+    "roce": 10.2,
+    "pass": false
+  },
+  "E2E.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 8957.0,
+    "roe": -0.9,
+    "roce": -0.9,
+    "pass": false
+  },
+  "ELECTCAST.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3499.0,
+    "roe": 3.0,
+    "roce": 5.0,
+    "pass": false
+  },
+  "EDELWEISS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10512.0,
+    "roe": 14.2,
+    "roce": 14.1,
+    "pass": true
+  },
+  "EMIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5050.0,
+    "roe": 6.5,
+    "roce": 8.2,
+    "pass": false
+  },
+  "ELLEN.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3462.0,
+    "roe": 13.4,
+    "roce": 14.5,
+    "pass": true
+  },
+  "EMBDL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6983.0,
+    "roe": -9.2,
+    "roce": -2.4,
+    "pass": false
+  },
+  "EIEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2724.0,
+    "roe": 16.8,
+    "roce": 20.2,
+    "pass": false
+  },
+  "ENTERO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7512.0,
+    "roe": 1.8,
+    "roce": 2.2,
+    "pass": false
+  },
+  "ERIS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 18111.0,
+    "roe": 18.7,
+    "roce": 14.1,
+    "pass": true
+  },
+  "EQUITASBNK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5636.0,
+    "roe": 1.7,
+    "roce": 6.4,
+    "pass": false
+  },
+  "FEDFINA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 4699.0,
+    "roe": 12.6,
+    "roce": 9.1,
+    "pass": true
+  },
+  "FIEMIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5431.0,
+    "roe": 22.5,
+    "roce": 29.3,
+    "pass": true
+  },
+  "FINPIPE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8197.0,
+    "roe": 8.9,
+    "roce": 11.4,
+    "pass": false
+  },
+  "GENUSPOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6682.0,
+    "roe": 30.9,
+    "roce": 25.3,
+    "pass": true
+  },
+  "GRWRHITECH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 16666.0,
+    "roe": 13.5,
+    "roce": 18.1,
+    "pass": true
+  },
+  "GMRP&UI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6753.0,
+    "roe": -42.8,
+    "roce": 12.0,
+    "pass": false
+  },
+  "GODREJAGRO.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 11367.0,
+    "roe": 20.9,
+    "roce": 19.2,
+    "pass": true
+  },
+  "GOKEX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6819.0,
+    "roe": 4.1,
+    "roce": 7.7,
+    "pass": false
+  },
+  "GOKULAGRO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5438.0,
+    "roe": 31.2,
+    "roce": 38.7,
+    "pass": true
+  },
+  "GOLDIAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4261.0,
+    "roe": 11.5,
+    "roce": 14.8,
+    "pass": true
+  },
+  "GREAVESCOT.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 8474.0,
+    "roe": 14.7,
+    "roce": 20.1,
+    "pass": true
+  },
+  "GUJALKALI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3998.0,
+    "roe": 0.4,
+    "roce": 1.7,
+    "pass": false
+  },
+  "GAEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6410.0,
+    "roe": 9.7,
+    "roce": 12.5,
+    "pass": false
+  },
+  "GRINDWELL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19011.0,
+    "roe": 16.2,
+    "roce": 21.2,
+    "pass": true
+  },
+  "GNFC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6155.0,
+    "roe": 9.2,
+    "roce": 12.2,
+    "pass": false
+  },
+  "GPPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7646.0,
+    "roe": 20.8,
+    "roce": 28.1,
+    "pass": true
+  },
+  "GSFC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5184.0,
+    "roe": 5.4,
+    "roce": 7.1,
+    "pass": false
+  },
+  "HGINFRA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2335.0,
+    "roe": 9.6,
+    "roce": 11.3,
+    "pass": false
+  },
+  "HAPPSTMNDS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4296.0,
+    "roe": 15.2,
+    "roce": 13.3,
+    "pass": true
+  },
+  "HCG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9592.0,
+    "roe": 4.7,
+    "roce": 6.1,
+    "pass": false
+  },
+  "HCC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3652.0,
+    "roe": 7.7,
+    "roce": 18.8,
+    "pass": false
+  },
+  "IFBIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4778.0,
+    "roe": 15.7,
+    "roce": 19.5,
+    "pass": true
+  },
+  "HAPPYFORGE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16760.0,
+    "roe": 15.0,
+    "roce": 18.0,
+    "pass": true
+  },
+  "HERITGFOOD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3248.0,
+    "roe": 12.6,
+    "roce": 14.8,
+    "pass": true
+  },
+  "INDGN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 17304.0,
+    "roe": 10.7,
+    "roce": 14.3,
+    "pass": true
+  },
+  "IIFLCAPS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11938.0,
+    "roe": 16.2,
+    "roce": 21.1,
+    "pass": true
+  },
+  "INDIAGLYCO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1595.0,
+    "roe": 11.3,
+    "roce": 12.4,
+    "pass": false
+  },
+  "IMFA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5143.0,
+    "roe": 16.8,
+    "roce": 18.4,
+    "pass": true
+  },
+  "JAIBALAJI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5570.0,
+    "roe": 30.7,
+    "roce": 36.1,
+    "pass": true
+  },
+  "IONEXCHANG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3686.0,
+    "roe": 11.1,
+    "roce": 13.4,
+    "pass": true
+  },
+  "ICIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13528.0,
+    "roe": 5.5,
+    "roce": 8.2,
+    "pass": false
+  },
+  "INDIGOPNTS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5136.0,
+    "roe": 13.4,
+    "roce": 17.9,
+    "pass": true
+  },
+  "JKPAPER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6368.0,
+    "roe": 4.8,
+    "roce": 7.5,
+    "pass": false
+  },
+  "JSFB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3795.0,
+    "roe": 7.6,
+    "roce": 7.5,
+    "pass": false
+  },
+  "JSLL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3730.0,
+    "roe": 61.3,
+    "roce": 64.4,
+    "pass": true
+  },
+  "JAMNAAUTO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4605.0,
+    "roe": 22.3,
+    "roce": 26.0,
+    "pass": true
+  },
+  "JUSTDIAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5743.0,
+    "roe": 3.6,
+    "roce": 4.8,
+    "pass": false
+  },
+  "JAYNECOIND.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 9178.0,
+    "roe": 18.0,
+    "roce": 20.7,
+    "pass": true
+  },
+  "KNRCON.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2644.0,
+    "roe": 8.8,
+    "roce": 10.4,
+    "pass": false
+  },
+  "JUBLPHARMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18950.0,
+    "roe": 3.1,
+    "roce": 1.8,
+    "pass": false
+  },
+  "JYOTHYLAB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7491.0,
+    "roe": 21.7,
+    "roce": 28.7,
+    "pass": true
+  },
+  "KPIGREEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5570.0,
+    "roe": 16.9,
+    "roce": 13.7,
+    "pass": true
+  },
+  "KRN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6906.0,
+    "roe": 13.3,
+    "roce": 16.0,
+    "pass": true
+  },
+  "KRBL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8290.0,
+    "roe": 11.8,
+    "roce": 15.2,
+    "pass": true
+  },
+  "KANSAINER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 14742.0,
+    "roe": 8.9,
+    "roce": 12.0,
+    "pass": false
+  },
+  "KTKBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10371.0,
+    "roe": 10.4,
+    "roce": 6.1,
+    "pass": true
+  },
+  "KSCL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3734.0,
+    "roe": 15.0,
+    "roce": 15.8,
+    "pass": true
+  },
+  "KIRLPNU.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9779.0,
+    "roe": 22.7,
+    "roce": 30.3,
+    "pass": true
+  },
+  "KMEW.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9369.0,
+    "roe": 20.0,
+    "roce": 16.3,
+    "pass": true
+  },
+  "KITEX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3403.0,
+    "roe": 3.9,
+    "roce": 5.9,
+    "pass": false
+  },
+  "THELEELA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 25523.0,
+    "roe": 8.2,
+    "roce": 8.7,
+    "pass": false
+  },
+  "LATENTVIEW.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3753.0,
+    "roe": 10.1,
+    "roce": 13.2,
+    "pass": true
+  },
+  "LXCHEM.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "IXIGO.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 6672.0,
+    "roe": 5.0,
+    "roce": 6.1,
+    "pass": false
+  },
+  "LLOYDSENGG.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 11411.0,
+    "roe": 10.6,
+    "roce": 14.6,
+    "pass": true
+  },
+  "LLOYDSENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8194.0,
+    "roe": 0.3,
+    "roce": 3.7,
+    "pass": false
+  },
+  "LUMAXTECH.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "LUMAXIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5255.0,
+    "roe": 22.0,
+    "roce": 17.7,
+    "pass": true
+  },
+  "MOIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4781.0,
+    "roe": 9.8,
+    "roce": 12.4,
+    "pass": false
+  },
+  "MANORAMA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "MSTCLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4312.0,
+    "roe": 26.5,
+    "roce": 30.2,
+    "pass": true
+  },
+  "MBAPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8851.0,
+    "roe": 31.3,
+    "roce": 19.3,
+    "pass": true
+  },
+  "MARKSANS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12858.0,
+    "roe": 19.8,
+    "roce": 25.6,
+    "pass": true
+  },
+  "MASTEK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4740.0,
+    "roe": 15.3,
+    "roce": 17.7,
+    "pass": true
+  },
+  "MEDPLUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7293.0,
+    "roe": 11.7,
+    "roce": 12.6,
+    "pass": true
+  },
+  "METROPOLIS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 13603.0,
+    "roe": 12.2,
+    "roce": 15.9,
+    "pass": true
+  },
+  "BECTORFOOD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7185.0,
+    "roe": 10.4,
+    "roce": 12.9,
+    "pass": true
+  },
+  "MIDHANI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7315.0,
+    "roe": 8.9,
+    "roce": 11.4,
+    "pass": false
+  },
+  "NEOGEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7474.0,
+    "roe": 5.6,
+    "roce": 9.9,
+    "pass": false
+  },
+  "NAZARA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15038.0,
+    "roe": 1.9,
+    "roce": 1.8,
+    "pass": false
+  },
+  "NETWORK18.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3545.0,
+    "roe": 0.8,
+    "roce": 3.0,
+    "pass": false
+  },
+  "NFL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3096.0,
+    "roe": 7.5,
+    "roce": 9.1,
+    "pass": false
+  },
+  "NEWGEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5276.0,
+    "roe": 20.2,
+    "roce": 25.4,
+    "pass": true
+  },
+  "NIVABUPA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13645.0,
+    "roe": 3.5,
+    "roce": 3.1,
+    "pass": false
+  },
+  "NORTHARC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3762.0,
+    "roe": 11.8,
+    "roce": 10.0,
+    "pass": true
+  },
+  "PCJEWELLER.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 13388.0,
+    "roe": 10.0,
+    "roce": 9.6,
+    "pass": false
+  },
+  "OSWALPUMPS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2425.0,
+    "roe": 29.2,
+    "roce": 31.5,
+    "pass": false
+  },
+  "PNGJL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8237.0,
+    "roe": 23.5,
+    "roce": 21.0,
+    "pass": true
+  },
+  "PNCINFRA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3036.0,
+    "roe": 5.8,
+    "roce": 8.8,
+    "pass": false
+  },
+  "PDSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6431.0,
+    "roe": 6.4,
+    "roce": 12.4,
+    "pass": false
+  },
+  "PARAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12910.0,
+    "roe": 12.6,
+    "roce": 17.2,
+    "pass": true
+  },
+  "PTC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3915.0,
+    "roe": 8.3,
+    "roce": 13.0,
+    "pass": false
+  },
+  "PAISALO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "PFIZER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 16696.0,
+    "roe": 18.0,
+    "roce": 24.1,
+    "pass": true
+  },
+  "PICCADIL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 4196.0,
+    "roe": 17.4,
+    "roce": 18.0,
+    "pass": true
+  },
+  "PGIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15867.0,
+    "roe": 21.0,
+    "roce": 19.9,
+    "pass": true
+  },
+  "PRAJIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4237.0,
+    "roe": 9.8,
+    "roce": 13.3,
+    "pass": false
+  },
+  "POWERMECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7344.0,
+    "roe": 13.0,
+    "roce": 17.2,
+    "pass": true
+  },
+  "PRECWIRE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "PRICOLLTD.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 7461.0,
+    "roe": 21.8,
+    "roce": 24.5,
+    "pass": true
+  },
+  "PGHL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 9492.0,
+    "roe": 61.9,
+    "roce": 83.9,
+    "pass": true
+  },
+  "PURVA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4356.0,
+    "roe": 4.6,
+    "roce": 10.3,
+    "pass": false
+  },
+  "QUESS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 4680.0,
+    "roe": 21.3,
+    "roce": 24.0,
+    "pass": true
+  },
+  "QPOWER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13985.0,
+    "roe": 25.3,
+    "roce": 31.7,
+    "pass": true
+  },
+  "RAIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4791.0,
+    "roe": 1.0,
+    "roce": 2.3,
+    "pass": false
+  },
+  "RATEGAIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5961.0,
+    "roe": 3.7,
+    "roce": 5.1,
+    "pass": false
+  },
+  "RATNAMANI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15015.0,
+    "roe": 11.3,
+    "roce": 15.4,
+    "pass": true
+  },
+  "RALLIS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3472.0,
+    "roe": 9.6,
+    "roce": 12.8,
+    "pass": false
+  },
+  "RCF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5489.0,
+    "roe": 8.2,
+    "roce": 10.4,
+    "pass": false
+  },
+  "RAYMONDLSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3520.0,
+    "roe": 1.1,
+    "roce": 3.3,
+    "pass": false
+  },
+  "RTNPOWER.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3378.0,
+    "roe": 1.0,
+    "roce": 6.0,
+    "pass": false
+  },
+  "RELAXO.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 6316.0,
+    "roe": 8.3,
+    "roce": 11.2,
+    "pass": false
+  },
+  "REFEX.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2699.0,
+    "roe": 17.8,
+    "roce": 22.7,
+    "pass": false
+  },
+  "RESPONIND.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "RBA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6294.0,
+    "roe": -1.7,
+    "roce": 3.5,
+    "pass": false
+  },
+  "RELIGARE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 8161.0,
+    "roe": 3.2,
+    "roce": 3.5,
+    "pass": false
+  },
+  "SJS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7142.0,
+    "roe": 18.9,
+    "roce": 24.9,
+    "pass": true
+  },
+  "ROUTE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2640.0,
+    "roe": 12.6,
+    "roce": 17.4,
+    "pass": false
+  },
+  "SMLMAH.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SBFC.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8680.0,
+    "roe": 11.6,
+    "roce": 11.6,
+    "pass": true
+  },
+  "SKYGOLD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15740.0,
+    "roe": 23.9,
+    "roce": 23.7,
+    "pass": true
+  },
+  "SAMHI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3279.0,
+    "roe": 24.5,
+    "roce": 8.9,
+    "pass": true
+  },
+  "SAFARI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8105.0,
+    "roe": 16.0,
+    "roce": 19.3,
+    "pass": true
+  },
+  "SAPPHIRE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6257.0,
+    "roe": -1.0,
+    "roce": 4.0,
+    "pass": false
+  },
+  "SHAILY.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 17764.0,
+    "roe": 26.9,
+    "roce": 29.4,
+    "pass": true
+  },
+  "SAREGAMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11179.0,
+    "roe": 13.6,
+    "roce": 18.0,
+    "pass": true
+  },
+  "SANDUMA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7270.0,
+    "roe": 19.3,
+    "roce": 24.2,
+    "pass": true
+  },
+  "SENORES.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5360.0,
+    "roe": 2.8,
+    "roce": 4.2,
+    "pass": false
+  },
+  "SENCO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4524.0,
+    "roe": 25.7,
+    "roce": 21.4,
+    "pass": true
+  },
+  "SHARDACROP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5658.0,
+    "roe": 24.8,
+    "roce": 32.0,
+    "pass": true
+  },
+  "SHAKTIPUMP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4369.0,
+    "roe": 18.0,
+    "roce": 23.6,
+    "pass": true
+  },
+  "SFL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 6256.0,
+    "roe": 4.3,
+    "roce": 6.3,
+    "pass": false
+  },
+  "RENUKA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3929.0,
+    "roe": 1.0,
+    "roce": -2.9,
+    "pass": false
+  },
+  "SKIPPER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5963.0,
+    "roe": 16.3,
+    "roce": 23.5,
+    "pass": true
+  },
+  "SHILPAMED.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18681.0,
+    "roe": 4.2,
+    "roce": 4.8,
+    "pass": false
+  },
+  "SOUTHBANK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12373.0,
+    "roe": 13.5,
+    "roce": 6.4,
+    "pass": true
+  },
+  "SHAREINDIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3853.0,
+    "roe": 13.0,
+    "roce": 18.4,
+    "pass": true
+  },
+  "SWSOLAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3525.0,
+    "roe": 16.8,
+    "roce": 15.6,
+    "pass": true
+  },
+  "SONATSOFTW.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 5934.0,
+    "roe": 36.9,
+    "roce": 42.7,
+    "pass": true
+  },
+  "STAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8886.0,
+    "roe": 2.9,
+    "roce": 4.9,
+    "pass": false
+  },
+  "STYLAMIND.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SPARC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5415.0,
+    "roe": 279.0,
+    "roce": 164.0,
+    "pass": true
+  },
+  "SUDARSCHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9305.0,
+    "roe": 12.4,
+    "roce": 13.1,
+    "pass": true
+  },
+  "SUBROS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4208.0,
+    "roe": 14.5,
+    "roce": 19.2,
+    "pass": true
+  },
+  "SUNDRMFAST.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 21154.0,
+    "roe": 14.9,
+    "roce": 17.6,
+    "pass": true
+  },
+  "SUNTECK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5168.0,
+    "roe": 5.8,
+    "roce": 7.5,
+    "pass": false
+  },
+  "SUNFLAG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6656.0,
+    "roe": 2.4,
+    "roce": 4.1,
+    "pass": false
+  },
+  "SUPRIYA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5401.0,
+    "roe": 19.1,
+    "roce": 25.2,
+    "pass": true
+  },
+  "SURYAROSNI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4297.0,
+    "roe": 11.0,
+    "roce": 15.6,
+    "pass": true
+  },
+  "SPLPETRO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12044.0,
+    "roe": 13.7,
+    "roce": 13.7,
+    "pass": true
+  },
+  "TARC.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "SUVEN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 8429.0,
+    "roe": -5.6,
+    "roce": -5.5,
+    "pass": false
+  },
+  "TVSSCS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5076.0,
+    "roe": 0.9,
+    "roce": 2.4,
+    "pass": false
+  },
+  "TTKPRESTIG.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 6705.0,
+    "roe": 9.0,
+    "roce": 12.1,
+    "pass": false
+  },
+  "TMB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10998.0,
+    "roe": 14.0,
+    "roce": 7.5,
+    "pass": true
+  },
+  "TANLA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7209.0,
+    "roe": 21.4,
+    "roce": 26.3,
+    "pass": true
+  },
+  "TEXRAIL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "THOMASCOOK.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5842.0,
+    "roe": 9.2,
+    "roce": 14.9,
+    "pass": false
+  },
+  "TIMETECHNO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9826.0,
+    "roe": 8.8,
+    "roce": 11.1,
+    "pass": false
+  },
+  "THYROCARE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8109.0,
+    "roe": 28.4,
+    "roce": 35.4,
+    "pass": true
+  },
+  "TI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13146.0,
+    "roe": 12.4,
+    "roce": 11.4,
+    "pass": true
+  },
+  "TRANSRAILL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5154.0,
+    "roe": 20.0,
+    "roce": 33.3,
+    "pass": true
+  },
+  "TIPSMUSIC.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "UNIMECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10377.0,
+    "roe": 3.5,
+    "roce": 5.0,
+    "pass": false
+  },
+  "UJJIVANSFB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10203.0,
+    "roe": 10.8,
+    "roce": 7.7,
+    "pass": true
+  },
+  "VIPIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3197.0,
+    "roe": -92.1,
+    "roce": -28.7,
+    "pass": false
+  },
+  "VMART.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5884.0,
+    "roe": 14.2,
+    "roce": 13.2,
+    "pass": true
+  },
+  "VGUARD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12094.0,
+    "roe": 12.9,
+    "roce": 16.8,
+    "pass": true
+  },
+  "V2RETAIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4549.0,
+    "roe": 22.9,
+    "roce": 19.3,
+    "pass": true
+  },
+  "VAIBHAVGBL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2455.0,
+    "roe": 17.9,
+    "roce": 16.4,
+    "pass": false
+  },
+  "WABAG.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "DBREALTY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4134.0,
+    "roe": -1.3,
+    "roce": 1.6,
+    "pass": false
+  },
+  "MANYAVAR.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 11639.0,
+    "roe": 26.7,
+    "roce": 30.7,
+    "pass": true
+  },
+  "VOLTAMP.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "VESUVIUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 7206.0,
+    "roe": 15.9,
+    "roce": 21.3,
+    "pass": true
+  },
+  "WAAREERTL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 6704.0,
+    "roe": 68.6,
+    "roce": 83.2,
+    "pass": true
+  },
+  "VIYASH.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "WELENT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9068.0,
+    "roe": 11.0,
+    "roce": 15.5,
+    "pass": true
+  },
+  "WESTLIFE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 8667.0,
+    "roe": -3.8,
+    "roce": 6.3,
+    "pass": false
+  },
+  "WEBELSOLAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2852.0,
+    "roe": 66.9,
+    "roce": 63.2,
+    "pass": false
+  },
+  "YATHARTH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 10628.0,
+    "roe": 10.2,
+    "roce": 12.9,
+    "pass": true
+  },
+  "ZAGGLE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2130.0,
+    "roe": 10.0,
+    "roce": 13.5,
+    "pass": false
+  },
+  "AAATECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 109.0,
+    "roe": 6.7,
+    "roce": 9.0,
+    "pass": false
+  },
+  "AAREYDRUGS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 353.0,
+    "roe": 2.8,
+    "roce": 5.6,
+    "pass": false
+  },
+  "AAKASH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 70.2,
+    "roe": 5.5,
+    "roce": 7.6,
+    "pass": false
+  },
+  "AARTECH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 140.0,
+    "roe": 12.0,
+    "roce": 17.9,
+    "pass": false
+  },
+  "AARON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 268.0,
+    "roe": 15.0,
+    "roce": 18.7,
+    "pass": false
+  },
+  "AARTISURF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 398.0,
+    "roe": 5.3,
+    "roce": 8.6,
+    "pass": false
+  },
+  "AARTIDRUGS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ABCIND.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 316.0,
+    "roe": 9.8,
+    "roce": 9.8,
+    "pass": false
+  },
+  "AARVI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 184.0,
+    "roe": 13.5,
+    "roce": 14.7,
+    "pass": false
+  },
+  "ABMINTLLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 37.7,
+    "roe": -17.1,
+    "roce": -8.4,
+    "pass": false
+  },
+  "ABINFRA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ACCELYA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1420.0,
+    "roe": 45.0,
+    "roce": 54.4,
+    "pass": false
+  },
+  "ACCURACY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 63.1,
+    "roe": 2.6,
+    "roce": 6.6,
+    "pass": false
+  },
+  "ACEINTEG.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 16.3,
+    "roe": -8.6,
+    "roce": -11.3,
+    "pass": false
+  },
+  "ACL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 339.0,
+    "roe": -64.0,
+    "roce": -6.0,
+    "pass": false
+  },
+  "ADFFOODS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2557.0,
+    "roe": 17.7,
+    "roce": 21.8,
+    "pass": false
+  },
+  "ADL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 34.5,
+    "roe": -0.0,
+    "roce": 2.5,
+    "pass": false
+  },
+  "ADOR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2300.0,
+    "roe": 16.4,
+    "roce": 22.7,
+    "pass": false
+  },
+  "ADSL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ADVANIHOTR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 432.0,
+    "roe": -19.9,
+    "roce": -13.0,
+    "pass": false
+  },
+  "AEROENTER.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1484.0,
+    "roe": 3.0,
+    "roce": 3.0,
+    "pass": false
+  },
+  "AFIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 312.0,
+    "roe": 10.5,
+    "roce": 13.9,
+    "pass": false
+  },
+  "AFSL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1030.0,
+    "roe": 8.3,
+    "roce": 7.9,
+    "pass": false
+  },
+  "AGARWALEYE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 19382.0,
+    "roe": 6.4,
+    "roce": 10.9,
+    "pass": false
+  },
+  "AGARIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 594.0,
+    "roe": 6.4,
+    "roce": 7.7,
+    "pass": false
+  },
+  "AGIIL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AGI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 4065.0,
+    "roe": 15.7,
+    "roce": 19.5,
+    "pass": true
+  },
+  "AGROPHOS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 46.2,
+    "roe": 11.6,
+    "roce": 16.0,
+    "pass": false
+  },
+  "AGRITECH.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 50.2,
+    "roe": -0.4,
+    "roce": 0.3,
+    "pass": false
+  },
+  "AHLEAST.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 239.0,
+    "roe": -3.1,
+    "roce": 5.6,
+    "pass": false
+  },
+  "AHLADA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 46.8,
+    "roe": 0.1,
+    "roce": 2.7,
+    "pass": false
+  },
+  "AHLUCONT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3360.0,
+    "roe": 13.7,
+    "roce": 20.4,
+    "pass": true
+  },
+  "AIRAN.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 158.0,
+    "roe": 5.8,
+    "roce": 7.6,
+    "pass": false
+  },
+  "AJAXENGG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8343.0,
+    "roe": 17.8,
+    "roce": 23.9,
+    "pass": true
+  },
+  "AIROLAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 153.0,
+    "roe": 6.9,
+    "roce": 9.8,
+    "pass": false
+  },
+  "AKASH.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 39.1,
+    "roe": 1.0,
+    "roce": 3.3,
+    "pass": false
+  },
+  "AKG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 26.0,
+    "roe": -1.2,
+    "roce": 0.8,
+    "pass": false
+  },
+  "AJOONI.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AJMERA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2692.0,
+    "roe": 11.0,
+    "roce": 14.2,
+    "pass": false
+  },
+  "AKI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 58.4,
+    "roe": 2.3,
+    "roce": 4.5,
+    "pass": false
+  },
+  "AKSHAR.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AKSHARCHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 262.0,
+    "roe": 20.6,
+    "roce": 26.9,
+    "pass": false
+  },
+  "ALBERTDAVD.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ALANKIT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 210.0,
+    "roe": 3.8,
+    "roce": 5.7,
+    "pass": false
+  },
+  "ALIVUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 18557.0,
+    "roe": 2.0,
+    "roce": 2.0,
+    "pass": false
+  },
+  "ALEMBICLTD.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2882.0,
+    "roe": 14.4,
+    "roce": 16.9,
+    "pass": false
+  },
+  "ALICON.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1663.0,
+    "roe": 7.4,
+    "roce": 11.2,
+    "pass": false
+  },
+  "ALLCARGO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1245.0,
+    "roe": 1.6,
+    "roce": 4.8,
+    "pass": false
+  },
+  "ALLDIGI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1236.0,
+    "roe": 38.6,
+    "roce": 32.8,
+    "pass": false
+  },
+  "ALOKINDS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3640.0,
+    "roe": 1.0,
+    "roce": -4.0,
+    "pass": false
+  },
+  "ALPA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 103.0,
+    "roe": 7.9,
+    "roce": 8.9,
+    "pass": false
+  },
+  "AMBICAAGAR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 38.4,
+    "roe": 3.5,
+    "roce": 3.5,
+    "pass": false
+  },
+  "ALPHAGEO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AMBIKCO.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AMDIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 86.7,
+    "roe": -4.3,
+    "roce": 0.4,
+    "pass": false
+  },
+  "AMNPLST.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 813.0,
+    "roe": 13.4,
+    "roce": 16.9,
+    "pass": false
+  },
+  "AMJLAND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 128.0,
+    "roe": 5.8,
+    "roce": 6.4,
+    "pass": false
+  },
+  "AMRUTANJAN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1520.0,
+    "roe": 18.4,
+    "roce": 24.8,
+    "pass": false
+  },
+  "ANDHRAPAP.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ANDREWYU.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1138.0,
+    "roe": -22.8,
+    "roce": -16.2,
+    "pass": false
+  },
+  "ANDHRSUGAR.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ANIKINDS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 103.0,
+    "roe": 0.7,
+    "roce": 1.6,
+    "pass": false
+  },
+  "ANMOL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ANNAPURNA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 198.0,
+    "roe": 7.5,
+    "roce": 10.2,
+    "pass": false
+  },
+  "ANTELOPUS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ANUHPHR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 776.0,
+    "roe": 11.3,
+    "roce": 14.9,
+    "pass": false
+  },
+  "ANTGRAPHIC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 9.6,
+    "roe": 7.7,
+    "roce": 6.5,
+    "pass": false
+  },
+  "ANUP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3398.0,
+    "roe": 16.8,
+    "roce": 20.7,
+    "pass": true
+  },
+  "APCOTEXIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2459.0,
+    "roe": 24.4,
+    "roce": 19.8,
+    "pass": false
+  },
+  "APCL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 246.0,
+    "roe": -7.5,
+    "roce": 0.1,
+    "pass": false
+  },
+  "APEX.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1142.0,
+    "roe": 7.6,
+    "roce": 10.4,
+    "pass": false
+  },
+  "APLLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 23273.0,
+    "roe": 12.9,
+    "roce": 12.3,
+    "pass": true
+  },
+  "APOLSINHOT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 275.0,
+    "roe": 8.5,
+    "roce": 11.9,
+    "pass": false
+  },
+  "ARCHIDPLY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 142.0,
+    "roe": 9.4,
+    "roce": 11.5,
+    "pass": false
+  },
+  "APOLLOPIPE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1896.0,
+    "roe": 1.1,
+    "roce": 2.2,
+    "pass": false
+  },
+  "APTECHT.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ARFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2007.0,
+    "roe": 8.4,
+    "roce": 14.0,
+    "pass": false
+  },
+  "ARCHIES.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 34.4,
+    "roe": 11.0,
+    "roce": 15.9,
+    "pass": false
+  },
+  "ARHAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 436.0,
+    "roe": 12.1,
+    "roce": 14.0,
+    "pass": false
+  },
+  "ARIES.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 615.0,
+    "roe": 13.2,
+    "roce": 20.5,
+    "pass": false
+  },
+  "ARIHANTCAP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 669.0,
+    "roe": 7.7,
+    "roce": 11.5,
+    "pass": false
+  },
+  "ARIHANTSUP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 745.0,
+    "roe": 0.6,
+    "roce": 4.3,
+    "pass": false
+  },
+  "ARIS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1700.0,
+    "roe": 5.7,
+    "roce": 8.0,
+    "pass": false
+  },
+  "ARMANFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1503.0,
+    "roe": 6.3,
+    "roce": 11.8,
+    "pass": false
+  },
+  "ARKADE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2144.0,
+    "roe": 20.3,
+    "roce": 18.9,
+    "pass": false
+  },
+  "AROGRANITE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 29.1,
+    "roe": -7.4,
+    "roce": 0.6,
+    "pass": false
+  },
+  "ARROWGREEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1076.0,
+    "roe": 21.7,
+    "roce": 29.6,
+    "pass": false
+  },
+  "ARTEMISMED.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 5402.0,
+    "roe": 11.9,
+    "roce": 14.5,
+    "pass": true
+  },
+  "ARTNIRMAN.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ARVSMART.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2946.0,
+    "roe": 7.2,
+    "roce": 8.5,
+    "pass": false
+  },
+  "ASAHISONG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 379.0,
+    "roe": 7.6,
+    "roce": 9.9,
+    "pass": false
+  },
+  "ASALCBR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 909.0,
+    "roe": 14.6,
+    "roce": 18.0,
+    "pass": false
+  },
+  "ASAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 647.0,
+    "roe": 128.0,
+    "roce": 25.3,
+    "pass": false
+  },
+  "ASHIANA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3482.0,
+    "roe": 14.3,
+    "roce": 14.1,
+    "pass": true
+  },
+  "ASHOKAMET.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 29.4,
+    "roe": 8.4,
+    "roce": 8.9,
+    "pass": false
+  },
+  "ASHIMASYN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 234.0,
+    "roe": -7.4,
+    "roce": 0.4,
+    "pass": false
+  },
+  "ASIANENE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1438.0,
+    "roe": 11.1,
+    "roce": 15.2,
+    "pass": false
+  },
+  "ASIANTILES.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 969.0,
+    "roe": 0.1,
+    "roce": 0.9,
+    "pass": false
+  },
+  "ASIANHOTNR.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "ASKAUTOLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 12263.0,
+    "roe": 25.2,
+    "roce": 25.4,
+    "pass": true
+  },
+  "ASMS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 135.0,
+    "roe": 19.0,
+    "roce": 15.5,
+    "pass": false
+  },
+  "ASTEC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1115.0,
+    "roe": -25.2,
+    "roce": -5.4,
+    "pass": false
+  },
+  "ASPINWALL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 165.0,
+    "roe": 4.6,
+    "roce": 6.5,
+    "pass": false
+  },
+  "ASTRAZEN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15400.0,
+    "roe": 23.3,
+    "roce": 29.3,
+    "pass": true
+  },
+  "ATALREAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 180.0,
+    "roe": 8.0,
+    "roce": 10.7,
+    "pass": false
+  },
+  "ATL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 731.0,
+    "roe": 12.4,
+    "roce": 11.2,
+    "pass": false
+  },
+  "ATAM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 52.2,
+    "roe": 6.5,
+    "roce": 8.5,
+    "pass": false
+  },
+  "ATLASCYCLE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 54.3,
+    "roe": -2.1,
+    "roce": -2.0,
+    "pass": false
+  },
+  "ATULAUTO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1062.0,
+    "roe": 9.3,
+    "roce": 11.3,
+    "pass": false
+  },
+  "AURUS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11.5,
+    "roe": -63.0,
+    "roce": -45.1,
+    "pass": false
+  },
+  "AURUM.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1932.0,
+    "roe": 1.2,
+    "roce": 1.4,
+    "pass": false
+  },
+  "AUSOMENT.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AUTOAXLES.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AVADHSUGAR.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1667.0,
+    "roe": 5.6,
+    "roce": 6.8,
+    "pass": false
+  },
+  "AUTOIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 325.0,
+    "roe": 9.4,
+    "roce": 13.1,
+    "pass": false
+  },
+  "AVG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 272.0,
+    "roe": 10.2,
+    "roce": 13.8,
+    "pass": false
+  },
+  "AVANTEL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3874.0,
+    "roe": 5.3,
+    "roce": 9.6,
+    "pass": false
+  },
+  "AVONMORE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 248.0,
+    "roe": 0.5,
+    "roce": 2.5,
+    "pass": false
+  },
+  "AVROIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 79.0,
+    "roe": 4.7,
+    "roce": 6.5,
+    "pass": false
+  },
+  "AVTNPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1627.0,
+    "roe": 10.4,
+    "roce": 12.5,
+    "pass": false
+  },
+  "AWFIS.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "AWHCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 913.0,
+    "roe": 10.9,
+    "roce": 11.2,
+    "pass": false
+  },
+  "AXITA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 274.0,
+    "roe": 5.8,
+    "roce": 10.6,
+    "pass": false
+  },
+  "AYMSYNTEX.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1367.0,
+    "roe": 1.1,
+    "roce": 5.4,
+    "pass": false
+  },
+  "BAGFILMS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 80.6,
+    "roe": 2.3,
+    "roce": 4.6,
+    "pass": false
+  },
+  "BAHETI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 781.0,
+    "roe": 35.4,
+    "roce": 21.6,
+    "pass": false
+  },
+  "BAIDFIN.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 149.0,
+    "roe": 7.3,
+    "roce": 10.9,
+    "pass": false
+  },
+  "BAJAJELEC.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BAJAJHCARE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BAJAJHIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3870.0,
+    "roe": 23.4,
+    "roce": 3.2,
+    "pass": true
+  },
+  "BAJAJINDEF.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 594.0,
+    "roe": 10.1,
+    "roce": 10.8,
+    "pass": false
+  },
+  "BALAJEE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 162.0,
+    "roe": 3.7,
+    "roce": 6.9,
+    "pass": false
+  },
+  "BALAJITELE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1074.0,
+    "roe": -6.9,
+    "roce": -8.6,
+    "pass": false
+  },
+  "BAJEL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BALMLAWRIE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2751.0,
+    "roe": 13.7,
+    "roce": 14.6,
+    "pass": false
+  },
+  "BANARBEADS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 77.1,
+    "roe": 3.1,
+    "roce": 5.7,
+    "pass": false
+  },
+  "BANARISUG.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BANG.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 39.2,
+    "roe": 7.7,
+    "roce": 6.4,
+    "pass": false
+  },
+  "BANSALWIRE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 4157.0,
+    "roe": 12.1,
+    "roce": 13.8,
+    "pass": true
+  },
+  "BANSWRAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 362.0,
+    "roe": 6.5,
+    "roce": 9.0,
+    "pass": false
+  },
+  "BASF.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 12600.0,
+    "roe": 10.8,
+    "roce": 14.5,
+    "pass": true
+  },
+  "BBL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BASML.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 168.0,
+    "roe": 1.3,
+    "roce": 6.8,
+    "pass": false
+  },
+  "BAYERCROP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 15552.0,
+    "roe": 23.7,
+    "roce": 29.1,
+    "pass": true
+  },
+  "BBTC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 8405.0,
+    "roe": 31.2,
+    "roce": 19.6,
+    "pass": true
+  },
+  "BCG.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1622.0,
+    "roe": 10.0,
+    "roce": 14.9,
+    "pass": false
+  },
+  "BBTCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 383.0,
+    "roe": 17.0,
+    "roce": 13.5,
+    "pass": false
+  },
+  "BCLIND.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 776.0,
+    "roe": 10.1,
+    "roce": 10.1,
+    "pass": false
+  },
+  "BCONCEPTS.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 124.0,
+    "roe": 1.6,
+    "roce": 7.3,
+    "pass": false
+  },
+  "BEARDSELL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 118.0,
+    "roe": 13.2,
+    "roce": 17.1,
+    "pass": false
+  },
+  "BEDMUTHA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 335.0,
+    "roe": -0.2,
+    "roce": 11.9,
+    "pass": false
+  },
+  "BELLACASA.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BESTAGRO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 476.0,
+    "roe": 6.6,
+    "roce": 10.5,
+    "pass": false
+  },
+  "BEPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2508.0,
+    "roe": 17.3,
+    "roce": 23.8,
+    "pass": false
+  },
+  "BETA.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2010.0,
+    "roe": 18.8,
+    "roce": 19.2,
+    "pass": false
+  },
+  "BFINVEST.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1541.0,
+    "roe": 3.6,
+    "roce": 4.9,
+    "pass": false
+  },
+  "BHAGCHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2095.0,
+    "roe": 3.7,
+    "roce": 5.2,
+    "pass": false
+  },
+  "BFUTILITIE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1579.0,
+    "roe": 1.5,
+    "roce": 3.9,
+    "pass": false
+  },
+  "BHAGERIA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1283.0,
+    "roe": 8.2,
+    "roce": 11.0,
+    "pass": false
+  },
+  "BHANDARI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 85.6,
+    "roe": 4.6,
+    "roce": 7.7,
+    "pass": false
+  },
+  "BHARATRAS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1405.0,
+    "roe": 12.2,
+    "roce": 16.1,
+    "pass": false
+  },
+  "BHARATGEAR.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BHARATSE.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BIKAJI.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 11865.0,
+    "roe": 17.8,
+    "roce": 22.0,
+    "pass": true
+  },
+  "BHARATWIRE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 903.0,
+    "roe": 42.2,
+    "roce": 18.7,
+    "pass": false
+  },
+  "BIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1490.0,
+    "roe": 8.0,
+    "roce": 12.1,
+    "pass": false
+  },
+  "BIGBLOC.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 492.0,
+    "roe": -1.2,
+    "roce": 1.9,
+    "pass": false
+  },
+  "BIOFILCHEM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 43.9,
+    "roe": 2.6,
+    "roce": 3.0,
+    "pass": false
+  },
+  "BIRLAMONEY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 616.0,
+    "roe": 22.7,
+    "roce": 9.9,
+    "pass": false
+  },
+  "BIRLACABLE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 771.0,
+    "roe": 6.3,
+    "roce": 8.9,
+    "pass": false
+  },
+  "BIRLANU.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 856.0,
+    "roe": 0.0,
+    "roce": 3.0,
+    "pass": false
+  },
+  "BLAL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 641.0,
+    "roe": 0.9,
+    "roce": -193.0,
+    "pass": false
+  },
+  "BLKASHYAP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1071.0,
+    "roe": 2.0,
+    "roce": 12.6,
+    "pass": false
+  },
+  "BLBLIMITED.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BLSE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 3343.0,
+    "roe": 11.0,
+    "roce": 16.4,
+    "pass": true
+  },
+  "BLUECOAST.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 40.9,
+    "roe": 10.0,
+    "roce": 10.0,
+    "pass": false
+  },
+  "BLUSPRING.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2138.0,
+    "roe": 4.2,
+    "roce": 5.8,
+    "pass": false
+  },
+  "BOHRAIND.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BLUEDART.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BOMDYEING.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1897.0,
+    "roe": 0.7,
+    "roce": 1.3,
+    "pass": false
+  },
+  "BORANA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 643.0,
+    "roe": 34.7,
+    "roce": 32.5,
+    "pass": false
+  },
+  "BOROSCI.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1038.0,
+    "roe": 10.5,
+    "roce": 14.2,
+    "pass": false
+  },
+  "BOROLTD.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3905.0,
+    "roe": 8.9,
+    "roce": 11.4,
+    "pass": false
+  },
+  "BOSCH-HCIL.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "BPL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 176.0,
+    "roe": -0.5,
+    "roce": 1.0,
+    "pass": false
+  },
+  "BROOKS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 185.0,
+    "roe": 22.0,
+    "roce": 21.2,
+    "pass": false
+  },
+  "BRNL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 109.0,
+    "roe": -8.2,
+    "roce": -6.5,
+    "pass": false
+  },
+  "BSHSL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 768.0,
+    "roe": 22.6,
+    "roce": 16.0,
+    "pass": false
+  },
+  "BSL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 119.0,
+    "roe": 1.9,
+    "roce": 6.0,
+    "pass": false
+  },
+  "BTML.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 110.0,
+    "roe": 13.6,
+    "roce": 16.7,
+    "pass": false
+  },
+  "BURNPUR.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 17.4,
+    "roe": 10.0,
+    "roce": 10.0,
+    "pass": false
+  },
+  "BUTTERFLY.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1016.0,
+    "roe": 12.5,
+    "roce": 16.8,
+    "pass": false
+  },
+  "BVCL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 76.9,
+    "roe": 0.2,
+    "roce": 4.5,
+    "pass": false
+  },
+  "CAMLINFINE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1648.0,
+    "roe": -1.7,
+    "roce": 2.9,
+    "pass": false
+  },
+  "BYKE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 132.0,
+    "roe": 2.9,
+    "roce": 5.9,
+    "pass": false
+  },
+  "CALSOFT.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 169.0,
+    "roe": 29.9,
+    "roce": 38.5,
+    "pass": false
+  },
+  "CARRARO.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3555.0,
+    "roe": 25.6,
+    "roce": 28.2,
+    "pass": true
+  },
+  "CANTABIL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 2239.0,
+    "roe": 22.1,
+    "roce": 19.4,
+    "pass": false
+  },
+  "CAPACITE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1309.0,
+    "roe": 10.4,
+    "roce": 15.5,
+    "pass": false
+  },
+  "CCAVENUE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 3978.0,
+    "roe": 4.1,
+    "roce": 3.4,
+    "pass": false
+  },
+  "CAPITALSFB.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "CARERATING.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5131.0,
+    "roe": 19.7,
+    "roce": 26.3,
+    "pass": true
+  },
+  "CARYSIL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 2429.0,
+    "roe": 14.7,
+    "roce": 17.2,
+    "pass": false
+  },
+  "CCCL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 465.0,
+    "roe": 2.1,
+    "roce": -1.9,
+    "pass": false
+  },
+  "CELEBRITY.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 42.0,
+    "roe": -104.0,
+    "roce": -12.3,
+    "pass": false
+  },
+  "CCHHL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 175.0,
+    "roe": -5.7,
+    "roce": -3.7,
+    "pass": false
+  },
+  "CENTEXT.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "CENTENKA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1017.0,
+    "roe": 6.4,
+    "roce": 8.2,
+    "pass": false
+  },
+  "CENTURYPLY.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 13501.0,
+    "roe": 11.0,
+    "roce": 12.8,
+    "pass": true
+  },
+  "CENTRUM.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 920.0,
+    "roe": -25.9,
+    "roce": 4.3,
+    "pass": false
+  },
+  "CEWATER.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 405.0,
+    "roe": 3.6,
+    "roce": 6.8,
+    "pass": false
+  },
+  "CHEMCON.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "CHEMPLASTS.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 5291.0,
+    "roe": -2.9,
+    "roce": -0.7,
+    "pass": false
+  },
+  "CHEMFAB.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 425.0,
+    "roe": -2.5,
+    "roce": 1.0,
+    "pass": false
+  },
+  "CHEVIOT.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 606.0,
+    "roe": 7.6,
+    "roce": 10.2,
+    "pass": false
+  },
+  "CINELINE.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 331.0,
+    "roe": 5.7,
+    "roce": 4.8,
+    "pass": false
+  },
+  "CIFL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 671.0,
+    "roe": -8.6,
+    "roce": 1.2,
+    "pass": false
+  },
+  "CINEVISTA.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 79.6,
+    "roe": 11.4,
+    "roce": 14.4,
+    "pass": false
+  },
+  "CLEDUCATE.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 249.0,
+    "roe": -22.7,
+    "roce": -3.1,
+    "pass": false
+  },
+  "CLSEL.NS": {
+    "ts": 1798014004.522549,
+    "mcap_cr": 1281.0,
+    "roe": 14.5,
+    "roce": 18.2,
+    "pass": false
+  },
+  "CNL.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 1911.0,
+    "roe": 18.8,
+    "roce": 18.8,
+    "pass": false
+  },
+  "COASTCORP.NS": {
+    "ts": 1798012835.7276142,
+    "mcap_cr": 228.0,
+    "roe": 3.6,
+    "roce": 6.7,
+    "pass": false
+  },
+  "COFFEEDAY.NS": {
+    "ts": 1798008834.4358122,
+    "mcap_cr": 0.0,
+    "roe": 0.0,
+    "roce": 0.0,
+    "pass": true
+  },
+  "CAPILLARY.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 3754.0,
+    "roe": 3.0,
+    "roce": 3.4,
+    "pass": false
+  },
+  "UTLSOLAR.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 8984.0,
+    "roe": 23.9,
+    "roce": 23.9,
+    "pass": true
+  },
+  "ATLANTAELE.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 10539.0,
+    "roe": 31.7,
+    "roce": 45.3,
+    "pass": true
+  },
+  "AEQUS.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 16153.0,
+    "roe": -10.0,
+    "roce": 1.7,
+    "pass": false
+  },
+  "EBGNG.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 4980.0,
+    "roe": 26.8,
+    "roce": 20.2,
+    "pass": true
+  },
+  "AMAGI.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 13221.0,
+    "roe": 10.3,
+    "roce": 8.0,
+    "pass": true
+  },
+  "BLUESTONE.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 11696.0,
+    "roe": 1.1,
+    "roce": 6.8,
+    "pass": false
+  },
+  "CRAMC.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 4165.0,
+    "roe": 30.3,
+    "roce": 40.1,
+    "pass": true
+  },
+  "PARKHOSPS.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 9871.0,
+    "roe": 16.8,
+    "roce": 19.5,
+    "pass": true
+  },
+  "NEPHROPLUS.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 6910.0,
+    "roe": 8.8,
+    "roce": 15.3,
+    "pass": false
+  },
+  "SHADOWFAX.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 19050.0,
+    "roe": 10.4,
+    "roce": 10.0,
+    "pass": true
+  },
+  "SGMART.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 9989.0,
+    "roe": 7.9,
+    "roce": 10.2,
+    "pass": false
+  },
+  "LOTUSDEV.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 10993.0,
+    "roe": 16.7,
+    "roce": 21.2,
+    "pass": true
+  },
+  "SHREEJISPG.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 14846.0,
+    "roe": 29.9,
+    "roce": 27.9,
+    "pass": true
+  },
+  "SUDEEPPHRM.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 16827.0,
+    "roe": 25.2,
+    "roce": 28.2,
+    "pass": true
+  },
+  "SHILCTECH.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 3599.0,
+    "roe": 37.8,
+    "roce": 50.7,
+    "pass": true
+  },
+  "ADVANCE.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 648.0,
+    "roe": 29.1,
+    "roce": 28.0,
+    "pass": false
+  },
+  "WEWORK.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 9112.0,
+    "roe": 29.8,
+    "roce": 12.7,
+    "pass": true
+  },
+  "VIKRAMSOLR.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 5230.0,
+    "roe": 21.4,
+    "roce": 30.6,
+    "pass": true
+  },
+  "ADVENTHTL.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 625.0,
+    "roe": 5.5,
+    "roce": 6.8,
+    "pass": false
+  },
+  "ADVAIT.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1822.0,
+    "roe": 20.4,
+    "roce": 26.0,
+    "pass": false
+  },
+  "AHCL.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1433.0,
+    "roe": 18.4,
+    "roce": 20.8,
+    "pass": false
+  },
+  "WAKEFIT.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 5087.0,
+    "roe": 23.1,
+    "roce": 10.9,
+    "pass": true
+  },
+  "ALGOQUANT.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1983.0,
+    "roe": 28.4,
+    "roce": 32.0,
+    "pass": false
+  },
+  "ALLTIME.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1254.0,
+    "roe": 9.0,
+    "roce": 11.5,
+    "pass": false
+  },
+  "ARSSBL.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 2744.0,
+    "roe": 14.0,
+    "roce": 19.7,
+    "pass": false
+  },
+  "BRIGHOTEL.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1954.0,
+    "roe": 11.2,
+    "roce": 12.8,
+    "pass": false
+  },
+  "BUILDPRO.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 1944.0,
+    "roe": 25.9,
+    "roce": 39.0,
+    "pass": false
+  },
+  "BMWVENTLTD.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 515.0,
+    "roe": 11.5,
+    "roce": 12.0,
+    "pass": false
+  },
+  "AMANTA.NS": {
+    "ts": 1798040120.4708247,
+    "mcap_cr": 735.0,
+    "roe": 10.3,
+    "roce": 11.6,
+    "pass": false
+  }
+}

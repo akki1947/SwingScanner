@@ -1,13 +1,13 @@
 {
-  "updated_ist": "23 Dec 2026, 01:42 AM IST",
+  "updated_ist": "23 Dec 2026, 09:06 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Strategic Scan",
   "subcategory": "Multi-Year Flat Base",
   "summary": {
-    "total": 0,
+    "total": 1,
     "confirmed": 0,
-    "developing": 0,
-    "near_breakout": 0,
+    "developing": 1,
+    "near_breakout": 1,
     "fresh_breakout": 0
   },
   "study": {
@@ -17,5 +17,41 @@
     "profit_factor": 99.0,
     "cost_pct": 0.45
   },
-  "setups": []
+  "setups": [
+    {
+      "ticker": "PERSISTENT",
+      "exchange": "NSE",
+      "sector": "IT",
+      "rs_rank": 87,
+      "pattern": "Multi-Year Flat Base",
+      "stage": "DEVELOPING",
+      "sub_stage": "MACRO PIVOT COIL",
+      "signal_score": 71,
+      "quality_score": 71,
+      "base_weeks": 105,
+      "base_years": 2.0,
+      "box_days": 525,
+      "base_depth_pct": 38.7,
+      "box_height_pct": 38.7,
+      "ceiling_touches": 3,
+      "box_top": 6700.89,
+      "box_floor": 4108.73,
+      "close": 6325.0,
+      "entry": 6707.6,
+      "mid_stop": 6072.4,
+      "tp1": 7244.21,
+      "tp2": 8049.12,
+      "target": 8049.12,
+      "gap_to_top_pct": -5.61,
+      "risk_pct": 9.47,
+      "reward_pct": 20.0,
+      "rr_ratio": 1.97,
+      "vol_ratio": 0.19,
+      "roe": 26.8,
+      "roce": 35.6,
+      "mcap_cr": 103364.0,
+      "box_start_date": "2024-12-20",
+      "box_end_date": "2026-12-25"
+    }
+  ]
 }

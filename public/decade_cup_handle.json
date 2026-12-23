@@ -1,5 +1,5 @@
 {
-  "updated_ist": "23 Dec 2026, 09:36 PM IST",
+  "updated_ist": "23 Dec 2026, 10:10 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Strategic Scan",
   "subcategory": "Decade Cup & Handle",
@@ -11,33 +11,12 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 2,
-    "win_rate": 100.0,
-    "avg_return_pct": 8.83,
-    "profit_factor": 99.0,
+    "trades": 0,
+    "win_rate": 0.0,
+    "avg_return_pct": 0.0,
+    "profit_factor": 0.0,
     "cost_pct": 0.45,
-    "samples": [
-      {
-        "date": "2024-01-19",
-        "ticker": "TCS",
-        "years": 2.0,
-        "weeks": 104,
-        "cup_depth": 26.8,
-        "hdl_depth": 7.1,
-        "entry": 3569.88,
-        "net": 4.05
-      },
-      {
-        "date": "2025-09-19",
-        "ticker": "CANBK",
-        "years": 1.5,
-        "weeks": 80,
-        "cup_depth": 33.4,
-        "hdl_depth": 11.9,
-        "entry": 113.88,
-        "net": 13.61
-      }
-    ]
+    "samples": []
   },
   "setups": []
 }

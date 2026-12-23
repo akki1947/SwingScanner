@@ -6921,5 +6921,12 @@
     "roe": 10.3,
     "roce": 11.6,
     "pass": false
+  },
+  "BAJAJNIV.NS": {
+    "ts": 1798044013.0455792,
+    "mcap_cr": 14666.0,
+    "roe": 1.1,
+    "roce": 1.1,
+    "pass": false
   }
 }

@@ -1,7 +1,7 @@
 {
-  "updated_ist": "23 Dec 2026, 09:01 PM IST",
+  "updated_ist": "23 Dec 2026, 10:07 PM IST",
   "session_mode": "EOD FINAL",
-  "total_evaluated": 964,
+  "total_evaluated": 965,
   "rows": [
     {
       "index_name": "NIFTY 50",
@@ -1705,12 +1705,12 @@
     },
     {
       "index_name": "SMALLCAP",
-      "total": 593,
+      "total": 594,
       "regime": "LAGGING",
-      "rs10": -1.64,
-      "rs30": -4.42,
+      "rs10": -1.63,
+      "rs30": -4.4,
       "rs10_t5": -2.31,
-      "rs30_t5": -6.34,
+      "rs30_t5": -6.33,
       "pct": {
         "rs55": 30,
         "sma20": 28,
@@ -1719,11 +1719,11 @@
         "sma200": 31
       },
       "count": {
-        "rs55": 179,
-        "sma20": 166,
-        "sma50": 177,
-        "sma100": 147,
-        "sma200": 186
+        "rs55": 180,
+        "sma20": 167,
+        "sma50": 178,
+        "sma100": 148,
+        "sma200": 187
       },
       "stocks": [
         {

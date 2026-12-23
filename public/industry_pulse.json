@@ -1,7 +1,7 @@
 {
-  "updated_ist": "23 Dec 2026, 09:01 PM IST",
+  "updated_ist": "23 Dec 2026, 10:07 PM IST",
   "session_mode": "EOD FINAL",
-  "evaluated_stocks": 964,
+  "evaluated_stocks": 965,
   "summary": {
     "industries_total": 25,
     "industries_up": 20,
@@ -537,7 +537,7 @@
       "up_label": "28 of 44",
       "up_pct": 63.6,
       "ret_1d": 0.9,
-      "ret_1w": 2.17,
+      "ret_1w": 2.16,
       "ret_1m": 7.83,
       "ret_3m": 8.77,
       "green_all_4": true,
@@ -6513,16 +6513,16 @@
     {
       "name": "Diversified Industrials",
       "regime": "LAGGING",
-      "pct_sma20": 25.6,
-      "pct_sma50": 25.6,
-      "up": 142,
-      "total": 277,
-      "up_label": "142 of 277",
-      "up_pct": 51.3,
+      "pct_sma20": 25.9,
+      "pct_sma50": 25.9,
+      "up": 143,
+      "total": 278,
+      "up_label": "143 of 278",
+      "up_pct": 51.4,
       "ret_1d": 0.2,
-      "ret_1w": -1.6,
-      "ret_1m": -2.47,
-      "ret_3m": -8.78,
+      "ret_1w": -1.59,
+      "ret_1m": -2.45,
+      "ret_3m": -8.77,
       "green_all_4": false,
       "red_all_4": false,
       "stocks": [
@@ -7583,6 +7583,16 @@
           "r1w": 2.48,
           "r1m": 4.26,
           "r3m": 0.6,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "BAJAJNIV",
+          "close": 12833.0,
+          "r1d": 0.62,
+          "r1w": -0.12,
+          "r1m": 2.65,
+          "r3m": -5.7,
           "ab20": true,
           "ab50": true
         },
@@ -16714,16 +16724,16 @@
     {
       "name": "Midcap Diversified Leaders",
       "regime": "LAGGING",
-      "pct_sma20": 25.4,
-      "pct_sma50": 25.4,
-      "up": 141,
-      "total": 276,
-      "up_label": "141 of 276",
-      "up_pct": 51.1,
+      "pct_sma20": 25.6,
+      "pct_sma50": 25.6,
+      "up": 142,
+      "total": 277,
+      "up_label": "142 of 277",
+      "up_pct": 51.3,
       "ret_1d": 0.2,
-      "ret_1w": -1.61,
-      "ret_1m": -2.5,
-      "ret_3m": -8.79,
+      "ret_1w": -1.6,
+      "ret_1m": -2.48,
+      "ret_3m": -8.78,
       "green_all_4": false,
       "red_all_4": false,
       "stocks": [
@@ -17784,6 +17794,16 @@
           "r1w": 2.48,
           "r1m": 4.26,
           "r3m": 0.6,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "BAJAJNIV",
+          "close": 12833.0,
+          "r1d": 0.62,
+          "r1w": -0.12,
+          "r1m": 2.65,
+          "r3m": -5.7,
           "ab20": true,
           "ab50": true
         },
@@ -19579,6 +19599,65 @@
       "rs": 4
     },
     {
+      "name": "Beverages & Breweries",
+      "regime": "LAGGING",
+      "pct_sma20": 0.0,
+      "pct_sma50": 25.0,
+      "up": 2,
+      "total": 4,
+      "up_label": "2 of 4",
+      "up_pct": 50.0,
+      "ret_1d": 0.18,
+      "ret_1w": -1.53,
+      "ret_1m": -3.49,
+      "ret_3m": -0.61,
+      "green_all_4": false,
+      "red_all_4": false,
+      "stocks": [
+        {
+          "ticker": "RADICO",
+          "close": 4310.9,
+          "r1d": 1.67,
+          "r1w": -1.91,
+          "r1m": -7.02,
+          "r3m": -3.77,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "UBL",
+          "close": 1252.2,
+          "r1d": 0.43,
+          "r1w": -3.74,
+          "r1m": -0.17,
+          "r3m": 1.99,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "UNITDSPR",
+          "close": 1390.7,
+          "r1d": -0.52,
+          "r1w": -2.06,
+          "r1m": -5.91,
+          "r3m": -0.45,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "VBL",
+          "close": 423.5,
+          "r1d": -0.88,
+          "r1w": 1.61,
+          "r1m": -0.85,
+          "r3m": -0.23,
+          "ab20": false,
+          "ab50": false
+        }
+      ],
+      "rs": 52
+    },
+    {
       "name": "Gas Transmission & CGD",
       "regime": "LEADING",
       "pct_sma20": 50.0,
@@ -19636,65 +19715,6 @@
         }
       ],
       "rs": 82
-    },
-    {
-      "name": "Beverages & Breweries",
-      "regime": "LAGGING",
-      "pct_sma20": 0.0,
-      "pct_sma50": 25.0,
-      "up": 2,
-      "total": 4,
-      "up_label": "2 of 4",
-      "up_pct": 50.0,
-      "ret_1d": 0.17,
-      "ret_1w": -1.52,
-      "ret_1m": -3.49,
-      "ret_3m": -0.61,
-      "green_all_4": false,
-      "red_all_4": false,
-      "stocks": [
-        {
-          "ticker": "RADICO",
-          "close": 4310.9,
-          "r1d": 1.67,
-          "r1w": -1.91,
-          "r1m": -7.02,
-          "r3m": -3.77,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "UBL",
-          "close": 1252.2,
-          "r1d": 0.43,
-          "r1w": -3.74,
-          "r1m": -0.17,
-          "r3m": 1.99,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "UNITDSPR",
-          "close": 1390.7,
-          "r1d": -0.52,
-          "r1w": -2.06,
-          "r1m": -5.91,
-          "r3m": -0.45,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "VBL",
-          "close": 423.5,
-          "r1d": -0.88,
-          "r1w": 1.61,
-          "r1m": -0.85,
-          "r3m": -0.23,
-          "ab20": false,
-          "ab50": false
-        }
-      ],
-      "rs": 52
     },
     {
       "name": "2 & 3 Wheelers",

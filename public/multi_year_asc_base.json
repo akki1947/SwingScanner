@@ -1,5 +1,5 @@
 {
-  "updated_ist": "23 Dec 2026, 09:36 PM IST",
+  "updated_ist": "23 Dec 2026, 10:10 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Strategic Scan",
   "subcategory": "Multi-Year Ascending Base",
@@ -11,10 +11,10 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
-    "win_rate": 100.0,
-    "avg_return_pct": 13.11,
-    "profit_factor": 99.0,
+    "trades": 0,
+    "win_rate": 0.0,
+    "avg_return_pct": 0.0,
+    "profit_factor": 0.0,
     "cost_pct": 0.45
   },
   "setups": []

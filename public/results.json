@@ -1,7 +1,7 @@
 {
-  "updated_ist": "23 Dec 2026, 09:01 PM IST",
+  "updated_ist": "23 Dec 2026, 10:07 PM IST",
   "session_mode": "EOD FINAL",
-  "scanned": 964,
+  "scanned": 965,
   "pulse": {
     "bullish": true,
     "nifty_close": 25526.0,
@@ -49,9 +49,9 @@
       "prefix": "Rs ",
       "unit": "/10g",
       "invert": false,
-      "price": 116925.82,
-      "pct_1d": -0.04,
-      "pct_10d": -5.32
+      "price": 117326.64,
+      "pct_1d": 0.3,
+      "pct_10d": -5.0
     },
     {
       "symbol": "SI=F",
@@ -60,9 +60,9 @@
       "prefix": "Rs ",
       "unit": "/kg",
       "invert": false,
-      "price": 133721.22,
-      "pct_1d": 0.64,
-      "pct_10d": -9.46
+      "price": 134926.94,
+      "pct_1d": 1.55,
+      "pct_10d": -8.65
     },
     {
       "symbol": "^CNX100",

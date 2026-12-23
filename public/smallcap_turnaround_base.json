@@ -1,5 +1,5 @@
 {
-  "updated_ist": "23 Dec 2026, 09:36 PM IST",
+  "updated_ist": "23 Dec 2026, 10:10 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Strategic Scan",
   "subcategory": "Small-Cap Turnaround Base",
@@ -11,241 +11,51 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 23,
-    "win_rate": 87.0,
-    "avg_return_pct": 16.27,
-    "profit_factor": 11.01,
+    "trades": 4,
+    "win_rate": 75.0,
+    "avg_return_pct": 2.59,
+    "profit_factor": 1.65,
     "cost_pct": 0.45,
     "samples": [
       {
-        "date": "2023-05-12",
-        "ticker": "AURIONPRO",
+        "date": "2026-07-03",
+        "ticker": "BLSE",
         "years": 1.0,
         "weeks": 52,
-        "rvol": 3.64,
-        "mcap_cr": 1368.0,
-        "entry": 252.5,
-        "net": 29.81
+        "rvol": 7.36,
+        "mcap_cr": 2397.0,
+        "entry": 134.5,
+        "net": 11.29
       },
       {
-        "date": "2023-05-19",
-        "ticker": "CHOICEIN",
+        "date": "2026-07-17",
+        "ticker": "ADOR",
         "years": 1.0,
         "weeks": 52,
-        "rvol": 3.87,
-        "mcap_cr": 3853.0,
-        "entry": 89.18,
-        "net": 14.46
-      },
-      {
-        "date": "2023-06-09",
-        "ticker": "FORCEMOT",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 5.81,
-        "mcap_cr": 2876.0,
-        "entry": 2161.67,
-        "net": 24.71
-      },
-      {
-        "date": "2023-06-09",
-        "ticker": "GENUSPOWER",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 4.61,
-        "mcap_cr": 3068.0,
-        "entry": 104.0,
-        "net": 24.33
-      },
-      {
-        "date": "2023-06-09",
-        "ticker": "HBLENGINE",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 8.56,
-        "mcap_cr": 3816.0,
-        "entry": 139.42,
-        "net": 24.19
-      },
-      {
-        "date": "2023-07-28",
-        "ticker": "GRWRHITECH",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 2.79,
-        "mcap_cr": 2217.0,
-        "entry": 970.0,
-        "net": 27.19
-      },
-      {
-        "date": "2023-07-28",
-        "ticker": "SJS",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 2.87,
-        "mcap_cr": 2067.0,
-        "entry": 654.0,
-        "net": -6.18
-      },
-      {
-        "date": "2023-08-25",
-        "ticker": "BALAJITELE",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 3.1,
-        "mcap_cr": 839.0,
-        "entry": 70.0,
-        "net": 12.59
-      },
-      {
-        "date": "2023-09-08",
-        "ticker": "ASHOKA",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 3.1,
-        "mcap_cr": 3193.0,
-        "entry": 114.25,
-        "net": 17.99
-      },
-      {
-        "date": "2023-09-29",
-        "ticker": "AWHCL",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 3.48,
-        "mcap_cr": 1046.0,
-        "entry": 375.0,
+        "rvol": 2.46,
+        "mcap_cr": 2397.0,
+        "entry": 1386.0,
         "net": 7.55
       },
       {
-        "date": "2023-09-29",
-        "ticker": "BIRLAMONEY",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 3.95,
-        "mcap_cr": 454.0,
-        "entry": 78.9,
-        "net": 26.73
-      },
-      {
-        "date": "2023-12-22",
-        "ticker": "CLEDUCATE",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 7.18,
-        "mcap_cr": 577.0,
-        "entry": 108.1,
-        "net": -18.74
-      },
-      {
-        "date": "2024-01-05",
-        "ticker": "SUVEN",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 4.07,
-        "mcap_cr": 2634.0,
-        "entry": 93.45,
-        "net": 16.68
-      },
-      {
-        "date": "2024-02-02",
-        "ticker": "SHAILY",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 6.66,
-        "mcap_cr": 1834.0,
-        "entry": 396.15,
-        "net": 30.12
-      },
-      {
-        "date": "2024-05-03",
-        "ticker": "ARROWGREEN",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 7.21,
-        "mcap_cr": 805.0,
-        "entry": 558.0,
-        "net": 27.01
-      },
-      {
-        "date": "2024-06-14",
-        "ticker": "ASALCBR",
-        "years": 2.0,
-        "weeks": 104,
-        "rvol": 4.15,
-        "mcap_cr": 1406.0,
-        "entry": 703.4,
-        "net": 27.07
-      },
-      {
-        "date": "2024-07-05",
-        "ticker": "AWHCL",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 4.88,
-        "mcap_cr": 1634.0,
-        "entry": 589.0,
-        "net": 29.82
-      },
-      {
-        "date": "2024-07-12",
-        "ticker": "ARTEMISMED",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 7.01,
-        "mcap_cr": 3416.0,
-        "entry": 217.3,
-        "net": 24.12
-      },
-      {
-        "date": "2024-08-02",
-        "ticker": "SJS",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 6.27,
-        "mcap_cr": 3168.0,
-        "entry": 939.15,
-        "net": 7.55
-      },
-      {
-        "date": "2024-08-23",
-        "ticker": "GOLDIAM",
-        "years": 2.5,
-        "weeks": 130,
-        "rvol": 2.65,
-        "mcap_cr": 3165.0,
-        "entry": 214.88,
-        "net": 24.58
-      },
-      {
-        "date": "2024-12-13",
-        "ticker": "BIRLAMONEY",
-        "years": 1.0,
-        "weeks": 52,
-        "rvol": 7.58,
-        "mcap_cr": 1310.0,
-        "entry": 227.65,
-        "net": 7.55
-      },
-      {
-        "date": "2024-12-13",
-        "ticker": "CENTUM",
-        "years": 1.5,
-        "weeks": 78,
-        "rvol": 7.45,
-        "mcap_cr": 3340.0,
-        "entry": 2160.1,
-        "net": -12.46
-      },
-      {
-        "date": "2026-08-21",
+        "date": "2026-07-31",
         "ticker": "ASIANENE",
-        "years": 2.5,
-        "weeks": 130,
-        "rvol": 4.13,
-        "mcap_cr": 2325.0,
-        "entry": 472.0,
+        "years": 1.5,
+        "weeks": 78,
+        "rvol": 2.27,
+        "mcap_cr": 1972.0,
+        "entry": 408.9,
         "net": 7.55
+      },
+      {
+        "date": "2026-07-31",
+        "ticker": "BBTCL",
+        "years": 1.5,
+        "weeks": 78,
+        "rvol": 6.35,
+        "mcap_cr": 500.0,
+        "entry": 239.0,
+        "net": -16.04
       }
     ]
   },

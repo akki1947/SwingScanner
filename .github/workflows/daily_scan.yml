@@ -2,16 +2,14 @@ name: NSE BSE Daily Swing Scan
 
 on:
   schedule:
-    - cron: '11 10 * * 1-5'
-    - cron: '37 10 * * 1-5'
-    - cron: '19 11 * * 1-5'
-    - cron: '05 13 * * 1-5'
-    - cron: '23 14 * * 1-5'
+    - cron: '15 11 * * 1-5'
+    - cron: '35 12 * * 1-5'
+    - cron: '15 14 * * 1-5'
   workflow_dispatch:
 
 concurrency:
   group: daily-swing-scan
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -45,14 +43,23 @@ jobs:
         run: python run_all_patterns.py
       - id: git_push
         run: |
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add fund_cache.json nifty500_sector_cache.json public/results.json public/ledger.json public/breadth.json public/breadth_history.json public/sector_lab.json public/darvas_box.json public/flat_base.json public/ascending_triangle.json public/multiple_bottom.json public/multiple_top.json public/ascending_channel.json public/descending_channel.json public/horizontal_channel.json public/symmetrical_triangle.json public/descending_triangle.json public/confluence.json public/tweezer_bottom.json public/vcp.json public/multi_year_flat_base.json public/multi_year_asc_base.json public/decade_cup_handle.json public/smallcap_turnaround_base.json public/industry_pulse.json public/pattern_ledger.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update NSE/BSE daily signals"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
-            echo "pushed=true" >> $GITHUB_OUTPUT
+            git fetch origin main
+            git merge -X ours --no-edit origin/main || true
+            for i in 1 2 3; do
+              if git push origin HEAD:main; then
+                echo "pushed=true" >> $GITHUB_OUTPUT
+                exit 0
+              fi
+              sleep 5
+              git fetch origin main
+              git merge -X ours --no-edit origin/main || true
+            done
+            exit 1
           else
             echo "pushed=false" >> $GITHUB_OUTPUT
           fi
@@ -72,4 +79,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python -c "import os, requests; t=os.getenv('TELEGRAM_BOT_TOKEN',''); c=os.getenv('TELEGRAM_CHAT_ID',''); t and c and requests.post(f'https://api.telegram.org/bot{t}/sendMessage', json={'chat_id':c,'text':'ALERT: NSE/BSE Daily Swing Scan failed on GitHub Actions. Check Actions logs.'})"
+          python -c "import os, requests; t=os.getenv('TELEGRAM_BOT_TOKEN',''); c=os.getenv('TELEGRAM_CHAT_ID',''); t and c and requests.post(f'https://telegram.org{t}/sendMessage', json={'chat_id':c,'text':'ALERT: NSE/BSE Daily Swing Scan failed on GitHub Actions. Check Actions logs.'})"

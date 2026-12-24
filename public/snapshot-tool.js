@@ -157,7 +157,7 @@
     }
 
     // 2. Indices Pulse Table toolbar (.controls-right on indices-pulse)
-    var paneHds = document.querySelectorAll(".pane-hd"); for (var k = 0; k < paneHds.length; k++) { var ph = paneHds.item(k); var pm = "PANE_" + k; if (!ph.querySelector("[data-snap-mode]")) { var bPane = makeInlineCamBtn(pm, (k === 0 ? "INDUSTRIES PULSE SNAPSHOT" : "SUBGROUPS PULSE SNAPSHOT")); bPane.style.marginLeft = "auto"; ph.appendChild(bPane); } } var ctrlRight = document.querySelector(".controls-right");
+    var paneHds = document.querySelectorAll(".pane-hd"); for (var k = 0; k < paneHds.length; k++) { var ph = paneHds.item(k); var pm = "PANE_" + k; if (!ph.querySelector("[data-snap-mode]")) { var bPane = makeInlineCamBtn(pm, (k === 0 ? "INDUSTRIES PULSE SNAPSHOT" : "SUBGROUPS PULSE SNAPSHOT")); bPane.style.marginLeft = "auto"; ph.appendChild(bPane); } } var srHead = document.querySelector(".sr-head-row"); if (srHead && !srHead.querySelector("[data-snap-mode]")) { srHead.appendChild(makeInlineCamBtn("RACE", "SECTOR TRAJECTORY SNAPSHOT")); } var ctrlRight = document.querySelector(".controls-right");
     if (ctrlRight && !ctrlRight.querySelector('[data-snap-mode="TABLE"]')) {
       ctrlRight.appendChild(makeInlineCamBtn("TABLE", "INDICES PULSE SNAPSHOT"));
     }
@@ -412,14 +412,14 @@ if (mode === "TABLE") {
 var tbl = document.querySelector(".matrix-box") || document.querySelector(".sp-grid") || document.getElementById("root");
 if (tbl) return renderElementDomCanvas(tbl, document.title);
 }
-if (mode && mode.indexOf("PANE_") === 0) { var pIdx = Number(mode.split("_")[1] || 0); var panes = document.querySelectorAll(".pane"); if (panes.item(pIdx)) return renderElementDomCanvas(panes.item(pIdx), pIdx === 0 ? "Industries Pulse" : "Subgroups Pulse"); } var rootEl = document.getElementById("root") || document.querySelector(".wrap") || document.body;
+if (mode && mode.indexOf("PANE_") === 0) { var pIdx = Number(mode.split("_")[1] || 0); var panes = document.querySelectorAll(".pane"); if (panes.item(pIdx)) return renderElementDomCanvas(panes.item(pIdx), pIdx === 0 ? "Industries Pulse" : "Subgroups Pulse"); } if (mode === "RACE" && document.getElementById("srPaperCard")) return renderElementDomCanvas(document.getElementById("srPaperCard"), "Sector Trajectory (Rs 100 Index)"); var rootEl = document.getElementById("root") || document.querySelector(".wrap") || document.body;
 return renderElementDomCanvas(rootEl, document.title);
 }
 function getFilePrefix(mode) {
 if (p === "/home.html") return "Market_Pulse";
 if (mode === "RRG") return (p === "/sector-pulse.html") ? "Sector_RRG_Map" : "Indices_RRG_Map";
 if (p === "/sector-pulse.html") return "Sector_Pulse";
-if (p === "/indices-pulse.html") return "Indices_Pulse";
+if (p === "/indices-pulse.html") return "Indices_Pulse"; if (p === "/sector-race.html") return "Sector_Trajectory";
 if (mode === "PANE_0") return "Industries_Pulse"; if (mode === "PANE_1") return "Subgroups_Pulse"; return "Industry_Pulse";
 }
 function downloadSnap() {

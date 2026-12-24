@@ -196,3 +196,98 @@ def compute_sector_heatmap(raw_map: dict[str, pd.DataFrame], nifty_df: pd.DataFr
         heatmap,
         key=lambda x: (QUADRANT_ORDER.get(x["regime"], 9), -x["rs10"], -x["rs30"]),
     )
+
+
+def compute_sector_race(raw_map: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None, updated_ist: str, session_mode: str) -> dict:
+    """Builds normalized Value of Rs 100 Invested trajectories across YTD, 1Y, 6M, and 3M horizons."""
+    mcap_map = _load_mcap_map()
+    series_map: dict[str, pd.Series] = {}
+
+    if nifty_df is not None and "Close" in nifty_df.columns:
+        nc = pd.to_numeric(nifty_df["Close"], errors="coerce").dropna()
+        if len(nc) >= 30:
+            nc.index = pd.to_datetime(nc.index).tz_localize(None).normalize()
+            series_map["Nifty 50"] = nc[~nc.index.duplicated(keep="last")]
+
+    for ticker, name in SECTOR_INDICES.items():
+        df = raw_map.get(ticker)
+        c = pd.to_numeric(df["Close"], errors="coerce").dropna() if (df is not None and "Close" in df.columns) else None
+        if (c is None or len(c) < 30) and name in BASKET_FALLBACKS:
+            c = _cap_weighted_close(raw_map, BASKET_FALLBACKS[name], mcap_map)
+        if c is not None and len(c) >= 30:
+            c = c.copy()
+            c.index = pd.to_datetime(c.index).tz_localize(None).normalize()
+            clean_name = name.replace("NIFTY ", "")
+            series_map[clean_name] = c[~c.index.duplicated(keep="last")]
+
+    if "Nifty 50" not in series_map or len(series_map) < 3:
+        return {"updated_ist": updated_ist, "session_mode": session_mode, "horizons": {}}
+
+    base_idx = series_map["Nifty 50"].index
+    aligned_df = pd.DataFrame({k: s.reindex(base_idx).ffill() for k, s in series_map.items()}).dropna(how="all")
+    if len(aligned_df) < 25:
+        return {"updated_ist": updated_ist, "session_mode": session_mode, "horizons": {}}
+
+    last_dt = aligned_df.index[-1]
+    ytd_start = pd.Timestamp(year=last_dt.year, month=1, day=1)
+    ytd_slice = aligned_df[aligned_df.index >= ytd_start]
+    if len(ytd_slice) < 15:
+        ytd_slice = aligned_df.tail(252)
+
+    horizon_slices = {
+        "YTD": ytd_slice,
+        "1Y": aligned_df.tail(252),
+        "6M": aligned_df.tail(126),
+        "3M": aligned_df.tail(63),
+    }
+
+    horizons_out = {}
+    for h_key, sub in horizon_slices.items():
+        sub = sub.dropna(axis=1, thresh=max(10, int(len(sub) * 0.7))).bfill().ffill()
+        if len(sub) < 10 or "Nifty 50" not in sub.columns:
+            continue
+        dates = [d.strftime("%Y-%m-%d") for d in sub.index]
+        date_labels = [d.strftime("%d %b %y") for d in sub.index]
+        items = []
+        for col in sub.columns:
+            vals = sub[col].to_numpy(dtype=float)
+            if vals[0] <= 0:
+                continue
+            norm = [round(float((v / vals[0]) * 100.0), 2) for v in vals]
+            ret_pct = round(norm[-1] - 100.0, 2)
+            min_v = min(norm)
+            min_idx = norm.index(min_v)
+            max_v = max(norm)
+            max_idx = norm.index(max_v)
+            items.append({
+                "name": col,
+                "is_benchmark": col == "Nifty 50",
+                "values": norm,
+                "end_val": norm[-1],
+                "ret_pct": ret_pct,
+                "min_ret": round(min_v - 100.0, 1),
+                "min_month": sub.index[min_idx].strftime("%b"),
+                "max_ret": round(max_v - 100.0, 1),
+                "max_month": sub.index[max_idx].strftime("%b"),
+            })
+        sec_only = sorted([x for x in items if not x["is_benchmark"]], key=lambda z: z["ret_pct"], reverse=True)
+        for rank_i, obj in enumerate(sec_only):
+            obj["rank"] = rank_i + 1
+        bench = [x for x in items if x["is_benchmark"]]
+        if bench:
+            bench[0]["rank"] = 0
+        horizons_out[h_key] = {
+            "dates": dates,
+            "date_labels": date_labels,
+            "start_label": sub.index[0].strftime("%b %d, %Y"),
+            "end_label": sub.index[-1].strftime("%b %d, %Y"),
+            "gainers": sum(1 for x in sec_only if x["ret_pct"] > 0),
+            "total_sectors": len(sec_only),
+            "series": sec_only + bench,
+        }
+
+    out = {"updated_ist": updated_ist, "session_mode": session_mode, "horizons": horizons_out}
+    os.makedirs("public", exist_ok=True)
+    with open("public/sector_race.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"))
+    return out

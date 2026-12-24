@@ -1,19 +1,19 @@
 {
-  "updated_ist": "23 Dec 2026, 10:10 PM IST",
+  "updated_ist": "24 Dec 2026, 01:05 AM IST",
   "session_mode": "EOD FINAL",
   "qualified_sectors": [
     "PHARMA"
   ],
   "sectors": {
     "AUTO": {
-      "trades": 19,
+      "trades": 18,
       "is_trades": 8,
-      "oos_trades": 11,
-      "win_rate": 68.4,
-      "expectancy": 0.93,
+      "oos_trades": 10,
+      "win_rate": 66.7,
+      "expectancy": 0.62,
       "is_win_rate": 75.0,
-      "oos_win_rate": 63.6,
-      "oos_expectancy": 0.3,
+      "oos_win_rate": 60.0,
+      "oos_expectancy": -0.33,
       "qualified": false
     },
     "BANKING": {
@@ -21,10 +21,10 @@
       "is_trades": 14,
       "oos_trades": 14,
       "win_rate": 60.7,
-      "expectancy": -1.22,
+      "expectancy": -1.31,
       "is_win_rate": 64.3,
       "oos_win_rate": 57.1,
-      "oos_expectancy": -1.24,
+      "oos_expectancy": -1.43,
       "qualified": false
     },
     "ENERGY": {
@@ -42,22 +42,22 @@
       "trades": 27,
       "is_trades": 13,
       "oos_trades": 14,
-      "win_rate": 59.3,
-      "expectancy": -0.7,
+      "win_rate": 51.9,
+      "expectancy": -0.92,
       "is_win_rate": 69.2,
-      "oos_win_rate": 50.0,
-      "oos_expectancy": -1.68,
+      "oos_win_rate": 35.7,
+      "oos_expectancy": -2.11,
       "qualified": false
     },
     "INFRA": {
-      "trades": 55,
+      "trades": 54,
       "is_trades": 27,
-      "oos_trades": 28,
-      "win_rate": 58.2,
-      "expectancy": -0.54,
+      "oos_trades": 27,
+      "win_rate": 55.6,
+      "expectancy": -0.58,
       "is_win_rate": 51.9,
-      "oos_win_rate": 64.3,
-      "oos_expectancy": 1.29,
+      "oos_win_rate": 59.3,
+      "oos_expectancy": 1.27,
       "qualified": false
     },
     "IT": {
@@ -65,10 +65,10 @@
       "is_trades": 5,
       "oos_trades": 5,
       "win_rate": 50.0,
-      "expectancy": 0.28,
+      "expectancy": 0.84,
       "is_win_rate": 80.0,
       "oos_win_rate": 20.0,
-      "oos_expectancy": -3.43,
+      "oos_expectancy": -2.31,
       "qualified": false
     },
     "METAL": {
@@ -83,125 +83,112 @@
       "qualified": false
     },
     "OTHER": {
-      "trades": 53,
+      "trades": 52,
       "is_trades": 25,
-      "oos_trades": 28,
-      "win_rate": 64.2,
-      "expectancy": 2.72,
+      "oos_trades": 27,
+      "win_rate": 65.4,
+      "expectancy": 2.64,
       "is_win_rate": 72.0,
-      "oos_win_rate": 57.1,
-      "oos_expectancy": 2.58,
+      "oos_win_rate": 59.3,
+      "oos_expectancy": 2.42,
       "qualified": false
     },
     "PHARMA": {
-      "trades": 36,
-      "is_trades": 18,
-      "oos_trades": 18,
-      "win_rate": 77.8,
-      "expectancy": 3.04,
-      "is_win_rate": 83.3,
-      "oos_win_rate": 72.2,
-      "oos_expectancy": 3.86,
+      "trades": 34,
+      "is_trades": 17,
+      "oos_trades": 17,
+      "win_rate": 79.4,
+      "expectancy": 2.97,
+      "is_win_rate": 82.4,
+      "oos_win_rate": 76.5,
+      "oos_expectancy": 3.8,
       "qualified": true
     },
     "REALTY": {
-      "trades": 6,
-      "is_trades": 3,
+      "trades": 5,
+      "is_trades": 2,
       "oos_trades": 3,
-      "win_rate": 16.7,
-      "expectancy": -4.69,
+      "win_rate": 0.0,
+      "expectancy": -6.48,
       "is_win_rate": 0.0,
-      "oos_win_rate": 33.3,
-      "oos_expectancy": -3.9,
+      "oos_win_rate": 0.0,
+      "oos_expectancy": -7.43,
       "qualified": false
     }
   },
-  "signals": [
-    {
-      "ticker": "EMCURE",
-      "sector": "PHARMA",
-      "archetype": "TREND_MR",
-      "horizon": "POSITIONAL",
-      "hold_days": 35,
-      "score": 85.8,
-      "close": 2286.4,
-      "stop": 2070.79,
-      "target": 2656.02,
-      "reward_pct": 16.17
-    }
-  ],
+  "signals": [],
   "watchlist": [
-    {
-      "ticker": "LAURUSLABS",
-      "sector": "PHARMA",
-      "close": 2881.3,
-      "rs_rank": 99.0,
-      "rsi14": 67.3,
-      "ema20_gap": 7.72,
-      "status": "Above Trend"
-    },
     {
       "ticker": "AARTIPHARM",
       "sector": "PHARMA",
-      "close": 1191.6,
-      "rs_rank": 98.0,
-      "rsi14": 62.0,
-      "ema20_gap": 5.1,
+      "close": 1186.0,
+      "rs_rank": 99.0,
+      "rsi14": 61.4,
+      "ema20_gap": 5.18,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "LAURUSLABS",
+      "sector": "PHARMA",
+      "close": 2860.0,
+      "rs_rank": 99.0,
+      "rsi14": 66.4,
+      "ema20_gap": 7.8,
       "status": "Above Trend"
     },
     {
       "ticker": "DIVISLAB",
       "sector": "PHARMA",
-      "close": 12887.0,
+      "close": 12924.0,
       "rs_rank": 98.0,
-      "rsi14": 68.0,
-      "ema20_gap": 3.68,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "ACUTAAS",
-      "sector": "PHARMA",
-      "close": 4525.0,
-      "rs_rank": 97.0,
-      "rsi14": 73.2,
-      "ema20_gap": 7.0,
+      "rsi14": 69.2,
+      "ema20_gap": 4.38,
       "status": "Above Trend"
     },
     {
       "ticker": "PPLPHARMA",
       "sector": "PHARMA",
-      "close": 271.09,
-      "rs_rank": 96.0,
-      "rsi14": 65.4,
-      "ema20_gap": 4.46,
+      "close": 273.51,
+      "rs_rank": 98.0,
+      "rsi14": 68.2,
+      "ema20_gap": 5.89,
       "status": "Above Trend"
     },
     {
-      "ticker": "RUBICON",
+      "ticker": "SAILIFE",
       "sector": "PHARMA",
-      "close": 2147.2,
-      "rs_rank": 95.0,
-      "rsi14": 68.4,
-      "ema20_gap": 7.23,
+      "close": 2118.1,
+      "rs_rank": 98.0,
+      "rsi14": 69.8,
+      "ema20_gap": 6.34,
       "status": "Above Trend"
     },
     {
-      "ticker": "INDGN",
+      "ticker": "ACUTAAS",
       "sector": "PHARMA",
-      "close": 724.65,
+      "close": 4443.5,
+      "rs_rank": 97.0,
+      "rsi14": 70.3,
+      "ema20_gap": 5.85,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "COHANCE",
+      "sector": "PHARMA",
+      "close": 575.45,
+      "rs_rank": 97.0,
+      "rsi14": 66.7,
+      "ema20_gap": 7.24,
+      "status": "Above Trend"
+    },
+    {
+      "ticker": "MANKIND",
+      "sector": "PHARMA",
+      "close": 2791.8,
       "rs_rank": 93.0,
-      "rsi14": 67.2,
-      "ema20_gap": 4.83,
-      "status": "Above Trend"
-    },
-    {
-      "ticker": "ANTHEM",
-      "sector": "PHARMA",
-      "close": 1071.0,
-      "rs_rank": 89.0,
-      "rsi14": 62.8,
-      "ema20_gap": 4.92,
-      "status": "Above Trend"
+      "rsi14": 61.8,
+      "ema20_gap": 1.52,
+      "status": "Near Support"
     }
   ]
 }

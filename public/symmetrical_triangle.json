@@ -1,15 +1,15 @@
 {
-  "updated_ist": "23 Dec 2026, 10:10 PM IST",
+  "updated_ist": "24 Dec 2026, 01:05 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Symmetrical Triangle",
   "summary": {
-    "total": 0,
-    "confirmed": 0,
+    "total": 1,
+    "confirmed": 1,
     "developing": 0,
     "rejected": 0,
     "near_breakout": 0,
-    "fresh_breakout": 0
+    "fresh_breakout": 1
   },
   "study": {
     "trades": 5,
@@ -17,5 +17,52 @@
     "avg_return_pct": 0.78,
     "cost_pct": 0.45
   },
-  "setups": []
+  "setups": [
+    {
+      "ticker": "SUDARSCHEM",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "rs_rank": 48,
+      "roe": 12.4,
+      "quality_score": 72,
+      "touches": 9,
+      "upper_touches": 4,
+      "lower_touches": 5,
+      "convergence_pct": 84.6,
+      "rem_bars_apex": 8.2,
+      "box_days": 46,
+      "close": 1150.1,
+      "box_top": 1139.47,
+      "box_floor": 1102.29,
+      "mid_stop": 1058.84,
+      "entry": 1150.1,
+      "target": 1344.99,
+      "box_height_pct": 19.92,
+      "gap_to_top_pct": 0.93,
+      "risk_pct": 7.93,
+      "reward_pct": 16.95,
+      "rr_ratio": 1.97,
+      "vol_ratio": 2.12,
+      "gap_open_pct": 2.02,
+      "vol_decay": 0.84,
+      "atr_decay": 0.85,
+      "prog_tight": 0.85,
+      "rsi_val": 57.9,
+      "up_down_ratio": 1.48,
+      "dvp": 0.37,
+      "vw_clv": 0.04,
+      "rs_excess": -18.8,
+      "dom_regime": "BALANCED",
+      "sub_stage": "BREAKOUT",
+      "footprint": "BREAKOUT | BALANCED | DVP +0.37 | CLV +0.04 | VCP 0.84x | Apex 85%",
+      "geom_score": 100,
+      "readiness_score": 61,
+      "exec_score": 72,
+      "inst_score": 77.4,
+      "stage": "CONFIRMED",
+      "box_start_date": "2026-10-15",
+      "box_end_date": "2026-12-22",
+      "win_consensus": 1
+    }
+  ]
 }

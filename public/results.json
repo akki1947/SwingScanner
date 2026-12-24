@@ -1043,6 +1043,16 @@
           "ab50": true
         },
         {
+          "ticker": "FEDERALBNK",
+          "close": 338.0,
+          "r1d": 0.36,
+          "r1w": -3.5,
+          "r1m": -9.5,
+          "r3m": 1.58,
+          "ab20": false,
+          "ab50": false
+        },
+        {
           "ticker": "SBIN",
           "close": 1091.1,
           "r1d": -0.06,
@@ -1094,11 +1104,11 @@
         },
         {
           "ticker": "KOTAKBANK",
-          "close": 510.6,
-          "r1d": -0.71,
-          "r1w": -1.24,
-          "r1m": 1.54,
-          "r3m": 23.1,
+          "close": 514.25,
+          "r1d": -1.48,
+          "r1w": -0.38,
+          "r1m": -0.3,
+          "r3m": 24.67,
           "ab20": false,
           "ab50": true
         },
@@ -1223,6 +1233,16 @@
           "r3m": -7.58,
           "ab20": false,
           "ab50": true
+        },
+        {
+          "ticker": "COLPAL",
+          "close": 1624.0,
+          "r1d": -3.62,
+          "r1w": -5.37,
+          "r1m": -7.73,
+          "r3m": -14.03,
+          "ab20": false,
+          "ab50": false
         }
       ]
     },
@@ -1566,7 +1586,7 @@
           "r1m": -2.48,
           "r3m": -14.17,
           "ab20": false,
-          "ab50": false
+          "ab50": true
         },
         {
           "ticker": "GAIL",
@@ -2245,6 +2265,16 @@
           "r3m": -22.8,
           "ab20": false,
           "ab50": false
+        },
+        {
+          "ticker": "SRF",
+          "close": 2525.0,
+          "r1d": -4.42,
+          "r1w": -5.44,
+          "r1m": 0.41,
+          "r3m": 0.52,
+          "ab20": false,
+          "ab50": true
         }
       ]
     },

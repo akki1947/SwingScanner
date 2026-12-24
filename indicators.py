@@ -27,10 +27,12 @@ def compute_indicators(
     x["ema10"] = c.ewm(span=10, adjust=False).mean()
     x["ema20"] = c.ewm(span=20, adjust=False).mean()
     x["ema50"] = c.ewm(span=50, adjust=False).mean()
+    x["rsi5"] = calc_rsi(c, 5)
     x["rsi14"] = calc_rsi(c, 14)
 
     tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
     x["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
+    x["atr_pct"] = (x["atr"] / c) * 100.0
 
     up, dn = h.diff(), -l.diff()
     pdm = np.where((up > dn) & (up > 0), up, 0.0)
@@ -43,21 +45,18 @@ def compute_indicators(
     x["bbw_pctl"] = bbw.rolling(100).rank(pct=True)
 
     vol20_prev = v.rolling(20).mean().shift(1)
-    vol50_prev = v.rolling(50).mean().shift(1)
     x["vol_ratio"] = v / vol20_prev
-    x["vol_ratio_50"] = v / vol50_prev
     x["vol_dry"] = v.rolling(3).mean().shift(1) < vol20_prev * 0.85
-    x["vol_accum"] = v.rolling(5).mean() / v.rolling(20).mean()
 
     up_vol = v.where(c > c.shift(1), 0.0).rolling(10).sum()
     dn_vol = v.where(c < c.shift(1), 0.0).rolling(10).sum().replace(0, 1.0)
     x["up_dn_vol"] = up_vol / dn_vol
 
     x["turnover"] = (c * v).rolling(20).mean()
+    x["hi10"] = h.rolling(10).max().shift(1)
     x["hi20"] = h.rolling(20).max().shift(1)
-    x["hi30"] = h.rolling(30).max().shift(1)
-    x["lo30"] = l.rolling(30).min().shift(1)
     x["hi252"] = h.rolling(252).max()
+    x["dd10"] = (c / h.rolling(10).max()) - 1.0
     x["close_pos"] = (c - l) / (h - l).replace(0, np.nan)
     x["ret21"] = c.pct_change(21)
     x["ret63"] = c.pct_change(63)
@@ -72,74 +71,43 @@ def compute_indicators(
         x["rs21"] = x["ret21"]
         x["rs63"] = x["ret63"]
 
-    # Stage-2 Institutional Uptrend + Liquidity + Rising ADX Momentum Gate
     liq = (c > min_price) & (x["turnover"] > min_turnover)
-    stage2 = (
+    stage2_core = (
         liq
-        & (c > x["sma50"])
         & (x["sma50"] > x["sma200"])
         & (x["sma200"] > x["sma200"].shift(20))
-        & (x["adx"] > 20)
-        & (x["adx"] > x["adx"].shift(3))
-        & (x["up_dn_vol"] > 1.15)
     )
 
-    # 1. SWING (2-15 Days): Tight EMA10-aligned 20d Breakout with Dual 20d/50d Volume Surge
-    swing_bo = (
-        stage2
-        & (x["ema10"] > x["ema20"])
-        & (x["ema20"] > x["sma50"])
-        & (c >= x["hi252"] * 0.85)
-        & (c > x["hi20"])
-        & (c <= x["ema10"] * 1.055)
-        & (c > o)
-        & (x["vol_ratio"] > 1.45)
-        & (x["vol_ratio_50"] > 1.30)
-        & (x["close_pos"] > 0.60)
-        & (x["rs21"] > 0.02)
-        & x["rsi14"].between(55, 76)
-    )
-    x["sig_swing"] = swing_bo
-    x["swing_type"] = np.where(swing_bo, "BREAKOUT", "")
-
-    # 2. MONTHLY (1 Month): Weekly EMA50 Uptrend + Tight 30d Base Breakout + 63d Nifty Alpha
-    range30 = (x["hi30"] - x["lo30"]) / x["hi30"].replace(0, np.nan)
-    x["sig_monthly"] = (
-        stage2
-        & (c > x["ema50"])
-        & (x["ema50"] > x["ema50"].shift(10))
-        & (c >= x["hi252"] * 0.86)
-        & (range30 <= 0.16)
-        & (c > x["hi30"])
-        & (c <= x["ema10"] * 1.06)
-        & (c > o)
-        & (x["vol_ratio"] > 1.35)
-        & (x["vol_ratio_50"] > 1.25)
+    swing_pb = (
+        stage2_core
+        & (c > x["sma50"])
+        & (c >= x["hi252"] * 0.82)
+        & (x["rsi5"] < 32)
+        & (x["vol_ratio"] < 0.90)
         & (x["rs63"] > 0.05)
-        & (x["close_pos"] > 0.60)
-        & x["rsi14"].between(55, 75)
     )
+    x["sig_swing"] = swing_pb
+    x["swing_type"] = np.where(swing_pb, "EMA10 VALUE DIP", "")
 
-    # 3. POSITIONAL (3 Months): Separate Stage-2 Base + Higher-Low Structure + 63d Nifty Alpha
-    pos_base = (
-        liq
+    x["sig_monthly"] = (
+        stage2_core
         & (c > x["sma50"])
-        & (x["sma50"] > x["sma200"])
-        & (x["sma200"] > x["sma200"].shift(20))
-        & (x["ema20"] > x["sma50"])
-        & (x["up_dn_vol"] > 1.20)
-    )
-    higher_low = l.rolling(15).min() > l.shift(15).rolling(30).min()
-    x["sig_positional"] = (
-        pos_base
-        & (c >= x["hi252"] * 0.88)
-        & (x["rs63"] > 0.06)
-        & higher_low
-        & (l <= x["ema20"] * 1.02)
-        & (c > x["ema20"])
+        & (c >= x["hi252"] * 0.82)
+        & (l.rolling(3).min() <= x["sma50"] * 1.015)
         & (c > o)
         & (x["close_pos"] > 0.60)
-        & x["rsi14"].between(48, 66)
+        & (x["rs63"] > 0.08)
+        & x["rsi14"].between(42, 58)
+    )
+
+    x["sig_positional"] = (
+        stage2_core
+        & (c > x["sma200"] * 1.03)
+        & x["dd10"].between(-0.14, -0.06)
+        & (c > o)
+        & (x["close_pos"] > 0.65)
+        & (x["rs63"] > 0.12)
+        & x["rsi14"].between(40, 56)
     )
 
     return x

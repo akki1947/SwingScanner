@@ -1,4 +1,4 @@
-import socket; socket.setdefaulttimeout(20)
+﻿import socket; socket.setdefaulttimeout(20)
 #!/usr/bin/env python3
 import argparse
 import json
@@ -138,7 +138,7 @@ def main():
     print("Step 3/3: Evaluating cached fundamentals & ranking 10%+ setups...")
     fund_map = fetch_fundamentals(list(processed.keys()))
     pulse = get_market_pulse(nifty_df)
-    signals_by_horizon = scan_multi_horizon(processed, fund_map, nifty_df, sector_map)
+    signals_by_horizon = scan_multi_horizon(processed, fund_map, nifty_df, sector_map, sector_heatmap)
     backtest_by_horizon = run_multi_backtest(processed, nifty_df)
 
     payload = {
@@ -169,3 +169,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

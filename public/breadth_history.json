@@ -1,5 +1,5 @@
 {
-  "updated_ist": "24 Dec 2026, 11:11 PM IST",
+  "updated_ist": "25 Dec 2026, 12:38 AM IST",
   "snapshots": [
     {
       "date": "22 Dec 2026",
@@ -1387,6 +1387,166 @@
             "sma20": 23,
             "sma50": 29,
             "sma100": 24,
+            "sma200": 31
+          }
+        }
+      ]
+    },
+    {
+      "date": "25 Dec 2026",
+      "updated_ist": "25 Dec 2026, 12:38 AM IST",
+      "rows": [
+        {
+          "index_name": "NIFTY 50",
+          "total": 50,
+          "pct": {
+            "rs55": 84,
+            "sma20": 32,
+            "sma50": 72,
+            "sma100": 68,
+            "sma200": 68
+          }
+        },
+        {
+          "index_name": "NIFTY 100",
+          "total": 99,
+          "pct": {
+            "rs55": 69,
+            "sma20": 29,
+            "sma50": 60,
+            "sma100": 55,
+            "sma200": 57
+          }
+        },
+        {
+          "index_name": "LARGECAP",
+          "total": 126,
+          "pct": {
+            "rs55": 71,
+            "sma20": 34,
+            "sma50": 61,
+            "sma100": 56,
+            "sma200": 60
+          }
+        },
+        {
+          "index_name": "MIDCAP",
+          "total": 245,
+          "pct": {
+            "rs55": 44,
+            "sma20": 31,
+            "sma50": 41,
+            "sma100": 36,
+            "sma200": 45
+          }
+        },
+        {
+          "index_name": "SMALLCAP",
+          "total": 594,
+          "pct": {
+            "rs55": 30,
+            "sma20": 28,
+            "sma50": 30,
+            "sma100": 25,
+            "sma200": 31
+          }
+        },
+        {
+          "index_name": "BANKING",
+          "total": 116,
+          "pct": {
+            "rs55": 45,
+            "sma20": 16,
+            "sma50": 34,
+            "sma100": 28,
+            "sma200": 38
+          }
+        },
+        {
+          "index_name": "IT",
+          "total": 39,
+          "pct": {
+            "rs55": 46,
+            "sma20": 21,
+            "sma50": 31,
+            "sma100": 36,
+            "sma200": 41
+          }
+        },
+        {
+          "index_name": "PHARMA",
+          "total": 67,
+          "pct": {
+            "rs55": 70,
+            "sma20": 66,
+            "sma50": 76,
+            "sma100": 70,
+            "sma200": 75
+          }
+        },
+        {
+          "index_name": "AUTO",
+          "total": 48,
+          "pct": {
+            "rs55": 69,
+            "sma20": 52,
+            "sma50": 71,
+            "sma100": 60,
+            "sma200": 65
+          }
+        },
+        {
+          "index_name": "ENERGY",
+          "total": 39,
+          "pct": {
+            "rs55": 36,
+            "sma20": 26,
+            "sma50": 33,
+            "sma100": 28,
+            "sma200": 28
+          }
+        },
+        {
+          "index_name": "METAL",
+          "total": 25,
+          "pct": {
+            "rs55": 12,
+            "sma20": 20,
+            "sma50": 12,
+            "sma100": 4,
+            "sma200": 8
+          }
+        },
+        {
+          "index_name": "FMCG",
+          "total": 124,
+          "pct": {
+            "rs55": 44,
+            "sma20": 28,
+            "sma50": 39,
+            "sma100": 32,
+            "sma200": 45
+          }
+        },
+        {
+          "index_name": "REALTY",
+          "total": 17,
+          "pct": {
+            "rs55": 59,
+            "sma20": 24,
+            "sma50": 53,
+            "sma100": 53,
+            "sma200": 59
+          }
+        },
+        {
+          "index_name": "INFRA",
+          "total": 163,
+          "pct": {
+            "rs55": 29,
+            "sma20": 28,
+            "sma50": 31,
+            "sma100": 26,
             "sma200": 31
           }
         }

@@ -1,5 +1,5 @@
 {
-  "updated_ist": "24 Dec 2026, 11:14 PM IST",
+  "updated_ist": "25 Dec 2026, 12:40 AM IST",
   "session_mode": "EOD FINAL",
   "qualified_sectors": [],
   "sectors": {
@@ -8,10 +8,10 @@
       "is_trades": 7,
       "oos_trades": 7,
       "win_rate": 42.9,
-      "expectancy": -2.7,
+      "expectancy": -2.5,
       "is_win_rate": 42.9,
       "oos_win_rate": 42.9,
-      "oos_expectancy": -2.39,
+      "oos_expectancy": -1.97,
       "qualified": false
     },
     "BANKING": {
@@ -19,10 +19,10 @@
       "is_trades": 15,
       "oos_trades": 17,
       "win_rate": 62.5,
-      "expectancy": 0.67,
+      "expectancy": 0.71,
       "is_win_rate": 73.3,
       "oos_win_rate": 52.9,
-      "oos_expectancy": 0.33,
+      "oos_expectancy": 0.4,
       "qualified": false
     },
     "ENERGY": {
@@ -37,25 +37,25 @@
       "qualified": false
     },
     "FMCG": {
-      "trades": 28,
-      "is_trades": 14,
-      "oos_trades": 14,
-      "win_rate": 60.7,
-      "expectancy": 0.81,
-      "is_win_rate": 64.3,
-      "oos_win_rate": 57.1,
-      "oos_expectancy": -0.58,
+      "trades": 27,
+      "is_trades": 11,
+      "oos_trades": 16,
+      "win_rate": 59.3,
+      "expectancy": 0.85,
+      "is_win_rate": 63.6,
+      "oos_win_rate": 56.2,
+      "oos_expectancy": -0.15,
       "qualified": false
     },
     "INFRA": {
-      "trades": 68,
+      "trades": 67,
       "is_trades": 31,
-      "oos_trades": 37,
-      "win_rate": 55.9,
-      "expectancy": 0.33,
+      "oos_trades": 36,
+      "win_rate": 56.7,
+      "expectancy": 0.36,
       "is_win_rate": 35.5,
-      "oos_win_rate": 73.0,
-      "oos_expectancy": 3.2,
+      "oos_win_rate": 75.0,
+      "oos_expectancy": 3.33,
       "qualified": false
     },
     "IT": {
@@ -63,10 +63,10 @@
       "is_trades": 6,
       "oos_trades": 6,
       "win_rate": 66.7,
-      "expectancy": 1.13,
+      "expectancy": 1.3,
       "is_win_rate": 83.3,
       "oos_win_rate": 50.0,
-      "oos_expectancy": -3.91,
+      "oos_expectancy": -3.57,
       "qualified": false
     },
     "METAL": {
@@ -81,36 +81,36 @@
       "qualified": false
     },
     "OTHER": {
-      "trades": 48,
-      "is_trades": 24,
-      "oos_trades": 24,
-      "win_rate": 62.5,
-      "expectancy": 1.31,
-      "is_win_rate": 75.0,
-      "oos_win_rate": 50.0,
-      "oos_expectancy": 0.1,
+      "trades": 46,
+      "is_trades": 19,
+      "oos_trades": 27,
+      "win_rate": 71.7,
+      "expectancy": 1.65,
+      "is_win_rate": 73.7,
+      "oos_win_rate": 70.4,
+      "oos_expectancy": 0.99,
       "qualified": false
     },
     "PHARMA": {
-      "trades": 38,
+      "trades": 37,
       "is_trades": 18,
-      "oos_trades": 20,
-      "win_rate": 55.3,
-      "expectancy": 0.67,
+      "oos_trades": 19,
+      "win_rate": 59.5,
+      "expectancy": 0.77,
       "is_win_rate": 61.1,
-      "oos_win_rate": 50.0,
-      "oos_expectancy": -0.94,
+      "oos_win_rate": 57.9,
+      "oos_expectancy": -0.84,
       "qualified": false
     },
     "REALTY": {
-      "trades": 7,
+      "trades": 6,
       "is_trades": 3,
-      "oos_trades": 4,
-      "win_rate": 57.1,
-      "expectancy": -1.59,
+      "oos_trades": 3,
+      "win_rate": 50.0,
+      "expectancy": -1.65,
       "is_win_rate": 100.0,
-      "oos_win_rate": 25.0,
-      "oos_expectancy": -4.88,
+      "oos_win_rate": 0.0,
+      "oos_expectancy": -6.1,
       "qualified": false
     }
   },

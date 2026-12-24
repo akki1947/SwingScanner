@@ -1,5 +1,5 @@
 {
-  "updated_ist": "25 Dec 2026, 12:38 AM IST",
+  "updated_ist": "25 Dec 2026, 01:26 AM IST",
   "session_mode": "EOD FINAL",
   "evaluated_stocks": 965,
   "summary": {
@@ -19599,6 +19599,65 @@
       "rs": 4
     },
     {
+      "name": "Beverages & Breweries",
+      "regime": "LAGGING",
+      "pct_sma20": 0.0,
+      "pct_sma50": 25.0,
+      "up": 2,
+      "total": 4,
+      "up_label": "2 of 4",
+      "up_pct": 50.0,
+      "ret_1d": 0.18,
+      "ret_1w": -1.53,
+      "ret_1m": -3.49,
+      "ret_3m": -0.61,
+      "green_all_4": false,
+      "red_all_4": false,
+      "stocks": [
+        {
+          "ticker": "RADICO",
+          "close": 4310.9,
+          "r1d": 1.67,
+          "r1w": -1.91,
+          "r1m": -7.02,
+          "r3m": -3.77,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "UBL",
+          "close": 1252.2,
+          "r1d": 0.43,
+          "r1w": -3.74,
+          "r1m": -0.17,
+          "r3m": 1.99,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "UNITDSPR",
+          "close": 1390.7,
+          "r1d": -0.52,
+          "r1w": -2.06,
+          "r1m": -5.91,
+          "r3m": -0.45,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "VBL",
+          "close": 423.5,
+          "r1d": -0.88,
+          "r1w": 1.61,
+          "r1m": -0.85,
+          "r3m": -0.23,
+          "ab20": false,
+          "ab50": false
+        }
+      ],
+      "rs": 52
+    },
+    {
       "name": "Gas Transmission & CGD",
       "regime": "LEADING",
       "pct_sma20": 50.0,
@@ -19656,65 +19715,6 @@
         }
       ],
       "rs": 82
-    },
-    {
-      "name": "Beverages & Breweries",
-      "regime": "LAGGING",
-      "pct_sma20": 0.0,
-      "pct_sma50": 25.0,
-      "up": 2,
-      "total": 4,
-      "up_label": "2 of 4",
-      "up_pct": 50.0,
-      "ret_1d": 0.17,
-      "ret_1w": -1.52,
-      "ret_1m": -3.49,
-      "ret_3m": -0.61,
-      "green_all_4": false,
-      "red_all_4": false,
-      "stocks": [
-        {
-          "ticker": "RADICO",
-          "close": 4310.9,
-          "r1d": 1.67,
-          "r1w": -1.91,
-          "r1m": -7.02,
-          "r3m": -3.77,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "UBL",
-          "close": 1252.2,
-          "r1d": 0.43,
-          "r1w": -3.74,
-          "r1m": -0.17,
-          "r3m": 1.99,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "UNITDSPR",
-          "close": 1390.7,
-          "r1d": -0.52,
-          "r1w": -2.06,
-          "r1m": -5.91,
-          "r3m": -0.45,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "VBL",
-          "close": 423.5,
-          "r1d": -0.88,
-          "r1w": 1.61,
-          "r1m": -0.85,
-          "r3m": -0.23,
-          "ab20": false,
-          "ab50": false
-        }
-      ],
-      "rs": 52
     },
     {
       "name": "2 & 3 Wheelers",

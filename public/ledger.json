@@ -1,5 +1,5 @@
 {
-  "updated_ist": "25 Dec 2026, 12:38 AM IST",
+  "updated_ist": "25 Dec 2026, 01:26 AM IST",
   "summary": {
     "ALL": {
       "total": 7,
@@ -70,7 +70,7 @@
       "stop": 754.56,
       "target": 973.14,
       "latest_price": 841.3,
-      "return_pct": 0.0,
+      "return_pct": -0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,

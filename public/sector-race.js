@@ -226,7 +226,7 @@
 ["ALL", "All Sectors (" + allRows.length + ")"],
 ["STAGE2_UP", "Stage-2 Uptrend"],
 ["EARLY_REV", "Early Reversal"],
-["TOP_FADE", "Pullback"], ["CONSOL", "Consolidating"], ["CONSOL", "Consolidating"],
+["TOP_FADE", "Pullback"], ["CONSOL", "Consolidating"],
 ["STAGE4_DN", "Stage-4 Downtrend"]
 ].map(function (t) {
 return e("button", {
@@ -387,7 +387,7 @@ e("td", { className: "num", style: { color: st.ab50 ? "#34d399" : "#fb7185", fon
         var tier = "MID";
         var color = darkTheme ? "rgba(148,163,184,0.22)" : "rgba(148,163,184,0.34)";
         var width = 1.25;
-        var showLabel = false;
+        var showLabel = true;
         if (s.is_benchmark) {
           tier = "BENCH";
           color = "#2563eb";
@@ -432,21 +432,24 @@ e("td", { className: "num", style: { color: st.ab50 ? "#34d399" : "#fb7185", fon
       // De-collide right-margin labels vertically
       var labeled = styledSeries.filter(function (x) { return x.showLabel || x.name === activeFocus; });
       labeled.sort(function (a, b) { return a.endY - b.endY; });
-var minGap = 21;
-for (var pass = 0; pass < 6; pass++) {
-for (var i = 1; i < labeled.length; i++) {
-var diff = labeled[i].labelY - labeled[i - 1].labelY;
-if (diff < minGap) {
-var push = (minGap - diff) * 0.5;
-labeled[i - 1].labelY -= push;
-labeled[i].labelY += push;
-}
-}
+var minGap = 19;
 if (labeled.length > 0) {
-if (labeled[0].labelY < padT + 6) labeled[0].labelY = padT + 6;
-var lastIdx = labeled.length - 1;
-if (labeled[lastIdx].labelY > padT + plotH - 4) labeled[lastIdx].labelY = padT + plotH - 4;
-}
+  if (labeled[0].labelY < padT + 6) labeled[0].labelY = padT + 6;
+  for (var i = 1; i < labeled.length; i++) {
+    if (labeled[i].labelY < labeled[i - 1].labelY + minGap) {
+      labeled[i].labelY = labeled[i - 1].labelY + minGap;
+    }
+  }
+  var maxY = padT + plotH + 8;
+  var lastIdx = labeled.length - 1;
+  if (labeled[lastIdx].labelY > maxY) {
+    labeled[lastIdx].labelY = maxY;
+    for (var j = lastIdx - 1; j >= 0; j--) {
+      if (labeled[j].labelY > labeled[j + 1].labelY - minGap) {
+        labeled[j].labelY = labeled[j + 1].labelY - minGap;
+      }
+    }
+  }
 }
 // Y-axis ticks (step 10 or 5)
 var step = (yMax - yMin) > 45 ? 10 : 5;
@@ -636,7 +639,7 @@ fill: darkTheme ? "#cbd5e1" : "#475569",
 fontSize: "11.5",
 fontWeight: "600",
 fontFamily: "Inter,Segoe UI,sans-serif"
-}, "Grey lines: " + layout.midGreyCount + " other Nifty sectors")
+}, "Grey lines: middle Nifty sectors")
 ),
 // Render muted MID lines first, then highlighted TOP / BOT / BENCH / FOCUSED lines on top
 layout.series
@@ -686,7 +689,7 @@ e("text", {
 x: s.endX + 24,
 y: s.labelY,
 fill: (s.tier === "MID" && !isFocus) ? (darkTheme ? "#94a3b8" : "#64748b") : (darkTheme ? "#f8fafc" : "#0f172a"),
-fontSize: "12.5",
+fontSize: "11.5",
 fontWeight: (s.tier === "MID" && !isFocus) ? "600" : "800",
 fontFamily: "Inter,Segoe UI,sans-serif"
 }, s.name + " (" + fmtSigned(s.ret_pct) + ")")

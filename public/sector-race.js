@@ -33,7 +33,47 @@
     ".sr-rank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:16px}",
     ".sr-chip{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-size:12px;font-weight:700;cursor:pointer;transition:all .14s}",
     ".sr-paper.dark .sr-chip{border-color:#1e293b;background:#0f172a;color:#e2e8f0}",
-    ".sr-chip:hover,.sr-chip.active{border-color:#2563eb;transform:translateY(-1px)}"
+    ".sr-chip:hover,.sr-chip.active{border-color:#2563eb;transform:translateY(-1px)}",
+".sr-inf-wrap{margin-top:26px}",
+    ".sr-inf-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}",
+    ".sr-inf-h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.015em;color:#ffffff}",
+    ".sr-flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}",
+    "@media(max-width:860px){.sr-flags{grid-template-columns:1fr}}",
+    ".sr-flag-card{background:#0b1120;border:1px solid #1e293b;border-radius:14px;padding:16px 18px}",
+    ".sr-flag-card.up{border-color:rgba(16,185,129,.45);background:linear-gradient(145deg,#091c18 0%,#0b1120 100%)}",
+    ".sr-flag-card.dn{border-color:rgba(244,63,94,.45);background:linear-gradient(145deg,#1f0d14 0%,#0b1120 100%)}",
+    ".sr-flag-title{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}",
+    ".sr-flag-card.up .sr-flag-title{color:#34d399}",
+    ".sr-flag-card.dn .sr-flag-title{color:#fb7185}",
+    ".sr-flag-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}",
+    ".sr-fpill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer}",
+    ".sr-fpill.up{background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.5);color:#6ee7b7}",
+    ".sr-fpill.dn{background:rgba(244,63,94,.16);border:1px solid rgba(251,113,133,.5);color:#fda4af}",
+    ".sr-flag-desc{font-size:12.5px;color:#cbd5e1;line-height:1.45}",
+    ".sr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}",
+    ".sr-tab{border:1px solid #1e293b;background:#0b1120;color:#94a3b8;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}",
+    ".sr-tab:hover,.sr-tab.on{background:#f8fafc;color:#050811;border-color:#f8fafc}",
+    ".sr-ibox{background:#0b1120;border:1px solid #1e293b;border-radius:14px;overflow:hidden}",
+    ".sr-itbl{width:100%;border-collapse:collapse;font-size:13px;background-color:#0b1120!important}",
+    ".sr-itbl th{background-color:#111827!important;color:#94a3b8!important;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:12px 10px;text-align:left;border-bottom:1px solid #1e293b!important;white-space:nowrap}",
+    ".sr-itbl th.num,.sr-itbl td.num{text-align:right;white-space:nowrap}",
+    ".sr-itbl td{background-color:#0b1120!important;padding:11px 10px;border-bottom:1px solid #162033!important;vertical-align:middle;color:#f8fafc}",
+    ".sr-irow{cursor:pointer}",
+    ".sr-irow:hover td{background-color:#111a2e!important}",
+    ".sig-b{display:inline-flex;align-items:center;justify-content:center;width:136px;height:25px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em;white-space:nowrap}",
+    ".sig-STAGE2_BO{background-color:rgba(16,185,129,.20)!important;color:#34d399!important;border:1px solid rgba(52,211,153,.55)!important}",
+    ".sig-STAGE1_REV{background-color:rgba(20,184,166,.20)!important;color:#2dd4bf!important;border:1px solid rgba(45,212,191,.55)!important}",
+    ".sig-STAGE2_UP{background-color:rgba(56,189,248,.18)!important;color:#38bdf8!important;border:1px solid rgba(56,189,248,.50)!important}",
+    ".sig-STAGE3_FADE{background-color:rgba(245,158,11,.20)!important;color:#fbbf24!important;border:1px solid rgba(251,191,36,.55)!important}",
+    ".sig-STAGE3_BD{background-color:rgba(244,63,94,.20)!important;color:#fb7185!important;border:1px solid rgba(251,113,133,.55)!important}",
+    ".sig-STAGE4_DN{background-color:rgba(239,68,68,.16)!important;color:#f87171!important;border:1px solid rgba(248,113,113,.45)!important}",
+    ".sig-STAGE1_BASE{background-color:rgba(148,163,184,.16)!important;color:#cbd5e1!important;border:1px solid rgba(148,163,184,.40)!important}",
+    ".vol-FIRM{color:#34d399!important;font-weight:800}",
+    ".vol-MODERATE{color:#38bdf8!important;font-weight:700}",
+    ".vol-THIN{color:#94a3b8!important;font-weight:600}",
+    ".sr-imsg{font-size:12px;color:#94a3b8;margin-top:3px;line-height:1.4}",
+    ".sr-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px;z-index:200}",
+    ".sr-modal{max-width:780px;width:100%;max-height:84vh;overflow:auto;background:#0b1120;border:1px solid #334155;border-radius:14px;padding:20px}"
   ].join("\n");
 
   var TOP_COLORS = ["#65a30d", "#84cc16", "#0d9488", "#2563eb"];
@@ -71,6 +111,227 @@
     return { title: title, subParts: parts };
   }
 
+
+  function pctCol(v) {
+    var n = Number(v || 0);
+    if (n > 0.05) return "#34d399";
+    if (n < -0.05) return "#fb7185";
+    return "#94a3b8";
+  }
+
+  function stageBadgeStyle(sig) {
+    var base = {
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "134px",
+      height: "25px",
+      borderRadius: "999px",
+      fontSize: "11px",
+      fontWeight: 800,
+      letterSpacing: "0.03em",
+      whiteSpace: "nowrap"
+    };
+    if (sig === "STAGE2_UP") {
+      base.background = "rgba(16,185,129,0.20)";
+      base.color = "#34d399";
+      base.border = "1px solid rgba(52,211,153,0.55)";
+    } else if (sig === "EARLY_REV") {
+      base.background = "rgba(56,189,248,0.20)";
+      base.color = "#38bdf8";
+      base.border = "1px solid rgba(56,189,248,0.55)";
+    } else if (sig === "TOP_FADE") {
+      base.background = "rgba(245,158,11,0.20)";
+      base.color = "#fbbf24";
+      base.border = "1px solid rgba(251,191,36,0.55)";
+    } else if (sig === "CONSOL") {
+      base.background = "rgba(148,163,184,0.18)";
+      base.color = "#cbd5e1";
+      base.border = "1px solid rgba(148,163,184,0.45)";
+    } else if (sig === "CONSOL") {
+      base.background = "rgba(148,163,184,0.18)";
+      base.color = "#cbd5e1";
+      base.border = "1px solid rgba(148,163,184,0.45)";
+    } else {
+      base.background = "rgba(244,63,94,0.20)";
+      base.color = "#fb7185";
+      base.border = "1px solid rgba(251,113,133,0.55)";
+    }
+    return base;
+  }
+
+  function InflectionSection() {
+    var stInf = useState(null), infData = stInf[0], setInfData = stInf[1];
+    var stFilt = useState("ALL"), filt = stFilt[0], setFilt = stFilt[1];
+    var stSel = useState(null), selected = stSel[0], setSelected = stSel[1];
+
+    useEffect(function () {
+      fetch("/sector_inflection.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) setInfData(d); })
+        .catch(function () {});
+    }, new Array());
+
+    var allRows = (infData && Array.isArray(infData.sectors)) ? infData.sectors : new Array();
+    var filtered = useMemo(function () {
+      if (filt === "ALL") return allRows;
+      return allRows.filter(function (r) { return r.signal === filt; });
+    }, [allRows, filt]);
+
+    var upRows = allRows.filter(function (r) { return r.signal === "STAGE2_UP" || r.signal === "EARLY_REV"; });
+    var dnRows = allRows.filter(function (r) { return r.signal === "TOP_FADE" || r.signal === "STAGE4_DN"; });
+
+    if (!infData) return null;
+
+    return e("div", { className: "sr-inf-wrap" },
+      e("div", { className: "sr-inf-hdr" },
+        e("h2", { className: "sr-inf-h2" }, "Sector Inflection & Volume Conviction (EMA 9 / 20 / 50 / 200 + RS)")
+      ),
+      e("div", { className: "sr-flags" },
+        e("div", { className: "sr-flag-card up" },
+          e("div", { className: "sr-flag-title" }, "Stage-2 Uptrend & Early Reversal (" + upRows.length + ")"),
+          e("div", { className: "sr-flag-pills" },
+            upRows.length === 0
+              ? e("span", { style: { fontSize: "12px", color: "#94a3b8" } }, "No sectors in Stage-2 Uptrend or Early Reversal today.")
+              : upRows.map(function (r) {
+                  return e("span", {
+                    key: "up-" + r.sector,
+                    className: "sr-fpill", style: Object.assign({}, stageBadgeStyle(r.signal), { width: "auto", padding: "0 11px" }),
+                    onClick: function () { setSelected(r); }
+                  }, r.sector + " (" + r.label + " | " + r.vol_ratio.toFixed(2) + "x)");
+                })
+          ),
+          e("div", { className: "sr-flag-desc" },
+            upRows.length > 0 ? (upRows[0].sector + ": " + upRows[0].message) : "Awaiting EMA-9/20 reclaim with positive RS slope."
+          )
+        ),
+        e("div", { className: "sr-flag-card dn" },
+          e("div", { className: "sr-flag-title" }, "Pullback & Stage-4 Downtrend (" + dnRows.length + ")"),
+          e("div", { className: "sr-flag-pills" },
+            dnRows.map(function (r) {
+              return e("span", {
+                key: "dn-" + r.sector,
+                className: "sr-fpill", style: Object.assign({}, stageBadgeStyle(r.signal), { width: "auto", padding: "0 11px" }),
+                onClick: function () { setSelected(r); }
+              }, r.sector + " (" + r.label + " | " + fmtSigned(r.rs10) + " RS)");
+            })
+          ),
+          e("div", { className: "sr-flag-desc" },
+            dnRows.length > 0 ? (dnRows[0].sector + ": " + dnRows[0].message) : "All sectors holding above key EMAs."
+          )
+        )
+      ),
+      e("div", { className: "sr-tabs" },
+        [
+["ALL", "All Sectors (" + allRows.length + ")"],
+["STAGE2_UP", "Stage-2 Uptrend"],
+["EARLY_REV", "Early Reversal"],
+["TOP_FADE", "Pullback"], ["CONSOL", "Consolidating"], ["CONSOL", "Consolidating"],
+["STAGE4_DN", "Stage-4 Downtrend"]
+].map(function (t) {
+return e("button", {
+key: t[0],
+type: "button",
+className: "sr-tab" + (filt === t[0] ? " on" : ""),
+onClick: function () { setFilt(t[0]); }
+}, t[1]);
+})
+),
+e("div", { id: "srInfBox", className: "sr-ibox" },
+e("div", { style: { overflowX: "auto" } },
+e("table", { className: "sr-itbl", style: { tableLayout: "fixed", minWidth: "980px" } },
+e("colgroup", null,
+e("col", { style: { width: "33%" } }),
+e("col", { style: { width: "152px" } }),
+e("col", { style: { width: "74px" } }),
+e("col", { style: { width: "74px" } }),
+e("col", { style: { width: "74px" } }),
+e("col", { style: { width: "78px" } }),
+e("col", { style: { width: "74px" } }),
+e("col", { style: { width: "74px" } }),
+e("col", { style: { width: "138px" } })
+),
+e("thead", null,
+e("tr", null,
+e("th", null, "Sector & Key Signal"),
+e("th", { style: { textAlign: "center" } }, "Stage"),
+e("th", { className: "num" }, "EMA 9"),
+e("th", { className: "num" }, "EMA 20"),
+e("th", { className: "num" }, "EMA 50"),
+e("th", { className: "num" }, "EMA 200"),
+e("th", { className: "num" }, "10D RS"),
+e("th", { className: "num" }, "21D RS"),
+e("th", { className: "num" }, "Vol Conviction")
+)
+),
+e("tbody", null,
+filtered.map(function (r) {
+return e("tr", { key: r.sector, className: "sr-irow", onClick: function () { setSelected(r); } },
+e("td", null,
+e("div", { style: { fontWeight: 800, color: "#ffffff", fontSize: "14px" } }, r.full_name + "  (" + r.pct_sma20.toFixed(0) + "% > SMA20)"),
+e("div", { className: "sr-imsg" }, r.message)
+),
+e("td", { style: { textAlign: "center", whiteSpace: "nowrap" } }, e("span", { style: stageBadgeStyle(r.signal) }, r.label)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700, color: pctCol(r.d_ema9) } }, fmtSigned(r.d_ema9)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700, color: pctCol(r.d_ema20) } }, fmtSigned(r.d_ema20)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700, color: pctCol(r.d_ema50) } }, fmtSigned(r.d_ema50)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700, color: pctCol(r.d_ema200) } }, fmtSigned(r.d_ema200)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 800, color: pctCol(r.rs10) } }, fmtSigned(r.rs10)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700, color: pctCol(r.rs21) } }, fmtSigned(r.rs21)),
+e("td", { className: "num" },
+e("div", { className: "vol-" + r.vol_tier, style: { fontFamily: "Consolas,monospace" } }, r.vol_ratio.toFixed(2) + "x (" + r.vol_tier + ")"),
+e("div", { style: { fontSize: "11px", color: "#94a3b8" } }, r.vol_breadth.toFixed(0) + "% >1.15x")
+)
+);
+})
+)
+)
+)
+),
+selected && e("div", { className: "sr-modal-bg", onClick: function () { setSelected(null); } },
+e("div", { className: "sr-modal", onClick: function (ev) { ev.stopPropagation(); } },
+e("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" } },
+e("div", null,
+e("div", { style: { fontSize: "11px", fontWeight: 800, color: "#38bdf8", textTransform: "uppercase" } }, selected.label + " | " + selected.vol_ratio.toFixed(2) + "x " + selected.vol_tier + " Volume"),
+e("h3", { style: { margin: "4px 0 0", fontSize: "18px", color: "#ffffff" } }, selected.full_name + " Constituent Stocks")
+),
+e("button", {
+type: "button",
+onClick: function () { setSelected(null); },
+style: { background: "#1e293b", border: "1px solid #334155", color: "#ffffff", borderRadius: "8px", padding: "6px 12px", cursor: "pointer", fontWeight: 700 }
+}, "Close")
+),
+e("p", { style: { fontSize: "13px", color: "#cbd5e1", margin: "0 0 14px" } }, selected.message),
+e("table", { className: "sr-itbl" },
+e("thead", null,
+e("tr", null,
+e("th", null, "Ticker"),
+e("th", { className: "num" }, "Close"),
+e("th", { className: "num" }, "1D %"),
+e("th", { className: "num" }, "1W %"),
+e("th", { className: "num" }, "1M %"),
+e("th", { className: "num" }, ">SMA20"),
+e("th", { className: "num" }, ">SMA50")
+)
+),
+e("tbody", null,
+(selected.stocks || new Array()).map(function (st) {
+return e("tr", { key: st.ticker },
+e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, st.ticker),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace" } }, "Rs " + Number(st.close).toLocaleString("en-IN")),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctCol(st.r1d) } }, fmtSigned(st.r1d)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctCol(st.r1w) } }, fmtSigned(st.r1w)),
+e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctCol(st.r1m) } }, fmtSigned(st.r1m)),
+e("td", { className: "num", style: { color: st.ab20 ? "#34d399" : "#fb7185", fontWeight: 700 } }, st.ab20 ? "YES" : "NO"),
+e("td", { className: "num", style: { color: st.ab50 ? "#34d399" : "#fb7185", fontWeight: 700 } }, st.ab50 ? "YES" : "NO")
+);
+})
+)
+)
+)
+)
+);
+}
   function SectorRaceApp() {
     var stData = useState(null), store = stData[0], setStore = stData[1];
     var stHor = useState("YTD"), horizon = stHor[0], setHorizon = stHor[1];
@@ -456,9 +717,10 @@ e("span", null, "Source: NSE Sectoral Indices | Base Rs 100 = " + (hData ? hData
 e("span", null, store ? ("Updated: " + store.updated_ist + " | swingscanner.vercel.app") : "Syncing...")
 )
 )
-);
-}
-var rootEl = document.getElementById("root");
+, e(InflectionSection));
+  }
+
+  var rootEl = document.getElementById("root");
 if (rootEl && window.ReactDOM) {
 if (ReactDOM.createRoot) {
 ReactDOM.createRoot(rootEl).render(e(SectorRaceApp));

@@ -10,7 +10,7 @@ from universe import get_nifty500_map
 from fetcher import fetch_batches
 from fundamentals import fetch_fundamentals
 from indicators import compute_indicators
-from sectors import SECTOR_INDICES, compute_sector_heatmap, compute_sector_race
+from sectors import SECTOR_INDICES, compute_sector_heatmap, compute_sector_race, compute_sector_inflection
 from engine import get_market_pulse, scan_multi_horizon, run_multi_backtest
 from notifier import dispatch_alerts
 from tracker import update_ledger
@@ -128,6 +128,7 @@ def main():
     nifty_df = raw_map.pop("^NSEI", None)
     market_bubbles = build_market_bubbles(nifty_df, raw_map)
     compute_sector_race(raw_map, nifty_df, now_ist.strftime("%d %b %Y, %I:%M %p IST"), session_mode)
+    compute_sector_inflection(raw_map, nifty_df, now_ist.strftime("%d %b %Y, %I:%M %p IST"), session_mode)
     sector_heatmap = compute_sector_heatmap(raw_map, nifty_df)
 
     print(f"Step 2/3: Computing indicators (Volume Scale: {vol_scale}x)...")

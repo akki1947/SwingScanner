@@ -177,89 +177,30 @@ def _build_telegram_message(payload: dict) -> str:
         body = body[:max_body].rsplit(chr(10), 1)[0]
     return body + chr(10) + footer_line
 
-def _build_email_html(payload: dict) -> str:
-    pulse = payload.get("pulse", {})
-    status = _esc(pulse.get("status", "N/A"))
-    nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
-    updated = _esc(payload.get("updated_ist", ""))
-    session = _esc(payload.get("session_mode", "EOD FINAL"))
-    scanned = int(payload.get("scanned", 0))
+def _build_email_html(payload: dict, slide_count: int = 2) -> str:
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    is_post_mkt = (ist_now.weekday() >= 5) or (ist_now.hour > 15) or (ist_now.hour == 15 and ist_now.minute >= 30)
+    updated = _esc(ist_now.strftime("%d %b %Y, %I:%M %p IST") if is_post_mkt else payload.get("updated_ist", ""))
 
-    sections = []
-    for h_key, label in (("SWING", "Swing (2-10 Days)"), ("MONTHLY", "1-Month Horizon"), ("POSITIONAL", "3-Month Horizon")):
-        items = payload.get("signals", {}).get(h_key, [])
-        hdr = _tag("h3", "style='margin:20px 0 8px;font-size:12px;color:#93a4ba;text-transform:uppercase;letter-spacing:0.06em'", f"{label} ({_plural(len(items))})")
-        if not items:
-            sections.append(hdr + _tag("p", "style='margin:0;font-size:13px;color:#64748b'", "No qualifying setups in this session."))
-            continue
-        trs = []
-        for s in items[:6]:
-            rk = float(s.get("risk_pct", 0) or 0)
-            rw = float(s.get("reward_pct", 0) or 0)
-            rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
-            td = "padding:8px 10px;border-bottom:1px solid #1e293b;"
-            trs.append(_tag("tr", "", "".join((
-                _tag("td", f"style='{td}font-weight:700;color:#38bdf8'", _esc(s["ticker"])),
-                _tag("td", f"style='{td}color:#cbd5e1'", _esc(s["setup"])),
-                _tag("td", f"style='{td}text-align:right;font-weight:700;color:#f8fafc'", f"{float(s['score']):.1f}"),
-                _tag("td", f"style='{td}text-align:right;color:#e2e8f0'", f"{float(s['close']):,.2f}"),
-                _tag("td", f"style='{td}text-align:right;color:#f87171'", f"{float(s['stop']):,.2f} (-{rk:.2f}%)"),
-                _tag("td", f"style='{td}text-align:right;color:#4ade80'", f"{float(s['target']):,.2f} (+{rw:.2f}%)"),
-                _tag("td", f"style='{td}text-align:right;color:#94a3b8'", rr),
-            ))))
-        thead = _tag("thead", "", _tag("tr", "style='background:#172033;color:#94a3b8;font-size:10px;text-transform:uppercase'", "".join((
-            _tag("th", "style='padding:8px 10px;text-align:left'", "Ticker"),
-            _tag("th", "style='padding:8px 10px;text-align:left'", "Setup"),
-            _tag("th", "style='padding:8px 10px;text-align:right'", "Score"),
-            _tag("th", "style='padding:8px 10px;text-align:right'", "Price"),
-            _tag("th", "style='padding:8px 10px;text-align:right'", "Stop"),
-            _tag("th", "style='padding:8px 10px;text-align:right'", "Target"),
-            _tag("th", "style='padding:8px 10px;text-align:right'", "R:R"),
-        ))))
-        tbl = _tag("table", "style='width:100%;border-collapse:collapse;font-size:12px;background:#0f172a;border:1px solid #1e293b'", thead + _tag("tbody", "", "".join(trs)))
-        sections.append(hdr + tbl)
-
-    pats = _get_pattern_summaries()
-    if pats:
-        td = "padding:7px 10px;border-bottom:1px solid #1e293b;"
-        p_trs = "".join(_tag("tr", "", "".join((
-            _tag("td", f"style='{td}color:#f8fafc;font-weight:600'", _esc(p["name"])),
-            _tag("td", f"style='{td}text-align:right;color:#4ade80;font-weight:700'", str(p["confirmed"])),
-            _tag("td", f"style='{td}text-align:right;color:#fbbf24'", str(p["developing"])),
-            _tag("td", f"style='{td}text-align:right;color:#94a3b8'", str(p["rejected"])),
-        ))) for p in pats)
-        p_head = _tag("thead", "", _tag("tr", "style='background:#172033;color:#94a3b8;font-size:10px;text-transform:uppercase'", "".join((
-            _tag("th", "style='padding:7px 10px;text-align:left'", "Pattern"),
-            _tag("th", "style='padding:7px 10px;text-align:right'", "Confirmed"),
-            _tag("th", "style='padding:7px 10px;text-align:right'", "Developing"),
-            _tag("th", "style='padding:7px 10px;text-align:right'", "Rejected"),
-        ))))
-        sections.append(
-            _tag("h3", "style='margin:20px 0 8px;font-size:12px;color:#93a4ba;text-transform:uppercase;letter-spacing:0.06em'", "Chart Patterns Watch")
-            + _tag("table", "style='width:100%;border-collapse:collapse;font-size:12px;background:#0f172a;border:1px solid #1e293b'", p_head + _tag("tbody", "", p_trs))
+    imgs = []
+    for idx in range(slide_count):
+        imgs.append(
+            f"<div style='margin:14px 0'><img src='cid:slide{idx}' alt='SwingScanner Briefing Slide {idx + 1}' style='width:100%;height:auto;display:block;border-radius:12px;border:1px solid #1e293b'/></div>"
         )
-    kpi_td = "width:33.3%;padding:10px 12px;background:#0f172a;border:1px solid #1e293b;vertical-align:top;"
-    kpis = _tag("table", "style='width:100%;border-collapse:separate;border-spacing:8px 0;margin:12px -8px 4px'", _tag("tr", "", "".join((
-        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Nifty Regime") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{status} ({nifty})")),
-        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Session") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", session)),
-        _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Universe") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{scanned} stocks")),
-    ))))
-    footer = _tag("div", "style='margin-top:22px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8'", "  |  ".join((
-        _tag("a", f"href='{SITE_URL}/screener' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
-        _tag("a", f"href='{SITE_URL}/chart-patterns' style='color:#38bdf8;text-decoration:none'", "Chart Pattern"),
-        _tag("a", f"href='{SITE_URL}/strategic-scan' style='color:#38bdf8;text-decoration:none'", "Strategic Scan"),
-        _tag("a", f"href='{SITE_URL}/pattern-tracker.html' style='color:#38bdf8;text-decoration:none'", "Pattern History"),
-        _tag("a", f"href='{SITE_URL}/breadth' style='color:#38bdf8;text-decoration:none'", "Market Participation"),
+
+    footer = _tag("div", "style='margin-top:18px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8;text-align:center'", "  |  ".join((
+        _tag("a", f"href='{SITE_URL}/screener' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Swing Screener"),
+        _tag("a", f"href='{SITE_URL}/chart-patterns' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Chart Patterns"),
+        _tag("a", f"href='{SITE_URL}/strategic-scan' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Strategic Scan"),
+        _tag("a", f"href='{SITE_URL}/breadth' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Market Breadth"),
     )))
-    card = _tag("div", "style='max-width:720px;margin:0 auto;background:#0b1120;color:#f8fafc;font-family:Segoe UI,Arial,sans-serif;padding:22px;border:1px solid #1e293b;border-radius:10px'", "".join((
-        _tag("div", "style='font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em'", "SwingScanner Terminal"),
-        _tag("h2", "style='margin:4px 0 2px;font-size:20px;color:#f8fafc'", "Daily Market and Setup Briefing"),
-        _tag("div", "style='font-size:12px;color:#94a3b8'", updated),
-        kpis,
-        "".join(sections),
+    card = _tag("div", "style='max-width:760px;margin:0 auto;background:#0b1120;color:#f8fafc;font-family:Segoe UI,Arial,sans-serif;padding:20px;border:1px solid #1e293b;border-radius:12px'", "".join((
+        _tag("div", "style='font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em'", "SwingScanner Terminal  |  EOD Briefing"),
+        _tag("div", "style='font-size:12px;color:#94a3b8;margin-top:4px'", updated),
+        "".join(imgs),
         footer,
     )))
-    return _tag("div", "style='background:#060a12;padding:18px'", card)
+    return _tag("div", "style='background:#060a12;padding:16px'", card)
 
 def _render_slides_safe(payload: dict) -> list[str]:
     try:
@@ -350,15 +291,22 @@ def send_resend_email(payload: dict) -> bool:
         return False
     host = base64.b64decode("aHR0cHM6Ly9hcGkucmVzZW5kLmNvbS9lbWFpbHM=").decode("ascii")
     slides = _render_slides_safe(payload)
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    is_post_mkt = (ist_now.weekday() >= 5) or (ist_now.hour > 15) or (ist_now.hour == 15 and ist_now.minute >= 30)
+    subj_ts = ist_now.strftime("%d %b %Y, %I:%M %p IST") if is_post_mkt else payload.get("updated_ist", "")
     attachments = [
-        {"filename": os.path.basename(sp), "content": base64.b64encode(open(sp, "rb").read()).decode("ascii")}
-        for sp in slides
+        {
+            "filename": os.path.basename(sp),
+            "content": base64.b64encode(open(sp, "rb").read()).decode("ascii"),
+            "content_id": f"slide{idx}",
+        }
+        for idx, sp in enumerate(slides)
     ]
     body = {
         "from": from_email,
         "to": recipients,
-        "subject": f"SwingScanner Briefing ({payload.get('updated_ist', '')}) - {payload.get('pulse', {}).get('status', '')}",
-        "html": _build_email_html(payload),
+        "subject": f"SwingScanner EOD Briefing ({subj_ts}) - {payload.get('pulse', {}).get('status', '')}",
+        "html": _build_email_html(payload, len(slides)),
     }
     if attachments:
         body["attachments"] = attachments

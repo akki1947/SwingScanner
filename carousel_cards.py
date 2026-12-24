@@ -294,4 +294,31 @@ def render_carousel(payload: dict) -> list[str]:
     od = ImageDraw.Draw(out_img)
     od.rounded_rectangle((32, 32, W - 32, final_h - 18), radius=24, outline=BORDER, width=2)
     out_img.save(SHEET_PATH)
-    return [SHEET_PATH]
+
+    # Split cleanly at Breadth section into Slide 1 (Setups & Patterns) + Slide 2 (Breadth & Heatmaps)
+    s1_path = os.path.join(SLIDE_DIR, "slide_1_setups.png")
+    s2_path = os.path.join(SLIDE_DIR, "slide_2_breadth.png")
+    split_y = max(400, by - 16)
+
+    s1_h = split_y + 68
+    s1 = Image.new("RGB", (W, s1_h), BG)
+    s1.paste(cropped.crop((0, 0, W, split_y)), (0, 0))
+    d1 = ImageDraw.Draw(s1)
+    d1.line((68, s1_h - 54, W - 68, s1_h - 54), fill=BORDER, width=2)
+    d1.text((68, s1_h - 38), "Slide 1/2: Setups & Patterns  |  swingscanner.vercel.app", fill=MUTED, font=_font(16, False))
+    d1.rounded_rectangle((32, 32, W - 32, s1_h - 16), radius=24, outline=BORDER, width=2)
+    s1.save(s1_path)
+
+    s2_body_h = final_h - split_y
+    s2_h = s2_body_h + 110
+    s2 = Image.new("RGB", (W, s2_h), BG)
+    d2 = ImageDraw.Draw(s2)
+    d2.rounded_rectangle((32, 32, W - 32, s2_h - 16), radius=24, fill=CARD, outline=BORDER, width=2)
+    d2.rounded_rectangle((32, 32, W - 32, 42), radius=4, fill=GREEN)
+    d2.text((68, 60), "SWINGSCANNER  |  BREADTH & HEATMAPS (SLIDE 2/2)", fill=GREEN, font=_font(20, True))
+    s2.paste(cropped.crop((0, split_y, W, final_h)), (0, 96))
+    d2 = ImageDraw.Draw(s2)
+    d2.rounded_rectangle((32, 32, W - 32, s2_h - 16), radius=24, outline=BORDER, width=2)
+    s2.save(s2_path)
+
+    return [s1_path, s2_path]

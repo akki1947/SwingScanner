@@ -165,14 +165,17 @@ def _build_telegram_message(payload: dict) -> str:
         if cm.get("rising"):
             lines.append(f"  {dot} Leaders: {_esc(cm.get('rising'))}")
 
-    lines.append(bar)
-    lines.append("  |  ".join((
+    footer_line = bar + chr(10) + "  |  ".join((
         _tag("a", f'href="{SITE_URL}/screener"', "Screener"),
         _tag("a", f'href="{SITE_URL}/chart-patterns"', "Patterns"),
         _tag("a", f'href="{SITE_URL}/strategic-scan"', "Strategic"),
         _tag("a", f'href="{SITE_URL}/breadth"', "Breadth"),
-    )))
-    return chr(10).join(lines)[:980]
+    ))
+    body = chr(10).join(lines)
+    max_body = 960 - len(footer_line)
+    if len(body) > max_body:
+        body = body[:max_body].rsplit(chr(10), 1)[0]
+    return body + chr(10) + footer_line
 
 def _build_email_html(payload: dict) -> str:
     pulse = payload.get("pulse", {})

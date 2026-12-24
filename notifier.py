@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import base64
 import html
 import json
@@ -67,12 +68,18 @@ def _get_pattern_summaries() -> list[dict]:
         if not os.path.exists(path):
             continue
         try:
-            sm = json.loads(open(path, encoding="utf-8").read()).get("summary", {})
+            raw = json.loads(open(path, encoding="utf-8").read())
+            sm = raw.get("summary", {})
+            setups = sorted(raw.get("setups") or [], key=lambda x: float(x.get("signal_score", 0) or 0), reverse=True)
+            conf_syms = [str(s.get("ticker", "")).strip() for s in setups if str(s.get("stage", "")).upper() in ("CONFIRMED", "FRESH_BREAKOUT") and s.get("ticker")]
+            dev_syms = [str(s.get("ticker", "")).strip() for s in setups if str(s.get("stage", "")).upper() in ("DEVELOPING", "NEAR_BREAKOUT") and s.get("ticker")]
             rows.append({
                 "name": label,
-                "confirmed": int(sm.get("confirmed", sm.get("fresh_breakout", 0))),
-                "developing": int(sm.get("developing", sm.get("near_breakout", 0))),
+                "confirmed": int(sm.get("confirmed", len(conf_syms))),
+                "developing": int(sm.get("developing", len(dev_syms))),
                 "rejected": int(sm.get("rejected", 0)),
+                "conf_tickers": conf_syms,
+                "dev_tickers": dev_syms,
             })
         except Exception:
             pass
@@ -82,84 +89,90 @@ def _build_telegram_message(payload: dict) -> str:
     pulse = payload.get("pulse", {})
     status = _esc(pulse.get("status", "N/A"))
     nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
-    updated = _esc(payload.get("updated_ist", ""))
-    session = _esc(payload.get("session_mode", "EOD FINAL"))
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    is_post_mkt = (ist_now.weekday() >= 5) or (ist_now.hour > 15) or (ist_now.hour == 15 and ist_now.minute >= 30)
+    updated = _esc(ist_now.strftime("%d %b %Y, %I:%M %p IST") if is_post_mkt else payload.get("updated_ist", ""))
+    session = _esc("EOD POST-MARKET" if is_post_mkt else payload.get("session_mode", "EOD FINAL"))
     scanned = int(payload.get("scanned", 0))
+    bar = chr(0x2501) * 24
+    dot = chr(0x2022)
 
     lines = [
-        _tag("b", "", "SWINGSCANNER  |  DAILY BRIEFING"),
-        _tag("i", "", updated),
-        "------------------------------",
-        _tag("b", "", "Regime:") + f" {status}  (Nifty {nifty})",
-        _tag("b", "", "Session:") + f" {session}  |  " + _tag("b", "", "Universe:") + f" {scanned}",
+        _tag("b", "", "SWINGSCANNER  |  EOD BRIEFING"),
+        _tag("i", "", f"{updated}  |  {session}"),
+        bar,
+        _tag("b", "", "Regime:") + f" {status} (Nifty {nifty})  |  " + _tag("b", "", "Universe:") + f" {scanned}",
+        "",
+        _tag("b", "", "MULTI-HORIZON PULLBACKS (2-15D | 1M | 3M)"),
     ]
 
     total = 0
-    for h_key, label in (("SWING", "SWING (2-10D)"), ("MONTHLY", "1-MONTH"), ("POSITIONAL", "3-MONTH")):
+    for h_key, label in (("SWING", "2-15D"), ("MONTHLY", "1M"), ("POSITIONAL", "3M")):
         items = payload.get("signals", {}).get(h_key, [])
         total += len(items)
-        lines.append("")
-        lines.append(_tag("b", "", label) + f"  -  {_plural(len(items))}")
-        if not items:
-            lines.append("  None qualified today.")
-            continue
-        for idx, s in enumerate(items[:5], 1):
+        for s in items[:3]:
             rk = float(s.get("risk_pct", 0) or 0)
             rw = float(s.get("reward_pct", 0) or 0)
             rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
             lines.append(
-                _tag("b", "", f"{idx}.") + " "
-                + _tag("code", "", _esc(s["ticker"])) + f"  {_esc(s['setup'])}  "
-                + _tag("b", "", f"{float(s['score']):.1f}") + f"  ({rr})"
-            )
-            lines.append(
-                f"    Cmp {float(s['close']):,.2f}  |  "
-                f"SL {float(s['stop']):,.2f} (-{rk:.2f}%)  |  "
-                f"Tgt {float(s['target']):,.2f} (+{rw:.2f}%)"
+                f"  {dot} [{label}] "
+                + _tag("code", "", _esc(s["ticker"]))
+                + f" ({_esc(s['setup'])})  Score "
+                + _tag("b", "", f"{float(s['score']):.1f}")
+                + f" | Cmp {float(s['close']):,.1f} ({rr})"
             )
 
     if total == 0:
-        lines.append("")
-        lines.append(_tag("i", "", "No 10%+ momentum setups met all filters today."))
+        lines.append(f"  {dot} No Stage-2 pullback setups met all filters today.")
 
     pats = _get_pattern_summaries()
     if pats:
+        candle_names = {"Multi-Layer Confluence", "Tweezers Bottom", "VCP Tightening Pivot"}
+        c_pats = [p for p in pats if p["name"] in candle_names]
+        s_pats = [p for p in pats if p["name"] not in candle_names]
+
+        c_conf = [f"{_esc(p['name'])}: {', '.join(_esc(t) for t in p['conf_tickers'][:3])}" for p in c_pats if p.get("conf_tickers")]
+        c_dev = [f"{_esc(p['name'])}: {', '.join(_esc(t) for t in p['dev_tickers'][:3])}" for p in c_pats if p.get("dev_tickers")]
         lines.append("")
-        lines.append(_tag("b", "", "CHART PATTERNS"))
-        active_pats = [p for p in pats if (p['confirmed'] + p['developing']) > 0] or pats[:3]
-        for p in active_pats:
-            lines.append(
-                "  - " + _tag("b", "", _esc(p["name"]) + ":") + " "
-                f"{p['confirmed']} Confirmed  |  {p['developing']} Developing  |  {p['rejected']} Rejected"
-            )
+        lines.append(_tag("b", "", "CANDLE PATTERNS"))
+        lines.append(f"  {dot} " + _tag("b", "", "Confirmed:") + " " + (" | ".join(c_conf) if c_conf else "None today"))
+        if c_dev:
+            lines.append(f"  {dot} " + _tag("b", "", "Developing:") + " " + " | ".join(c_dev))
+
+        s_conf = [f"{_esc(p['name'])}: {', '.join(_esc(t) for t in p['conf_tickers'][:3])}" for p in s_pats if p.get("conf_tickers")]
+        s_dev_sorted = sorted([p for p in s_pats if p.get("dev_tickers")], key=lambda x: len(x["dev_tickers"]), reverse=True)
+        s_dev = [f"{_esc(p['name'])}: {', '.join(_esc(t) for t in p['dev_tickers'][:3])}" for p in s_dev_sorted[:3]]
+        lines.append("")
+        lines.append(_tag("b", "", "CHART & STRATEGIC PATTERNS"))
+        lines.append(f"  {dot} " + _tag("b", "", "Confirmed:") + " " + (" | ".join(s_conf) if s_conf else "None today"))
+        if s_dev:
+            lines.append(f"  {dot} " + _tag("b", "", "Developing:") + " " + " | ".join(s_dev))
 
     b_info = _get_breadth_block(payload)
     cm = b_info.get("commentary", {})
     rows = {r["index_name"]: r["pct"] for r in b_info.get("rows", [])}
-    if cm:
+    if rows or cm:
         lines.append("")
-        lines.append(_tag("b", "", "MARKET PARTICIPATION"))
+        lines.append(_tag("b", "", "MARKET BREADTH PULSE"))
         if "NIFTY 50" in rows and "MIDCAP" in rows:
             n50, mid = rows["NIFTY 50"], rows["MIDCAP"]
             lines.append(
-                "  Nifty 50 &gt; SMA20/50: "
+                f"  {dot} Nifty 50 > SMA20/50: "
                 + _tag("b", "", f"{n50.get('sma20', 0)}% / {n50.get('sma50', 0)}%")
-                + "  |  Midcap &gt; SMA20: "
+                + " | Midcap > SMA20: "
                 + _tag("b", "", f"{mid.get('sma20', 0)}%")
             )
-        lines.append(f"  Flow: {_esc(cm.get('cap_flow', '-'))}")
-        lines.append(f"  Leaders: {_esc(cm.get('rising', '-'))}")
-        lines.append(f"  Watch: {_esc(cm.get('ready_to_rise', '-'))}")
+        if cm.get("rising"):
+            lines.append(f"  {dot} Leaders: {_esc(cm.get('rising'))}")
 
-    lines.append("------------------------------")
+    lines.append(bar)
     lines.append("  |  ".join((
-        _tag("a", f'href="{SITE_URL}/screener.html"', "Screener"),
-        _tag("a", f'href="{SITE_URL}/chart-patterns.html"', "Chart Pattern"),
-        _tag("a", f'href="{SITE_URL}/strategic-scan.html"', "Strategic Scan"),
-        _tag("a", f'href="{SITE_URL}/pattern-tracker.html"', "Pattern History"),
-        _tag("a", f'href="{SITE_URL}/breadth.html"', "Breadth"),
+        _tag("a", f'href="{SITE_URL}/screener"', "Screener"),
+        _tag("a", f'href="{SITE_URL}/chart-patterns"', "Patterns"),
+        _tag("a", f'href="{SITE_URL}/strategic-scan"', "Strategic"),
+        _tag("a", f'href="{SITE_URL}/breadth"', "Breadth"),
     )))
-    return "\n".join(lines)[:4000]
+    return chr(10).join(lines)[:980]
 
 def _build_email_html(payload: dict) -> str:
     pulse = payload.get("pulse", {})
@@ -229,11 +242,11 @@ def _build_email_html(payload: dict) -> str:
         _tag("td", f"style='{kpi_td}'", _tag("div", "style='font-size:10px;color:#94a3b8;text-transform:uppercase'", "Universe") + _tag("div", "style='font-size:14px;font-weight:700;color:#f8fafc;margin-top:2px'", f"{scanned} stocks")),
     ))))
     footer = _tag("div", "style='margin-top:22px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8'", "  |  ".join((
-        _tag("a", f"href='{SITE_URL}/screener.html' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
-        _tag("a", f"href='{SITE_URL}/chart-patterns.html' style='color:#38bdf8;text-decoration:none'", "Chart Pattern"),
-        _tag("a", f"href='{SITE_URL}/strategic-scan.html' style='color:#38bdf8;text-decoration:none'", "Strategic Scan"),
+        _tag("a", f"href='{SITE_URL}/screener' style='color:#38bdf8;text-decoration:none'", "Stock Screener"),
+        _tag("a", f"href='{SITE_URL}/chart-patterns' style='color:#38bdf8;text-decoration:none'", "Chart Pattern"),
+        _tag("a", f"href='{SITE_URL}/strategic-scan' style='color:#38bdf8;text-decoration:none'", "Strategic Scan"),
         _tag("a", f"href='{SITE_URL}/pattern-tracker.html' style='color:#38bdf8;text-decoration:none'", "Pattern History"),
-        _tag("a", f"href='{SITE_URL}/breadth.html' style='color:#38bdf8;text-decoration:none'", "Market Participation"),
+        _tag("a", f"href='{SITE_URL}/breadth' style='color:#38bdf8;text-decoration:none'", "Market Participation"),
     )))
     card = _tag("div", "style='max-width:720px;margin:0 auto;background:#0b1120;color:#f8fafc;font-family:Segoe UI,Arial,sans-serif;padding:22px;border:1px solid #1e293b;border-radius:10px'", "".join((
         _tag("div", "style='font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em'", "SwingScanner Terminal"),

@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -29,8 +30,28 @@ def _font(size: int, bold: bool = False):
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
-def _pattern_counts() -> list[tuple[str, int, int, int]]:
-    specs = (
+def _read_spec_list(specs) -> list[tuple[str, list[str], list[str]]]:
+    out = []
+    for label, path in specs:
+        if not os.path.exists(path):
+            continue
+        try:
+            raw = json.loads(open(path, encoding="utf-8").read())
+            setups = sorted(raw.get("setups") or [], key=lambda x: float(x.get("signal_score", 0) or 0), reverse=True)
+            conf_syms = [str(s.get("ticker", "")).strip() for s in setups if str(s.get("stage", "")).upper() in ("CONFIRMED", "FRESH_BREAKOUT") and s.get("ticker")]
+            dev_syms = [str(s.get("ticker", "")).strip() for s in setups if str(s.get("stage", "")).upper() in ("DEVELOPING", "NEAR_BREAKOUT") and s.get("ticker")]
+            out.append((label, conf_syms, dev_syms))
+        except Exception:
+            pass
+    return out
+
+def _candle_and_chart_patterns() -> tuple[list[tuple[str, list[str], list[str]]], list[tuple[str, list[str], list[str]]]]:
+    candle_specs = (
+        ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
+        ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
+        ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
+    )
+    chart_specs = (
         ("Darvas Box", os.path.join("public", "darvas_box.json")),
         ("Flat Base", os.path.join("public", "flat_base.json")),
         ("Ascending Triangle", os.path.join("public", "ascending_triangle.json")),
@@ -41,23 +62,15 @@ def _pattern_counts() -> list[tuple[str, int, int, int]]:
         ("Ascending Channel", os.path.join("public", "ascending_channel.json")),
         ("Descending Channel", os.path.join("public", "descending_channel.json")),
         ("Horizontal Channel", os.path.join("public", "horizontal_channel.json")),
+        ("Multi-Year Flat Base", os.path.join("public", "multi_year_flat_base.json")),
+        ("Multi-Year Asc. Base", os.path.join("public", "multi_year_asc_base.json")),
+        ("Decade Cup & Handle", os.path.join("public", "decade_cup_handle.json")),
+        ("Small-Cap Turnaround", os.path.join("public", "smallcap_turnaround_base.json")),
     )
-    out = []
-    for label, path in specs:
-        if not os.path.exists(path):
-            continue
-        try:
-            sm = json.loads(open(path, encoding="utf-8").read()).get("summary", {})
-            out.append((
-                label,
-                int(sm.get("confirmed", sm.get("fresh_breakout", 0))),
-                int(sm.get("developing", sm.get("near_breakout", 0))),
-                int(sm.get("rejected", 0)),
-            ))
-        except Exception:
-            pass
-    out.sort(key=lambda x: (x[1], x[2]), reverse=True)
-    return out
+    candles = _read_spec_list(candle_specs)
+    charts = _read_spec_list(chart_specs)
+    charts.sort(key=lambda x: (len(x[1]), len(x[2])), reverse=True)
+    return candles, charts
 
 def _breadth_rows() -> tuple[dict, dict]:
     b_path = os.path.join("public", "breadth.json")
@@ -85,8 +98,10 @@ def render_carousel(payload: dict) -> list[str]:
     pulse = payload.get("pulse", {})
     status = str(pulse.get("status", "N/A"))
     nifty = f"{float(pulse.get('nifty_close', 0)):,.2f}"
-    updated = str(payload.get("updated_ist", ""))
-    session = str(payload.get("session_mode", "EOD FINAL"))
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    is_post_mkt = (ist_now.weekday() >= 5) or (ist_now.hour > 15) or (ist_now.hour == 15 and ist_now.minute >= 30)
+    updated = ist_now.strftime("%d %b %Y, %I:%M %p IST") if is_post_mkt else str(payload.get("updated_ist", ist_now.strftime("%d %b %Y, %I:%M %p IST")))
+    session = "EOD POST-MARKET" if is_post_mkt else str(payload.get("session_mode", "EOD FINAL")).split("(")[0].strip()
     scanned = int(payload.get("scanned", 0))
 
     d.text((68, 66), "SWINGSCANNER  |  ALPHA TERMINAL", fill=CYAN, font=_font(22, True))
@@ -99,7 +114,7 @@ def render_carousel(payload: dict) -> list[str]:
     n_po = len(sigs.get("POSITIONAL", []))
     kpis = (
         ("NIFTY REGIME", f"{status} ({nifty})", GREEN if "BULL" in status.upper() else AMBER),
-        ("SESSION MODE", session[:24], CYAN),
+        ("SESSION MODE", session.split("(")[0].strip()[:20], CYAN),
         ("UNIVERSE", f"{scanned} stocks", PURPLE),
         ("SETUPS (S / 1M / 3M)", f"{n_sw}  /  {n_mo}  /  {n_po}", AMBER),
     )
@@ -109,18 +124,16 @@ def render_carousel(payload: dict) -> list[str]:
         d.rounded_rectangle((x0, 204, x0 + kw, 294), radius=14, fill=BG, outline=BORDER, width=2)
         d.rectangle((x0, 204, x0 + 6, 294), fill=col)
         d.text((x0 + 20, 218), k, fill=MUTED, font=_font(14, True))
-        d.text((x0 + 20, 246), v, fill=col, font=_font(19, True))
+        d.text((x0 + 20, 248), v, fill=col, font=_font(16, True))
 
     d.text((68, 326), "TOP SETUPS (SORTED BY SCORE)", fill=CYAN, font=_font(20, True))
     cols = (
-        (82, "HORIZON"),
-        (214, "TICKER"),
-        (368, "SETUP"),
-        (548, "SCORE"),
-        (648, "PRICE"),
-        (778, "STOP"),
-        (938, "TARGET"),
-        (1082, "R:R"),
+        (86, "HORIZON"),
+        (250, "TICKER"),
+        (460, "SETUP"),
+        (730, "SCORE"),
+        (880, "PRICE"),
+        (1055, "R:R"),
     )
     d.rounded_rectangle((68, 360, W - 68, 404), radius=8, fill=ALT, outline=BORDER, width=1)
     for cx, label in cols:
@@ -137,7 +150,7 @@ def render_carousel(payload: dict) -> list[str]:
     ry = 416
     if not combined:
         d.rounded_rectangle((68, ry, W - 68, ry + 64), radius=10, fill=BG, outline=BORDER, width=1)
-        d.text((90, ry + 20), "No 10%+ momentum setups met all filters in this session.", fill=MUTED, font=_font(19, False))
+        d.text((90, ry + 20), "No Stage-2 pullback setups met all filters in this session.", fill=MUTED, font=_font(19, False))
         ry += 82
     else:
         for i, (score, h_lbl, h_col, s) in enumerate(combined):
@@ -146,43 +159,139 @@ def render_carousel(payload: dict) -> list[str]:
             rk = float(s.get("risk_pct", 0) or 0)
             rw = float(s.get("reward_pct", 0) or 0)
             rr = f"{(rw / rk):.1f}R" if rk > 0 else "-"
-            d.text((82, ry + 17), h_lbl, fill=h_col, font=_font(15, True))
-            d.text((214, ry + 16), str(s.get("ticker", ""))[:12], fill=TXT, font=_font(18, True))
-            d.text((368, ry + 17), str(s.get("setup", ""))[:16], fill=MUTED, font=_font(15, False))
-            d.text((548, ry + 16), f"{score:.1f}", fill=AMBER, font=_font(18, True))
-            d.text((648, ry + 17), f"{float(s.get('close', 0)):,.1f}", fill=TXT, font=_font(16, False))
-            d.text((778, ry + 17), f"{float(s.get('stop', 0)):,.1f} (-{rk:.1f}%)", fill=RED, font=_font(15, False))
-            d.text((938, ry + 17), f"{float(s.get('target', 0)):,.1f} (+{rw:.1f}%)", fill=GREEN, font=_font(15, False))
-            d.text((1082, ry + 17), rr, fill=CYAN, font=_font(16, True))
+            d.text((86, ry + 17), h_lbl, fill=h_col, font=_font(15, True))
+            d.text((250, ry + 16), str(s.get("ticker", ""))[:14], fill=TXT, font=_font(18, True))
+            d.text((460, ry + 17), str(s.get("setup", ""))[:22], fill=MUTED, font=_font(15, False))
+            d.text((730, ry + 16), f"{score:.1f}", fill=AMBER, font=_font(18, True))
+            d.text((880, ry + 17), f"Rs {float(s.get('close', 0)):,.1f}", fill=TXT, font=_font(16, False))
+            d.text((1055, ry + 17), rr, fill=CYAN, font=_font(16, True))
             ry += 60
 
-    py = max(ry + 24, 1044)
-    d.text((68, py), "CHART PATTERNS WATCH", fill=PURPLE, font=_font(20, True))
-    pats = _pattern_counts()
+    cy_pat = ry + 24
+    candles, charts = _candle_and_chart_patterns()
     pw = 342
-    for idx, (pname, conf, dev, rej) in enumerate(pats[:3]):
-        px = 68 + idx * (pw + 19)
-        d.rounded_rectangle((px, py + 34, px + pw, py + 146), radius=14, fill=BG, outline=BORDER, width=2)
-        d.text((px + 20, py + 50), pname, fill=TXT, font=_font(21, True))
-        d.text((px + 20, py + 92), f"Conf {conf}   |   Dev {dev}   |   Rej {rej}", fill=CYAN, font=_font(17, True))
 
-    by = py + 176
+    # 1. CANDLE PATTERNS WATCH (Confluence, Tweezers Bottom, VCP)
+    d.text((68, cy_pat), "CANDLE PATTERNS WATCH", fill=AMBER, font=_font(20, True))
+    for idx, (pname, conf_syms, dev_syms) in enumerate(candles[:3]):
+        px = 68 + idx * (pw + 19)
+        d.rounded_rectangle((px, cy_pat + 34, px + pw, cy_pat + 148), radius=14, fill=BG, outline=BORDER, width=2)
+        d.text((px + 18, cy_pat + 46), pname, fill=TXT, font=_font(20, True))
+        c_txt = ", ".join(conf_syms[:3]) if conf_syms else "None"
+        d_txt = ", ".join(dev_syms[:3]) if dev_syms else "None"
+        d.text((px + 18, cy_pat + 80), f"Confirmed: {c_txt}"[:34], fill=GREEN if conf_syms else MUTED, font=_font(14, True))
+        d.text((px + 18, cy_pat + 108), f"Developing: {d_txt}"[:34], fill=CYAN if dev_syms else MUTED, font=_font(14, True))
+
+    # 2. CHART & STRATEGIC PATTERNS WATCH
+    py = cy_pat + 172
+    d.text((68, py), "CHART & STRATEGIC PATTERNS WATCH", fill=PURPLE, font=_font(20, True))
+    for idx, (pname, conf_syms, dev_syms) in enumerate(charts[:3]):
+        px = 68 + idx * (pw + 19)
+        d.rounded_rectangle((px, py + 34, px + pw, py + 148), radius=14, fill=BG, outline=BORDER, width=2)
+        d.text((px + 18, py + 46), pname, fill=TXT, font=_font(20, True))
+        c_txt = ", ".join(conf_syms[:3]) if conf_syms else "None"
+        d_txt = ", ".join(dev_syms[:3]) if dev_syms else "None"
+        d.text((px + 18, py + 80), f"Confirmed: {c_txt}"[:34], fill=GREEN if conf_syms else MUTED, font=_font(14, True))
+        d.text((px + 18, py + 108), f"Developing: {d_txt}"[:34], fill=CYAN if dev_syms else MUTED, font=_font(14, True))
+
+    by = py + 172
     b_rows, cm = _breadth_rows()
     d.text((68, by), "MARKET PARTICIPATION & MONEY FLOW", fill=GREEN, font=_font(20, True))
-    d.rounded_rectangle((68, by + 34, W - 68, by + 162), radius=14, fill=BG, outline=BORDER, width=2)
+    d.rounded_rectangle((68, by + 34, W - 68, by + 190), radius=14, fill=BG, outline=BORDER, width=2)
     n50 = b_rows.get("NIFTY 50", {})
     mid = b_rows.get("MIDCAP", {})
     d.text(
-        (92, by + 52),
+        (92, by + 50),
         f"Nifty 50 > SMA20/50: {n50.get('sma20', 0)}% / {n50.get('sma50', 0)}%    |    Midcap > SMA20: {mid.get('sma20', 0)}%",
         fill=TXT,
-        font=_font(19, True),
+        font=_font(18, True),
     )
-    d.text((92, by + 90), f"Flow: {cm.get('cap_flow', '-')}    |    Leaders: {cm.get('rising', '-')}", fill=CYAN, font=_font(17, False))
-    d.text((92, by + 122), f"Watch: {cm.get('ready_to_rise', '-')}", fill=MUTED, font=_font(16, False))
+    d.text((92, by + 84), f"Leaders: {str(cm.get('rising', '-'))[:96]}", fill=GREEN, font=_font(16, False))
+    d.text((92, by + 116), f"Flow: {str(cm.get('cap_flow', '-'))[:102]}", fill=CYAN, font=_font(16, False))
+    d.text((92, by + 148), f"Watch: {str(cm.get('ready_to_rise', '-'))[:102]}", fill=MUTED, font=_font(16, False))
 
-    d.line((68, H - 86, W - 68, H - 86), fill=BORDER, width=2)
-    d.text((68, H - 68), "End-of-Day Nifty 500 Scan  |  swingscanner.vercel.app/screener.html  |  Educational Research Only", fill=MUTED, font=_font(17, False))
+    cur_y = by + 216
 
-    img.save(SHEET_PATH)
+    # 1. INDICES PULSE HEATMAP (Broad Market Indices from breadth.json)
+    idx_keys = [k for k in b_rows.keys() if not k.startswith("NIFTY ") or k in ("NIFTY 50", "NIFTY 500", "NIFTY NEXT 50", "NIFTY BANK")]
+    if not idx_keys and b_rows:
+        idx_keys = list(b_rows.keys())[:7]
+    idx_tiles = idx_keys[:7]
+    if idx_tiles:
+        d.text((68, cur_y), "INDICES PULSE HEATMAP (% ABOVE SMA20 / SMA50)", fill=GREEN, font=_font(20, True))
+        cols_i = 7
+        gap_i = 10
+        tw_i = (W - 136 - gap_i * (cols_i - 1)) // cols_i
+        th_i = 74
+        for idx, k_name in enumerate(idx_tiles):
+            c_i = idx % cols_i
+            tx0 = 68 + c_i * (tw_i + gap_i)
+            ty0 = cur_y + 34
+            m_obj = b_rows.get(k_name, {})
+            s20 = int(m_obj.get("sma20", 0) or 0)
+            s50 = int(m_obj.get("sma50", 0) or 0)
+            if s20 >= 60:
+                t_bg, t_bd, t_col = (13, 38, 34), (16, 185, 129), GREEN
+            elif s20 >= 45:
+                t_bg, t_bd, t_col = (14, 34, 48), (56, 189, 248), CYAN
+            elif s20 >= 30:
+                t_bg, t_bd, t_col = (42, 34, 18), (251, 191, 36), AMBER
+            else:
+                t_bg, t_bd, t_col = (42, 18, 26), (244, 63, 94), RED
+            d.rounded_rectangle((tx0, ty0, tx0 + tw_i, ty0 + th_i), radius=10, fill=t_bg, outline=t_bd, width=1)
+            short_k = k_name.replace("NIFTY ", "")[:11]
+            d.text((tx0 + 10, ty0 + 10), short_k, fill=TXT, font=_font(13, True))
+            d.text((tx0 + 10, ty0 + 30), f"{s20}%", fill=t_col, font=_font(16, True))
+            d.text((tx0 + 10, ty0 + 52), f"50D: {s50}%", fill=MUTED, font=_font(11, False))
+        cur_y = cur_y + 34 + th_i + 26
+
+    # 2. SECTOR PULSE HEATMAP (14 NSE Sectoral Indices 21D Return & Rotation Regime)
+    sec_tiles = (payload.get("sectors") or [])[:14]
+    if sec_tiles:
+        d.text((68, cur_y), "SECTOR PULSE HEATMAP (21D RETURN & ROTATION REGIME)", fill=CYAN, font=_font(20, True))
+        cols_s = 7
+        gap_s = 10
+        tw_s = (W - 136 - gap_s * (cols_s - 1)) // cols_s
+        th_s = 74
+        for idx, sec in enumerate(sec_tiles):
+            r_i = idx // cols_s
+            c_i = idx % cols_s
+            tx0 = 68 + c_i * (tw_s + gap_s)
+            ty0 = cur_y + 34 + r_i * (th_s + gap_s)
+            reg = str(sec.get("regime", "LAGGING")).upper()
+            ret_v = float(sec.get("ret21", 0) or 0)
+            if reg == "LEADING":
+                t_bg, t_bd, t_col = (13, 38, 34), (16, 185, 129), GREEN
+            elif reg == "IMPROVING":
+                t_bg, t_bd, t_col = (14, 34, 48), (56, 189, 248), CYAN
+            elif reg == "WEAKENING":
+                t_bg, t_bd, t_col = (42, 34, 18), (251, 191, 36), AMBER
+            else:
+                t_bg, t_bd, t_col = (42, 18, 26), (244, 63, 94), RED
+            d.rounded_rectangle((tx0, ty0, tx0 + tw_s, ty0 + th_s), radius=10, fill=t_bg, outline=t_bd, width=1)
+            sname = str(sec.get("sector", "")).replace("NIFTY ", "")[:11]
+            d.text((tx0 + 10, ty0 + 10), sname, fill=TXT, font=_font(13, True))
+            d.text((tx0 + 10, ty0 + 30), f"{ret_v:+.1f}%", fill=t_col, font=_font(16, True))
+            d.text((tx0 + 10, ty0 + 52), reg[:9], fill=MUTED, font=_font(11, False))
+        rows_used = (len(sec_tiles) + cols_s - 1) // cols_s
+        final_h = cur_y + 34 + rows_used * (th_s + gap_s) + 74
+    else:
+        final_h = cur_y + 64
+
+    # Expand canvas if heatmap extends beyond initial H
+    if final_h > img.height:
+        tall = Image.new("RGB", (W, final_h), BG)
+        tall.paste(img, (0, 0))
+        img = tall
+        d = ImageDraw.Draw(img)
+
+    d.line((68, final_h - 62, W - 68, final_h - 62), fill=BORDER, width=2)
+    d.text((68, final_h - 44), "End-of-Day Nifty 500 Scan  |  swingscanner.vercel.app  |  Educational Research Only", fill=MUTED, font=_font(16, False))
+
+    cropped = img.crop((0, 0, W, final_h))
+    out_img = Image.new("RGB", (W, final_h), BG)
+    out_img.paste(cropped, (0, 0))
+    od = ImageDraw.Draw(out_img)
+    od.rounded_rectangle((32, 32, W - 32, final_h - 18), radius=24, outline=BORDER, width=2)
+    out_img.save(SHEET_PATH)
     return [SHEET_PATH]

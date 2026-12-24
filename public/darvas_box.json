@@ -1,10 +1,10 @@
 {
-  "updated_ist": "24 Dec 2026, 01:05 AM IST",
+  "updated_ist": "25 Dec 2026, 01:28 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Darvas Box",
   "summary": {
-    "total": 0,
+    "total": 1,
     "confirmed": 0,
     "developing": 0,
     "rejected": 0,
@@ -17,5 +17,31 @@
     "avg_return_pct": -1.62,
     "cost_pct": 0.45
   },
-  "setups": []
+  "setups": [
+    {
+      "ticker": "AEGISLOG",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "rs_rank": 78,
+      "roe": 16.5,
+      "stage": "EXTENDED",
+      "box_days": 47,
+      "close": 1574.1,
+      "box_top": 1508.9,
+      "box_floor": 1080.2,
+      "mid_stop": 1417.06,
+      "entry": 1574.1,
+      "target": 1937.6,
+      "box_height_pct": 39.69,
+      "gap_to_top_pct": 4.32,
+      "risk_pct": 9.98,
+      "reward_pct": 23.09,
+      "rr_ratio": 2.17,
+      "vol_ratio": 2.75,
+      "gap_open_pct": 0.0,
+      "quality_score": 67,
+      "box_start_date": "2026-10-14",
+      "box_end_date": "2026-12-23"
+    }
+  ]
 }

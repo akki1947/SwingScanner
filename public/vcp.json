@@ -1,14 +1,14 @@
 {
-  "updated_ist": "24 Dec 2026, 01:05 AM IST",
+  "updated_ist": "24 Dec 2026, 11:14 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Candle Pattern",
   "subcategory": "VCP Tightening Pivot",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "strong_80_plus": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
@@ -18,39 +18,5 @@
     "profit_factor": 0.0,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "EICHERMOT",
-      "exchange": "NSE",
-      "sector": "AUTO",
-      "rs_rank": 84,
-      "roe": 24.0,
-      "quality_score": 71,
-      "box_end_date": "2026-12-22",
-      "pattern": "VCP Tightening Pivot",
-      "stage": "DEVELOPING",
-      "vcp_stage": "STAGE 5 PIVOT COIL",
-      "signal_score": 71,
-      "base_days": 15,
-      "base_depth_pct": 7.5,
-      "atr_contraction": 0.89,
-      "vol_dryup": 0.66,
-      "pivot": 8530.0,
-      "base_low": 7890.5,
-      "rsi": 63.2,
-      "vol_ratio": 0.32,
-      "dvp": 0.5,
-      "close": 8362.5,
-      "entry": 8538.53,
-      "mid_stop": 8029.47,
-      "tp1": 8922.76,
-      "tp2": 9563.15,
-      "target": 9563.15,
-      "tp3": 9329.38,
-      "risk_pct": 5.96,
-      "reward_pct": 12.0,
-      "rr_ratio": 1.8,
-      "gap_open_pct": 0.0
-    }
-  ]
+  "setups": []
 }

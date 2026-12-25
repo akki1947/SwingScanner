@@ -1,5 +1,5 @@
 {
-  "updated_ist": "25 Dec 2026, 11:11 PM IST",
+  "updated_ist": "26 Dec 2026, 12:26 AM IST",
   "session_mode": "EOD FINAL",
   "evaluated_stocks": 965,
   "summary": {
@@ -3738,22 +3738,22 @@
           "ab50": false
         },
         {
-          "ticker": "ANUHPHR",
-          "close": 77.02,
-          "r1d": 0.0,
-          "r1w": -1.86,
-          "r1m": -2.64,
-          "r3m": -17.61,
-          "ab20": false,
-          "ab50": false
-        },
-        {
           "ticker": "ANTGRAPHIC",
           "close": 0.6,
           "r1d": 0.0,
           "r1w": -6.25,
           "r1m": -16.67,
           "r3m": -15.49,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "ANUHPHR",
+          "close": 77.02,
+          "r1d": 0.0,
+          "r1w": -1.86,
+          "r1m": -2.64,
+          "r3m": -17.61,
           "ab20": false,
           "ab50": false
         },
@@ -8989,6 +8989,255 @@
       "rs": 13
     },
     {
+      "name": "Consumer Services",
+      "regime": "WEAKENING",
+      "pct_sma20": 34.8,
+      "pct_sma50": 60.9,
+      "up": 3,
+      "total": 23,
+      "up_label": "3 of 23",
+      "up_pct": 13.0,
+      "ret_1d": -1.3,
+      "ret_1w": -1.85,
+      "ret_1m": 1.67,
+      "ret_3m": 0.43,
+      "green_all_4": false,
+      "red_all_4": false,
+      "stocks": [
+        {
+          "ticker": "INDIAMART",
+          "close": 1446.0,
+          "r1d": 0.82,
+          "r1w": -2.01,
+          "r1m": -4.89,
+          "r3m": -11.57,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "FIRSTCRY",
+          "close": 171.86,
+          "r1d": 0.42,
+          "r1w": 8.22,
+          "r1m": 4.07,
+          "r3m": -1.84,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "TRENT",
+          "close": 3211.0,
+          "r1d": 0.23,
+          "r1w": -0.31,
+          "r1m": -3.27,
+          "r3m": 15.38,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "SWIGGY",
+          "close": 205.93,
+          "r1d": -0.37,
+          "r1w": -1.49,
+          "r1m": 16.3,
+          "r3m": -27.5,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "DEVYANI",
+          "close": 120.19,
+          "r1d": -0.5,
+          "r1w": -3.38,
+          "r1m": -4.28,
+          "r3m": -16.83,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "NYKAA",
+          "close": 375.75,
+          "r1d": -0.53,
+          "r1w": -0.88,
+          "r1m": 4.96,
+          "r3m": 12.65,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "INDHOTEL",
+          "close": 880.0,
+          "r1d": -0.56,
+          "r1w": -1.38,
+          "r1m": -2.64,
+          "r3m": 19.52,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "LENSKART",
+          "close": 712.3,
+          "r1d": -0.58,
+          "r1w": -2.09,
+          "r1m": -1.14,
+          "r3m": 3.02,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "MEESHO",
+          "close": 266.5,
+          "r1d": -0.73,
+          "r1w": 1.04,
+          "r1m": 5.61,
+          "r3m": 10.95,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "ETERNAL",
+          "close": 407.15,
+          "r1d": -0.82,
+          "r1w": -1.26,
+          "r1m": 9.54,
+          "r3m": 19.05,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "ITCHOTELS",
+          "close": 195.81,
+          "r1d": -0.87,
+          "r1w": -4.42,
+          "r1m": 4.99,
+          "r3m": 23.46,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "EIHOTEL",
+          "close": 347.7,
+          "r1d": -1.0,
+          "r1w": -4.77,
+          "r1m": 2.19,
+          "r3m": 14.41,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "DMART",
+          "close": 3430.0,
+          "r1d": -1.04,
+          "r1w": -2.55,
+          "r1m": -4.51,
+          "r3m": -9.19,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "IRCTC",
+          "close": 425.35,
+          "r1d": -1.14,
+          "r1w": -2.55,
+          "r1m": -3.73,
+          "r3m": -9.43,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "JUBLFOOD",
+          "close": 412.45,
+          "r1d": -1.2,
+          "r1w": -3.41,
+          "r1m": -4.04,
+          "r3m": -16.02,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "LEMONTREE",
+          "close": 112.8,
+          "r1d": -1.32,
+          "r1w": -8.31,
+          "r1m": -9.62,
+          "r3m": 4.92,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "NAUKRI",
+          "close": 1188.2,
+          "r1d": -1.4,
+          "r1w": -5.86,
+          "r1m": -2.61,
+          "r3m": -8.66,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "TBOTEK",
+          "close": 1476.4,
+          "r1d": -2.21,
+          "r1w": -3.52,
+          "r1m": -4.54,
+          "r3m": -13.34,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "BLS",
+          "close": 276.47,
+          "r1d": -2.76,
+          "r1w": -1.44,
+          "r1m": 28.47,
+          "r3m": 20.88,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "URBANCO",
+          "close": 200.67,
+          "r1d": -2.96,
+          "r1w": 4.87,
+          "r1m": 21.73,
+          "r3m": 15.19,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "PWL",
+          "close": 143.14,
+          "r1d": -3.0,
+          "r1w": 1.07,
+          "r1m": 5.51,
+          "r3m": 4.98,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "VMM",
+          "close": 82.71,
+          "r1d": -3.61,
+          "r1w": -0.71,
+          "r1m": -12.75,
+          "r3m": -20.49,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "CARTRADE",
+          "close": 2338.3,
+          "r1d": -4.66,
+          "r1w": -7.41,
+          "r1m": -6.97,
+          "r3m": -19.59,
+          "ab20": false,
+          "ab50": false
+        }
+      ],
+      "rs": 91
+    },
+    {
       "name": "Fast Moving Consumer Goods",
       "regime": "LAGGING",
       "pct_sma20": 14.3,
@@ -8997,7 +9246,7 @@
       "total": 28,
       "up_label": "5 of 28",
       "up_pct": 17.9,
-      "ret_1d": -1.29,
+      "ret_1d": -1.3,
       "ret_1w": -2.74,
       "ret_1m": -3.76,
       "ret_3m": 1.44,
@@ -9286,255 +9535,6 @@
         }
       ],
       "rs": 83
-    },
-    {
-      "name": "Consumer Services",
-      "regime": "WEAKENING",
-      "pct_sma20": 34.8,
-      "pct_sma50": 60.9,
-      "up": 3,
-      "total": 23,
-      "up_label": "3 of 23",
-      "up_pct": 13.0,
-      "ret_1d": -1.3,
-      "ret_1w": -1.85,
-      "ret_1m": 1.67,
-      "ret_3m": 0.43,
-      "green_all_4": false,
-      "red_all_4": false,
-      "stocks": [
-        {
-          "ticker": "INDIAMART",
-          "close": 1446.0,
-          "r1d": 0.82,
-          "r1w": -2.01,
-          "r1m": -4.89,
-          "r3m": -11.57,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "FIRSTCRY",
-          "close": 171.86,
-          "r1d": 0.42,
-          "r1w": 8.22,
-          "r1m": 4.07,
-          "r3m": -1.84,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "TRENT",
-          "close": 3211.0,
-          "r1d": 0.23,
-          "r1w": -0.31,
-          "r1m": -3.27,
-          "r3m": 15.38,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "SWIGGY",
-          "close": 205.93,
-          "r1d": -0.37,
-          "r1w": -1.49,
-          "r1m": 16.3,
-          "r3m": -27.5,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "DEVYANI",
-          "close": 120.19,
-          "r1d": -0.5,
-          "r1w": -3.38,
-          "r1m": -4.28,
-          "r3m": -16.83,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "NYKAA",
-          "close": 375.75,
-          "r1d": -0.53,
-          "r1w": -0.88,
-          "r1m": 4.96,
-          "r3m": 12.65,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "INDHOTEL",
-          "close": 880.0,
-          "r1d": -0.56,
-          "r1w": -1.38,
-          "r1m": -2.64,
-          "r3m": 19.52,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "LENSKART",
-          "close": 712.3,
-          "r1d": -0.58,
-          "r1w": -2.09,
-          "r1m": -1.14,
-          "r3m": 3.02,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "MEESHO",
-          "close": 266.5,
-          "r1d": -0.73,
-          "r1w": 1.04,
-          "r1m": 5.61,
-          "r3m": 10.95,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "ETERNAL",
-          "close": 407.15,
-          "r1d": -0.82,
-          "r1w": -1.26,
-          "r1m": 9.54,
-          "r3m": 19.05,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "ITCHOTELS",
-          "close": 195.81,
-          "r1d": -0.87,
-          "r1w": -4.42,
-          "r1m": 4.99,
-          "r3m": 23.46,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "EIHOTEL",
-          "close": 347.7,
-          "r1d": -1.0,
-          "r1w": -4.77,
-          "r1m": 2.19,
-          "r3m": 14.41,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "DMART",
-          "close": 3430.0,
-          "r1d": -1.04,
-          "r1w": -2.55,
-          "r1m": -4.51,
-          "r3m": -9.19,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "IRCTC",
-          "close": 425.35,
-          "r1d": -1.14,
-          "r1w": -2.55,
-          "r1m": -3.73,
-          "r3m": -9.43,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "JUBLFOOD",
-          "close": 412.45,
-          "r1d": -1.2,
-          "r1w": -3.41,
-          "r1m": -4.04,
-          "r3m": -16.02,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "LEMONTREE",
-          "close": 112.8,
-          "r1d": -1.32,
-          "r1w": -8.31,
-          "r1m": -9.62,
-          "r3m": 4.92,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "NAUKRI",
-          "close": 1188.2,
-          "r1d": -1.4,
-          "r1w": -5.86,
-          "r1m": -2.61,
-          "r3m": -8.66,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "TBOTEK",
-          "close": 1476.4,
-          "r1d": -2.21,
-          "r1w": -3.52,
-          "r1m": -4.54,
-          "r3m": -13.34,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "BLS",
-          "close": 276.47,
-          "r1d": -2.76,
-          "r1w": -1.44,
-          "r1m": 28.47,
-          "r3m": 20.88,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "URBANCO",
-          "close": 200.67,
-          "r1d": -2.96,
-          "r1w": 4.87,
-          "r1m": 21.73,
-          "r3m": 15.19,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "PWL",
-          "close": 143.14,
-          "r1d": -3.0,
-          "r1w": 1.07,
-          "r1m": 5.51,
-          "r3m": 4.98,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "VMM",
-          "close": 82.71,
-          "r1d": -3.61,
-          "r1w": -0.71,
-          "r1m": -12.75,
-          "r3m": -20.49,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "CARTRADE",
-          "close": 2338.3,
-          "r1d": -4.66,
-          "r1w": -7.41,
-          "r1m": -6.97,
-          "r3m": -19.59,
-          "ab20": false,
-          "ab50": false
-        }
-      ],
-      "rs": 91
     },
     {
       "name": "Residential & Commercial Realty",
@@ -14715,22 +14715,22 @@
           "ab50": false
         },
         {
-          "ticker": "ANUHPHR",
-          "close": 77.02,
-          "r1d": 0.0,
-          "r1w": -1.86,
-          "r1m": -2.64,
-          "r3m": -17.61,
-          "ab20": false,
-          "ab50": false
-        },
-        {
           "ticker": "ANTGRAPHIC",
           "close": 0.6,
           "r1d": 0.0,
           "r1w": -6.25,
           "r1m": -16.67,
           "r3m": -15.49,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "ANUHPHR",
+          "close": 77.02,
+          "r1d": 0.0,
+          "r1w": -1.86,
+          "r1m": -2.64,
+          "r3m": -17.61,
           "ab20": false,
           "ab50": false
         },

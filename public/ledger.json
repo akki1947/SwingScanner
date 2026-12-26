@@ -1,5 +1,5 @@
 {
-  "updated_ist": "25 Dec 2026, 01:26 AM IST",
+  "updated_ist": "26 Dec 2026, 01:16 AM IST",
   "summary": {
     "ALL": {
       "total": 7,
@@ -7,7 +7,7 @@
       "closed": 0,
       "win_rate": 0.0,
       "avg_closed_ret": 0.0,
-      "avg_live_ret": 0.09
+      "avg_live_ret": -0.35
     },
     "SWING": {
       "total": 4,
@@ -15,7 +15,7 @@
       "closed": 0,
       "win_rate": 0.0,
       "avg_closed_ret": 0.0,
-      "avg_live_ret": 0.88
+      "avg_live_ret": 0.0
     },
     "MONTHLY": {
       "total": 3,
@@ -23,7 +23,7 @@
       "closed": 0,
       "win_rate": 0.0,
       "avg_closed_ret": 0.0,
-      "avg_live_ret": -0.96
+      "avg_live_ret": -0.82
     },
     "POSITIONAL": {
       "total": 0,
@@ -48,8 +48,8 @@
       "entry": 584.75,
       "stop": 526.66,
       "target": 673.05,
-      "latest_price": 584.75,
-      "return_pct": 0.0,
+      "latest_price": 565.65,
+      "return_pct": -3.27,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -69,8 +69,8 @@
       "entry": 841.3,
       "stop": 754.56,
       "target": 973.14,
-      "latest_price": 841.3,
-      "return_pct": -0.0,
+      "latest_price": 848.1,
+      "return_pct": 0.81,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -90,8 +90,8 @@
       "entry": 938.3,
       "stop": 862.32,
       "target": 1053.79,
-      "latest_price": 911.25,
-      "return_pct": -2.88,
+      "latest_price": 938.3,
+      "return_pct": -0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -111,8 +111,8 @@
       "entry": 405.35,
       "stop": 353.42,
       "target": 463.51,
-      "latest_price": 408.25,
-      "return_pct": 0.72,
+      "latest_price": 405.35,
+      "return_pct": 0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -132,8 +132,8 @@
       "entry": 375.65,
       "stop": 339.91,
       "target": 415.68,
-      "latest_price": 379.0,
-      "return_pct": 0.89,
+      "latest_price": 375.65,
+      "return_pct": -0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -153,8 +153,8 @@
       "entry": 347.7,
       "stop": 316.5,
       "target": 382.64,
-      "latest_price": 351.2,
-      "return_pct": 1.01,
+      "latest_price": 347.7,
+      "return_pct": 0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,
@@ -174,8 +174,8 @@
       "entry": 688.0,
       "stop": 619.14,
       "target": 765.13,
-      "latest_price": 694.15,
-      "return_pct": 0.89,
+      "latest_price": 688.0,
+      "return_pct": 0.0,
       "mfe_pct": 0.0,
       "mae_pct": 0.0,
       "days_held": 0,

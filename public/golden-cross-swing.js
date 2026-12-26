@@ -61,19 +61,19 @@
   function HeaderGoldenCrossSvg() {
     return e("div", { className: "gc-schem" },
       e("svg", { width: 460, height: 150, viewBox: "0 0 460 150", xmlns: SVG_NS },
-        e("polyline", { fill: "none", stroke: "#64748b", strokeWidth: "2.0", points: "18,118 115,112 215,105 320,97 440,88" }),
-        e("polyline", { fill: "none", stroke: "#fbbf24", strokeWidth: "2.2", points: "18,132 105,116 185,96 275,78 365,64 440,52" }),
-        e("circle", { cx: 152, cy: 109, r: 5.5, fill: "rgba(251,191,36,0.25)", stroke: "#fbbf24", strokeWidth: "1.8" }),
-        e("polyline", { fill: "none", stroke: "#38bdf8", strokeWidth: "1.8", points: "30,126 110,98 195,52 245,62 282,74 328,50 385,34" }),
-        e("line", { x1: 282, y1: 52, x2: 282, y2: 76, stroke: "#34d399", strokeWidth: "2.0" }),
-        e("rect", { x: 277, y: 56, width: 10, height: 16, fill: "#10b981", stroke: "#34d399" }),
-        e("rect", { x: 276, y: 122, width: 12, height: 22, fill: "#34d399" }),
-        e("rect", { x: 256, y: 134, width: 10, height: 10, fill: "#ef4444" }),
-        e("text", { x: 14, y: 16, fill: "#cbd5e1", fontSize: "10", fontWeight: "700", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS + KAUFMAN ER_20 + Z-SCORE RECLAIM"),
-        e("text", { x: 164, y: 123, fill: "#fbbf24", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS"),
-        e("text", { x: 294, y: 55, fill: "#34d399", fontSize: "10", fontWeight: "800", fontFamily: "Consolas,monospace" }, "DRY-VOL RECLAIM"),
-        e("text", { x: 376, y: 66, fill: "#fbbf24", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-50"),
-        e("text", { x: 376, y: 101, fill: "#94a3b8", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-200")
+        e("polyline", { fill: "none", stroke: "#64748b", strokeWidth: "2.0", points: "18,122 115,115 215,107 320,99 405,92" }),
+        e("polyline", { fill: "none", stroke: "#fbbf24", strokeWidth: "2.2", points: "18,136 105,119 185,99 275,80 355,65 405,55" }),
+        e("circle", { cx: 148, cy: 112, r: 5.5, fill: "rgba(251,191,36,0.25)", stroke: "#fbbf24", strokeWidth: "1.8" }),
+        e("polyline", { fill: "none", stroke: "#38bdf8", strokeWidth: "1.8", points: "26,128 106,100 192,48 242,60 278,76 326,48 386,32" }),
+        e("line", { x1: 278, y1: 52, x2: 278, y2: 78, stroke: "#34d399", strokeWidth: "2.0" }),
+        e("rect", { x: 273, y: 56, width: 10, height: 16, fill: "#10b981", stroke: "#34d399" }),
+        e("rect", { x: 272, y: 124, width: 12, height: 22, fill: "#34d399" }),
+        e("rect", { x: 252, y: 136, width: 10, height: 10, fill: "#ef4444" }),
+        e("text", { x: 14, y: 16, fill: "#cbd5e1", fontSize: "10", fontWeight: "700", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS (50 > 200) + RSI(2) DIP + VOL REVERSAL"),
+        e("text", { x: 158, y: 126, fill: "#fbbf24", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS"),
+        e("text", { x: 290, y: 42, fill: "#34d399", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "VOL REVERSAL"),
+        e("text", { x: 410, y: 58, fill: "#fbbf24", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-50"),
+        e("text", { x: 410, y: 95, fill: "#94a3b8", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-200")
       )
     );
   }
@@ -114,8 +114,8 @@
       e("style", null, CSS),
       e("div", { className: "gc-top" },
         e("div", null,
-          e("h1", { className: "gc-h1" }, "Golden Cross & Kaufman Efficiency Pullback"),
-          e("p", { className: "gc-sub" }, "Golden Cross (SMA-50 > 200) + Kaufman ER_20 + Drawdown Z-Score + Dry-Volume Reclaim (>= Rs 25 Cr/d) | " + (data ? (data.updated_ist + " (" + data.session_mode + ")") : "Syncing..."))
+          e("h1", { className: "gc-h1" }, "Golden Cross & RSI(2) Pullback Snapback"),
+          e("p", { className: "gc-sub" }, "High-Liquidity (>= Rs 25 Cr/d) Golden Cross Leaders (SMA-50 > 200) After 3D Profit-Booking Dip & RSI(2) Reversal | " + (data ? (data.updated_ist + " (" + data.session_mode + ")") : "Syncing..."))
         ),
         e(HeaderGoldenCrossSvg)
       ),
@@ -148,12 +148,12 @@
         e("b", null, (study.avg_net_pct >= 0 ? "+" : "") + study.avg_net_pct + "%"),
         " | Profit Factor: ",
         e("b", null, String(study.profit_factor)),
-        " (next-day open fill, +5.0% partial + BE trail, 2.40x risk target, 20-bar swing hold, 0.45% NSE cost)"
+        " (next-day open fill, 50% lock at Close > SMA-10 + BE trail, 50% runner to +9.5%, 0.45% NSE cost)"
       ),
 
       active && e("div", { className: "gc-insp" },
         e("div", null,
-          e("h3", null, active.ticker + " (" + active.sector + ") - Golden Cross & Kaufman Efficiency Level Map"),
+          e("h3", null, active.ticker + " (" + active.sector + ") - Golden Cross & RSI(2) Snapback Level Map"),
           e("ul", { className: "gc-clist" },
             (active.present_confirmations || new Array()).map(function (cItem, idx) {
               return e("li", { key: "p-" + idx }, cItem);
@@ -163,7 +163,7 @@
         ),
 e("div", { style: { display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px", fontSize: "12.5px", fontFamily: "Consolas,monospace" } },
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "SMA-50: Rs " + Number(active.sma50).toLocaleString("en-IN")),
-e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "ER_20: " + active.er20 + " | Z_pb: " + active.z_pb),
+e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "RSI(2): " + active.rsi2 + " | SMA-10: Rs " + Number(active.sma10).toLocaleString("en-IN")),
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "Prior Run: +" + active.prior_run_pct + "% | PB: -" + active.pullback_pct + "%"),
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "Turnover: Rs " + Number(active.turnover_cr).toLocaleString("en-IN") + " Cr/d"),
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px", color: "#34d399" } }, "Entry: Rs " + Number(active.entry).toLocaleString("en-IN")),

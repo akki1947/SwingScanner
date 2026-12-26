@@ -141,7 +141,20 @@ def main():
     fund_map = fetch_fundamentals(list(processed.keys()))
     pulse = get_market_pulse(nifty_df)
     signals_by_horizon = scan_multi_horizon(processed, fund_map, nifty_df, sector_map, sector_heatmap)
-    backtest_by_horizon = run_multi_backtest(processed, nifty_df)
+    bt_processed = processed
+    bt_nifty = nifty_df
+    if os.path.exists("ohlcv_5y_cache.pkl"):
+        try:
+            rm5 = pickle.load(open("ohlcv_5y_cache.pkl", "rb"))
+            bt_nifty = rm5.pop("^NSEI", nifty_df)
+            bt_processed = {
+                s: compute_indicators(d, MIN_PRICE_INR, MIN_TURNOVER_INR, vol_scale=1.0, nifty_df=bt_nifty)
+                for s, d in rm5.items()
+                if not s.startswith("^") and d is not None and len(d) >= 260
+            }
+        except Exception:
+            bt_processed = processed
+    backtest_by_horizon = run_multi_backtest(bt_processed, bt_nifty, fund_map=fund_map)
 
     payload = {
         "updated_ist": now_ist.strftime("%d %b %Y, %I:%M %p IST"),

@@ -78,16 +78,32 @@ def compute_indicators(
         & (x["sma200"] > x["sma200"].shift(20))
     )
 
+    x["rsi2"] = calc_rsi(c, 2)
+    x["sma10"] = c.rolling(10).mean()
+    turn20_prev = (c * vol20_prev)
+    drop3d_prev = (c.shift(1) / c.shift(4)) - 1.0
     swing_pb = (
-        stage2_core
-        & (c > x["sma50"])
-        & (c >= x["hi252"] * 0.82)
-        & (x["rsi5"] < 32)
-        & (x["vol_ratio"] < 0.90)
-        & (x["rs63"] > 0.05)
+        (c >= 150.0)
+        & (turn20_prev >= 25e7)
+        & (x["atr_pct"] <= 3.2)
+        & (x["sma50"] > x["sma200"])
+        & (x["sma50"] > x["sma50"].shift(5))
+        & (c >= x["sma50"] * 0.970)
+        & (c >= x["hi252"] * 0.88)
+        & (x["ret63"] >= 0.14)
+        & (x["rsi2"].shift(1) <= 10.0)
+        & (drop3d_prev <= -0.038)
+        & (c > o)
+        & (c > c.shift(1))
+        & (x["close_pos"] >= 0.45)
+        & (x["vol_ratio"] >= 1.15)
+        & (x["up_dn_vol"] >= 1.0)
+        & ((c / c.shift(1)) - 1.0 <= 0.045)
+        & (x["rsi14"] <= 62.0)
+        & (c <= x["sma20"] * 1.04)
     )
     x["sig_swing"] = swing_pb
-    x["swing_type"] = np.where(swing_pb, "EMA10 VALUE DIP", "")
+    x["swing_type"] = np.where(swing_pb, "RSI2 VALUE SNAPBACK", "")
 
     x["sig_monthly"] = (
         stage2_core

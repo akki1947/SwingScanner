@@ -75,6 +75,9 @@ def _detect_fresh_gc_at_bar(prep, t: int, nifty_arr=None, allow_developing: bool
     eta_int = int(round(eta_days))
 
     if is_live_scan:
+        sma200_now = float(np.mean(c[t - 199 : t + 1]))
+        if dd_pct > 9.5 or px > sma200_now * 1.075:
+            return None
         if eta_days <= 5.0 and sp_now >= -0.70:
             stage = "CONFIRMED"
             entry = round(px, 2)
@@ -173,11 +176,6 @@ def _run_fresh_gc_backtest(raw_map: dict[str, pd.DataFrame], fund_map: dict | No
 
 def build_fresh_golden_cross_report(raw_map: dict[str, pd.DataFrame], fund_map: dict, sector_map: dict, updated_ist: str, session_mode: str) -> dict:
     scan_map = raw_map
-    if os.path.exists("ohlcv_5y_cache.pkl"):
-        try:
-            scan_map = pickle.load(open("ohlcv_5y_cache.pkl", "rb"))
-        except Exception:
-            scan_map = raw_map
     ret63 = {sym: (pd.to_numeric(df["Close"], errors="coerce").dropna().values[-1] / pd.to_numeric(df["Close"], errors="coerce").dropna().values[-64]) - 1.0 for sym, df in scan_map.items() if not sym.startswith("^") and df is not None and "Close" in df.columns and len(pd.to_numeric(df["Close"], errors="coerce").dropna()) >= 65 and pd.to_numeric(df["Close"], errors="coerce").dropna().values[-64] > 0}
     sorted_syms = sorted(ret63.keys(), key=lambda k: ret63[k])
     rs_ranks = {s: int(round(((i + 1) / max(len(sorted_syms), 1)) * 100)) for i, s in enumerate(sorted_syms)}

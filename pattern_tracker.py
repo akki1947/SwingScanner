@@ -204,6 +204,10 @@ def build_pattern_ledger(cache: dict[str, pd.DataFrame], updated_ist: str) -> di
             cdf = cache.get(sym_k)
             fallback_d = str(cdf.index[-1])[:10] if (cdf is not None and not cdf.empty) else datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
             sig_date = raw_d if re.match(r"^\d{4}-\d{2}-\d{2}$", raw_d) else fallback_d
+            open_match = next((k for k, v in by_id.items() if v.get("pattern") == pattern_name and v.get("ticker") == tkr and v.get("outcome") not in ("TARGET", "STOP", "TIME_EXIT")), None)
+            if open_match is not None:
+                by_id[open_match]["stage"] = stage
+                continue
             rid = f"{pattern_name}|{tkr}|{sig_date}"
             if rid not in by_id:
                 by_id[rid] = {"id": rid, "pattern": pattern_name, "ticker": tkr, "exchange": s.get("exchange", "NSE"), "sector": s.get("sector", "OTHER"), "stage": stage, "signal_date": sig_date, "entry": float(s["entry"]), "stop": float(s["mid_stop"]), "target": float(s["target"]), "status": "OPEN", "outcome": "OPEN", "bars_held": 0, "follow_through": "AWAITING_TRIGGER" if stage == "DEVELOPING" else "PENDING", "signal_price": float(s["close"]), "last_close": float(s["close"]), "quality_score": s.get("quality_score"), "gap_open_pct": s.get("gap_open_pct"), "unrealized_pct": 0.0}

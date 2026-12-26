@@ -146,7 +146,7 @@
     var pulse = (store && store.pulse) || { bullish: true, status: "LOADING", nifty_close: 0 };
 
     var buckets = [
-      { key: "PULLBACK", label: "SWING VALUE DIP (2-15D | RSI5 < 32)", color: "#4ade80" },
+      { key: "PULLBACK", label: "SWING VALUE SNAPBACK (2-18D | RSI2 <= 10)", color: "#4ade80" },
       { key: "BASE BREAKOUT", label: "1-MONTH SMA50 SUPPORT BOUNCE", color: "#fbbf24" },
       { key: "POSITIONAL", label: "3-MONTH STAGE-2 LEADER PULLBACK", color: "#a78bfa" },
     ];
@@ -213,7 +213,7 @@
           h("div", { className: "sc-card" },
             h("span", { className: "sc-lbl" }, "Holding Period"),
             h("div", { className: "sc-seg" },
-              [["ALL", "All Setups"], ["SWING", "Swing (2-15D)"], ["MONTHLY", "1 Month"], ["POSITIONAL", "3 Months"]].map(function (pair) {
+              [["ALL", "All Setups"], ["SWING", "Swing (2-18D)"], ["MONTHLY", "1 Month"], ["POSITIONAL", "3 Months"]].map(function (pair) {
                 return h("button", {
                   key: pair[0],
                   className: "sc-seg-btn" + (horizon === pair[0] ? " active" : ""),
@@ -255,7 +255,7 @@
             h("div", { className: "sc-kpi-sub" }, "Checked: " + (store ? store.scanned : "-"))
           ),
           h("div", { className: "sc-card" },
-            h("span", { className: "sc-lbl" }, "2-Yr Win Rate (" + btKey + ")"),
+            h("span", { className: "sc-lbl" }, "5-Yr Win Rate (" + btKey + ")"),
             h("div", { className: "sc-kpi c-em" }, bt.win_rate + "%"),
             h("div", { className: "sc-kpi-sub" }, bt.trades + " walk-forward trades")
           ),

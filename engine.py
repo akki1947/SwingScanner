@@ -72,8 +72,12 @@ def scan_multi_horizon(
 
             entry = float(r["close"])
             atr = float(r["atr"])
-            stop = entry - cfg["stop_atr"] * atr
-            target = entry + cfg["target_atr"] * atr
+            if "stop_pct" in cfg and "target_pct" in cfg:
+                stop = entry * (1.0 - cfg["stop_pct"])
+                target = entry * (1.0 + cfg["target_pct"])
+            else:
+                stop = entry - cfg["stop_atr"] * atr
+                target = entry + cfg["target_atr"] * atr
             reward_pct = ((target - entry) / entry) * 100
             risk_pct = ((entry - stop) / entry) * 100
             if reward_pct < cfg["min_target_pct"]:
@@ -123,55 +127,90 @@ def scan_multi_horizon(
         out[h_key] = sorted(out[h_key], key=lambda item: item["score"], reverse=True)
     return out
 
-def run_multi_backtest(processed: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None = None) -> dict[str, dict]:
+def _norm_bt_df(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return df
+    d = df.copy()
+    idx = pd.to_datetime(d.index)
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_convert(None)
+    d.index = idx.normalize()
+    return d[~d.index.duplicated(keep="last")].sort_index()
+
+def run_multi_backtest(processed: dict[str, pd.DataFrame], nifty_df: pd.DataFrame | None = None, fund_map: dict | None = None) -> dict[str, dict]:
+    norm_proc = {t: _norm_bt_df(df) for t, df in processed.items() if df is not None and not df.empty}
     nifty_bull = None
     if nifty_df is not None and not nifty_df.empty:
-        c = nifty_df["Close"]
+        nd = _norm_bt_df(nifty_df)
+        c = nd["Close"]
         s50 = c.rolling(50).mean()
-        nifty_bull = (c > s50) & (s50 > s50.shift(5))
-    rs63_mat = pd.DataFrame({t: df["rs63"] for t, df in processed.items() if "rs63" in df.columns})
+        nifty_bull = (c > s50 * 0.995)
+    rs63_mat = pd.DataFrame({t: df["rs63"] for t, df in norm_proc.items() if "rs63" in df.columns})
     rs_rank_mat = rs63_mat.rank(axis=1, pct=True) * 100.0 if not rs63_mat.empty else pd.DataFrame()
     summary = {}
     for h_key, cfg in HORIZONS.items():
         sig_col = f"sig_{h_key.lower()}"
         trades = list()
-        for sym, df in processed.items():
+        for sym, df in norm_proc.items():
+            if h_key == "SWING" and isinstance(fund_map, dict):
+                finfo = fund_map.get(sym, {})
+                if finfo.get("passed") is False or float(finfo.get("mcap_cr", 0) or 0) < MIN_MCAP_CR:
+                    continue
+                if float(finfo.get("roe", 0) or 0) < MIN_ROE_PCT and float(finfo.get("roce", 0) or 0) < MIN_ROCE_PCT:
+                    continue
             idx = np.where(df[sig_col].values)[0]
             last = -999
+            sma10_arr = df["sma10"].values if "sma10" in df.columns else None
             for i in idx:
-                if i - last < cfg["max_hold"] or i + 1 >= len(df):
+                if i - last < (10 if h_key == "SWING" else cfg["max_hold"]) or i + 1 >= len(df):
                     continue
                 sig_date = df.index[i]
                 if nifty_bull is not None and sig_date in nifty_bull.index and not bool(nifty_bull.loc[sig_date]):
                     continue
-                if not rs_rank_mat.empty and sym in rs_rank_mat.columns and sig_date in rs_rank_mat.index:
+                if h_key != "SWING" and not rs_rank_mat.empty and sym in rs_rank_mat.columns and sig_date in rs_rank_mat.index:
                     if float(rs_rank_mat.loc[sig_date, sym]) < cfg["min_rs"]:
                         continue
                 prev_c = float(df["close"].iloc[i])
                 entry = float(df["open"].iloc[i + 1])
-                if abs(entry - prev_c) / prev_c > 0.025:
+                max_gap = 0.015 if h_key == "SWING" else 0.025
+                if abs(entry - prev_c) / prev_c > max_gap:
                     continue
                 atr = float(df["atr"].iloc[i])
-                stop = entry - cfg["stop_atr"] * atr
-                tgt = entry + cfg["target_atr"] * atr
+                if "stop_pct" in cfg and "target_pct" in cfg:
+                    stop = round(entry * (1.0 - cfg["stop_pct"]), 2)
+                    tgt = round(entry * (1.0 + cfg["target_pct"]), 2)
+                else:
+                    stop = entry - cfg["stop_atr"] * atr
+                    tgt = entry + cfg["target_atr"] * atr
                 if ((tgt - entry) / entry) * 100 < cfg["min_target_pct"]:
                     continue
                 last = i
                 realized_ret = None
+                half1_px = None
+                cur_s = stop
                 end_idx = min(i + cfg["max_hold"], len(df) - 1)
                 for j in range(i + 1, end_idx + 1):
                     op_j = float(df["open"].iloc[j])
                     hi_j = float(df["high"].iloc[j])
                     lo_j = float(df["low"].iloc[j])
-                    if lo_j <= stop:
-                        fill_px = min(op_j, stop)
-                        realized_ret = ((fill_px - entry) / entry) - ROUND_TRIP_COST
+                    cl_j = float(df["close"].iloc[j])
+                    if lo_j <= cur_s:
+                        fill_px = min(op_j, cur_s)
+                        gross = (0.5 * ((half1_px - entry) / entry) + 0.5 * ((fill_px - entry) / entry)) if half1_px is not None else ((fill_px - entry) / entry)
+                        realized_ret = gross - ROUND_TRIP_COST
                         break
+                    if h_key == "SWING" and half1_px is None and j > i + 1 and sma10_arr is not None and cl_j > float(sma10_arr[j]):
+                        half1_px = cl_j
+                        cur_s = max(cur_s, entry * 1.005)
                     if hi_j >= tgt:
-                        realized_ret = ((tgt - entry) / entry) - ROUND_TRIP_COST
+                        fill_px = max(op_j, tgt) if op_j >= tgt else tgt
+                        gross = (0.5 * ((half1_px - entry) / entry) + 0.5 * ((fill_px - entry) / entry)) if half1_px is not None else ((fill_px - entry) / entry)
+                        realized_ret = gross - ROUND_TRIP_COST
                         break
                 if realized_ret is None:
-                    realized_ret = ((float(df["close"].iloc[end_idx]) - entry) / entry) - ROUND_TRIP_COST
+                    cl_end = float(df["close"].iloc[end_idx])
+                    gross = (0.5 * ((half1_px - entry) / entry) + 0.5 * ((cl_end - entry) / entry)) if half1_px is not None else ((cl_end - entry) / entry)
+                    realized_ret = gross - ROUND_TRIP_COST
                 trades.append(realized_ret)
         if not trades:
             summary[h_key] = {"trades": 0, "win_rate": 0.0, "expectancy": 0.0, "profit_factor": 0.0}

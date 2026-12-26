@@ -10,7 +10,7 @@ MAX_DEBT_EQUITY = 150.0  # Max 1.5x Debt-to-Equity
 
 # Multi-Horizon Strategy Matrix (Empirically Validated 2-Yr Walk-Forward, 0.45% NSE Friction)
 HORIZONS = {
-    "SWING":      {"label": "2-15 Days", "stop_atr": 2.5, "target_atr": 2.8, "max_hold": 15, "min_rs": 80, "min_target_pct": 6.5},
+    "SWING":      {"label": "2-18 Days", "stop_pct": 0.075, "target_pct": 0.105, "stop_atr": 2.5, "target_atr": 3.5, "max_hold": 18, "min_rs": 65, "min_target_pct": 10.0},
     "MONTHLY":    {"label": "1 Month",   "stop_atr": 2.5, "target_atr": 3.8, "max_hold": 28, "min_rs": 82, "min_target_pct": 8.5},
     "POSITIONAL": {"label": "3 Months",  "stop_atr": 3.0, "target_atr": 5.2, "max_hold": 63, "min_rs": 85, "min_target_pct": 12.0},
 }

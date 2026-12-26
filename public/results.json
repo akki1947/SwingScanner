@@ -1,5 +1,5 @@
 {
-  "updated_ist": "26 Dec 2026, 01:16 AM IST",
+  "updated_ist": "27 Dec 2026, 01:30 AM IST",
   "session_mode": "EOD FINAL",
   "scanned": 965,
   "pulse": {
@@ -2525,115 +2525,26 @@
   ],
   "backtest": {
     "SWING": {
-      "trades": 106,
-      "win_rate": 51.9,
-      "expectancy": 1.42,
-      "profit_factor": 1.55
+      "trades": 16,
+      "win_rate": 81.2,
+      "expectancy": 2.01,
+      "profit_factor": 3.87
     },
     "MONTHLY": {
-      "trades": 110,
-      "win_rate": 50.9,
-      "expectancy": 2.25,
-      "profit_factor": 1.56
+      "trades": 627,
+      "win_rate": 49.6,
+      "expectancy": 1.3,
+      "profit_factor": 1.29
     },
     "POSITIONAL": {
-      "trades": 87,
-      "win_rate": 46.0,
-      "expectancy": 1.57,
-      "profit_factor": 1.25
+      "trades": 436,
+      "win_rate": 47.5,
+      "expectancy": 2.53,
+      "profit_factor": 1.39
     }
   },
   "signals": {
-    "SWING": [
-      {
-        "ticker": "BANCOINDIA",
-        "exchange": "NSE",
-        "sector": "AUTO",
-        "sector_regime": "NEUTRAL",
-        "horizon": "SWING",
-        "setup": "PULLBACK",
-        "score": 89.1,
-        "close": 688.0,
-        "stop": 619.14,
-        "target": 765.13,
-        "rr_ratio": 1.12,
-        "risk_pct": 10.01,
-        "reward_pct": 11.21,
-        "rsi14": 46.2,
-        "adx": 33.7,
-        "vol_x": 0.06,
-        "rs_pctl": 87,
-        "roe": 31.1,
-        "roce": 30.9,
-        "mcap_cr": 9975.0
-      },
-      {
-        "ticker": "EIHOTEL",
-        "exchange": "NSE",
-        "sector": "FMCG",
-        "sector_regime": "NEUTRAL",
-        "horizon": "SWING",
-        "setup": "PULLBACK",
-        "score": 87.5,
-        "close": 347.7,
-        "stop": 316.5,
-        "target": 382.64,
-        "rr_ratio": 1.12,
-        "risk_pct": 8.97,
-        "reward_pct": 10.05,
-        "rsi14": 50.4,
-        "adx": 40.7,
-        "vol_x": 0.12,
-        "rs_pctl": 88,
-        "roe": 14.5,
-        "roce": 20.7,
-        "mcap_cr": 22010.0
-      },
-      {
-        "ticker": "ANGELONE",
-        "exchange": "NSE",
-        "sector": "BANKING",
-        "sector_regime": "NEUTRAL",
-        "horizon": "SWING",
-        "setup": "PULLBACK",
-        "score": 82.8,
-        "close": 375.65,
-        "stop": 339.91,
-        "target": 415.68,
-        "rr_ratio": 1.12,
-        "risk_pct": 9.52,
-        "reward_pct": 10.66,
-        "rsi14": 50.5,
-        "adx": 43.3,
-        "vol_x": 0.39,
-        "rs_pctl": 96,
-        "roe": 15.6,
-        "roce": 14.8,
-        "mcap_cr": 34770.0
-      },
-      {
-        "ticker": "CUPID",
-        "exchange": "NSE",
-        "sector": "FMCG",
-        "sector_regime": "NEUTRAL",
-        "horizon": "SWING",
-        "setup": "PULLBACK",
-        "score": 71.4,
-        "close": 405.35,
-        "stop": 353.42,
-        "target": 463.51,
-        "rr_ratio": 1.12,
-        "risk_pct": 12.81,
-        "reward_pct": 14.35,
-        "rsi14": 47.0,
-        "adx": 27.4,
-        "vol_x": 0.51,
-        "rs_pctl": 100,
-        "roe": 27.6,
-        "roce": 33.9,
-        "mcap_cr": 54997.0
-      }
-    ],
+    "SWING": [],
     "MONTHLY": [
       {
         "ticker": "SHREEJISPG",

@@ -29,6 +29,7 @@ FEEDS = (
     ("Bullish Kumo Breakout", os.path.join("public", "ichimoku_kumo_breakout.json")),
     ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
     ("Kijun-sen Bounce", os.path.join("public", "ichimoku_kijun_bounce.json")),
+    ("Golden Cross Pullback", os.path.join("public", "golden_cross_swing.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

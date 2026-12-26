@@ -1,0 +1,61 @@
+{
+  "updated_ist": "26 Dec 2026, 01:16 AM IST",
+  "session_mode": "EOD FINAL",
+  "category": "Swing Trade",
+  "subcategory": "Golden Cross Pullback",
+  "summary": {
+    "total": 1,
+    "confirmed": 0,
+    "developing": 1,
+    "fresh_breakout": 0,
+    "near_breakout": 1,
+    "rejected": 0
+  },
+  "study": {
+    "trades": 27,
+    "win_rate": 81.5,
+    "avg_net_pct": 1.45,
+    "profit_factor": 4.44
+  },
+  "setups": [
+    {
+      "pattern": "Golden Cross Pullback",
+      "stage": "DEVELOPING",
+      "signal_score": 76,
+      "quality_score": 76,
+      "tier": "MODERATE",
+      "sma50": 2092.73,
+      "sma200": 1652.0,
+      "sma10": 2278.12,
+      "rsi2": 4.0,
+      "prior_run_pct": 21.3,
+      "pullback_pct": 7.4,
+      "turnover_cr": 906.7,
+      "vol_ratio": 0.34,
+      "close": 2186.5,
+      "entry": 2288.99,
+      "mid_stop": 2105.87,
+      "target": 2506.44,
+      "risk_pct": 8.0,
+      "reward_pct": 9.5,
+      "rr_ratio": 1.07,
+      "present_confirmations": [
+        "Golden Cross Regime: SMA-50 (Rs.2,092.73) > SMA-200 (Rs.1,652.00) | 52W High >= 88%",
+        "Connors RSI(2) Capitulation: RSI(2)=4.0 after -5.3% 3D profit-booking dip",
+        "Volume-Supported Reversal: Trigger Vol 0.34x 20D avg | CLV -0.85 | Turnover Rs.907 Cr/d",
+        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.2,278.12) + BE Trail, 50% Runner to Rs.2,506.44 (+9.5%)"
+      ],
+      "missing_confirmations": [
+        "Awaiting bullish green reversal close above Rs.2,186.50 on >=1.20x volume"
+      ],
+      "invalidation": "Daily close below stop Rs.2,105.87 (-8.0%) invalidates swing snapback setup.",
+      "ticker": "COFORGE",
+      "exchange": "NSE",
+      "sector": "IT",
+      "rs_rank": 93,
+      "roe": 21.4,
+      "box_end_date": "2026-12-24",
+      "gap_open_pct": -0.24
+    }
+  ]
+}

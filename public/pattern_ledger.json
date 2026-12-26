@@ -1,10 +1,10 @@
 {
-  "updated_ist": "26 Dec 2026, 04:00 PM IST",
+  "updated_ist": "26 Dec 2026, 04:09 PM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 20,
   "summary": {
-    "total": 116,
-    "open": 111,
+    "total": 119,
+    "open": 114,
     "closed": 5,
     "win_rate": 20.0,
     "avg_return_pct": -4.07
@@ -139,6 +139,13 @@
     "Bullish TK Cross (Strong Buy)": {
       "total": 1,
       "open": 1,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Kijun-sen Bounce": {
+      "total": 3,
+      "open": 3,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -326,6 +333,26 @@
       "unrealized_pct": 0.0
     },
     {
+      "id": "Kijun-sen Bounce|PETRONET|2026-12-18",
+      "pattern": "Kijun-sen Bounce",
+      "ticker": "PETRONET",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-18",
+      "entry": 340.05,
+      "stop": 324.75,
+      "target": 375.24,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 340.05,
+      "quality_score": 92,
+      "gap_open_pct": -0.75,
+      "unrealized_pct": -0.45
+    },
+    {
       "id": "Multi-Layer Confluence|ABBOTINDIA|2026-12-18",
       "pattern": "Multi-Layer Confluence",
       "ticker": "ABBOTINDIA",
@@ -440,7 +467,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1413.1,
+      "last_close": 1442.6,
       "quality_score": 88,
       "gap_open_pct": 0.55,
       "unrealized_pct": 0.0
@@ -1703,7 +1730,7 @@
       "last_close": 3136.8,
       "quality_score": 82,
       "gap_open_pct": 0.2,
-      "unrealized_pct": -0.5
+      "unrealized_pct": 0.0
     },
     {
       "id": "Tweezers Bottom|MOTHERSON|2026-12-23",
@@ -2046,6 +2073,46 @@
       "unrealized_pct": 0.0
     },
     {
+      "id": "Kijun-sen Bounce|ICICIBANK|2026-12-24",
+      "pattern": "Kijun-sen Bounce",
+      "ticker": "ICICIBANK",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 1647.45,
+      "stop": 1596.16,
+      "target": 1765.42,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 1633.8,
+      "quality_score": 88,
+      "gap_open_pct": -0.13,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Kijun-sen Bounce|SHREEJISPG|2026-12-24",
+      "pattern": "Kijun-sen Bounce",
+      "ticker": "SHREEJISPG",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-24",
+      "entry": 950.0,
+      "stop": 907.25,
+      "target": 1048.33,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 950.0,
+      "quality_score": 91,
+      "gap_open_pct": 0.41,
+      "unrealized_pct": -0.45
+    },
+    {
       "id": "Multi-Layer Confluence|BEML|2026-12-24",
       "pattern": "Multi-Layer Confluence",
       "ticker": "BEML",
@@ -2060,7 +2127,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2383.5,
+      "last_close": 2428.7,
       "quality_score": 82,
       "gap_open_pct": 0.01,
       "unrealized_pct": 0.0

@@ -29,6 +29,7 @@ from decade_cup_handle import build_decade_cup_report
 from smallcap_turnaround_base import build_smallcap_tb_report
 from ichimoku_kumo_breakout import build_kumo_breakout_report
 from ichimoku_tk_cross import build_tk_cross_report
+from ichimoku_kijun_bounce import build_kijun_bounce_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -77,6 +78,7 @@ def main():
         ("Small-Cap Turnaround Base", build_smallcap_tb_report),
         ("Bullish Kumo Breakout", build_kumo_breakout_report),
         ("Bullish TK Cross (Strong Buy)", build_tk_cross_report),
+        ("Kijun-sen Bounce", build_kijun_bounce_report),
     ]
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")

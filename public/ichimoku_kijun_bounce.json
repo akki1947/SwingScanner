@@ -1,0 +1,62 @@
+{
+  "updated_ist": "26 Dec 2026, 01:16 AM IST",
+  "session_mode": "EOD FINAL",
+  "category": "Ichimoku Cloud",
+  "subcategory": "Kijun-sen Bounce",
+  "summary": {
+    "total": 1,
+    "confirmed": 1,
+    "developing": 0,
+    "fresh_breakout": 1,
+    "near_breakout": 0,
+    "rejected": 0
+  },
+  "study": {
+    "trades": 25,
+    "win_rate": 72.0,
+    "avg_net_pct": 2.65,
+    "profit_factor": 2.71
+  },
+  "setups": [
+    {
+      "pattern": "Kijun-sen Bounce",
+      "stage": "CONFIRMED",
+      "signal_score": 92,
+      "quality_score": 92,
+      "tier": "HIGH",
+      "kumo_top": 305.6,
+      "kumo_bottom": 304.07,
+      "kumo_thick_pct": 0.45,
+      "tenkan": 339.7,
+      "kijun": 337.35,
+      "kj_dist_pct": 0.8,
+      "future_span_a": 338.52,
+      "future_span_b": 316.38,
+      "vol_ratio": 0.62,
+      "close": 340.05,
+      "entry": 340.05,
+      "mid_stop": 323.82,
+      "target": 379.0,
+      "risk_pct": 4.77,
+      "reward_pct": 11.45,
+      "rr_ratio": 2.11,
+      "present_confirmations": [
+        "Kijun-sen (26) Support Defense: Rs.337.35 (Close +0.80% above rising Kijun)",
+        "Tenkan-sen (9) Reclaim: Close Rs.340.05 >= Tenkan Rs.339.70 above Kumo Top Rs.305.60",
+        "Volume Dry-Up on Pullback: 0.56x 20D avg | Future Kumo Bullish",
+        "Stage-2 Leader: 63D Return +23.3% within 8% of 52W High (Tenkan > Kijun)"
+      ],
+      "missing_confirmations": [
+        "All Kijun-sen Support Bounce triggers confirmed"
+      ],
+      "invalidation": "Daily close below Kijun/ATR stop Rs.323.82 (-4.8%) invalidates bounce.",
+      "ticker": "PETRONET",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "rs_rank": 94,
+      "roe": 18.4,
+      "box_end_date": "2026-12-18",
+      "gap_open_pct": -0.75
+    }
+  ]
+}

@@ -71,6 +71,7 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
           ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           python notifier.py
       - name: Alert on EOD Failure

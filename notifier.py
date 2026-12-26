@@ -326,7 +326,48 @@ def send_resend_email(payload: dict) -> bool:
         print(f"Notifier [Resend]: Error | {exc}")
         return False
 
+def _is_nse_market_holiday() -> tuple[bool, str]:
+    """Detects NSE/BSE exchange holidays & weekends by comparing today IST against ^NSEI latest session bar."""
+    if os.getenv("FORCE_NOTIFY", "").strip().lower() in ("1", "true", "yes"):
+        return False, ""
+    if os.getenv("GITHUB_EVENT_NAME", "").strip() == "workflow_dispatch":
+        return False, ""
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    today_str = ist_now.strftime("%Y-%m-%d")
+    if ist_now.weekday() >= 5:
+        return True, f"Weekend ({ist_now.strftime('%A')}, {today_str})"
+    fixed_holidays = {"01-26": "Republic Day", "05-01": "Maharashtra Day", "08-15": "Independence Day", "10-02": "Gandhi Jayanti", "12-25": "Christmas Day"}
+    mm_dd = ist_now.strftime("%m-%d")
+    if mm_dd in fixed_holidays:
+        return True, f"{fixed_holidays[mm_dd]} ({today_str})"
+    latest_bar = ""
+    sr_path = os.path.join("public", "sector_race.json")
+    if os.path.exists(sr_path):
+        try:
+            sr = json.load(open(sr_path, "r", encoding="utf-8"))
+            dates = sr.get("horizons", {}).get("3M", {}).get("dates", [])
+            if dates:
+                latest_bar = str(dates[-1])[:10]
+        except Exception:
+            pass
+    if not latest_bar:
+        bh_path = os.path.join("public", "breadth_history.json")
+        if os.path.exists(bh_path):
+            try:
+                bh = json.load(open(bh_path, "r", encoding="utf-8"))
+                if isinstance(bh, list) and bh:
+                    latest_bar = str(bh[-1].get("date", ""))[:10]
+            except Exception:
+                pass
+    if latest_bar and latest_bar != today_str:
+        return True, f"NSE/BSE Exchange Holiday ({today_str}; last session {latest_bar})"
+    return False, ""
+
 def dispatch_alerts(payload: dict) -> None:
+    is_hol, reason = _is_nse_market_holiday()
+    if is_hol:
+        print(f"Notifier [Holiday Guard]: Skipping duplicate alert - {reason}.")
+        return
     send_telegram(payload)
     send_resend_email(payload)
 

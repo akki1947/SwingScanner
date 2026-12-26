@@ -27,6 +27,8 @@ from multi_year_flat_base import build_my_flat_base_report
 from multi_year_asc_base import build_my_asc_base_report
 from decade_cup_handle import build_decade_cup_report
 from smallcap_turnaround_base import build_smallcap_tb_report
+from ichimoku_kumo_breakout import build_kumo_breakout_report
+from ichimoku_tk_cross import build_tk_cross_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -73,6 +75,8 @@ def main():
         ("Multi-Year Ascending Base", build_my_asc_base_report),
         ("Decade Cup & Handle", build_decade_cup_report),
         ("Small-Cap Turnaround Base", build_smallcap_tb_report),
+        ("Bullish Kumo Breakout", build_kumo_breakout_report),
+        ("Bullish TK Cross (Strong Buy)", build_tk_cross_report),
     ]
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")

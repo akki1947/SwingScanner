@@ -26,6 +26,8 @@ FEEDS = (
     ("Multi-Year Ascending Base", os.path.join("public", "multi_year_asc_base.json")),
     ("Decade Cup & Handle", os.path.join("public", "decade_cup_handle.json")),
     ("Small-Cap Turnaround Base", os.path.join("public", "smallcap_turnaround_base.json")),
+    ("Bullish Kumo Breakout", os.path.join("public", "ichimoku_kumo_breakout.json")),
+    ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:

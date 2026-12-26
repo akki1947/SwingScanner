@@ -1,0 +1,100 @@
+{
+  "updated_ist": "25 Dec 2026, 01:26 AM IST",
+  "session_mode": "EOD FINAL",
+  "category": "Ichimoku Cloud",
+  "subcategory": "Bullish Kumo Cloud Breakout",
+  "summary": {
+    "total": 2,
+    "confirmed": 2,
+    "developing": 0,
+    "fresh_breakout": 2,
+    "near_breakout": 0,
+    "rejected": 0
+  },
+  "study": {
+    "trades": 15,
+    "win_rate": 66.7,
+    "avg_net_pct": 2.02,
+    "profit_factor": 2.81
+  },
+  "setups": [
+    {
+      "pattern": "Bullish Kumo Breakout",
+      "stage": "CONFIRMED",
+      "signal_score": 92,
+      "quality_score": 92,
+      "tier": "HIGH",
+      "kumo_top": 1493.38,
+      "kumo_bottom": 1453.5,
+      "kumo_thick_pct": 2.44,
+      "tenkan": 1645.8,
+      "kijun": 1635.0,
+      "future_span_a": 1640.4,
+      "future_span_b": 1507.25,
+      "vol_ratio": 0.44,
+      "close": 1633.8,
+      "entry": 1633.8,
+      "mid_stop": 1527.6,
+      "target": 1862.13,
+      "risk_pct": 6.5,
+      "reward_pct": 13.98,
+      "rr_ratio": 1.95,
+      "present_confirmations": [
+        "Above Kumo Cloud: Top Rs.1,493.38 (Base Rs.1,453.50, thickness 2.4%)",
+        "Kijun-sen Support (1,635.00) defended with dry-up volume (0.44x 20D avg)",
+        "Future Kumo Bullish: Span A (1,640.40) > Span B (1,507.25)",
+        "Stage-2 Leader: 63D Return +22.0% within 10% of 52W High (Tenkan > Kijun)"
+      ],
+      "missing_confirmations": [
+        "All Bullish Kumo Breakout & Kijun Support triggers confirmed"
+      ],
+      "invalidation": "Daily close below Kumo Base stop Rs.1,527.60 (-6.5%) invalidates Kumo trend.",
+      "ticker": "ICICIBANK",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "rs_rank": 94,
+      "roe": 15.9,
+      "box_end_date": "2026-12-24",
+      "gap_open_pct": -0.13
+    },
+    {
+      "pattern": "Bullish Kumo Breakout",
+      "stage": "CONFIRMED",
+      "signal_score": 91,
+      "quality_score": 91,
+      "tier": "HIGH",
+      "kumo_top": 305.6,
+      "kumo_bottom": 304.07,
+      "kumo_thick_pct": 0.45,
+      "tenkan": 339.7,
+      "kijun": 337.35,
+      "future_span_a": 338.52,
+      "future_span_b": 316.38,
+      "vol_ratio": 0.62,
+      "close": 340.05,
+      "entry": 340.05,
+      "mid_stop": 317.95,
+      "target": 387.57,
+      "risk_pct": 6.5,
+      "reward_pct": 13.97,
+      "rr_ratio": 1.95,
+      "present_confirmations": [
+        "Above Kumo Cloud: Top Rs.305.60 (Base Rs.304.07, thickness 0.4%)",
+        "Kijun-sen Support (337.35) defended with dry-up volume (0.62x 20D avg)",
+        "Future Kumo Bullish: Span A (338.52) > Span B (316.38)",
+        "Stage-2 Leader: 63D Return +23.3% within 10% of 52W High (Tenkan > Kijun)"
+      ],
+      "missing_confirmations": [
+        "All Bullish Kumo Breakout & Kijun Support triggers confirmed"
+      ],
+      "invalidation": "Daily close below Kumo Base stop Rs.317.95 (-6.5%) invalidates Kumo trend.",
+      "ticker": "PETRONET",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "rs_rank": 94,
+      "roe": 18.4,
+      "box_end_date": "2026-12-18",
+      "gap_open_pct": -0.75
+    }
+  ]
+}

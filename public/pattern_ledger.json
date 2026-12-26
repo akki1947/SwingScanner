@@ -1,10 +1,10 @@
 {
-  "updated_ist": "25 Dec 2026, 01:28 AM IST",
+  "updated_ist": "26 Dec 2026, 04:00 PM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 20,
   "summary": {
-    "total": 102,
-    "open": 97,
+    "total": 116,
+    "open": 111,
     "closed": 5,
     "win_rate": 20.0,
     "avg_return_pct": -4.07
@@ -95,8 +95,8 @@
       "avg_return_pct": 0.0
     },
     "VCP Tightening Pivot": {
-      "total": 11,
-      "open": 10,
+      "total": 16,
+      "open": 15,
       "closed": 1,
       "win_rate": 0.0,
       "avg_return_pct": -6.71
@@ -128,6 +128,20 @@
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
+    },
+    "Bullish Kumo Breakout": {
+      "total": 8,
+      "open": 8,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
+    },
+    "Bullish TK Cross (Strong Buy)": {
+      "total": 1,
+      "open": 1,
+      "closed": 0,
+      "win_rate": 0.0,
+      "avg_return_pct": 0.0
     }
   },
   "trades": [
@@ -144,12 +158,12 @@
       "target": 9012.73,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 3,
+      "bars_held": 4,
       "follow_through": "SLIPPED_BACK",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 84,
       "gap_open_pct": 0.53,
-      "unrealized_pct": -1.46
+      "unrealized_pct": -2.16
     },
     {
       "id": "Ascending Channel|HCLTECH|2026-12-18",
@@ -186,7 +200,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 978.8,
+      "last_close": 974.85,
       "quality_score": 87,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -204,12 +218,12 @@
       "target": 2088.41,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 3,
+      "bars_held": 4,
       "follow_through": "SLIPPED_BACK",
-      "last_close": 1938.0,
+      "last_close": 1923.1,
       "quality_score": 81,
       "gap_open_pct": 0.3,
-      "unrealized_pct": -1.49
+      "unrealized_pct": -2.25
     },
     {
       "id": "Ascending Triangle|DLF|2026-12-18",
@@ -226,7 +240,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 789.6,
+      "last_close": 793.0,
       "quality_score": 82,
       "gap_open_pct": 0.05,
       "unrealized_pct": 0.0
@@ -246,10 +260,30 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 865.0,
+      "last_close": 873.25,
       "quality_score": 80,
       "gap_open_pct": -0.28,
       "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|PETRONET|2026-12-18",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "PETRONET",
+      "exchange": "NSE",
+      "sector": "ENERGY",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-18",
+      "entry": 340.05,
+      "stop": 317.95,
+      "target": 391.99,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 340.05,
+      "quality_score": 91,
+      "gap_open_pct": -0.75,
+      "unrealized_pct": -0.45
     },
     {
       "id": "Flat Base|ICICIBANK|2026-12-18",
@@ -266,7 +300,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1632.1,
+      "last_close": 1633.8,
       "quality_score": 61,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -286,7 +320,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 6230.0,
+      "last_close": 6016.5,
       "quality_score": 58,
       "gap_open_pct": 0.37,
       "unrealized_pct": 0.0
@@ -306,7 +340,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 26925.0,
+      "last_close": 26820.0,
       "quality_score": 81,
       "gap_open_pct": 0.02,
       "unrealized_pct": 0.0
@@ -326,7 +360,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 401.9,
+      "last_close": 403.6,
       "quality_score": 83,
       "gap_open_pct": 0.54,
       "unrealized_pct": 0.0
@@ -344,12 +378,12 @@
       "target": 4659.77,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 3,
-      "follow_through": "PARTIAL_BE_TRAIL",
-      "last_close": 4525.0,
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 4253.6,
       "quality_score": 86,
       "gap_open_pct": 0.29,
-      "unrealized_pct": 3.77
+      "unrealized_pct": 0.0
     },
     {
       "id": "Multi-Layer Confluence|AEGISVOPAK|2026-12-18",
@@ -364,12 +398,12 @@
       "target": 341.33,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 3,
-      "follow_through": "HOLDING",
-      "last_close": 320.0,
+      "bars_held": 4,
+      "follow_through": "PARTIAL_BE_TRAIL",
+      "last_close": 319.5,
       "quality_score": 82,
       "gap_open_pct": 0.67,
-      "unrealized_pct": 1.14
+      "unrealized_pct": 2.26
     },
     {
       "id": "Multi-Layer Confluence|ENGINERSIN|2026-12-18",
@@ -384,12 +418,12 @@
       "target": 345.13,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 3,
+      "bars_held": 4,
       "follow_through": "PARTIAL_BE_TRAIL",
-      "last_close": 324.7,
+      "last_close": 338.25,
       "quality_score": 86,
       "gap_open_pct": 0.33,
-      "unrealized_pct": 3.65
+      "unrealized_pct": 5.82
     },
     {
       "id": "Multi-Layer Confluence|GABRIEL|2026-12-18",
@@ -426,7 +460,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5727.0,
+      "last_close": 5561.5,
       "quality_score": 82,
       "gap_open_pct": -0.06,
       "unrealized_pct": 0.0
@@ -466,7 +500,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2279.2,
+      "last_close": 2292.8,
       "quality_score": 86,
       "gap_open_pct": 0.54,
       "unrealized_pct": 0.0
@@ -486,7 +520,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5013.5,
+      "last_close": 4985.5,
       "quality_score": 76,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -506,7 +540,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2670.9,
+      "last_close": 2616.0,
       "quality_score": 77,
       "gap_open_pct": 0.66,
       "unrealized_pct": 0.0
@@ -526,7 +560,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 11548.0,
+      "last_close": 11378.0,
       "quality_score": 83,
       "gap_open_pct": 0.08,
       "unrealized_pct": 0.0
@@ -546,7 +580,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2500.0,
+      "last_close": 2469.7,
       "quality_score": 72,
       "gap_open_pct": 0.64,
       "unrealized_pct": 0.0
@@ -566,9 +600,49 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1262.0,
+      "last_close": 1245.7,
       "quality_score": 73,
       "gap_open_pct": 0.43,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "VCP Tightening Pivot|ACUTAAS|2026-12-18",
+      "pattern": "VCP Tightening Pivot",
+      "ticker": "ACUTAAS",
+      "exchange": "NSE",
+      "sector": "PHARMA",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 4386.68,
+      "stop": 4146.93,
+      "target": 4962.08,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 4253.6,
+      "quality_score": 84,
+      "gap_open_pct": 0.29,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "VCP Tightening Pivot|ANGELONE|2026-12-18",
+      "pattern": "VCP Tightening Pivot",
+      "ticker": "ANGELONE",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-18",
+      "entry": 411.26,
+      "stop": 381.36,
+      "target": 483.02,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 402.7,
+      "quality_score": 80,
+      "gap_open_pct": 0.35,
       "unrealized_pct": 0.0
     },
     {
@@ -586,7 +660,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 82,
       "gap_open_pct": 0.53,
       "unrealized_pct": 0.0
@@ -606,7 +680,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1632.1,
+      "last_close": 1633.8,
       "quality_score": 76,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -626,7 +700,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 715.9,
+      "last_close": 719.85,
       "quality_score": 90,
       "gap_open_pct": 0.28,
       "unrealized_pct": 0.0
@@ -645,11 +719,11 @@
       "status": "OPEN",
       "outcome": "OPEN",
       "bars_held": 2,
-      "follow_through": "HOLDING",
-      "last_close": 4694.1,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 4570.6,
       "quality_score": 78,
       "gap_open_pct": -0.27,
-      "unrealized_pct": 1.27
+      "unrealized_pct": -1.4
     },
     {
       "id": "VCP Tightening Pivot|MANKIND|2026-12-18",
@@ -664,12 +738,12 @@
       "target": 3340.25,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2840.0,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 2825.0,
       "quality_score": 90,
       "gap_open_pct": 0.22,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -1.42
     },
     {
       "id": "VCP Tightening Pivot|MOTILALOFS|2026-12-18",
@@ -686,7 +760,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1306.9,
+      "last_close": 1299.3,
       "quality_score": 71,
       "gap_open_pct": 0.41,
       "unrealized_pct": 0.0
@@ -706,7 +780,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 6230.0,
+      "last_close": 6016.5,
       "quality_score": 76,
       "gap_open_pct": 0.37,
       "unrealized_pct": 0.0
@@ -724,12 +798,12 @@
       "target": 1794.51,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 1564.1,
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 1580.7,
       "quality_score": 74,
       "gap_open_pct": 0.49,
-      "unrealized_pct": -1.14
+      "unrealized_pct": -0.08
     },
     {
       "id": "Ascending Channel|WOCKPHARMA|2026-12-22",
@@ -744,12 +818,12 @@
       "target": 2687.97,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 2279.2,
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 2292.8,
       "quality_score": 91,
       "gap_open_pct": 0.22,
-      "unrealized_pct": -1.16
+      "unrealized_pct": -0.57
     },
     {
       "id": "Ascending Triangle|DYNAMATECH|2026-12-22",
@@ -764,12 +838,12 @@
       "target": 16497.26,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 15100.0,
+      "bars_held": 2,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 14762.0,
       "quality_score": 84,
       "gap_open_pct": 0.17,
-      "unrealized_pct": -0.03
+      "unrealized_pct": -2.28
     },
     {
       "id": "Descending Triangle|AJANTPHARM|2026-12-22",
@@ -786,7 +860,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3331.7,
+      "last_close": 3357.3,
       "quality_score": 66,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -804,12 +878,12 @@
       "target": 1341.4,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1509.7,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 1477.5,
       "quality_score": 70,
       "gap_open_pct": 0.0,
-      "unrealized_pct": 0.0
+      "unrealized_pct": 0.12
     },
     {
       "id": "Flat Base|EICHERMOT|2026-12-22",
@@ -826,7 +900,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 61,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -844,12 +918,12 @@
       "target": 1117.49,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 993.35,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 1019.7,
       "quality_score": 50,
       "gap_open_pct": -0.07,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -0.13
     },
     {
       "id": "Flat Base|M&M|2026-12-22",
@@ -866,7 +940,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3504.6,
+      "last_close": 3439.9,
       "quality_score": 60,
       "gap_open_pct": -0.66,
       "unrealized_pct": 0.0
@@ -886,7 +960,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 6230.0,
+      "last_close": 6016.5,
       "quality_score": 59,
       "gap_open_pct": 0.49,
       "unrealized_pct": 0.0
@@ -906,7 +980,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 582.55,
+      "last_close": 580.45,
       "quality_score": 82,
       "gap_open_pct": -0.43,
       "unrealized_pct": 0.0
@@ -926,7 +1000,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 116.93,
+      "last_close": 115.69,
       "quality_score": 83,
       "gap_open_pct": 0.31,
       "unrealized_pct": 0.0
@@ -944,12 +1018,12 @@
       "target": 742.32,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 625.45,
+      "bars_held": 2,
+      "follow_through": "PARTIAL_BE_TRAIL",
+      "last_close": 649.35,
       "quality_score": 82,
       "gap_open_pct": -0.7,
-      "unrealized_pct": -0.48
+      "unrealized_pct": 3.45
     },
     {
       "id": "Multi-Layer Confluence|FLUOROCHEM|2026-12-22",
@@ -964,12 +1038,12 @@
       "target": 6136.77,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 5614.2,
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 5576.8,
       "quality_score": 82,
       "gap_open_pct": -0.09,
-      "unrealized_pct": 0.51
+      "unrealized_pct": -0.16
     },
     {
       "id": "Multi-Layer Confluence|PIDILITIND|2026-12-22",
@@ -984,12 +1058,12 @@
       "target": 1701.82,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 1602.9,
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 1602.3,
       "quality_score": 79,
       "gap_open_pct": -0.23,
-      "unrealized_pct": -0.43
+      "unrealized_pct": 0.0
     },
     {
       "id": "Multi-Layer Confluence|TITAN|2026-12-22",
@@ -1004,12 +1078,12 @@
       "target": 5155.62,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 4845.0,
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 4801.8,
       "quality_score": 83,
       "gap_open_pct": -0.23,
-      "unrealized_pct": 0.33
+      "unrealized_pct": -0.57
     },
     {
       "id": "Multiple Bottom|JKCEMENT|2026-12-22",
@@ -1026,7 +1100,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5013.5,
+      "last_close": 4985.5,
       "quality_score": 77,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1044,12 +1118,12 @@
       "target": 357.67,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 401.35,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 408.15,
       "quality_score": 76,
       "gap_open_pct": -0.21,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -4.81
     },
     {
       "id": "Multiple Top|GRASIM|2026-12-22",
@@ -1066,7 +1140,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3103.0,
+      "last_close": 3136.8,
       "quality_score": 88,
       "gap_open_pct": -0.04,
       "unrealized_pct": 0.0
@@ -1086,7 +1160,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2670.9,
+      "last_close": 2616.0,
       "quality_score": 77,
       "gap_open_pct": 0.02,
       "unrealized_pct": 0.0
@@ -1106,7 +1180,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1089.9,
+      "last_close": 1087.0,
       "quality_score": 80,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1124,12 +1198,12 @@
       "target": 463.5,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 496.0,
+      "bars_held": 2,
+      "follow_through": "HOLDING",
+      "last_close": 493.0,
       "quality_score": 87,
       "gap_open_pct": 0.09,
-      "unrealized_pct": 0.45
+      "unrealized_pct": 1.05
     },
     {
       "id": "Tweezers Bottom|SCHAEFFLER|2026-12-22",
@@ -1144,12 +1218,12 @@
       "target": 3947.62,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 1,
-      "follow_through": "PENDING",
-      "last_close": 3737.3,
+      "bars_held": 2,
+      "follow_through": "SLIPPED_BACK",
+      "last_close": 3683.3,
       "quality_score": 75,
       "gap_open_pct": -0.42,
-      "unrealized_pct": -0.09
+      "unrealized_pct": -1.54
     },
     {
       "id": "Tweezers Bottom|TCS|2026-12-22",
@@ -1166,7 +1240,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2500.0,
+      "last_close": 2469.7,
       "quality_score": 77,
       "gap_open_pct": 0.09,
       "unrealized_pct": 0.0
@@ -1186,7 +1260,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 71,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1206,7 +1280,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 4285.4,
+      "last_close": 4324.8,
       "quality_score": 80,
       "gap_open_pct": -0.05,
       "unrealized_pct": 0.0
@@ -1224,12 +1298,12 @@
       "target": 4592.36,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3995.0,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 3939.1,
       "quality_score": 88,
       "gap_open_pct": -0.62,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -2.22
     },
     {
       "id": "Ascending Channel|MEESHO|2026-12-23",
@@ -1244,12 +1318,12 @@
       "target": 306.29,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 268.45,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 267.65,
       "quality_score": 99,
       "gap_open_pct": -0.39,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -0.85
     },
     {
       "id": "Ascending Channel|RBLBANK|2026-12-23",
@@ -1264,12 +1338,12 @@
       "target": 463.88,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 409.4,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 415.5,
       "quality_score": 77,
       "gap_open_pct": 0.0,
-      "unrealized_pct": 0.0
+      "unrealized_pct": 0.94
     },
     {
       "id": "Ascending Channel|TORNTPHARM|2026-12-23",
@@ -1284,12 +1358,12 @@
       "target": 5623.31,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5142.5,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 5120.5,
       "quality_score": 87,
       "gap_open_pct": -0.49,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -0.98
     },
     {
       "id": "Ascending Triangle|KALYANKJIL|2026-12-23",
@@ -1306,7 +1380,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 715.9,
+      "last_close": 719.85,
       "quality_score": 89,
       "gap_open_pct": -0.57,
       "unrealized_pct": 0.0
@@ -1344,12 +1418,12 @@
       "target": 1343.59,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1509.7,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 1477.5,
       "quality_score": 74,
       "gap_open_pct": 0.0,
-      "unrealized_pct": 0.0
+      "unrealized_pct": 0.12
     },
     {
       "id": "Flat Base|EICHERMOT|2026-12-23",
@@ -1366,7 +1440,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 65,
       "gap_open_pct": -0.14,
       "unrealized_pct": 0.0
@@ -1386,7 +1460,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3504.6,
+      "last_close": 3439.9,
       "quality_score": 64,
       "gap_open_pct": -0.28,
       "unrealized_pct": 0.0
@@ -1406,7 +1480,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1109.0,
+      "last_close": 1104.3,
       "quality_score": 61,
       "gap_open_pct": -0.3,
       "unrealized_pct": 0.0
@@ -1424,12 +1498,12 @@
       "target": 630.62,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 582.55,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 580.45,
       "quality_score": 86,
       "gap_open_pct": -0.41,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -1.21
     },
     {
       "id": "Multi-Layer Confluence|AXISBANK|2026-12-23",
@@ -1446,7 +1520,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1401.1,
+      "last_close": 1395.6,
       "quality_score": 79,
       "gap_open_pct": 0.09,
       "unrealized_pct": 0.0
@@ -1464,12 +1538,12 @@
       "target": 748.57,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 625.45,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 649.35,
       "quality_score": 82,
       "gap_open_pct": 0.4,
-      "unrealized_pct": 0.0
+      "unrealized_pct": 1.89
     },
     {
       "id": "Multi-Layer Confluence|LODHA|2026-12-23",
@@ -1486,7 +1560,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1248.0,
+      "last_close": 1251.7,
       "quality_score": 82,
       "gap_open_pct": -1.97,
       "unrealized_pct": 0.0
@@ -1504,12 +1578,12 @@
       "target": 5197.17,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 4845.0,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 4801.8,
       "quality_score": 83,
       "gap_open_pct": -0.42,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -1.54
     },
     {
       "id": "Multiple Bottom|JKCEMENT|2026-12-23",
@@ -1526,7 +1600,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5013.5,
+      "last_close": 4985.5,
       "quality_score": 77,
       "gap_open_pct": -0.33,
       "unrealized_pct": 0.0
@@ -1544,12 +1618,12 @@
       "target": 357.67,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 401.35,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 408.15,
       "quality_score": 76,
       "gap_open_pct": -0.69,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -4.81
     },
     {
       "id": "Multiple Top|HDFCAMC|2026-12-23",
@@ -1566,7 +1640,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2670.9,
+      "last_close": 2616.0,
       "quality_score": 77,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1586,7 +1660,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1089.9,
+      "last_close": 1087.0,
       "quality_score": 86,
       "gap_open_pct": -0.37,
       "unrealized_pct": 0.0
@@ -1606,7 +1680,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1825.9,
+      "last_close": 1811.7,
       "quality_score": 72,
       "gap_open_pct": -0.11,
       "unrealized_pct": 0.0
@@ -1626,7 +1700,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 3103.0,
+      "last_close": 3136.8,
       "quality_score": 82,
       "gap_open_pct": 0.2,
       "unrealized_pct": 0.0
@@ -1644,12 +1718,12 @@
       "target": 178.05,
       "status": "OPEN",
       "outcome": "OPEN",
-      "bars_held": 0,
-      "follow_through": "AWAITING_TRIGGER",
-      "last_close": 165.6,
+      "bars_held": 1,
+      "follow_through": "PENDING",
+      "last_close": 164.1,
       "quality_score": 78,
       "gap_open_pct": 0.0,
-      "unrealized_pct": 0.0
+      "unrealized_pct": -1.46
     },
     {
       "id": "Tweezers Bottom|TATACONSUM|2026-12-23",
@@ -1666,7 +1740,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1159.7,
+      "last_close": 1131.2,
       "quality_score": 79,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1686,7 +1760,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1632.1,
+      "last_close": 1633.8,
       "quality_score": 81,
       "gap_open_pct": -0.49,
       "unrealized_pct": 0.0
@@ -1706,7 +1780,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2279.2,
+      "last_close": 2292.8,
       "quality_score": 89,
       "gap_open_pct": 0.17,
       "unrealized_pct": 0.0
@@ -1726,7 +1800,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1938.0,
+      "last_close": 1923.1,
       "quality_score": 81,
       "gap_open_pct": 0.04,
       "unrealized_pct": 0.0
@@ -1746,9 +1820,169 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 715.9,
+      "last_close": 719.85,
       "quality_score": 93,
       "gap_open_pct": 0.25,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|360ONE|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "360ONE",
+      "exchange": "NSE",
+      "sector": "FINANCE",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 1261.3,
+      "stop": 1179.32,
+      "target": 1453.95,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 1245.7,
+      "quality_score": 86,
+      "gap_open_pct": 0.0,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|AGARWALEYE|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "AGARWALEYE",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-24",
+      "entry": 580.45,
+      "stop": 542.72,
+      "target": 669.12,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 580.45,
+      "quality_score": 90,
+      "gap_open_pct": -0.42,
+      "unrealized_pct": -0.45
+    },
+    {
+      "id": "Bullish Kumo Breakout|BANKBARODA|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "BANKBARODA",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 292.9,
+      "stop": 273.86,
+      "target": 337.64,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 292.9,
+      "quality_score": 89,
+      "gap_open_pct": -0.24,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|ICICIBANK|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "ICICIBANK",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-24",
+      "entry": 1633.8,
+      "stop": 1527.6,
+      "target": 1883.37,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 1633.8,
+      "quality_score": 92,
+      "gap_open_pct": -0.13,
+      "unrealized_pct": -0.45
+    },
+    {
+      "id": "Bullish Kumo Breakout|MARICO|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "MARICO",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 953.4,
+      "stop": 891.43,
+      "target": 1099.03,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 948.75,
+      "quality_score": 84,
+      "gap_open_pct": -0.43,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|PHOENIXLTD|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "PHOENIXLTD",
+      "exchange": "NSE",
+      "sector": "REALTY",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 2287.1,
+      "stop": 2138.44,
+      "target": 2636.45,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 2287.1,
+      "quality_score": 86,
+      "gap_open_pct": -0.74,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "Bullish Kumo Breakout|SHREEJISPG|2026-12-24",
+      "pattern": "Bullish Kumo Breakout",
+      "ticker": "SHREEJISPG",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "CONFIRMED",
+      "signal_date": "2026-12-24",
+      "entry": 950.0,
+      "stop": 888.25,
+      "target": 1095.11,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "PENDING",
+      "last_close": 950.0,
+      "quality_score": 91,
+      "gap_open_pct": 0.41,
+      "unrealized_pct": -0.45
+    },
+    {
+      "id": "Bullish TK Cross (Strong Buy)|SHREEJISPG|2026-12-24",
+      "pattern": "Bullish TK Cross (Strong Buy)",
+      "ticker": "SHREEJISPG",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 954.6,
+      "stop": 896.15,
+      "target": 1091.96,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 950.0,
+      "quality_score": 80,
+      "gap_open_pct": 0.41,
       "unrealized_pct": 0.0
     },
     {
@@ -1766,7 +2000,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 382.4,
+      "last_close": 382.2,
       "quality_score": 78,
       "gap_open_pct": -0.03,
       "unrealized_pct": 0.0
@@ -1786,7 +2020,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 9484.5,
+      "last_close": 9628.0,
       "quality_score": 54,
       "gap_open_pct": 0.23,
       "unrealized_pct": 0.0
@@ -1806,7 +2040,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 8404.0,
+      "last_close": 8345.0,
       "quality_score": 64,
       "gap_open_pct": -0.05,
       "unrealized_pct": 0.0
@@ -1846,7 +2080,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 625.45,
+      "last_close": 649.35,
       "quality_score": 86,
       "gap_open_pct": -0.39,
       "unrealized_pct": 0.0
@@ -1866,7 +2100,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 13280.0,
+      "last_close": 13348.0,
       "quality_score": 82,
       "gap_open_pct": 0.52,
       "unrealized_pct": 0.0
@@ -1886,7 +2120,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 928.95,
+      "last_close": 936.5,
       "quality_score": 82,
       "gap_open_pct": 0.5,
       "unrealized_pct": 0.0
@@ -1906,10 +2140,10 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "PENDING",
-      "last_close": 197.96,
+      "last_close": 205.34,
       "quality_score": 92,
       "gap_open_pct": 0.07,
-      "unrealized_pct": -3.54
+      "unrealized_pct": 0.07
     },
     {
       "id": "Multiple Bottom|JKCEMENT|2026-12-24",
@@ -1926,7 +2160,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 5013.5,
+      "last_close": 4985.5,
       "quality_score": 77,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1946,7 +2180,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 623.8,
+      "last_close": 608.75,
       "quality_score": 84,
       "gap_open_pct": 0.0,
       "unrealized_pct": 0.0
@@ -1966,7 +2200,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 2670.9,
+      "last_close": 2616.0,
       "quality_score": 83,
       "gap_open_pct": -0.22,
       "unrealized_pct": 0.0
@@ -1986,7 +2220,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1089.9,
+      "last_close": 1087.0,
       "quality_score": 86,
       "gap_open_pct": -0.17,
       "unrealized_pct": 0.0
@@ -2006,7 +2240,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 1252.2,
+      "last_close": 1228.0,
       "quality_score": 81,
       "gap_open_pct": 0.22,
       "unrealized_pct": 0.0
@@ -2026,9 +2260,69 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 390.1,
+      "last_close": 396.25,
       "quality_score": 74,
       "gap_open_pct": 0.23,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "VCP Tightening Pivot|EICHERMOT|2026-12-24",
+      "pattern": "VCP Tightening Pivot",
+      "ticker": "EICHERMOT",
+      "exchange": "NSE",
+      "sector": "AUTO",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 8538.53,
+      "stop": 8209.39,
+      "target": 9328.47,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 8345.0,
+      "quality_score": 76,
+      "gap_open_pct": -0.05,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "VCP Tightening Pivot|ICICIBANK|2026-12-24",
+      "pattern": "VCP Tightening Pivot",
+      "ticker": "ICICIBANK",
+      "exchange": "NSE",
+      "sector": "BANKING",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 1686.79,
+      "stop": 1628.93,
+      "target": 1825.65,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 1633.8,
+      "quality_score": 84,
+      "gap_open_pct": -0.13,
+      "unrealized_pct": 0.0
+    },
+    {
+      "id": "VCP Tightening Pivot|NAVINFLUOR|2026-12-24",
+      "pattern": "VCP Tightening Pivot",
+      "ticker": "NAVINFLUOR",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-24",
+      "entry": 12102.09,
+      "stop": 11371.06,
+      "target": 13856.56,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "last_close": 11993.0,
+      "quality_score": 77,
+      "gap_open_pct": 0.24,
       "unrealized_pct": 0.0
     },
     {
@@ -2046,7 +2340,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 6230.0,
+      "last_close": 6016.5,
       "quality_score": 71,
       "gap_open_pct": null,
       "unrealized_pct": 0.0
@@ -2066,7 +2360,7 @@
       "outcome": "OPEN",
       "bars_held": 0,
       "follow_through": "AWAITING_TRIGGER",
-      "last_close": 339.35,
+      "last_close": 340.05,
       "quality_score": 65,
       "gap_open_pct": null,
       "unrealized_pct": 0.0

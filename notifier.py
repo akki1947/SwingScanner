@@ -58,6 +58,8 @@ def _get_pattern_summaries() -> list[dict]:
         ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
         ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
         ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
+        ("Bullish Kumo Breakout", os.path.join("public", "ichimoku_kumo_breakout.json")),
+        ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
         ("Multi-Year Flat Base", os.path.join("public", "multi_year_flat_base.json")),
         ("Multi-Year Ascending Base", os.path.join("public", "multi_year_asc_base.json")),
         ("Decade Cup & Handle", os.path.join("public", "decade_cup_handle.json")),

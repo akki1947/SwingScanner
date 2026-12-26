@@ -50,6 +50,8 @@ def _candle_and_chart_patterns() -> tuple[list[tuple[str, list[str], list[str]]]
         ("Multi-Layer Confluence", os.path.join("public", "confluence.json")),
         ("Tweezers Bottom", os.path.join("public", "tweezer_bottom.json")),
         ("VCP Tightening Pivot", os.path.join("public", "vcp.json")),
+        ("Bullish Kumo Breakout", os.path.join("public", "ichimoku_kumo_breakout.json")),
+        ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
     )
     chart_specs = (
         ("Darvas Box", os.path.join("public", "darvas_box.json")),

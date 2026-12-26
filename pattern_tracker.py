@@ -30,6 +30,7 @@ FEEDS = (
     ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
     ("Kijun-sen Bounce", os.path.join("public", "ichimoku_kijun_bounce.json")),
     ("Golden Cross Pullback", os.path.join("public", "golden_cross_swing.json")),
+    ("Fresh Golden Cross", os.path.join("public", "fresh_golden_cross.json")),
 )
 
 def _col(df: pd.DataFrame, names: tuple[str, ...]) -> np.ndarray | None:
@@ -154,6 +155,29 @@ def _resolve_trade(row: dict, cache: dict[str, pd.DataFrame]) -> dict:
     row["unrealized_pct"] = round(_calc_net(fill_px, last_w, part_px, booked_half, is_short) * 100.0, 2)
     return row
 
+def _enrich_ma_metrics(row: dict, df: pd.DataFrame) -> dict:
+    if df is None or "Close" not in df.columns or len(df) == 0:
+        return row
+    cs = pd.to_numeric(df["Close"], errors="coerce").dropna()
+    if len(cs) == 0:
+        return row
+    cmp_px = float(cs.iloc[-1])
+    row["last_close"] = round(cmp_px, 2)
+    sig_d = str(row.get("signal_date") or "")[:10]
+    if not row.get("signal_price"):
+        idx_s = pd.to_datetime(cs.index).strftime("%Y-%m-%d")
+        m = cs[idx_s == sig_d]
+        row["signal_price"] = round(float(m.iloc[-1]) if len(m) else cmp_px, 2)
+    sp = float(row.get("signal_price") or cmp_px)
+    row["pct_change_till_date"] = round(((cmp_px - sp) / max(sp, 1e-6)) * 100.0, 2)
+    for w, key in ((20, "pct_vs_sma20"), (50, "pct_vs_sma50"), (200, "pct_vs_sma200")):
+        if len(cs) >= w:
+            ma = float(cs.iloc[-w:].mean())
+            row[key] = round(((cmp_px - ma) / max(ma, 1e-6)) * 100.0, 2)
+        else:
+            row[key] = None
+    return row
+
 def _stats(rows: list[dict]) -> dict:
     valid = [r for r in rows if r.get("outcome") != "EXPIRED"]
     closed = [r for r in valid if r.get("status") == "CLOSED"]
@@ -182,8 +206,8 @@ def build_pattern_ledger(cache: dict[str, pd.DataFrame], updated_ist: str) -> di
             sig_date = raw_d if re.match(r"^\d{4}-\d{2}-\d{2}$", raw_d) else fallback_d
             rid = f"{pattern_name}|{tkr}|{sig_date}"
             if rid not in by_id:
-                by_id[rid] = {"id": rid, "pattern": pattern_name, "ticker": tkr, "exchange": s.get("exchange", "NSE"), "sector": s.get("sector", "OTHER"), "stage": stage, "signal_date": sig_date, "entry": float(s["entry"]), "stop": float(s["mid_stop"]), "target": float(s["target"]), "status": "OPEN", "outcome": "OPEN", "bars_held": 0, "follow_through": "AWAITING_TRIGGER" if stage == "DEVELOPING" else "PENDING", "last_close": float(s["close"]), "quality_score": s.get("quality_score"), "gap_open_pct": s.get("gap_open_pct"), "unrealized_pct": 0.0}
-    trades = [_resolve_trade(r, cache) for r in by_id.values()]
+                by_id[rid] = {"id": rid, "pattern": pattern_name, "ticker": tkr, "exchange": s.get("exchange", "NSE"), "sector": s.get("sector", "OTHER"), "stage": stage, "signal_date": sig_date, "entry": float(s["entry"]), "stop": float(s["mid_stop"]), "target": float(s["target"]), "status": "OPEN", "outcome": "OPEN", "bars_held": 0, "follow_through": "AWAITING_TRIGGER" if stage == "DEVELOPING" else "PENDING", "signal_price": float(s["close"]), "last_close": float(s["close"]), "quality_score": s.get("quality_score"), "gap_open_pct": s.get("gap_open_pct"), "unrealized_pct": 0.0}
+    trades = [_enrich_ma_metrics(_resolve_trade(r, cache), cache.get(str(r.get('ticker', '')) + ('.BO' if r.get('exchange') == 'BSE' else '.NS'))) for r in by_id.values()]
     trades.sort(key=lambda r: (0 if r["status"] == "OPEN" else 1, r["signal_date"], r["pattern"], r["ticker"]), reverse=False)
     by_pattern = {name: _stats([r for r in trades if r["pattern"] == name]) for name, _ in FEEDS}
     payload = {"updated_ist": updated_ist, "cost_pct": 0.45, "max_hold_bars": MAX_HOLD_BARS, "summary": _stats(trades), "by_pattern": by_pattern, "trades": trades}

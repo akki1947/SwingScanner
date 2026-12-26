@@ -62,6 +62,7 @@ def _get_pattern_summaries() -> list[dict]:
         ("Bullish TK Cross (Strong Buy)", os.path.join("public", "ichimoku_tk_cross.json")),
         ("Kijun-sen Bounce", os.path.join("public", "ichimoku_kijun_bounce.json")),
         ("Golden Cross Pullback", os.path.join("public", "golden_cross_swing.json")),
+        ("Fresh Golden Cross", os.path.join("public", "fresh_golden_cross.json")),
         ("Multi-Year Flat Base", os.path.join("public", "multi_year_flat_base.json")),
         ("Multi-Year Ascending Base", os.path.join("public", "multi_year_asc_base.json")),
         ("Decade Cup & Handle", os.path.join("public", "decade_cup_handle.json")),

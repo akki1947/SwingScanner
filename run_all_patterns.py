@@ -31,6 +31,7 @@ from ichimoku_kumo_breakout import build_kumo_breakout_report
 from ichimoku_tk_cross import build_tk_cross_report
 from ichimoku_kijun_bounce import build_kijun_bounce_report
 from golden_cross_swing import build_golden_cross_report
+from fresh_golden_cross import build_fresh_golden_cross_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -81,6 +82,7 @@ def main():
         ("Bullish TK Cross (Strong Buy)", build_tk_cross_report),
         ("Kijun-sen Bounce", build_kijun_bounce_report),
         ("Golden Cross Pullback", build_golden_cross_report),
+        ("Fresh Golden Cross", build_fresh_golden_cross_report),
     ]
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")

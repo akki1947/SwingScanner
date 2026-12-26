@@ -10,16 +10,16 @@
 
   var CSS = [
     ".gc-wrap{max-width:1280px;margin:0 auto;padding:22px 18px 54px}",
-    ".gc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}",
-    ".gc-h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:#ffffff}",
-    ".gc-sub{margin:4px 0 0;font-size:13px;color:#94a3b8}",
-    ".gc-schem{background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}",
+    ".gc-top{display:grid;grid-template-columns:minmax(0,1fr) 460px;align-items:center;gap:18px;margin-bottom:16px}",
+    "@media(max-width:940px){.gc-top{grid-template-columns:1fr}}",
+    ".gc-h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#ffffff}",
+    ".gc-stamp{margin:6px 0 0;font-size:12px;color:#94a3b8;font-family:Consolas,monospace}",
+    ".gc-schem{background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:8px 10px;width:460px;max-width:100%;box-sizing:border-box}",
     ".gc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}",
     "@media(max-width:780px){.gc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}",
     ".gc-kpi{background:#0b1120;border:1px solid #1e293b;border-radius:11px;padding:12px 14px}",
     ".gc-klbl{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;font-weight:700}",
     ".gc-kval{font-size:22px;font-weight:800;margin-top:3px;color:#f8fafc}",
-    ".gc-study{background:#091122;border:1px solid #1d4ed8;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#bfdbfe;margin-bottom:14px}",
     ".gc-insp{background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:15px 18px;margin-bottom:14px;display:grid;grid-template-columns:1.25fr 1fr;gap:18px}",
     "@media(max-width:860px){.gc-insp{grid-template-columns:1fr}}",
     ".gc-insp h3{margin:0 0 6px;font-size:16px;color:#ffffff}",
@@ -32,14 +32,19 @@
     ".gc-pill.on,.gc-pill:hover{background:#f8fafc;color:#050811;border-color:#f8fafc}",
     ".gc-sizer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}",
     ".gc-inp{background:#0b1120;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:12px;width:110px}",
-    ".gc-tbox{overflow-x:auto;background:#0b1120;border:1px solid #1e293b;border-radius:12px}",
+    ".gc-tbox{overflow-x:auto;background:#0b1120;border:1px solid #1e293b;border-radius:12px;margin-bottom:18px}",
     ".gc-tbl{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;background-color:#0b1120!important}",
     ".gc-tbl th{background-color:#111827!important;color:#94a3b8!important;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px;text-align:left;border-bottom:1px solid #1e293b!important}",
     ".gc-tbl th.num,.gc-tbl td.num{text-align:right}",
     ".gc-tbl td{background-color:#0b1120!important;padding:10px;border-bottom:1px solid #162033!important;color:#f8fafc}",
     ".gc-row{cursor:pointer}",
     ".gc-row:hover td{background-color:#111a2e!important}",
-    ".gc-row.sel td{background-color:#13213c!important}"
+    ".gc-row.sel td{background-color:#13213c!important}",
+    ".gc-trk{background:#0b1120;border:1px solid #1e293b;border-radius:12px;padding:15px 18px}",
+    ".gc-trk-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}",
+    ".gc-trk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}",
+    "@media(max-width:780px){.gc-trk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+    ".gc-tk{background:#111827;border:1px solid #1f2937;border-radius:9px;padding:9px 12px}"
   ].join("\n");
 
   function stageBadge(st) {
@@ -60,35 +65,41 @@
 
   function HeaderGoldenCrossSvg() {
     return e("div", { className: "gc-schem" },
-      e("svg", { width: 460, height: 150, viewBox: "0 0 460 150", xmlns: SVG_NS },
-        e("polyline", { fill: "none", stroke: "#64748b", strokeWidth: "2.0", points: "18,122 115,115 215,107 320,99 405,92" }),
-        e("polyline", { fill: "none", stroke: "#fbbf24", strokeWidth: "2.2", points: "18,136 105,119 185,99 275,80 355,65 405,55" }),
-        e("circle", { cx: 148, cy: 112, r: 5.5, fill: "rgba(251,191,36,0.25)", stroke: "#fbbf24", strokeWidth: "1.8" }),
-        e("polyline", { fill: "none", stroke: "#38bdf8", strokeWidth: "1.8", points: "26,128 106,100 192,48 242,60 278,76 326,48 386,32" }),
-        e("line", { x1: 278, y1: 52, x2: 278, y2: 78, stroke: "#34d399", strokeWidth: "2.0" }),
-        e("rect", { x: 273, y: 56, width: 10, height: 16, fill: "#10b981", stroke: "#34d399" }),
-        e("rect", { x: 272, y: 124, width: 12, height: 22, fill: "#34d399" }),
-        e("rect", { x: 252, y: 136, width: 10, height: 10, fill: "#ef4444" }),
-        e("text", { x: 14, y: 16, fill: "#cbd5e1", fontSize: "10", fontWeight: "700", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS (50 > 200) + RSI(2) DIP + VOL REVERSAL"),
-        e("text", { x: 158, y: 126, fill: "#fbbf24", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "GOLDEN CROSS"),
-        e("text", { x: 290, y: 42, fill: "#34d399", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "VOL REVERSAL"),
-        e("text", { x: 410, y: 58, fill: "#fbbf24", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-50"),
-        e("text", { x: 410, y: 95, fill: "#94a3b8", fontSize: "9.5", fontFamily: "Consolas,monospace" }, "SMA-200")
+      e("svg", { width: 460, height: 150, viewBox: "0 0 460 150", style: { width: "100%", maxWidth: "460px", height: "auto", display: "block" }, xmlns: SVG_NS },
+        e("text", { x: 14, y: 16, fill: "#cbd5e1", fontSize: "10", fontWeight: "700", fontFamily: "Consolas,monospace" }, "PULLBACK(SMA50) + RSI(2) SNAPBACK"),
+        e("path", { fill: "none", stroke: "#64748b", strokeWidth: "2.0", d: "M 18 106 Q 140 108 260 100 T 388 88" }),
+        e("path", { fill: "none", stroke: "#fbbf24", strokeWidth: "2.3", d: "M 18 128 Q 95 118 148 105 T 275 74 T 388 52" }),
+        e("circle", { cx: 148, cy: 105, r: 6.5, fill: "rgba(251,191,36,0.22)", stroke: "#fbbf24", strokeWidth: "1.8" }),
+        e("polyline", { fill: "none", stroke: "#38bdf8", strokeWidth: "1.8", points: "22,134 86,112 148,92 216,44 252,58 282,73 332,44 382,28" }),
+        e("line", { x1: 282, y1: 50, x2: 282, y2: 75, stroke: "#34d399", strokeWidth: "2.0" }),
+        e("rect", { x: 277, y: 54, width: 10, height: 16, fill: "#10b981", stroke: "#34d399" }),
+        e("rect", { x: 262, y: 135, width: 9, height: 10, fill: "#ef4444" }),
+        e("rect", { x: 277, y: 123, width: 10, height: 22, fill: "#34d399" }),
+        e("text", { x: 112, y: 124, fill: "#fbbf24", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "SMA-50 SUPPORT"),
+        e("text", { x: 294, y: 40, fill: "#34d399", fontSize: "9.5", fontWeight: "800", fontFamily: "Consolas,monospace" }, "RSI(2) REVERSAL"),
+        e("text", { x: 394, y: 55, fill: "#fbbf24", fontSize: "9.5", fontWeight: "700", fontFamily: "Consolas,monospace" }, "SMA-50"),
+        e("text", { x: 394, y: 91, fill: "#94a3b8", fontSize: "9.5", fontWeight: "700", fontFamily: "Consolas,monospace" }, "SMA-200")
       )
     );
   }
 
   function GoldenCrossApp() {
     var stData = useState(null), data = stData[0], setData = stData[1];
+    var stLedger = useState(null), ledger = stLedger[0], setLedger = stLedger[1];
     var stStage = useState("ALL"), stageFilt = stStage[0], setStageFilt = stStage[1];
     var stSel = useState(0), selIdx = stSel[0], setSelIdx = stSel[1];
     var stCap = useState(function () { return localStorage.getItem("ss_cap") || "100000"; }), cap = stCap[0], setCap = stCap[1];
     var stRisk = useState(function () { return localStorage.getItem("ss_risk") || "1.0"; }), risk = stRisk[0], setRisk = stRisk[1];
 
     useEffect(function () {
-      fetch("/golden_cross_swing.json?v=" + Date.now(), { cache: "no-store" })
+      var ts = Date.now();
+      fetch("/golden_cross_swing.json?v=" + ts, { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d) setData(d); })
+        .catch(function () {});
+      fetch("/pattern_ledger.json?v=" + ts, { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) setLedger(d); })
         .catch(function () {});
     }, new Array());
 
@@ -97,6 +108,26 @@
       if (stageFilt === "ALL") return allSetups;
       return allSetups.filter(function (s) { return s.stage === stageFilt; });
     }, [allSetups, stageFilt]);
+
+    var gcTrades = useMemo(function () {
+      var tr = (ledger && Array.isArray(ledger.trades)) ? ledger.trades : new Array();
+      return tr.filter(function (t) { return t.pattern === "Golden Cross Pullback"; });
+    }, [ledger]);
+
+    var gcPerf = useMemo(function () {
+      var bp = (ledger && ledger.by_pattern) || {};
+      if (bp["Golden Cross Pullback"]) return bp["Golden Cross Pullback"];
+      var closed = gcTrades.filter(function (t) { return t.status === "CLOSED"; });
+      var wins = closed.filter(function (t) { return Number(t.net_return_pct || 0) > 0; }).length;
+      var avg = closed.length ? (closed.reduce(function (a, b) { return a + Number(b.net_return_pct || 0); }, 0) / closed.length) : 0;
+      return {
+        total: gcTrades.length,
+        closed: closed.length,
+        open: gcTrades.filter(function (t) { return t.status === "OPEN" || t.status === "PENDING"; }).length,
+        win_rate: closed.length ? Math.round((wins / closed.length) * 1000) / 10 : 0,
+        avg_net_pct: Math.round(avg * 100) / 100
+      };
+    }, [ledger, gcTrades]);
 
     var active = rows[selIdx] || rows[0] || null;
     var study = (data && data.study) || { trades: 0, win_rate: 0, avg_net_pct: 0, profit_factor: 0 };
@@ -114,8 +145,8 @@
       e("style", null, CSS),
       e("div", { className: "gc-top" },
         e("div", null,
-          e("h1", { className: "gc-h1" }, "Golden Cross & RSI(2) Pullback Snapback"),
-          e("p", { className: "gc-sub" }, "High-Liquidity (>= Rs 25 Cr/d) Golden Cross Leaders (SMA-50 > 200) After 3D Profit-Booking Dip & RSI(2) Reversal | " + (data ? (data.updated_ist + " (" + data.session_mode + ")") : "Syncing..."))
+          e("h1", { className: "gc-h1" }, "Pullback(SMA50)"),
+          e("div", { className: "gc-stamp" }, data ? (data.updated_ist + " (" + data.session_mode + ")") : "Syncing...")
         ),
         e(HeaderGoldenCrossSvg)
       ),
@@ -123,44 +154,31 @@
       e("div", { className: "gc-kpis" },
         e("div", { className: "gc-kpi" },
           e("div", { className: "gc-klbl" }, "Total Liquid Setups"),
-          e("div", { className: "gc-kval" }, String(summ.total || 0))
-        ),
-        e("div", { className: "gc-kpi" },
-          e("div", { className: "gc-klbl" }, "Confirmed Reversals"),
-          e("div", { className: "gc-kval", style: { color: "#34d399" } }, String(summ.confirmed || 0))
-        ),
-        e("div", { className: "gc-kpi" },
-          e("div", { className: "gc-klbl" }, "Developing Coils"),
-          e("div", { className: "gc-kval", style: { color: "#38bdf8" } }, String(summ.developing || 0))
-        ),
-        e("div", { className: "gc-kpi" },
-          e("div", { className: "gc-klbl" }, "5Y Walk-Forward Study"),
-          e("div", { className: "gc-kval", style: { color: "#fbbf24" } }, study.win_rate + "% (" + study.profit_factor + " PF)")
-        )
-      ),
-
-      e("div", { className: "gc-study" },
-        "5-Year Zero-Lookahead Walk-Forward Study (2021-2026): ",
-        e("b", null, study.trades + " trades"),
-        " | Win Rate: ",
-        e("b", null, study.win_rate + "%"),
-        " | Avg Net Return: ",
-        e("b", null, (study.avg_net_pct >= 0 ? "+" : "") + study.avg_net_pct + "%"),
-        " | Profit Factor: ",
-        e("b", null, String(study.profit_factor)),
-        " (next-day open fill, 50% lock at Close > SMA-10 + BE trail, 50% runner to +9.5%, 0.45% NSE cost)"
-      ),
-
-      active && e("div", { className: "gc-insp" },
-        e("div", null,
-          e("h3", null, active.ticker + " (" + active.sector + ") - Golden Cross & RSI(2) Snapback Level Map"),
-          e("ul", { className: "gc-clist" },
-            (active.present_confirmations || new Array()).map(function (cItem, idx) {
-              return e("li", { key: "p-" + idx }, cItem);
-            })
-          ),
-          e("div", { className: "gc-inv" }, active.invalidation)
-        ),
+e("div", { className: "gc-kval" }, String(summ.total || 0))
+),
+e("div", { className: "gc-kpi" },
+e("div", { className: "gc-klbl" }, "Confirmed Reversals"),
+e("div", { className: "gc-kval", style: { color: "#34d399" } }, String(summ.confirmed || 0))
+),
+e("div", { className: "gc-kpi" },
+e("div", { className: "gc-klbl" }, "Developing Coils"),
+e("div", { className: "gc-kval", style: { color: "#38bdf8" } }, String(summ.developing || 0))
+),
+e("div", { className: "gc-kpi" },
+e("div", { className: "gc-klbl" }, "5Y Walk-Forward Study"),
+e("div", { className: "gc-kval", style: { color: "#fbbf24" } }, study.win_rate + "%")
+)
+),
+active && e("div", { className: "gc-insp" },
+e("div", null,
+e("h3", null, active.ticker + " (" + active.sector + ") - Pullback(SMA50) Level Map"),
+e("ul", { className: "gc-clist" },
+(active.present_confirmations || new Array()).map(function (cItem, idx) {
+return e("li", { key: "p-" + idx }, cItem);
+})
+),
+e("div", { className: "gc-inv" }, active.invalidation)
+),
 e("div", { style: { display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px", fontSize: "12.5px", fontFamily: "Consolas,monospace" } },
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "SMA-50: Rs " + Number(active.sma50).toLocaleString("en-IN")),
 e("div", { style: { background: "#111827", padding: "9px 11px", borderRadius: "8px" } }, "RSI(2): " + active.rsi2 + " | SMA-10: Rs " + Number(active.sma10).toLocaleString("en-IN")),
@@ -245,15 +263,66 @@ e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeigh
 })
 )
 )
-)
-);
-}
-var rootEl = document.getElementById("root");
-if (rootEl && window.ReactDOM) {
-if (ReactDOM.createRoot) {
-ReactDOM.createRoot(rootEl).render(e(GoldenCrossApp));
-} else {
-ReactDOM.render(e(GoldenCrossApp), rootEl);
-}
-}
+),
+e("div", { className: "gc-trk" },
+        e("div", { className: "gc-trk-hdr" },
+          e("div", { style: { fontSize: "15px", fontWeight: 800, color: "#ffffff" } }, "Performance Tracker - Pullback(SMA50)"),
+          e("a", { href: "/pattern-tracker.html", style: { fontSize: "12px", fontWeight: 700, color: "#38bdf8", textDecoration: "none" } }, "Open Full Ledger ->")
+        ),
+        gcTrades.length === 0
+          ? e("div", { style: { fontSize: "12.5px", color: "#94a3b8", padding: "6px 2px" } }, "Forward ledger initialized. Stocks appearing in Golden Cross Pullback are tracked automatically here.")
+          : e("div", { style: { overflowX: "auto" } },
+              e("table", { className: "gc-tbl" },
+                e("thead", null,
+                  e("tr", null,
+                    e("th", null, "Ticker"),
+                    e("th", null, "Stage"),
+                    e("th", null, "Signal Date"),
+                    e("th", { className: "num" }, "Appeared Price"),
+                    e("th", { className: "num" }, "CMP"),
+                    e("th", { className: "num" }, "% Change Till Date"),
+                    e("th", { className: "num" }, "% vs SMA-20"),
+                    e("th", { className: "num" }, "% vs SMA-50"),
+                    e("th", { className: "num" }, "% vs SMA-200")
+                  )
+                ),
+                e("tbody", null,
+                  gcTrades.map(function (tr, i) {
+                    function fmtPct(v) {
+                      if (v == null || isNaN(Number(v))) return "-";
+                      var n = Number(v);
+                      return (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
+                    }
+                    function pctColor(v) {
+                      if (v == null || isNaN(Number(v))) return "#94a3b8";
+                      return Number(v) >= 0 ? "#34d399" : "#fb7185";
+                    }
+                    var chg = tr.pct_change_till_date;
+                    return e("tr", { key: "tr-" + i },
+                      e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, tr.ticker),
+                      e("td", null, e("span", { style: stageBadge(tr.stage || "DEVELOPING") }, tr.stage || "-")),
+                      e("td", { style: { fontFamily: "Consolas,monospace" } }, tr.signal_date || "-"),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace" } }, "Rs " + Number(tr.signal_price || tr.last_close || 0).toLocaleString("en-IN")),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700 } }, "Rs " + Number(tr.last_close || 0).toLocaleString("en-IN")),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 800, color: pctColor(chg) } }, fmtPct(chg)),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma20) } }, fmtPct(tr.pct_vs_sma20)),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma50) } }, fmtPct(tr.pct_vs_sma50)),
+                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma200) } }, fmtPct(tr.pct_vs_sma200))
+                    );
+                  })
+                )
+              )
+            )
+      )
+    );
+  }
+
+  var rootEl = document.getElementById("root");
+  if (rootEl && window.ReactDOM) {
+    if (ReactDOM.createRoot) {
+      ReactDOM.createRoot(rootEl).render(e(GoldenCrossApp));
+    } else {
+      ReactDOM.render(e(GoldenCrossApp), rootEl);
+    }
+  }
 })();

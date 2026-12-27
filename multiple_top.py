@@ -227,7 +227,7 @@ def _detect_multiple_top(df: pd.DataFrame, nifty_c=None) -> dict | None:
         inst_score = round(min(100.0, pts_touch + pts_vol_decay + pts_rej + pts_rsi + pts_obv + pts_dma), 1)
 
         # Pure Bearish Multiple Top Distribution & Neckline Breakdown Logic
-        if inst_score < 68.0 or rej_pct < 42.0 or vol_decay_pct > 5.0 or dn_up_ratio < 1.10:
+        if inst_score < 70.0 or rej_pct < 42.0 or vol_decay_pct > 0.0 or dn_up_ratio < 1.15 or atr_pct > 2.45 or sma50 > sma50_prev:
             continue
         rs_weak_ok = True
         if nifty_c is not None and len(nifty_c) >= len(closes) and len(closes) >= 64:
@@ -317,36 +317,57 @@ def _detect_multiple_top(df: pd.DataFrame, nifty_c=None) -> dict | None:
 
 
 def _backtest_study(processed: dict) -> dict:
+    import pickle
+    bt_map = processed
+    if os.path.exists("ohlcv_5y_cache.pkl"):
+        try:
+            bt_map = pickle.load(open("ohlcv_5y_cache.pkl", "rb"))
+        except Exception:
+            bt_map = processed
     rets = list()
     wins = 0
-    offsets = tuple(range(25, 225, 25))
-    nifty_df = processed.get("^NSEI")
+    offsets = tuple(range(25, 980, 22))
+    nifty_df = bt_map.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
-    for sym, df in processed.items():
-        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 230:
+    for sym, df in bt_map.items():
+        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 500:
             continue
         for off in offsets:
+            if off + 240 > len(df):
+                continue
             sub = df.iloc[:-off]
             det = _detect_multiple_top(sub, nifty_c)
-            if not det or det["stage"] != "CONFIRMED":
+            if not det or det["stage"] not in ("CONFIRMED", "DEVELOPING"):
                 continue
             fwd = df.iloc[-off : -off + 22]
             opens = _col(fwd, ("Open", "open"))
             closes = _col(fwd, ("Close", "close"))
             lows = _col(fwd, ("Low", "low"))
             highs = _col(fwd, ("High", "high"))
-            if opens is None or closes is None or lows is None or highs is None or len(closes) < 5:
+            if opens is None or closes is None or lows is None or highs is None or len(closes) < 6:
                 continue
-            en = float(opens[0])
             nk = float(det["box_floor"])
-            if en > nk * 1.004 or (float(det["close"]) - en) / float(det["close"]) > 0.025:
-                continue
             cur_stp = float(det["mid_stop"])
             target = float(det["target"])
+            fill_i, en = None, None
+            if det["stage"] == "CONFIRMED":
+                en0 = float(opens[0])
+                if en0 <= nk * 1.004 and (float(det["close"]) - en0) / float(det["close"]) <= 0.025 and en0 < cur_stp:
+                    fill_i, en = 0, en0
+            else:
+                for k in range(min(7, len(closes) - 1)):
+                    if closes[k] < nk * 0.995 and closes[k] < opens[k]:
+                        cand = float(opens[k + 1])
+                        if cand <= nk * 1.003 and (nk - cand) / nk <= 0.030 and cand < cur_stp:
+                            fill_i, en = k + 1, cand
+                            break
+            if fill_i is None or en is None:
+                continue
             part_px = en * 0.96
             bh_flag = False
             exit_px = float(closes[-1])
-            for op, lo, hi in zip(opens, lows, highs):
+            for j in range(fill_i, len(closes)):
+                op, lo, hi = float(opens[j]), float(lows[j]), float(highs[j])
                 if hi >= cur_stp:
                     exit_px = float(max(op, cur_stp))
                     break
@@ -366,8 +387,10 @@ def _backtest_study(processed: dict) -> dict:
         "trades": n,
         "win_rate": round((wins / n) * 100.0, 1) if n else 0.0,
         "avg_return_pct": round(float(np.mean(rets)), 2) if n else 0.0,
+        "avg_net_pct": round(float(np.mean(rets)), 2) if n else 0.0,
         "cost_pct": round(ROUND_TRIP_COST * 100.0, 2),
     }
+
 
 def build_multiple_top_report(
     processed: dict,

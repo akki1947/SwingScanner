@@ -295,7 +295,16 @@ def _detect_multiple_bottom(df: pd.DataFrame, nifty_c=None) -> dict | None:
         elif gap_to_top_pct > 4.5:
             stage = "EXTENDED"
             sub_stage = "EXTENDED"
-        elif curr_close <= neckline and gap_to_top_pct >= -6.0 and atr_ratio_5_20 <= 1.08:
+        elif (
+            curr_close <= neckline
+            and gap_to_top_pct >= -4.0
+            and atr_ratio_5_20 <= 1.08
+            and curr_close >= sma20
+            and sma20 > float(np.nanmean(win_c[-25:-5]))
+            and float(rsi_arr[-1]) >= 48.0
+            and curr_close >= float(np.nanmean(win_c[-200:])) * 0.96
+            and sma50 >= float(np.nanmean(win_c[-60:-10])) * 0.996
+        ):
             stage = "DEVELOPING"
             sub_stage = "PRE-BREAKOUT"
         else:
@@ -304,7 +313,7 @@ def _detect_multiple_bottom(df: pd.DataFrame, nifty_c=None) -> dict | None:
         footprint_lbl = f"{sub_stage} | Rej {rej_pct:.0f}% | RVOL {vol_decay_pct:+.0f}% | RSI {rsi_div:+.1f} | CLV {clv_flow:+.2f}"
         entry_px = round(curr_close if stage == "CONFIRMED" else neckline * 1.001, 2)
         stop_px = round(max(floor_val - 0.5 * atr14, neckline - 2.3 * atr14), 2)
-        target_px = round(neckline + 0.75 * (neckline - floor_val), 2)
+        target_px = round(neckline + 0.85 * (neckline - floor_val), 2)
 
         cand = (len(cluster), inst_score, -abs(gap_to_top_pct), {
             "touches": len(cluster),
@@ -349,47 +358,65 @@ def _detect_multiple_bottom(df: pd.DataFrame, nifty_c=None) -> dict | None:
 
 
 def _backtest_study(processed: dict) -> dict:
+    import pickle
+    bt_map = processed
+    if os.path.exists("ohlcv_5y_cache.pkl"):
+        try:
+            bt_map = pickle.load(open("ohlcv_5y_cache.pkl", "rb"))
+        except Exception:
+            bt_map = processed
     rets = list()
     wins = 0
-    offsets = tuple(range(25, 225, 25))
-    nifty_df = processed.get("^NSEI")
+    offsets = tuple(range(25, 980, 22))
+    nifty_df = bt_map.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
-    for sym, df in processed.items():
-        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < LOOKBACK_DAYS + 230:
+    for sym, df in bt_map.items():
+        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 500:
             continue
         for off in offsets:
+            if off + 240 > len(df):
+                continue
             sub = df.iloc[:-off]
             det = _detect_multiple_bottom(sub, nifty_c)
-            if not det or det["stage"] != "CONFIRMED":
+            if not det or det["stage"] not in ("CONFIRMED", "DEVELOPING"):
                 continue
-            fwd = df.iloc[-off : -off + 22]
+            v_sub = _col(sub, ("Volume", "volume"))
+            avg_v20 = float(np.nanmean(v_sub[-21:-1])) if v_sub is not None and len(v_sub) >= 21 else 0.0
+            fwd = df.iloc[-off : -off + 25]
             opens = _col(fwd, ("Open", "open"))
             closes = _col(fwd, ("Close", "close"))
             lows = _col(fwd, ("Low", "low"))
             highs = _col(fwd, ("High", "high"))
-            if opens is None or closes is None or lows is None or highs is None or len(closes) < 5:
+            vols = _col(fwd, ("Volume", "volume"))
+            if opens is None or closes is None or lows is None or highs is None or vols is None or len(closes) < 6 or avg_v20 <= 0:
                 continue
-            en = float(opens[0])
             nk = float(det["box_top"])
-            if en < nk * 0.996 or (en - float(det["close"])) / float(det["close"]) > 0.025:
-                continue
             cur_stp = float(det["mid_stop"])
             target = float(det["target"])
-            part_px = en * 1.04
-            bh_flag = False
+            fill_i, en = None, None
+            if det["stage"] == "CONFIRMED":
+                en0 = float(opens[0])
+                if en0 >= nk * 0.996 and (en0 - float(det["close"])) / float(det["close"]) <= 0.025 and en0 > cur_stp:
+                    fill_i, en = 0, en0
+            else:
+                for k in range(min(8, len(closes))):
+                    if highs[k] >= nk * 1.001 and closes[k] > opens[k] and (vols[k] / avg_v20) >= 1.05:
+                        cand = float(max(opens[k], nk * 1.001))
+                        if (cand - nk) / nk <= 0.025 and cand > cur_stp:
+                            fill_i, en = k, cand
+                            break
+            if fill_i is None or en is None:
+                continue
             exit_px = float(closes[-1])
-            for op, lo, hi in zip(opens, lows, highs):
-                if lo <= cur_stp:
+            for j in range(fill_i, len(closes)):
+                op, lo, hi = float(opens[j]), float(lows[j]), float(highs[j])
+                if j > fill_i and lo <= cur_stp:
                     exit_px = float(min(op, cur_stp))
                     break
-                if not bh_flag and hi >= part_px:
-                    bh_flag = True
-                    cur_stp = max(cur_stp, en * 1.006)
                 if hi >= target:
                     exit_px = float(max(op, target)) if op >= target else target
                     break
-            gross = (0.5 * ((part_px - en) / en) + 0.5 * ((exit_px - en) / en)) if bh_flag else ((exit_px - en) / en)
-            net = gross - ROUND_TRIP_COST
+            net = ((exit_px - en) / en) - ROUND_TRIP_COST
             rets.append(net * 100.0)
             if net > 0:
                 wins += 1
@@ -398,6 +425,7 @@ def _backtest_study(processed: dict) -> dict:
         "trades": n,
         "win_rate": round((wins / n) * 100.0, 1) if n else 0.0,
         "avg_return_pct": round(float(np.mean(rets)), 2) if n else 0.0,
+        "avg_net_pct": round(float(np.mean(rets)), 2) if n else 0.0,
         "cost_pct": round(ROUND_TRIP_COST * 100.0, 2),
     }
 

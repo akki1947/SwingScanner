@@ -1,57 +1,24 @@
 {
-  "updated_ist": "27 Dec 2026, 01:35 AM IST",
+  "updated_ist": "27 Dec 2026, 01:30 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Multiple Bottom",
   "summary": {
-    "total": 2,
+    "total": 1,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "rejected": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 1,
-    "win_rate": 0.0,
-    "avg_return_pct": -6.11,
+    "trades": 5,
+    "win_rate": 80.0,
+    "avg_return_pct": 4.05,
+    "avg_net_pct": 4.05,
     "cost_pct": 0.45
   },
   "setups": [
-    {
-      "ticker": "JKCEMENT",
-      "exchange": "NSE",
-      "sector": "INFRA",
-      "rs_rank": 65,
-      "roe": 15.6,
-      "quality_score": 77,
-      "touches": 3,
-      "box_days": 30,
-      "close": 4989.5,
-      "box_top": 5198.76,
-      "box_floor": 4676.0,
-      "mid_stop": 4947.81,
-      "entry": 5203.96,
-      "target": 5590.83,
-      "box_height_pct": 10.06,
-      "gap_to_top_pct": -4.03,
-      "vol_ratio": 0.52,
-      "gap_open_pct": 0.0,
-      "prior_move_pct": -19.2,
-      "absorption_pct": 49.6,
-      "vol_decay_pct": -65.2,
-      "rsi_div": 15.6,
-      "up_down_ratio": 0.072,
-      "sub_stage": "PRE-BREAKOUT",
-      "footprint": "PRE-BREAKOUT | Rej 50% | RVOL -65% | RSI +15.6 | CLV +0.07",
-      "inst_score": 79.9,
-      "stage": "DEVELOPING",
-      "box_start_date": "2026-09-16",
-      "box_end_date": "2026-12-24",
-      "risk_pct": 4.92,
-      "reward_pct": 7.43,
-      "rr_ratio": 1.51
-    },
     {
       "ticker": "EIHOTEL",
       "exchange": "NSE",
@@ -66,7 +33,7 @@
       "box_floor": 280.3,
       "mid_stop": 287.44,
       "entry": 320.22,
-      "target": 349.6,
+      "target": 353.56,
       "box_height_pct": 12.38,
       "gap_to_top_pct": 8.69,
       "vol_ratio": 0.12,
@@ -83,8 +50,8 @@
       "box_start_date": "2026-09-15",
       "box_end_date": "2026-12-24",
       "risk_pct": 10.24,
-      "reward_pct": 9.17,
-      "rr_ratio": 0.9
+      "reward_pct": 10.41,
+      "rr_ratio": 1.02
     }
   ]
 }

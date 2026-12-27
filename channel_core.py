@@ -69,7 +69,13 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
     s25_log, _ = np.polyfit(np.arange(25, dtype=float), np.log(np.maximum(1e-6, closes[-26:-1])), 1)
     s25_pct = (np.exp(s25_log) - 1.0) * 100.0
     if mode == "ASC":
-        if curr_rsi > 78.0 or not (curr_close > sma50 and sma20 >= sma50 * 0.995 and sma50 >= sma200 * 0.98 and s25_pct >= 0.08): return None
+        sma10 = float(np.nanmean(closes[-10:]))
+        sma50_prev = float(np.nanmean(closes[-60:-10]))
+        d2 = np.diff(closes[-30:], prepend=closes[-30])
+        u2 = pd.Series(np.where(d2 > 0, d2, 0.0)).ewm(alpha=0.5, adjust=False).mean().values
+        dn2 = pd.Series(np.where(d2 < 0, -d2, 0.0)).ewm(alpha=0.5, adjust=False).mean().values
+        rsi2_prev = float(100.0 - (100.0 / (1.0 + u2[-2] / max(dn2[-2], 1e-6))))
+        if curr_rsi > 72.0 or rs_excess < 4.0 or not (curr_close > sma20 and sma20 > sma50 and sma50 > sma200 and sma50 >= sma50_prev and curr_close > curr_open and curr_close > prev_close and rsi2_prev <= 55.0 and s25_pct >= 0.08): return None
     elif mode == "DESC":
         if curr_close < sma200 * 0.96 or rs_excess < 0.0: return None
         if curr_close < sma200 * 0.90 or not (sma20 <= sma50 * 1.005 and s25_pct <= -0.04): return None
@@ -180,7 +186,13 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
             entry_px = round(curr_upper * 1.001, 2)
             stop_px = struct_stop
             target_px = round(curr_upper + 0.75 * width, 2)
-        elif mode in ("ASC", "HORIZ") and -0.5 <= gap_l <= 2.5 and (curr_close > curr_open or (curr_close > prev_close and c_str >= 0.65)):
+        elif mode == "ASC" and ((curr_close - curr_lower) / width) <= 0.55:
+            stage = "CONFIRMED"
+            sub_stage = "BOUNCE CONF"
+            entry_px = round(curr_close, 2)
+            stop_px = round(curr_lower - 2.0 * atr14, 2)
+            target_px = round(curr_upper, 2)
+        elif mode == "HORIZ" and -0.5 <= gap_l <= 2.5 and (curr_close > curr_open or (curr_close > prev_close and c_str >= 0.65)):
             bounce_conf = (curr_close > prev_high or c_str >= 0.60) and gap_l <= 1.6
             stage = "DEVELOPING"
             sub_stage = "BOUNCE CONF" if bounce_conf else "LOWER WATCH"
@@ -215,12 +227,20 @@ def _fit_channel(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0):
     return top
 
 def _run_study(processed, mode):
+    import pickle
+    bt_map = processed
+    if os.path.exists("ohlcv_5y_cache.pkl"):
+        try:
+            bt_map = pickle.load(open("ohlcv_5y_cache.pkl", "rb"))
+        except Exception:
+            bt_map = processed
     rets, wins = list(), 0
-    nifty_df = processed.get("^NSEI")
+    nifty_df = bt_map.get("^NSEI")
     nifty_c = _col(nifty_df, ("Close", "close")) if nifty_df is not None else None
-    for sym, df in processed.items():
-        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < 245: continue
-        for off in range(25, 225, 25):
+    offsets = tuple(range(25, 980, 22)) if mode == "ASC" else tuple(range(25, 225, 25))
+    for sym, df in bt_map.items():
+        if sym.startswith("^") or df is None or not hasattr(df, "columns") or len(df) < (500 if mode == "ASC" else 245): continue
+        for off in offsets:
             n63 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-64])) / float(nifty_c[-off-64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off-64] > 0) else 0.0
             n21 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-22])) / float(nifty_c[-off-22])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 23 and nifty_c[-off-22] > 0) else 0.0
             det = _fit_channel(df.iloc[:-off], mode, n63, n21)

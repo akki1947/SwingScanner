@@ -171,6 +171,15 @@ def _enrich_ma_metrics(row: dict, df: pd.DataFrame) -> dict:
         row["signal_price"] = round(float(m.iloc[-1]) if len(m) else cmp_px, 2)
     sp = float(row.get("signal_price") or cmp_px)
     row["pct_change_till_date"] = round(((cmp_px - sp) / max(sp, 1e-6)) * 100.0, 2)
+    tgt_px = float(row.get("target") or 0.0)
+    achieved = (row.get("outcome") == "TARGET")
+    if not achieved and tgt_px > 0 and "High" in df.columns:
+        idx_all = pd.to_datetime(df.index).strftime("%Y-%m-%d")
+        post_hi = pd.to_numeric(df.loc[idx_all > sig_d, "High"], errors="coerce").dropna()
+        if len(post_hi) and float(post_hi.max()) >= tgt_px:
+            achieved = True
+    row["target_achieved"] = bool(achieved)
+    row["target_gap_pct"] = round(((tgt_px - cmp_px) / max(cmp_px, 1e-6)) * 100.0, 2) if tgt_px > 0 else None
     for w, key in ((20, "pct_vs_sma20"), (50, "pct_vs_sma50"), (200, "pct_vs_sma200")):
         if len(cs) >= w:
             ma = float(cs.iloc[-w:].mean())

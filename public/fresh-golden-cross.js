@@ -280,7 +280,7 @@ e("div", { className: "gc-trk" },
                     e("th", null, "Signal Date"),
                     e("th", { className: "num" }, "Appeared Price"),
                     e("th", { className: "num" }, "CMP"),
-                    e("th", { className: "num" }, "% Change Till Date"),
+                    e("th", null, "Target Achieved"),
                     e("th", { className: "num" }, "% vs SMA-20"),
                     e("th", { className: "num" }, "% vs SMA-50"),
                     e("th", { className: "num" }, "% vs SMA-200")
@@ -297,14 +297,19 @@ e("div", { className: "gc-trk" },
                       if (v == null || isNaN(Number(v))) return "#94a3b8";
                       return Number(v) >= 0 ? "#34d399" : "#fb7185";
                     }
-                    var chg = tr.pct_change_till_date;
+                    var isAch = (tr.target_achieved === true) || (tr.outcome === "TARGET") || (tr.target != null && Number(tr.last_close || 0) >= Number(tr.target));
+                    var gapTgt = (tr.target != null && Number(tr.last_close || 0) > 0) ? (((Number(tr.target) - Number(tr.last_close)) / Number(tr.last_close)) * 100.0) : null;
+                    var tgtBadgeStyle = isAch
+                      ? { display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "11px", fontWeight: 800, color: "#34d399", background: "rgba(16,185,129,0.14)", border: "1px solid rgba(52,211,153,0.4)" }
+                      : { display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "11px", fontWeight: 700, color: "#fbbf24", background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.35)" };
+                    var tgtLabel = isAch ? "ACHIEVED" : ("NOT ACHIEVED" + (gapTgt != null && isFinite(gapTgt) ? (" (" + (gapTgt >= 0 ? "+" : "") + gapTgt.toFixed(1) + "%)") : ""));
                     return e("tr", { key: "tr-" + i },
                       e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, tr.ticker),
                       e("td", null, e("span", { style: stageBadge(tr.stage || "DEVELOPING") }, tr.stage || "-")),
                       e("td", { style: { fontFamily: "Consolas,monospace" } }, tr.signal_date || "-"),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace" } }, "Rs " + Number(tr.signal_price || tr.last_close || 0).toLocaleString("en-IN")),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 700 } }, "Rs " + Number(tr.last_close || 0).toLocaleString("en-IN")),
-                      e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 800, color: pctColor(chg) } }, fmtPct(chg)),
+                      e("td", null, e("span", { style: tgtBadgeStyle }, tgtLabel)),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma20) } }, fmtPct(tr.pct_vs_sma20)),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma50) } }, fmtPct(tr.pct_vs_sma50)),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace", color: pctColor(tr.pct_vs_sma200) } }, fmtPct(tr.pct_vs_sma200))

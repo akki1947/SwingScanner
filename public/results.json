@@ -1,5 +1,5 @@
 {
-  "updated_ist": "29 Dec 2026, 02:58 AM IST",
+  "updated_ist": "29 Dec 2026, 04:23 AM IST",
   "session_mode": "EOD FINAL",
   "scanned": 965,
   "pulse": {
@@ -49,9 +49,9 @@
       "prefix": "Rs ",
       "unit": "/10g",
       "invert": false,
-      "price": 118407.6,
-      "pct_1d": -0.38,
-      "pct_10d": -2.85
+      "price": 118358.38,
+      "pct_1d": -0.42,
+      "pct_10d": -2.89
     },
     {
       "symbol": "SI=F",
@@ -60,9 +60,9 @@
       "prefix": "Rs ",
       "unit": "/kg",
       "invert": false,
-      "price": 138210.56,
-      "pct_1d": -0.04,
-      "pct_10d": -1.94
+      "price": 138144.93,
+      "pct_1d": -0.09,
+      "pct_10d": -1.98
     },
     {
       "symbol": "^CNX100",
@@ -2110,15 +2110,15 @@
       "sector": "NIFTY Cmdty",
       "ticker": "^CNXCMDT",
       "source": "MCAP_BASKET",
-      "ret10": -4.25,
-      "ret21": -7.1,
-      "ret30": -6.27,
-      "rs10": -2.67,
-      "rs30": -7.77,
-      "rs10_t5": -4.22,
-      "rs30_t5": -9.64,
+      "ret10": -4.47,
+      "ret21": -7.58,
+      "ret30": -6.38,
+      "rs10": -2.88,
+      "rs30": -7.89,
+      "rs10_t5": -4.43,
+      "rs30_t5": -9.71,
       "delta_5d": 1.55,
-      "alpha21": -5.01,
+      "alpha21": -5.49,
       "abs_trend": "DOWNTREND",
       "regime": "LAGGING",
       "sublabel": "30D- & 10D- Underperformer",

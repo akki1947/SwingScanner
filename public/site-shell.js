@@ -31,6 +31,22 @@
   if(p!=='/disclaimer.html'){
     fHtml+=L+'a href="/disclaimer.html"'+G+'Disclaimer'+L+'/a'+G;
   }
+  var isScanner=(grp===groups.pat||grp===groups.swing||grp===groups.mom||grp===groups.strat)&&p!=='/chart-patterns.html'&&p!=='/momentum.html'&&p!=='/strategic-scan.html';
+  if(isScanner){
+    var oldLeg=document.getElementById('ssExitLegend');if(oldLeg)oldLeg.remove();
+    var leg=document.createElement('div');leg.id='ssExitLegend';
+    leg.style.cssText='max-width:1360px;margin:18px auto 6px;padding:12px 16px;border-radius:10px;border:1px solid rgba(148,163,184,0.22);background:rgba(15,23,42,0.55);color:#cbd5e1;font-size:12px;line-height:1.55;';
+    leg.innerHTML=
+      L+'div style="font-weight:700;color:#f8fafc;margin-bottom:6px;letter-spacing:0.03em;text-transform:uppercase;font-size:11px;"'+G+'Trade Status &amp; Exit Legend'+L+'/div'+G+
+      L+'div style="display:flex;flex-wrap:wrap;gap:10px 18px;"'+G+
+      L+'span'+G+L+'strong style="color:#38bdf8;"'+G+'OPEN'+L+'/strong'+G+': Active setup awaiting target, stop, or max hold window.'+L+'/span'+G+
+      L+'span'+G+L+'strong style="color:#4ade80;"'+G+'TARGET'+L+'/strong'+G+': Full measured-move profit target reached intraday.'+L+'/span'+G+
+      L+'span'+G+L+'strong style="color:#34d399;"'+G+'BE_TRAIL'+L+'/strong'+G+': Partial profit locked at +4.5%/+5.0%, stop trailed to breakeven (+0.6% incl. costs), second half closed at breakeven.'+L+'/span'+G+
+      L+'span'+G+L+'strong style="color:#f87171;"'+G+'STOP'+L+'/strong'+G+': Initial structural stop-loss hit before partial lock.'+L+'/span'+G+
+      L+'span'+G+L+'strong style="color:#fbbf24;"'+G+'TIME_EXIT'+L+'/strong'+G+': Closed at market close after max swing holding period (22-30 days).'+L+'/span'+G+
+      L+'/div'+G;
+    document.body.appendChild(leg);
+  }
   foot.innerHTML=fHtml;
   document.body.appendChild(foot);
 })();

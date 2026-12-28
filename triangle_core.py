@@ -84,7 +84,7 @@ def _fit_triangle(df, mode, nifty_ret_63=0.0, nifty_ret_21=0.0, nifty_bull=True)
     rs_excess_21 = round(stock_ret_21 - nifty_ret_21, 1)
     if mode == "SYM" and not (curr_close >= sma50 * 0.94 and sma50 >= sma200 * 0.96):
         return None
-    if mode == "ASC_TRI":
+    if mode in ("ASC_TRI", "SYM"):
         sma20 = float(np.nanmean(closes[-20:]))
         if not (curr_close >= sma20 * 0.995 and sma20 >= sma50 * 0.995 and sma50 > sma200):
             return None
@@ -307,9 +307,9 @@ def _run_tri_study(processed, mode):
                 n63 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-64])) / float(nifty_c[-off-64])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 65 and nifty_c[-off-64] > 0) else 0.0
                 n21 = ((float(nifty_c[-off-1]) - float(nifty_c[-off-22])) / float(nifty_c[-off-22])) * 100.0 if (nifty_c is not None and len(nifty_c) > off + 23 and nifty_c[-off-22] > 0) else 0.0
                 n_bull = (float(nifty_c[-off-1]) >= float(np.nanmean(nifty_c[-off-50:-off]))) if (nifty_c is not None and len(nifty_c) > off + 51) else True
-                if not n_bull:
+                if mode == "ASC_TRI" and not n_bull:
                     continue
-                det = _fit_triangle(sub, "ASC_TRI", n63, n21, n_bull)
+                det = _fit_triangle(sub, mode, n63, n21, n_bull)
                 if not det or det["stage"] not in ("CONFIRMED", "DEVELOPING"):
                     continue
                 v_sub = _col(sub, ("Volume", "volume"))
@@ -333,13 +333,13 @@ def _run_tri_study(processed, mode):
                                 break
                 if fill_i is None or en is None:
                     continue
-                part_px, bh, ex = en * 1.050, False, float(fc[-1])
+                part_px, bh, ex = en * (1.050 if mode == "ASC_TRI" else 1.045), False, float(fc[-1])
                 for j in range(fill_i, len(fc)):
                     op, lo, hi = float(fo[j]), float(fl[j]), float(fh[j])
                     if j > fill_i and lo <= stp:
                         ex = float(min(op, stp)); break
                     if not bh and hi >= part_px:
-                        bh = True; stp = max(stp, en * 1.005)
+                        bh = True; stp = max(stp, en * (1.005 if mode == "ASC_TRI" else 1.006))
                     if hi >= tgt:
                         ex = float(max(op, tgt)) if op >= tgt else tgt; break
                 gross = (0.5 * ((part_px - en) / en) + 0.5 * ((ex - en) / en)) if bh else ((ex - en) / en)

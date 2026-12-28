@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 01:30 AM IST",
+  "updated_ist": "29 Dec 2026, 03:00 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Fresh Golden Cross",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 9,
-    "win_rate": 88.9,
-    "avg_net_pct": 2.55,
-    "profit_factor": 3.72
+    "trades": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 7.63,
+    "profit_factor": 7.63
   },
   "setups": [
     {
@@ -25,7 +25,7 @@
       "quality_score": 93,
       "tier": "HIGH",
       "ema50": 2080.26,
-      "ema200": 2084.74,
+      "ema200": 2084.68,
       "sma10": 2172.5,
       "spread_pct": -0.21,
       "eta_days": 2,
@@ -42,13 +42,13 @@
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Pre-Cross Convergence (ETA ~2d): EMA-50 Rs.2,080.26 closing on EMA-200 Rs.2,084.74 (-0.21%, +0.14%/d)",
+        "Pre-Cross Convergence (ETA ~2d): EMA-50 Rs.2,080.26 closing on EMA-200 Rs.2,084.68 (-0.21%, +0.14%/d)",
         "Early Base Positioning: Close Rs.2,125.00 is only +1.9% above EMA-200 (caught before crossover rally)",
         "Clean 150-Session Base: No prior crossover in 6 months | Turnover Rs.417 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.2,172.50) + BE Trail, 50% Runner to Rs.2,326.88 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Imminent Golden Cross in ~2d (EMA-50 Rs.2,080.26 vs EMA-200 Rs.2,084.74)"
+        "Imminent Golden Cross in ~2d (EMA-50 Rs.2,080.26 vs EMA-200 Rs.2,084.68)"
       ],
       "invalidation": "Daily close below stop Rs.1,955.00 (-8.0%) or EMA-50 turning down invalidates pre-cross setup.",
       "ticker": "HINDUNILVR",
@@ -66,10 +66,10 @@
       "quality_score": 88,
       "tier": "HIGH",
       "ema50": 13129.01,
-      "ema200": 13174.95,
+      "ema200": 13173.82,
       "sma10": 13568.6,
-      "spread_pct": -0.35,
-      "eta_days": 4,
+      "spread_pct": -0.34,
+      "eta_days": 3,
       "rsi2": 3.8,
       "prior_run_pct": 8.5,
       "pullback_pct": 8.0,
@@ -83,13 +83,13 @@
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Pre-Cross Convergence (ETA ~4d): EMA-50 Rs.13,129.01 closing on EMA-200 Rs.13,174.95 (-0.35%, +0.10%/d)",
+        "Pre-Cross Convergence (ETA ~3d): EMA-50 Rs.13,129.01 closing on EMA-200 Rs.13,173.82 (-0.34%, +0.10%/d)",
         "Early Base Positioning: Close Rs.13,231.00 is only +0.4% above EMA-200 (caught before crossover rally)",
         "Clean 150-Session Base: No prior crossover in 6 months | Turnover Rs.493 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.13,568.60) + BE Trail, 50% Runner to Rs.14,487.94 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Imminent Golden Cross in ~4d (EMA-50 Rs.13,129.01 vs EMA-200 Rs.13,174.95)"
+        "Imminent Golden Cross in ~3d (EMA-50 Rs.13,129.01 vs EMA-200 Rs.13,173.82)"
       ],
       "invalidation": "Daily close below stop Rs.12,172.52 (-8.0%) or EMA-50 turning down invalidates pre-cross setup.",
       "ticker": "MARUTI",
@@ -103,13 +103,13 @@
     {
       "pattern": "Fresh Golden Cross",
       "stage": "DEVELOPING",
-      "signal_score": 81,
-      "quality_score": 81,
+      "signal_score": 82,
+      "quality_score": 82,
       "tier": "HIGH",
       "ema50": 425.03,
-      "ema200": 427.3,
+      "ema200": 427.21,
       "sma10": 444.66,
-      "spread_pct": -0.53,
+      "spread_pct": -0.51,
       "eta_days": 5,
       "rsi2": 75.1,
       "prior_run_pct": 9.4,
@@ -124,13 +124,13 @@
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Pre-Cross Convergence (ETA ~5d): EMA-50 Rs.425.03 closing on EMA-200 Rs.427.30 (-0.53%, +0.10%/d)",
+        "Pre-Cross Convergence (ETA ~5d): EMA-50 Rs.425.03 closing on EMA-200 Rs.427.21 (-0.51%, +0.10%/d)",
         "Early Base Positioning: Close Rs.440.50 is only +3.1% above EMA-200 (caught before crossover rally)",
         "Clean 150-Session Base: No prior crossover in 6 months | Turnover Rs.49 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.444.66) + BE Trail, 50% Runner to Rs.487.76 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Converging toward EMA-200 (ETA ~5d, spread -0.53%)"
+        "Converging toward EMA-200 (ETA ~5d, spread -0.51%)"
       ],
       "invalidation": "Daily close below stop Rs.409.80 (-8.0%) or EMA-50 turning down invalidates pre-cross setup.",
       "ticker": "APOLLOTYRE",
@@ -148,9 +148,9 @@
       "quality_score": 78,
       "tier": "MODERATE",
       "ema50": 291.61,
-      "ema200": 294.72,
+      "ema200": 294.7,
       "sma10": 301.66,
-      "spread_pct": -1.06,
+      "spread_pct": -1.05,
       "eta_days": 8,
       "rsi2": 15.4,
       "prior_run_pct": 11.6,
@@ -165,13 +165,13 @@
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Pre-Cross Convergence (ETA ~8d): EMA-50 Rs.291.61 closing on EMA-200 Rs.294.72 (-1.06%, +0.13%/d)",
+        "Pre-Cross Convergence (ETA ~8d): EMA-50 Rs.291.61 closing on EMA-200 Rs.294.70 (-1.05%, +0.13%/d)",
         "Early Base Positioning: Close Rs.296.50 is only +0.6% above EMA-200 (caught before crossover rally)",
         "Clean 150-Session Base: No prior crossover in 6 months | Turnover Rs.403 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.301.66) + BE Trail, 50% Runner to Rs.333.54 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Converging toward EMA-200 (ETA ~8d, spread -1.06%)"
+        "Converging toward EMA-200 (ETA ~8d, spread -1.05%)"
       ],
       "invalidation": "Daily close below stop Rs.280.23 (-8.0%) or EMA-50 turning down invalidates pre-cross setup.",
       "ticker": "ITC",

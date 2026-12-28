@@ -1,5 +1,5 @@
 {
-  "updated_ist": "28 Dec 2026, 10:56 PM IST",
+  "updated_ist": "29 Dec 2026, 03:00 AM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 20,
   "summary": {
@@ -7042,7 +7042,7 @@
       "pct_vs_sma20": -2.06,
       "pct_vs_sma50": -0.81,
       "pct_vs_sma200": -8.3,
-      "target_achieved": true,
+      "target_achieved": false,
       "target_gap_pct": 64.33
     },
     {
@@ -8716,7 +8716,7 @@
       "pct_vs_sma20": -0.05,
       "pct_vs_sma50": 6.97,
       "pct_vs_sma200": -0.99,
-      "target_achieved": true,
+      "target_achieved": false,
       "target_gap_pct": 103.81
     },
     {

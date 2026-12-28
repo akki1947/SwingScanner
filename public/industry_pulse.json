@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 01:30 AM IST",
+  "updated_ist": "29 Dec 2026, 02:58 AM IST",
   "session_mode": "EOD FINAL",
   "evaluated_stocks": 965,
   "summary": {
@@ -2641,9 +2641,9 @@
       "up_label": "105 of 278",
       "up_pct": 37.8,
       "ret_1d": -0.38,
-      "ret_1w": -2.16,
+      "ret_1w": -2.18,
       "ret_1m": -2.17,
-      "ret_3m": -9.36,
+      "ret_3m": -9.37,
       "green_all_4": false,
       "red_all_4": true,
       "stocks": [
@@ -3738,22 +3738,22 @@
           "ab50": false
         },
         {
-          "ticker": "ANTGRAPHIC",
-          "close": 0.6,
-          "r1d": 0.0,
-          "r1w": -6.25,
-          "r1m": -16.67,
-          "r3m": -15.49,
-          "ab20": false,
-          "ab50": false
-        },
-        {
           "ticker": "ANUHPHR",
           "close": 77.02,
           "r1d": 0.0,
           "r1w": -1.86,
           "r1m": -2.64,
           "r3m": -17.61,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "ANTGRAPHIC",
+          "close": 0.6,
+          "r1d": 0.0,
+          "r1w": -6.25,
+          "r1m": -16.67,
+          "r3m": -15.49,
           "ab20": false,
           "ab50": false
         },
@@ -4618,6 +4618,16 @@
           "ab50": false
         },
         {
+          "ticker": "ARTEMISMED",
+          "close": 329.5,
+          "r1d": -1.11,
+          "r1w": -1.67,
+          "r1m": 3.39,
+          "r3m": -3.63,
+          "ab20": false,
+          "ab50": true
+        },
+        {
           "ticker": "WEWORK",
           "close": 648.15,
           "r1d": -1.14,
@@ -5096,16 +5106,6 @@
           "r3m": 11.35,
           "ab20": false,
           "ab50": false
-        },
-        {
-          "ticker": "ARTEMISMED",
-          "close": 333.2,
-          "r1d": -2.32,
-          "r1w": 2.4,
-          "r1m": 3.09,
-          "r3m": -2.24,
-          "ab20": false,
-          "ab50": true
         },
         {
           "ticker": "BROOKS",
@@ -13618,7 +13618,7 @@
       "up_label": "105 of 277",
       "up_pct": 37.9,
       "ret_1d": -0.38,
-      "ret_1w": -2.17,
+      "ret_1w": -2.19,
       "ret_1m": -2.19,
       "ret_3m": -9.38,
       "green_all_4": false,
@@ -14715,22 +14715,22 @@
           "ab50": false
         },
         {
-          "ticker": "ANTGRAPHIC",
-          "close": 0.6,
-          "r1d": 0.0,
-          "r1w": -6.25,
-          "r1m": -16.67,
-          "r3m": -15.49,
-          "ab20": false,
-          "ab50": false
-        },
-        {
           "ticker": "ANUHPHR",
           "close": 77.02,
           "r1d": 0.0,
           "r1w": -1.86,
           "r1m": -2.64,
           "r3m": -17.61,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "ANTGRAPHIC",
+          "close": 0.6,
+          "r1d": 0.0,
+          "r1w": -6.25,
+          "r1m": -16.67,
+          "r3m": -15.49,
           "ab20": false,
           "ab50": false
         },
@@ -15585,6 +15585,16 @@
           "ab50": false
         },
         {
+          "ticker": "ARTEMISMED",
+          "close": 329.5,
+          "r1d": -1.11,
+          "r1w": -1.67,
+          "r1m": 3.39,
+          "r3m": -3.63,
+          "ab20": false,
+          "ab50": true
+        },
+        {
           "ticker": "WEWORK",
           "close": 648.15,
           "r1d": -1.14,
@@ -16063,16 +16073,6 @@
           "r3m": 11.35,
           "ab20": false,
           "ab50": false
-        },
-        {
-          "ticker": "ARTEMISMED",
-          "close": 333.2,
-          "r1d": -2.32,
-          "r1w": 2.4,
-          "r1m": 3.09,
-          "r3m": -2.24,
-          "ab20": false,
-          "ab50": true
         },
         {
           "ticker": "BROOKS",

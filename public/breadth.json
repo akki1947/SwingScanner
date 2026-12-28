@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 01:30 AM IST",
+  "updated_ist": "29 Dec 2026, 02:58 AM IST",
   "session_mode": "EOD FINAL",
   "total_evaluated": 965,
   "rows": [
@@ -855,25 +855,25 @@
     },
     {
       "index_name": "LARGECAP",
-      "total": 126,
+      "total": 127,
       "regime": "LAGGING",
-      "rs10": -0.31,
-      "rs30": -0.45,
-      "rs10_t5": -0.15,
-      "rs30_t5": -0.25,
+      "rs10": -0.25,
+      "rs30": -0.37,
+      "rs10_t5": -0.1,
+      "rs30_t5": -0.11,
       "pct": {
-        "rs55": 68,
-        "sma20": 25,
-        "sma50": 52,
-        "sma100": 51,
+        "rs55": 69,
+        "sma20": 26,
+        "sma50": 54,
+        "sma100": 52,
         "sma200": 58
       },
       "count": {
-        "rs55": 86,
-        "sma20": 32,
-        "sma50": 66,
-        "sma100": 64,
-        "sma200": 73
+        "rs55": 87,
+        "sma20": 33,
+        "sma50": 68,
+        "sma100": 66,
+        "sma200": 74
       },
       "stocks": [
         {
@@ -1267,38 +1267,38 @@
           "ab50": false
         },
         {
-          "ticker": "HEROMOTOCO",
-          "close": 5230.0,
-          "r1d": -0.38,
-          "r1w": -0.44,
-          "r1m": -9.07,
-          "r3m": -2.66,
+          "ticker": "POWERINDIA",
+          "close": 30700.0,
+          "r1d": -0.45,
+          "r1w": -4.12,
+          "r1m": 3.12,
+          "r3m": -2.28,
           "ab20": false,
-          "ab50": false
+          "ab50": true
         }
       ]
     },
     {
       "index_name": "MIDCAP",
-      "total": 245,
+      "total": 240,
       "regime": "LAGGING",
-      "rs10": -0.59,
-      "rs30": -0.91,
-      "rs10_t5": -0.57,
-      "rs30_t5": -0.61,
+      "rs10": -0.57,
+      "rs30": -0.83,
+      "rs10_t5": -0.51,
+      "rs30_t5": -0.58,
       "pct": {
-        "rs55": 44,
+        "rs55": 45,
         "sma20": 27,
         "sma50": 39,
         "sma100": 36,
-        "sma200": 43
+        "sma200": 44
       },
       "count": {
-        "rs55": 109,
-        "sma20": 66,
-        "sma50": 96,
-        "sma100": 88,
-        "sma200": 106
+        "rs55": 108,
+        "sma20": 65,
+        "sma50": 94,
+        "sma100": 86,
+        "sma200": 105
       },
       "stocks": [
         {
@@ -1705,12 +1705,12 @@
     },
     {
       "index_name": "SMALLCAP",
-      "total": 594,
+      "total": 598,
       "regime": "LAGGING",
-      "rs10": -1.4,
-      "rs30": -4.31,
-      "rs10_t5": -1.71,
-      "rs30_t5": -4.69,
+      "rs10": -1.42,
+      "rs30": -4.33,
+      "rs10_t5": -1.73,
+      "rs30_t5": -4.71,
       "pct": {
         "rs55": 29,
         "sma20": 27,
@@ -5555,7 +5555,7 @@
     }
   ],
   "commentary": {
-    "cap_flow": "Balanced Liquidity Participation: Largecaps (25% > SMA20), Midcaps (27%), and Smallcaps (27%) are moving in synchronized breadth alignment.",
+    "cap_flow": "Balanced Liquidity Participation: Largecaps (26% > SMA20), Midcaps (27%), and Smallcaps (27%) are moving in synchronized breadth alignment.",
     "rising": "PHARMA (61% > SMA20, 72% RS55>0)",
     "ready_to_rise": "No early bottom-up inflection divergence detected today.",
     "lagging": "REALTY (12% > SMA20), IT (13% > SMA20), BANKING (17% > SMA20)"

@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 01:35 AM IST",
+  "updated_ist": "29 Dec 2026, 03:00 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Bullish Kumo Cloud Breakout",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 15,
-    "win_rate": 66.7,
-    "avg_net_pct": 2.02,
-    "profit_factor": 2.81
+    "trades": 14,
+    "win_rate": 64.3,
+    "avg_net_pct": 1.57,
+    "profit_factor": 2.31
   },
   "setups": []
 }

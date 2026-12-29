@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   var e = React.createElement;
   function App() {
     var st = React.useState(null), data = st[0], setData = st[1];

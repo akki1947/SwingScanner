@@ -1,7 +1,7 @@
 # Stock Scanner (`akki1947/SwingScanner`) - Project Blueprint & Engineering Standard
 
 **Presented by:** Faiz Akram  
-**Current Version:** `v4.80.0`  
+**Current Version:** `v4.81.0`  
 **Last Updated:** 29 Dec 2026  
 **Repository:** `https://github.com` (`main` -> Vercel auto-deploy)  
 **Local Workspace:** `C:\Users\hp\Documents\SwingScreener`

@@ -1,61 +1,21 @@
 {
-  "updated_ist": "29 Dec 2026, 12:44 PM IST",
+  "updated_ist": "30 Dec 2026, 12:19 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Golden Cross Pullback",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "fresh_breakout": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "rejected": 0
   },
   "study": {
-    "trades": 27,
-    "win_rate": 81.5,
-    "avg_net_pct": 1.45,
-    "profit_factor": 4.44
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.57,
+    "profit_factor": 0.3
   },
-  "setups": [
-    {
-      "pattern": "Golden Cross Pullback",
-      "stage": "DEVELOPING",
-      "signal_score": 74,
-      "quality_score": 74,
-      "tier": "MODERATE",
-      "sma50": 5147.84,
-      "sma200": 4636.93,
-      "sma10": 5599.55,
-      "rsi2": 3.6,
-      "prior_run_pct": 14.2,
-      "pullback_pct": 9.7,
-      "turnover_cr": 617.7,
-      "vol_ratio": 0.8,
-      "close": 5451.0,
-      "entry": 5603.6,
-      "mid_stop": 5155.31,
-      "target": 6135.94,
-      "risk_pct": 8.0,
-      "reward_pct": 9.5,
-      "rr_ratio": 1.07,
-      "present_confirmations": [
-        "Golden Cross Regime: SMA-50 (Rs.5,147.84) > SMA-200 (Rs.4,636.93) | 52W High >= 88%",
-        "Connors RSI(2) Capitulation: RSI(2)=3.6 after -4.8% 3D profit-booking dip",
-        "Volume-Supported Reversal: Trigger Vol 0.80x 20D avg | CLV -0.38 | Turnover Rs.618 Cr/d",
-        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.5,599.55) + BE Trail, 50% Runner to Rs.6,135.94 (+9.5%)"
-      ],
-      "missing_confirmations": [
-        "Awaiting bullish green reversal close above Rs.5,451.00 on >=1.20x volume"
-      ],
-      "invalidation": "Daily close below stop Rs.5,155.31 (-8.0%) invalidates swing snapback setup.",
-      "ticker": "HAL",
-      "exchange": "NSE",
-      "sector": "INFRA",
-      "rs_rank": 88,
-      "roe": 24.0,
-      "box_end_date": "2026-12-29",
-      "gap_open_pct": -0.83
-    }
-  ]
+  "setups": []
 }

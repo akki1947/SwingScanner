@@ -29,7 +29,6 @@ MODULES = [
     ("Kijun-sen Bounce", "ichimoku_kijun_bounce", "build_kijun_bounce_report"),
     ("Golden Cross Pullback", "golden_cross_swing", "build_golden_cross_report"),
     ("Fresh Golden Cross", "fresh_golden_cross", "build_fresh_golden_cross_report"),
-    ("EMA(20x50) Crossover", "ema_crossover", "build_ema_crossover_report"),
 ]
 
 def _norm_df(df):

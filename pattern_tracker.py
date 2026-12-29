@@ -31,7 +31,6 @@ FEEDS = (
     ("Kijun-sen Bounce", os.path.join("public", "ichimoku_kijun_bounce.json")),
     ("Golden Cross Pullback", os.path.join("public", "golden_cross_swing.json")),
     ("Fresh Golden Cross", os.path.join("public", "fresh_golden_cross.json")),
-    ("EMA(20x50) Crossover", os.path.join("public", "ema_crossover.json")),
     ("9 & 21 EMA Crossover (SMC)", os.path.join("public", "smc_ema_9_21.json")),
 )
 

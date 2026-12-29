@@ -1,5 +1,5 @@
 {
-  "updated_ist": "30 Dec 2026, 01:50 AM IST",
+  "updated_ist": "30 Dec 2026, 02:40 AM IST",
   "session_mode": "EOD FINAL",
   "scanned": 965,
   "pulse": {
@@ -49,9 +49,9 @@
       "prefix": "Rs ",
       "unit": "/10g",
       "invert": false,
-      "price": 116724.51,
-      "pct_1d": -0.59,
-      "pct_10d": -2.44
+      "price": 116747.51,
+      "pct_1d": -0.57,
+      "pct_10d": -2.42
     },
     {
       "symbol": "SI=F",
@@ -60,9 +60,9 @@
       "prefix": "Rs ",
       "unit": "/kg",
       "invert": false,
-      "price": 135580.28,
-      "pct_1d": 0.12,
-      "pct_10d": 0.19
+      "price": 135843.04,
+      "pct_1d": 0.32,
+      "pct_10d": 0.39
     },
     {
       "symbol": "^CNX100",

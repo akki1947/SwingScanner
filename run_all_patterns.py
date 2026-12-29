@@ -34,6 +34,7 @@ from golden_cross_swing import build_golden_cross_report
 from fresh_golden_cross import build_fresh_golden_cross_report
 from smc_ema_9_21 import build_smc_ema_report
 from pattern_tracker import build_pattern_ledger
+from ipo_base_scanner import run_ipo_base_scan
 
 def main():
     parser = argparse.ArgumentParser(description="Single-Fetch Runner for All 10 Chart, Channel & Triangle Scanners")
@@ -109,6 +110,7 @@ def main():
 
     build_pattern_ledger(raw_map, updated_ist)
     print("PATTERN LEDGER UPDATED")
+    run_ipo_base_scan(ohlcv_2y=raw_map, fund_cache=fund_map, sector_cache=sector_map)
 
 if __name__ == "__main__":
     main()

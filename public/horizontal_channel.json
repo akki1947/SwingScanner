@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 6,
-    "win_rate": 83.3,
-    "avg_return_pct": 7.28,
+    "trades": 0,
+    "win_rate": 0.0,
+    "avg_return_pct": 0.0,
     "cost_pct": 0.45
   },
   "setups": []

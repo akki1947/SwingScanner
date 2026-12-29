@@ -4,17 +4,17 @@
   "category": "Strategic Scan",
   "subcategory": "Multi-Year Flat Base",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
-    "near_breakout": 1,
+    "developing": 0,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 2,
-    "win_rate": 100.0,
-    "avg_return_pct": 11.46,
-    "profit_factor": 99.0,
+    "trades": 0,
+    "win_rate": 0.0,
+    "avg_return_pct": 0.0,
+    "profit_factor": 0.0,
     "cost_pct": 0.45
   },
   "setups": [

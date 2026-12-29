@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 27,
-    "win_rate": 81.5,
-    "avg_net_pct": 1.45,
-    "profit_factor": 4.44
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.57,
+    "profit_factor": 0.3
   },
   "setups": [
     {

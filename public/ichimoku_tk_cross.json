@@ -1,14 +1,14 @@
 {
-  "updated_ist": "27 Dec 2026, 01:35 AM IST",
+  "updated_ist": "29 Dec 2026, 11:42 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Bullish TK Cross (Strong Buy)",
   "summary": {
-    "total": 2,
+    "total": 0,
     "confirmed": 0,
-    "developing": 2,
+    "developing": 0,
     "fresh_breakout": 0,
-    "near_breakout": 2,
+    "near_breakout": 0,
     "rejected": 0
   },
   "study": {
@@ -17,86 +17,5 @@
     "avg_net_pct": 1.92,
     "profit_factor": 3.03
   },
-  "setups": [
-    {
-      "pattern": "Bullish TK Cross (Strong Buy)",
-      "stage": "DEVELOPING",
-      "signal_score": 82,
-      "quality_score": 82,
-      "tier": "HIGH",
-      "kumo_top": 858.62,
-      "kumo_bottom": 778.7,
-      "kumo_thick_pct": 8.52,
-      "tenkan": 917.0,
-      "kijun": 917.0,
-      "tk_spread_pct": 0.0,
-      "future_span_a": 917.0,
-      "future_span_b": 853.4,
-      "vol_ratio": 1.15,
-      "close": 938.3,
-      "entry": 954.6,
-      "mid_stop": 896.15,
-      "target": 1091.96,
-      "risk_pct": 6.12,
-      "reward_pct": 14.39,
-      "rr_ratio": 2.12,
-      "present_confirmations": [
-        "Bullish TK Cross Above Cloud: Tenkan Rs.917.00 vs Kijun Rs.917.00 (+0.00%)",
-        "Strong Buy Location: Crossover & Close strictly above Kumo Top Rs.858.62",
-        "Future Kumo Bullish: Span A (917.00) > Span B (853.40) | Chikou clear",
-        "Stage-2 Momentum Leader: 63D Return +30.4% above EMA-50 & EMA-200"
-      ],
-      "missing_confirmations": [
-        "Awaiting Tenkan (9) cross above Kijun (26) Rs.917.00 on >=1.25x volume"
-      ],
-      "invalidation": "Daily close below Kijun/ATR stop Rs.896.15 (-6.1%) invalidates TK cross.",
-      "ticker": "SHREEJISPG",
-      "exchange": "NSE",
-      "sector": "OTHER",
-      "rs_rank": 97,
-      "roe": 29.9,
-      "box_end_date": "2026-12-24",
-      "gap_open_pct": 0.41
-    },
-    {
-      "pattern": "Bullish TK Cross (Strong Buy)",
-      "stage": "DEVELOPING",
-      "signal_score": 77,
-      "quality_score": 77,
-      "tier": "MODERATE",
-      "kumo_top": 314.01,
-      "kumo_bottom": 307.27,
-      "kumo_thick_pct": 1.98,
-      "tenkan": 337.05,
-      "kijun": 337.35,
-      "tk_spread_pct": -0.09,
-      "future_span_a": 337.2,
-      "future_span_b": 316.38,
-      "vol_ratio": 0.38,
-      "close": 339.9,
-      "entry": 341.69,
-      "mid_stop": 326.09,
-      "target": 378.35,
-      "risk_pct": 4.57,
-      "reward_pct": 10.73,
-      "rr_ratio": 2.05,
-      "present_confirmations": [
-        "Bullish TK Cross Above Cloud: Tenkan Rs.337.05 vs Kijun Rs.337.35 (-0.09%)",
-        "Strong Buy Location: Crossover & Close strictly above Kumo Top Rs.314.01",
-        "Future Kumo Bullish: Span A (337.20) > Span B (316.38) | Chikou clear",
-        "Stage-2 Momentum Leader: 63D Return +23.4% above EMA-50 & EMA-200"
-      ],
-      "missing_confirmations": [
-        "Awaiting Tenkan (9) cross above Kijun (26) Rs.337.35 on >=1.25x volume"
-      ],
-      "invalidation": "Daily close below Kijun/ATR stop Rs.326.09 (-4.6%) invalidates TK cross.",
-      "ticker": "PETRONET",
-      "exchange": "NSE",
-      "sector": "ENERGY",
-      "rs_rank": 95,
-      "roe": 18.4,
-      "box_end_date": "2026-12-24",
-      "gap_open_pct": -0.19
-    }
-  ]
+  "setups": []
 }

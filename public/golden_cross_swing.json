@@ -1,5 +1,5 @@
 {
-  "updated_ist": "27 Dec 2026, 01:35 AM IST",
+  "updated_ist": "29 Dec 2026, 11:42 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Golden Cross Pullback",
@@ -21,41 +21,41 @@
     {
       "pattern": "Golden Cross Pullback",
       "stage": "DEVELOPING",
-      "signal_score": 76,
-      "quality_score": 76,
+      "signal_score": 74,
+      "quality_score": 74,
       "tier": "MODERATE",
-      "sma50": 2092.6,
-      "sma200": 1651.96,
-      "sma10": 2277.47,
-      "rsi2": 3.8,
-      "prior_run_pct": 20.9,
-      "pullback_pct": 7.4,
-      "turnover_cr": 904.0,
-      "vol_ratio": 0.45,
-      "close": 2180.0,
-      "entry": 2288.99,
-      "mid_stop": 2105.87,
-      "target": 2506.44,
+      "sma50": 5147.84,
+      "sma200": 4636.93,
+      "sma10": 5599.55,
+      "rsi2": 3.6,
+      "prior_run_pct": 14.2,
+      "pullback_pct": 9.7,
+      "turnover_cr": 617.7,
+      "vol_ratio": 0.8,
+      "close": 5451.0,
+      "entry": 5603.6,
+      "mid_stop": 5155.31,
+      "target": 6135.94,
       "risk_pct": 8.0,
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Golden Cross Regime: SMA-50 (Rs.2,092.60) > SMA-200 (Rs.1,651.96) | 52W High >= 88%",
-        "Connors RSI(2) Capitulation: RSI(2)=3.8 after -5.6% 3D profit-booking dip",
-        "Volume-Supported Reversal: Trigger Vol 0.45x 20D avg | CLV -0.97 | Turnover Rs.904 Cr/d",
-        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.2,277.47) + BE Trail, 50% Runner to Rs.2,506.44 (+9.5%)"
+        "Golden Cross Regime: SMA-50 (Rs.5,147.84) > SMA-200 (Rs.4,636.93) | 52W High >= 88%",
+        "Connors RSI(2) Capitulation: RSI(2)=3.6 after -4.8% 3D profit-booking dip",
+        "Volume-Supported Reversal: Trigger Vol 0.80x 20D avg | CLV -0.38 | Turnover Rs.618 Cr/d",
+        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.5,599.55) + BE Trail, 50% Runner to Rs.6,135.94 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Awaiting bullish green reversal close above Rs.2,180.00 on >=1.20x volume"
+        "Awaiting bullish green reversal close above Rs.5,451.00 on >=1.20x volume"
       ],
-      "invalidation": "Daily close below stop Rs.2,105.87 (-8.0%) invalidates swing snapback setup.",
-      "ticker": "COFORGE",
+      "invalidation": "Daily close below stop Rs.5,155.31 (-8.0%) invalidates swing snapback setup.",
+      "ticker": "HAL",
       "exchange": "NSE",
-      "sector": "IT",
-      "rs_rank": 94,
-      "roe": 21.4,
-      "box_end_date": "2026-12-24",
-      "gap_open_pct": -0.24
+      "sector": "INFRA",
+      "rs_rank": 88,
+      "roe": 24.0,
+      "box_end_date": "2026-12-29",
+      "gap_open_pct": -0.83
     }
   ]
 }

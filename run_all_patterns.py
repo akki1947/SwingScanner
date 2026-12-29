@@ -1,4 +1,4 @@
-import socket; socket.setdefaulttimeout(20)
+﻿import socket; socket.setdefaulttimeout(20)
 #!/usr/bin/env python3
 import argparse
 import os
@@ -32,7 +32,7 @@ from ichimoku_tk_cross import build_tk_cross_report
 from ichimoku_kijun_bounce import build_kijun_bounce_report
 from golden_cross_swing import build_golden_cross_report
 from fresh_golden_cross import build_fresh_golden_cross_report
-from ema_crossover import build_ema_crossover_report
+from ema_crossover import build_ema_crossover_reportnfrom smc_ema_9_21 import build_smc_ema_report
 from pattern_tracker import build_pattern_ledger
 
 def main():
@@ -84,7 +84,7 @@ def main():
         ("Kijun-sen Bounce", build_kijun_bounce_report),
         ("Golden Cross Pullback", build_golden_cross_report),
         ("Fresh Golden Cross", build_fresh_golden_cross_report),
-        ("EMA(20x50) Crossover", build_ema_crossover_report),
+        ("EMA(20x50) Crossover", build_ema_crossover_report),n        ("9 & 21 EMA Crossover (SMC)", build_smc_ema_report),
     ]
     import glob, json
     prev_studies = {}

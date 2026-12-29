@@ -86,8 +86,24 @@ def main():
         ("Fresh Golden Cross", build_fresh_golden_cross_report),
         ("EMA(20x50) Crossover", build_ema_crossover_report),
     ]
+    import glob, json
+    prev_studies = {}
+    for p_json in glob.glob("public/*.json"):
+        try:
+            d_old = json.loads(open(p_json, encoding="utf-8").read())
+            if isinstance(d_old, dict) and d_old.get("subcategory") and isinstance(d_old.get("study"), dict) and d_old["study"].get("trades", 0) > 0:
+                prev_studies[d_old["subcategory"]] = (p_json, d_old["study"])
+        except Exception:
+            pass
+
     for label, fn in builders:
         rep = fn(raw_map, fund_map, sector_map, updated_ist, "EOD FINAL")
+        subc = rep.get("subcategory", "")
+        if isinstance(rep.get("study"), dict) and rep["study"].get("trades", 0) == 0 and subc in prev_studies:
+            p_path, saved_st = prev_studies[subc]
+            rep["study"] = saved_st
+            with open(p_path, "w", encoding="utf-8") as f_out:
+                json.dump(rep, f_out, indent=2)
         s = rep["summary"]
         print(f"{label:22s} | Total: {s['total']:3d} | Near: {s['near_breakout']:3d} | Fresh: {s['fresh_breakout']:3d}")
 

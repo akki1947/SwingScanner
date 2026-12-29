@@ -1,5 +1,5 @@
 {
-  "updated_ist": "29 Dec 2026, 11:42 AM IST",
+  "updated_ist": "29 Dec 2026, 12:44 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Fresh Golden Cross",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 1,
-    "win_rate": 100.0,
-    "avg_net_pct": 7.63,
-    "profit_factor": 7.63
+    "trades": 9,
+    "win_rate": 88.9,
+    "avg_net_pct": 2.55,
+    "profit_factor": 3.72
   },
   "setups": [
     {

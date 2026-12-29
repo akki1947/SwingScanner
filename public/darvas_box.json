@@ -1,5 +1,5 @@
 {
-  "updated_ist": "29 Dec 2026, 11:42 AM IST",
+  "updated_ist": "29 Dec 2026, 12:44 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Darvas Box",
@@ -12,10 +12,10 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 0,
-    "win_rate": 0.0,
-    "avg_return_pct": 0.0,
-    "avg_net_pct": 0.0,
+    "trades": 9,
+    "win_rate": 77.8,
+    "avg_return_pct": 3.21,
+    "avg_net_pct": 3.21,
     "cost_pct": 0.45
   },
   "setups": []

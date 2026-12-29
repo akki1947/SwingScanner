@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   var oldH=document.getElementById('ssHdr');if(oldH)oldH.remove();
   var oldF=document.getElementById('ssFootRet');if(oldF)oldF.remove();
   var L=String.fromCharCode(60),G=String.fromCharCode(62);

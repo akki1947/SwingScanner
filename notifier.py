@@ -90,6 +90,20 @@ def _get_pattern_summaries() -> list[dict]:
             pass
     return rows
 
+def _get_ipo_buy_signals() -> list[dict]:
+    path = os.path.join("public", "ipo_base_data.json")
+    if not os.path.exists(path):
+        return []
+    try:
+        raw = json.loads(open(path, "r", encoding="utf-8").read())
+        all_ipos = (raw.get("recent_1d") or []) + (raw.get("young_ipos") or [])
+        buys = [x for x in all_ipos if str(x.get("action_flag", "")).upper() == "BUY"]
+        st_rank = {"BREAKING_OUT": 0, "READY": 1}
+        buys.sort(key=lambda x: (st_rank.get(str(x.get("status", "")), 9), int(x.get("calendar_days", 999))))
+        return buys
+    except Exception:
+        return []
+
 def _build_telegram_message(payload: dict) -> str:
     pulse = payload.get("pulse", {})
     status = _esc(pulse.get("status", "N/A"))
@@ -170,14 +184,29 @@ def _build_telegram_message(payload: dict) -> str:
         if cm.get("rising"):
             lines.append(f"  {dot} Leaders: {_esc(cm.get('rising'))}")
 
+    ipo_buys = _get_ipo_buy_signals()
+    if ipo_buys:
+        lines.append("")
+        lines.append(_tag("b", "", f"POST-IPO BUY SIGNALS ({len(ipo_buys)})"))
+        for x in ipo_buys[:4]:
+            st_lbl = "BO" if x.get("status") == "BREAKING_OUT" else "READY"
+            gain = x.get("issue_gain_pct")
+            g_str = f" | {gain:+.1f}% Iss" if gain is not None else ""
+            lines.append(
+                f"  {dot} "
+                + _tag("code", "", _esc(x.get("symbol")))
+                + f" [{st_lbl} D{int(x.get('listing_days', 0))}] Cmp {float(x.get('close', 0)):,.1f} | Piv {float(x.get('pivot', 0)):,.1f} | Tgt {float(x.get('target', 0)):,.1f}{_esc(g_str)}"
+            )
+
     footer_line = bar + chr(10) + "  |  ".join((
         _tag("a", f'href="{SITE_URL}/screener"', "Screener"),
         _tag("a", f'href="{SITE_URL}/chart-patterns"', "Patterns"),
         _tag("a", f'href="{SITE_URL}/strategic-scan"', "Strategic"),
         _tag("a", f'href="{SITE_URL}/breadth"', "Breadth"),
+        _tag("a", f'href="{SITE_URL}/ipo"', "IPO"),
     ))
     body = chr(10).join(lines)
-    max_body = 960 - len(footer_line)
+    max_body = 3500 - len(footer_line)
     if len(body) > max_body:
         body = body[:max_body].rsplit(chr(10), 1)[0]
     return body + chr(10) + footer_line
@@ -193,15 +222,39 @@ def _build_email_html(payload: dict, slide_count: int = 2) -> str:
             f"<div style='margin:14px 0'><img src='cid:slide{idx}' alt='SwingScanner Briefing Slide {idx + 1}' style='width:100%;height:auto;display:block;border-radius:12px;border:1px solid #1e293b'/></div>"
         )
 
+    ipo_buys = _get_ipo_buy_signals()
+    ipo_html = ""
+    if ipo_buys:
+        ipo_rows = []
+        for x in ipo_buys[:6]:
+            gain = x.get("issue_gain_pct")
+            g_txt = f" ({gain:+.1f}% vs Issue)" if gain is not None else ""
+            ipo_rows.append(
+                f"<div style='padding:6px 0;border-bottom:1px solid #1e293b;font-size:12px;color:#e2e8f0'>"
+                f"<strong style='color:#10b981'>{_esc(x.get('symbol'))}</strong> "
+                f"<span style='color:#94a3b8'>[Day {int(x.get('listing_days', 0))} | {_esc(x.get('status'))}]</span> &mdash; "
+                f"Close <strong>Rs {float(x.get('close', 0)):,.2f}</strong>{_esc(g_txt)} | "
+                f"Pivot <span style='color:#38bdf8'>{float(x.get('pivot', 0)):,.1f}</span> | "
+                f"Stop <span style='color:#f43f5e'>{float(x.get('stop', 0)):,.1f}</span> | "
+                f"Target <span style='color:#10b981'>{float(x.get('target', 0)):,.1f}</span></div>"
+            )
+        ipo_html = _tag(
+            "div",
+            "style='margin:14px 0;padding:12px 14px;background:#0f172a;border:1px solid #1e293b;border-left:3px solid #10b981;border-radius:8px'",
+            _tag("div", "style='font-size:11px;font-weight:800;color:#10b981;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px'", f"Post-IPO BUY Signals ({len(ipo_buys)} Active)")
+            + "".join(ipo_rows)
+        )
     footer = _tag("div", "style='margin-top:18px;padding-top:12px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8;text-align:center'", "  |  ".join((
         _tag("a", f"href='{SITE_URL}/screener' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Swing Screener"),
         _tag("a", f"href='{SITE_URL}/chart-patterns' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Chart Patterns"),
         _tag("a", f"href='{SITE_URL}/strategic-scan' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Strategic Scan"),
         _tag("a", f"href='{SITE_URL}/breadth' style='color:#38bdf8;text-decoration:none;font-weight:700'", "Market Breadth"),
+        _tag("a", f"href='{SITE_URL}/ipo' style='color:#10b981;text-decoration:none;font-weight:700'", "IPO Tracker"),
     )))
     card = _tag("div", "style='max-width:760px;margin:0 auto;background:#0b1120;color:#f8fafc;font-family:Segoe UI,Arial,sans-serif;padding:20px;border:1px solid #1e293b;border-radius:12px'", "".join((
         _tag("div", "style='font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em'", "SwingScanner Terminal  |  EOD Briefing"),
         _tag("div", "style='font-size:12px;color:#94a3b8;margin-top:4px'", updated),
+        ipo_html,
         "".join(imgs),
         footer,
     )))

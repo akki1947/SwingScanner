@@ -1,14 +1,14 @@
 {
-  "updated_ist": "30 Dec 2026, 02:43 AM IST",
+  "updated_ist": "31 Dec 2026, 04:56 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Bullish TK Cross (Strong Buy)",
   "summary": {
-    "total": 0,
+    "total": 1,
     "confirmed": 0,
-    "developing": 0,
+    "developing": 1,
     "fresh_breakout": 0,
-    "near_breakout": 0,
+    "near_breakout": 1,
     "rejected": 0
   },
   "study": {
@@ -17,5 +17,46 @@
     "avg_net_pct": 1.92,
     "profit_factor": 3.03
   },
-  "setups": []
+  "setups": [
+    {
+      "pattern": "Bullish TK Cross (Strong Buy)",
+      "stage": "DEVELOPING",
+      "signal_score": 84,
+      "quality_score": 84,
+      "tier": "HIGH",
+      "kumo_top": 190.11,
+      "kumo_bottom": 180.58,
+      "kumo_thick_pct": 4.81,
+      "tenkan": 195.26,
+      "kijun": 195.33,
+      "tk_spread_pct": -0.04,
+      "future_span_a": 195.29,
+      "future_span_b": 182.25,
+      "vol_ratio": 1.62,
+      "close": 198.29,
+      "entry": 199.99,
+      "mid_stop": 193.04,
+      "target": 216.32,
+      "risk_pct": 3.48,
+      "reward_pct": 8.17,
+      "rr_ratio": 1.96,
+      "present_confirmations": [
+        "Bullish TK Cross Above Cloud: Tenkan Rs.195.26 vs Kijun Rs.195.33 (-0.04%)",
+        "Strong Buy Location: Crossover & Close strictly above Kumo Top Rs.190.11",
+        "Future Kumo Bullish: Span A (195.29) > Span B (182.25) | Chikou clear",
+        "Stage-2 Momentum Leader: 63D Return +20.9% above EMA-50 & EMA-200"
+      ],
+      "missing_confirmations": [
+        "Awaiting Tenkan (9) cross above Kijun (26) Rs.195.33 on >=1.25x volume"
+      ],
+      "invalidation": "Daily close below Kijun/ATR stop Rs.193.04 (-3.5%) invalidates TK cross.",
+      "ticker": "MBAPL",
+      "exchange": "NSE",
+      "sector": "OTHER",
+      "rs_rank": 93,
+      "roe": 0.0,
+      "box_end_date": "2026-12-29",
+      "gap_open_pct": 0.16
+    }
+  ]
 }

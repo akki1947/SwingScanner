@@ -413,7 +413,8 @@ def fetch_bars_chunked(symbols, period="3mo", interval="1d", chunk_size=35):
             pass
     return out
 
-def fetch_nse_historical_bars(symbols, days_back=365):
+def fetch_nse_historical_bars(symbols, days_back=None):
+    if days_back is None: days_back = 45 if os.getenv("GITHUB_ACTIONS") == "true" else 365
     out = {}
     if not symbols:
         return out

@@ -1,0 +1,146 @@
+name: Market Open & Close Data Sync
+
+on:
+  schedule:
+    - cron: '30 4 * * 1-5'
+    - cron: '10 10 * * 1-5'
+    - cron: '45 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  core_screener_sync:
+    name: 1. Core Screener & Breadth Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ohlcv_5y_cache.pkl
+            ohlcv_cache.pkl
+          key: core-ohlcv-${{ github.run_id }}
+          restore-keys: |
+            core-ohlcv-
+            ohlcv-caches-
+      - run: pip install -r requirements.txt
+      - name: Run Core Multi-Horizon Scanner
+        run: python main.py || (sleep 15 && python main.py)
+      - name: Push Core Data to Main
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          for f in fund_cache.json nifty500_sector_cache.json public/results.json public/ledger.json public/breadth.json public/breadth_history.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): sync core screener & breadth data"
+            for i in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort || true; git merge -X ours --no-edit origin/main || true)
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 4
+            done
+            exit 1
+          fi
+
+  sector_and_ipo_sync:
+    name: 2. Sector Lab, Industry & IPO Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ohlcv_cache.pkl
+            ipo_new_ohlcv_cache.pkl
+            nse_ipo_listings_cache.json
+          key: sector-ipo-${{ github.run_id }}
+          restore-keys: |
+            sector-ipo-
+            ohlcv-caches-
+      - run: pip install -r requirements.txt
+      - name: Run Sector Lab, Industry Pulse & IPO Base Scanners
+        run: |
+          python run_lab.py || true
+          python industry_pulse.py || true
+          python ipo_base_scanner.py || true
+      - name: Push Sector & IPO Data to Main
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          for f in EQUITY_L.csv SME_EQUITY_L.csv public/sector_lab.json public/sector_race.json public/sector_inflection.json public/industry_pulse.json public/ipo_base_data.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): sync sector lab, industry pulse & IPO data"
+            for i in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort || true; git merge -X ours --no-edit origin/main || true)
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 4
+            done
+            exit 1
+          fi
+
+  pattern_scanners_sync:
+    name: 3. Chart, Channel, Triangle & SMC Patterns Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ohlcv_5y_cache.pkl
+            ohlcv_cache.pkl
+            ipo_new_ohlcv_cache.pkl
+          key: patterns-ohlcv-${{ github.run_id }}
+          restore-keys: |
+            patterns-ohlcv-
+            ohlcv-caches-
+      - run: pip install -r requirements.txt
+      - name: Run All Pattern Scanners
+        run: python run_all_patterns.py
+      - name: Push Pattern Data to Main
+        run: |
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          for f in public/*.json; do
+            case "$f" in
+              public/results.json|public/ledger.json|public/breadth.json|public/breadth_history.json|public/sector_lab.json|public/sector_race.json|public/sector_inflection.json|public/industry_pulse.json|public/ipo_base_data.json) ;;
+              *) if [ -f "$f" ]; then git add "$f"; fi ;;
+            esac
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): sync all chart & technical pattern JSONs"
+            for i in 1 2 3 4 5 6; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort || true; git merge -X ours --no-edit origin/main || true)
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 4
+            done
+            exit 1
+          fi

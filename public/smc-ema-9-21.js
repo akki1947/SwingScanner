@@ -66,7 +66,7 @@ e("td", { style: { padding: "10px 12px", fontFamily: "Consolas,monospace", color
 e("td", { style: { padding: "10px 12px", fontFamily: "Consolas,monospace", color: "#34d399" } }, "Rs " + s.target),
 e("td", { style: { padding: "10px 12px", fontWeight: 700 } }, s.rr_ratio + "R"),
 e("td", { style: { padding: "10px 12px", fontSize: "12px", color: "#cbd5e1" } }, s.footprint),
-e("td", { style: { padding: "10px 12px" } }, e("a", { href: "https://www." + "https://tradingview.com" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer", style: { color: "#38bdf8", textDecoration: "none", fontWeight: 700 } }, "TV"))
+e("td", { style: { padding: "10px 12px" } }, e("a", { href: "https://www.tradingview.com/chart/?symbol=NSE%3A" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer", style: { color: "#38bdf8", textDecoration: "none", fontWeight: 700 } }, "TV"))
 );
 })
 )

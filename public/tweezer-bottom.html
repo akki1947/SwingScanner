@@ -132,7 +132,7 @@ tr.sel td{background:#172033}
       var scCls = Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md";
       var sel = idx === selIdx ? " class=\"sel\"" : "";
       return "<tr data-i=\"" + idx + "\"" + sel + ">" +
-        "<td><a class=\"sym\" href=\"https://www." + "https://tradingview.com" + encodeURIComponent(r.ticker) + "\" target=\"_blank\" rel=\"noopener noreferrer\" data-sym=\"" + r.ticker + "\">" + r.ticker + "</a></td>" +
+        "<td><a class=\"sym\" href=\"https://www.tradingview.com/chart/?symbol=NSE%3A" + encodeURIComponent(r.ticker) + "\" target=\"_blank\" rel=\"noopener noreferrer\" data-sym=\"" + r.ticker + "\">" + r.ticker + "</a></td>" +
         "<td>" + (r.sector || "OTHER") + "</td>" +
         "<td class=\"num\"><span class=\"" + scCls + "\">" + r.signal_score + "</span></td>" +
         "<td>" + (r.market_structure || "-") + "</td>" +

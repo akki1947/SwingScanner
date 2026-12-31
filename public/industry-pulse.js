@@ -326,7 +326,7 @@ e("tbody", null,
 (selected.stocks || new Array()).map(function(s){
 var smaLbl = (s.ab20 && s.ab50) ? "20+ & 50+" : (s.ab20 ? "20+" : (s.ab50 ? "50+" : "Below"));
 return e("tr", {key: s.ticker},
-e("td", null, e("a", {className: "stk-link", href: "https://www." + "https://tradingview.com" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer" }, s.ticker)),
+e("td", null, e("a", {className: "stk-link", href: "https://www.tradingview.com/chart/?symbol=NSE%3A" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer" }, s.ticker)),
 e("td", {className: "num"}, Number(s.close || 0).toFixed(2)),
 e("td", {className: "num", style: {fontSize: "11px", color: (s.ab20 && s.ab50) ? "#6ee7b7" : "#94a3b8"}}, smaLbl),
 e("td", {className: "num"}, e("span", {className: "pill-ret", style: retStyle(s.r1d)}, fmtPct(s.r1d))),

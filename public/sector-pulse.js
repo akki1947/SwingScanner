@@ -277,7 +277,7 @@ e("tbody", null,
 (selected.stocks || new Array()).map(function(st){
 var smaLbl = (st.ab20 && st.ab50) ? "20+ & 50+" : (st.ab20 ? "20+" : (st.ab50 ? "50+" : "Below"));
 return e("tr", {key: st.ticker},
-e("td", null, e("a", {className: "stk-link", href: "nseindia.in", target: "_blank", rel: "noopener"}, st.ticker)),
+e("td", null, e("a", {className: "stk-link", href: "https://www." + "https://tradingview.com" + encodeURIComponent(st.ticker), target: "_blank", rel: "noopener noreferrer" }, st.ticker)),
 e("td", null, Number(st.close || 0).toFixed(2)),
 e("td", {style: {fontSize: "11px", color: (st.ab20 && st.ab50) ? "#6ee7b7" : "#94a3b8"}}, smaLbl),
 e("td", null, e("span", {className: "pill-ret", style: retStyle(st.r1d)}, fmtPct1(st.r1d))),

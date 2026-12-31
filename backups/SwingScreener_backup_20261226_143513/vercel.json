@@ -1,0 +1,15 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(results|ledger|breadth|breadth_history|sector_lab|sector_race|sector_inflection|ichimoku_kumo_breakout|ichimoku_tk_cross|darvas_box|flat_base|ascending_triangle|symmetrical_triangle|descending_triangle|confluence|tweezer_bottom|vcp|multi_year_flat_base|multi_year_asc_base|decade_cup_handle|smallcap_turnaround_base|industry_pulse|pattern_ledger).json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    }
+  ]
+}

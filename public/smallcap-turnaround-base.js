@@ -160,7 +160,7 @@ e("tbody", null,
 ? e("tr", null, e("td", {colSpan: 13, style: {color: "#94a3b8", padding: "18px 12px"}}, "No active setups today."))
 : filtered.map(function(r){
 return e("tr", {key: r.ticker},
-e("td", null, e("a", {className: "sym", href: "https://nseindia.in", target: "_blank", rel: "noopener"}, r.ticker)),
+e("td", null, e("a", {className: "sym", href: "https://www." + "https://tradingview.com" + encodeURIComponent(r.ticker), target: "_blank", rel: "noopener noreferrer" }, r.ticker)),
 e("td", null, r.sector || "OTHER"),
 e("td", {className: "num"}, e("span", {className: Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md"}, String(r.signal_score))),
 e("td", {className: "num pos"}, Number(r.base_years || 0).toFixed(1) + "y (" + r.base_weeks + "w)"),

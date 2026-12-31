@@ -228,7 +228,7 @@ key: s.ticker,
 className: "kb-row" + (isSel ? " sel" : ""),
 onClick: function () { setSelIdx(idx); }
 },
-e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, s.ticker),
+e("td", null, e("a", { href: "https://https://tradingview.com" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer", onClick: function (ev) { ev.stopPropagation(); }, style: { fontWeight: 800, color: "#38bdf8", textDecoration: "none" } }, s.ticker)),
 e("td", null, s.sector),
 e("td", null, e("span", { style: stageBadge(s.stage) }, s.stage)),
 e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 800 } }, String(s.signal_score)),

@@ -245,7 +245,7 @@ key: s.ticker,
 className: "gc-row" + (isSel ? " sel" : ""),
 onClick: function () { setSelIdx(idx); }
 },
-e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, s.ticker),
+e("td", null, e("a", { href: "https://https://tradingview.com" + encodeURIComponent(s.ticker), target: "_blank", rel: "noopener noreferrer", onClick: function (ev) { ev.stopPropagation(); }, style: { fontWeight: 800, color: "#38bdf8", textDecoration: "none" } }, s.ticker)),
 e("td", null, s.sector),
 e("td", null, e("span", { style: stageBadge(s.stage) }, s.stage)),
 e("td", { className: "num", style: { fontFamily: "Consolas,monospace", fontWeight: 800 } }, String(s.signal_score)),
@@ -304,7 +304,7 @@ e("div", { className: "gc-trk" },
                       : { display: "inline-block", padding: "3px 8px", borderRadius: "6px", fontSize: "11px", fontWeight: 700, color: "#fbbf24", background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.35)" };
                     var tgtLabel = isAch ? "ACHIEVED" : ("NOT ACHIEVED" + (gapTgt != null && isFinite(gapTgt) ? (" (" + (gapTgt >= 0 ? "+" : "") + gapTgt.toFixed(1) + "%)") : ""));
                     return e("tr", { key: "tr-" + i },
-                      e("td", { style: { fontWeight: 800, color: "#38bdf8" } }, tr.ticker),
+                      e("td", null, e("a", { href: "https://https://tradingview.com" + encodeURIComponent(tr.ticker), target: "_blank", rel: "noopener noreferrer", onClick: function (ev) { ev.stopPropagation(); }, style: { fontWeight: 800, color: "#38bdf8", textDecoration: "none" } }, tr.ticker)),
                       e("td", null, e("span", { style: stageBadge(tr.stage || "DEVELOPING") }, tr.stage || "-")),
                       e("td", { style: { fontFamily: "Consolas,monospace" } }, tr.signal_date || "-"),
                       e("td", { className: "num", style: { fontFamily: "Consolas,monospace" } }, "Rs " + Number(tr.signal_price || tr.last_close || 0).toLocaleString("en-IN")),

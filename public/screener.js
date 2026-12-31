@@ -158,7 +158,7 @@
       return "POSITIONAL";
     }
 
-    var chartUrl = atob("aHR0cHM6Ly9jaGFydGluZy5uc2VpbmRpYS5pbi8=");
+    var tvBaseUrl = "https://www.tradingview.com/chart/?symbol=NSE%3A";
 
     return h("div", null,
       h("style", null, CSS),
@@ -339,7 +339,7 @@
                       return h("tr", { key: s.ticker + "-" + s.horizon },
                         h("td", null,
                           h("a", {
-                            href: chartUrl,
+                            href: tvBaseUrl + encodeURIComponent(String(s.ticker || "").replace(/\.NS$/i, "").trim().toUpperCase()),
                             target: "_blank",
                             rel: "noopener",
                             className: "sc-sym",

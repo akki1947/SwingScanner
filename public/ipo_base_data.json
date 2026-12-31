@@ -2,9 +2,9 @@
   "updated_at": "2026-12-31 04:57 IST",
   "source": "NSE EQUITY_L.csv + SwingScreener OHLCV",
   "universe_counts": {
-    "total_listings_indexed": 2476,
-    "recent_ipo_2m": 32,
-    "young_ipo_12m": 103
+    "total_listings_indexed": 2637,
+    "recent_ipo_2m": 47,
+    "young_ipo_12m": 171
   },
   "recent_1d": [
     {
@@ -161,20 +161,22 @@
     },
     {
       "symbol": "CARLINDIA",
-      "sector": "NSE Mainboard",
+      "sector": "Consumer & Retail",
       "listing_date": "2026-12-24",
       "listing_days": 5,
       "calendar_days": 7,
       "close": 425.0,
       "institutional_pass": true,
-      "gate_note": "NSE Issue Price",
-      "status": "NEW_LISTING",
-      "action_flag": "WATCH",
-      "base_depth_pct": 0.0,
-      "pivot": 425.0,
-      "stop": 401.62,
-      "target": 471.75,
-      "vol_contraction": 1.0,
+      "gate_note": "OK",
+      "ipo_type": "Main Board",
+      "cap_category": "Large Cap",
+      "status": "READY",
+      "action_flag": "BUY",
+      "base_depth_pct": -2.8,
+      "pivot": 526.0,
+      "stop": 485.35,
+      "target": 563.05,
+      "vol_contraction": 0.15,
       "issue_price": 425.0,
       "issue_gain_pct": 0.0
     },
@@ -294,20 +296,22 @@
     },
     {
       "symbol": "FIBE",
-      "sector": "NSE Mainboard",
+      "sector": "Financials",
       "listing_date": "2026-12-17",
       "listing_days": 10,
       "calendar_days": 14,
       "close": 179.0,
       "institutional_pass": true,
-      "gate_note": "NSE Issue Price",
-      "status": "NEW_LISTING",
-      "action_flag": "WATCH",
-      "base_depth_pct": 0.0,
-      "pivot": 179.0,
-      "stop": 169.16,
-      "target": 198.69,
-      "vol_contraction": 1.0,
+      "gate_note": "OK",
+      "ipo_type": "Main Board",
+      "cap_category": "Large Cap",
+      "status": "READY",
+      "action_flag": "BUY",
+      "base_depth_pct": 3.0,
+      "pivot": 214.5,
+      "stop": 208.71,
+      "target": 245.16,
+      "vol_contraction": 0.07,
       "issue_price": 179.0,
       "issue_gain_pct": 0.0
     },
@@ -370,20 +374,22 @@
     },
     {
       "symbol": "MILEGEARS",
-      "sector": "NSE Mainboard",
+      "sector": "Industrials & Auto",
       "listing_date": "2026-12-15",
       "listing_days": 11,
       "calendar_days": 16,
       "close": 222.0,
       "institutional_pass": true,
-      "gate_note": "NSE Issue Price",
-      "status": "NEW_LISTING",
-      "action_flag": "WATCH",
-      "base_depth_pct": 0.0,
-      "pivot": 222.0,
-      "stop": 209.79,
-      "target": 246.42,
-      "vol_contraction": 1.0,
+      "gate_note": "OK",
+      "ipo_type": "Main Board",
+      "cap_category": "Large Cap",
+      "status": "READY",
+      "action_flag": "BUY",
+      "base_depth_pct": -1.8,
+      "pivot": 272.0,
+      "stop": 252.47,
+      "target": 296.54,
+      "vol_contraction": 0.39,
       "issue_price": 222.0,
       "issue_gain_pct": 0.0
     },
@@ -503,7 +509,7 @@
     },
     {
       "symbol": "MONOMARK",
-      "sector": "NSE Mainboard",
+      "sector": "Industrials & Auto",
       "listing_date": "2026-12-09",
       "listing_days": 16,
       "calendar_days": 22,
@@ -1875,22 +1881,33 @@
     },
     {
       "symbol": "MILKYMIST",
-      "sector": "NSE Mainboard",
+      "sector": "Consumer & Retail",
       "listing_date": "2026-08-18",
       "listing_days": 90,
       "calendar_days": 135,
       "close": 310.65,
       "institutional_pass": true,
       "gate_note": "OK",
-      "status": "WATCHLIST",
-      "action_flag": "AVOID",
-      "base_depth_pct": -16.5,
+      "ipo_type": "Main Board",
+      "cap_category": "Mid Cap",
+      "status": "FORMING",
+      "action_flag": "WATCH",
+      "base_depth_pct": -12.9,
       "pivot": 372.0,
-      "stop": 293.56,
-      "target": 344.83,
+      "stop": 306.32,
+      "target": 359.81,
       "vol_contraction": 0.01,
       "issue_price": 140.0,
-      "issue_gain_pct": 121.9
+      "issue_gain_pct": 131.5,
+      "perf_history": {
+        "1D": 3.91,
+        "1W": 4.03,
+        "1M": -10.49,
+        "3M": 6.63,
+        "6M": null,
+        "1Y": null,
+        "SINCE_ISSUE": 131.54
+      }
     },
     {
       "symbol": "TECHNOCRAF",
@@ -1950,8 +1967,38 @@
       "issue_gain_pct": -34.2
     },
     {
-      "symbol": "MVELECTRO",
-      "sector": "NSE Mainboard",
+      "symbol": "MOLBIO",
+      "sector": "Healthcare & Pharma",
+      "listing_date": "2026-08-17",
+      "listing_days": 99,
+      "calendar_days": 136,
+      "close": 1463.6,
+      "institutional_pass": true,
+      "gate_note": "OK",
+      "ipo_type": "Main Board",
+      "cap_category": "Large Cap",
+      "status": "FORMING",
+      "action_flag": "WATCH",
+      "base_depth_pct": -13.2,
+      "pivot": 1686.8,
+      "stop": 1383.1,
+      "target": 1624.6,
+      "vol_contraction": 0.05,
+      "issue_price": 807.0,
+      "issue_gain_pct": 81.4,
+      "perf_history": {
+        "1D": 1.06,
+        "1W": -2.24,
+        "1M": 0.99,
+        "3M": -2.65,
+        "6M": null,
+        "1Y": null,
+        "SINCE_ISSUE": 81.36
+      }
+    },
+    {
+      "symbol": "JNPR",
+      "sector": "Energy, Realty & Infra",
       "listing_date": "2026-08-06",
       "listing_days": 98,
       "calendar_days": 147,
@@ -2566,6 +2613,8 @@
       "close": 28.08,
       "institutional_pass": false,
       "gate_note": "Price < Rs 100",
+      "ipo_type": "Main Board",
+      "cap_category": "Small Cap",
       "status": "WATCHLIST",
       "action_flag": "AVOID",
       "base_depth_pct": -37.7,
@@ -2615,5 +2664,88 @@
       "issue_gain_pct": null
     }
   ],
+  "summary_dashboard": {
+    "overall": {
+      "total": 133,
+      "winners": 83,
+      "losers": 50,
+      "win_pct": 62.4,
+      "loss_pct": 37.6
+    },
+    "nifty_perf": {
+      "1D": -0.51,
+      "1W": -1.18,
+      "1M": -1.35,
+      "3M": 9.53,
+      "6M": 5.01,
+      "1Y": -2.16
+    },
+    "sector_perf": {
+      "Consumer & Retail": {
+        "1D": 1.12,
+        "1W": -2.48,
+        "1M": -10.09,
+        "3M": -17.2,
+        "6M": -19.68,
+        "1Y": null
+      },
+      "Financials": {
+        "1D": 1.71,
+        "1W": -1.02,
+        "1M": -7.24,
+        "3M": -17.25,
+        "6M": -13.54,
+        "1Y": null
+      },
+      "Industrials & Auto": {
+        "1D": 1.25,
+        "1W": -2.82,
+        "1M": -2.97,
+        "3M": -11.07,
+        "6M": -2.46,
+        "1Y": null
+      },
+      "Healthcare & Pharma": {
+        "1D": 0.89,
+        "1W": 0.75,
+        "1M": 5.46,
+        "3M": 8.24,
+        "6M": -23.84,
+        "1Y": null
+      },
+      "Materials & Chemicals": {
+        "1D": 0.23,
+        "1W": -7.21,
+        "1M": -10.36,
+        "3M": -10.34,
+        "6M": 13.99,
+        "1Y": null
+      },
+      "IT & Digital": {
+        "1D": 2.2,
+        "1W": -0.55,
+        "1M": -2.54,
+        "3M": -4.18,
+        "6M": -6.86,
+        "1Y": null
+      },
+      "Energy, Realty & Infra": {
+        "1D": 0.95,
+        "1W": -2.68,
+        "1M": -6.29,
+        "3M": -10.07,
+        "6M": -16.21,
+        "1Y": null
+      },
+      "Industrials & Other": {
+        "1D": 1.43,
+        "1W": -0.31,
+        "1M": -3.05,
+        "3M": 19.87,
+        "6M": null,
+        "1Y": null
+      }
+    }
+  },
   "backtest": {}
 }

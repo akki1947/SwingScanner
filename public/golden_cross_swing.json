@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 04:56 AM IST",
+  "updated_ist": "31 Dec 2026, 10:18 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Golden Cross Pullback",
@@ -12,50 +12,50 @@
     "rejected": 0
   },
   "study": {
-    "trades": 4,
-    "win_rate": 50.0,
-    "avg_net_pct": -0.57,
-    "profit_factor": 0.3
+    "trades": 27,
+    "win_rate": 81.5,
+    "avg_net_pct": 1.45,
+    "profit_factor": 4.44
   },
   "setups": [
     {
       "pattern": "Golden Cross Pullback",
       "stage": "DEVELOPING",
-      "signal_score": 81,
-      "quality_score": 81,
+      "signal_score": 92,
+      "quality_score": 92,
       "tier": "HIGH",
-      "sma50": 5147.86,
-      "sma200": 4636.94,
-      "sma10": 5599.65,
-      "rsi2": 3.6,
-      "prior_run_pct": 14.2,
-      "pullback_pct": 9.7,
-      "turnover_cr": 617.8,
-      "vol_ratio": 1.36,
-      "close": 5452.0,
-      "entry": 5603.6,
-      "mid_stop": 5155.31,
-      "target": 6135.94,
+      "sma50": 10191.55,
+      "sma200": 8131.06,
+      "sma10": 11770.0,
+      "rsi2": 3.4,
+      "prior_run_pct": 32.9,
+      "pullback_pct": 9.8,
+      "turnover_cr": 190.0,
+      "vol_ratio": 2.32,
+      "close": 11193.0,
+      "entry": 11651.64,
+      "mid_stop": 10719.51,
+      "target": 12758.55,
       "risk_pct": 8.0,
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Golden Cross Regime: SMA-50 (Rs.5,147.86) > SMA-200 (Rs.4,636.94) | 52W High >= 88%",
-        "Connors RSI(2) Capitulation: RSI(2)=3.6 after -4.8% 3D profit-booking dip",
-        "Volume-Supported Reversal: Trigger Vol 1.36x 20D avg | CLV -0.37 | Turnover Rs.618 Cr/d",
-        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.5,599.65) + BE Trail, 50% Runner to Rs.6,135.94 (+9.5%)"
+        "Golden Cross Regime: SMA-50 (Rs.10,191.55) > SMA-200 (Rs.8,131.06) | 52W High >= 88%",
+        "Connors RSI(2) Capitulation: RSI(2)=3.4 after -6.0% 3D profit-booking dip",
+        "Volume-Supported Reversal: Trigger Vol 2.32x 20D avg | CLV -0.21 | Turnover Rs.190 Cr/d",
+        "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.11,770.00) + BE Trail, 50% Runner to Rs.12,758.55 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Awaiting bullish green reversal close above Rs.5,452.00 on >=1.20x volume"
+        "Awaiting bullish green reversal close above Rs.11,193.00 on >=1.20x volume"
       ],
-      "invalidation": "Daily close below stop Rs.5,155.31 (-8.0%) invalidates swing snapback setup.",
-      "ticker": "HAL",
+      "invalidation": "Daily close below stop Rs.10,719.51 (-8.0%) invalidates swing snapback setup.",
+      "ticker": "NAVINFLUOR",
       "exchange": "NSE",
-      "sector": "INFRA",
-      "rs_rank": 88,
-      "roe": 24.0,
-      "box_end_date": "2026-12-29",
-      "gap_open_pct": -0.83
+      "sector": "OTHER",
+      "rs_rank": 97,
+      "roe": 0.0,
+      "box_end_date": "2026-12-31",
+      "gap_open_pct": -0.21
     }
   ]
 }

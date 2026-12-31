@@ -1,14 +1,14 @@
 {
-  "updated_ist": "31 Dec 2026, 04:56 AM IST",
+  "updated_ist": "31 Dec 2026, 10:18 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Bullish Kumo Cloud Breakout",
   "summary": {
-    "total": 2,
+    "total": 0,
     "confirmed": 0,
-    "developing": 2,
+    "developing": 0,
     "fresh_breakout": 0,
-    "near_breakout": 2,
+    "near_breakout": 0,
     "rejected": 0
   },
   "study": {
@@ -17,84 +17,5 @@
     "avg_net_pct": 1.57,
     "profit_factor": 2.31
   },
-  "setups": [
-    {
-      "pattern": "Bullish Kumo Breakout",
-      "stage": "DEVELOPING",
-      "signal_score": 94,
-      "quality_score": 94,
-      "tier": "HIGH",
-      "kumo_top": 3994.35,
-      "kumo_bottom": 3699.6,
-      "kumo_thick_pct": 6.56,
-      "tenkan": 4579.55,
-      "kijun": 4408.5,
-      "future_span_a": 4494.03,
-      "future_span_b": 4040.1,
-      "vol_ratio": 0.43,
-      "close": 4492.7,
-      "entry": 4579.55,
-      "mid_stop": 4281.88,
-      "target": 5219.54,
-      "risk_pct": 6.5,
-      "reward_pct": 13.97,
-      "rr_ratio": 1.95,
-      "present_confirmations": [
-        "Above Kumo Cloud: Top Rs.3,994.35 (Base Rs.3,699.60, thickness 6.6%)",
-        "Kijun-sen Support (4,408.50) defended with dry-up volume (0.43x 20D avg)",
-        "Future Kumo Bullish: Span A (4,494.03) > Span B (4,040.10)",
-        "Stage-2 Leader: 63D Return +40.7% within 10% of 52W High (Tenkan > Kijun)"
-      ],
-      "missing_confirmations": [
-        "Awaiting bullish green bounce candle above Tenkan Rs.4,579.55"
-      ],
-      "invalidation": "Daily close below Kumo Base stop Rs.4,281.88 (-6.5%) invalidates Kumo trend.",
-      "ticker": "LTTS",
-      "exchange": "NSE",
-      "sector": "IT",
-      "rs_rank": 99,
-      "roe": 0.0,
-      "box_end_date": "2026-12-29",
-      "gap_open_pct": -0.1
-    },
-    {
-      "pattern": "Bullish Kumo Breakout",
-      "stage": "DEVELOPING",
-      "signal_score": 87,
-      "quality_score": 87,
-      "tier": "HIGH",
-      "kumo_top": 173.84,
-      "kumo_bottom": 167.33,
-      "kumo_thick_pct": 3.3,
-      "tenkan": 199.35,
-      "kijun": 193.59,
-      "future_span_a": 196.47,
-      "future_span_b": 180.3,
-      "vol_ratio": 0.12,
-      "close": 197.48,
-      "entry": 199.35,
-      "mid_stop": 186.39,
-      "target": 227.21,
-      "risk_pct": 6.5,
-      "reward_pct": 13.98,
-      "rr_ratio": 1.95,
-      "present_confirmations": [
-        "Above Kumo Cloud: Top Rs.173.84 (Base Rs.167.33, thickness 3.3%)",
-        "Kijun-sen Support (193.59) defended with dry-up volume (0.12x 20D avg)",
-        "Future Kumo Bullish: Span A (196.47) > Span B (180.30)",
-        "Stage-2 Leader: 63D Return +20.4% within 10% of 52W High (Tenkan > Kijun)"
-      ],
-      "missing_confirmations": [
-        "Awaiting bullish green bounce candle above Tenkan Rs.199.35"
-      ],
-      "invalidation": "Daily close below Kumo Base stop Rs.186.39 (-6.5%) invalidates Kumo trend.",
-      "ticker": "ITCHOTELS",
-      "exchange": "NSE",
-      "sector": "FMCG",
-      "rs_rank": 93,
-      "roe": 0.0,
-      "box_end_date": "2026-12-29",
-      "gap_open_pct": -0.2
-    }
-  ]
+  "setups": []
 }

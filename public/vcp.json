@@ -1,57 +1,23 @@
 {
-  "updated_ist": "31 Dec 2026, 04:56 AM IST",
+  "updated_ist": "31 Dec 2026, 10:18 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Candle Pattern",
   "subcategory": "VCP Tightening Pivot",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
-    "strong_80_plus": 1,
-    "near_breakout": 1,
+    "developing": 0,
+    "strong_80_plus": 0,
+    "near_breakout": 0,
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 4,
-    "win_rate": 75.0,
-    "avg_return_pct": 6.35,
-    "avg_net_pct": 6.35,
-    "profit_factor": 4949.24,
+    "trades": 1,
+    "win_rate": 100.0,
+    "avg_return_pct": 7.46,
+    "avg_net_pct": 7.46,
+    "profit_factor": 99.0,
     "cost_pct": 0.45
   },
-  "setups": [
-    {
-      "ticker": "ICICIBANK",
-      "exchange": "NSE",
-      "sector": "BANKING",
-      "rs_rank": 94,
-      "roe": 0.0,
-      "quality_score": 84,
-      "box_end_date": "2026-12-29",
-      "pattern": "VCP Tightening Pivot",
-      "stage": "DEVELOPING",
-      "vcp_stage": "STAGE 5 PIVOT COIL",
-      "signal_score": 84,
-      "base_days": 30,
-      "base_depth_pct": 7.1,
-      "atr_contraction": 0.66,
-      "vol_dryup": 0.66,
-      "pivot": 1685.1,
-      "base_low": 1566.1,
-      "rsi": 55.0,
-      "vol_ratio": 0.84,
-      "dvp": 0.17,
-      "close": 1642.1,
-      "entry": 1686.79,
-      "mid_stop": 1628.84,
-      "tp1": 1765.02,
-      "tp2": 1825.87,
-      "target": 1825.87,
-      "tp3": 1872.23,
-      "risk_pct": 3.44,
-      "reward_pct": 8.25,
-      "rr_ratio": 2.01,
-      "gap_open_pct": 0.24
-    }
-  ]
+  "setups": []
 }

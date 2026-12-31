@@ -1,14 +1,14 @@
 {
-  "updated_ist": "31 Dec 2026, 04:56 AM IST",
+  "updated_ist": "31 Dec 2026, 10:18 PM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Kijun-sen Bounce",
   "summary": {
-    "total": 1,
+    "total": 0,
     "confirmed": 0,
-    "developing": 1,
+    "developing": 0,
     "fresh_breakout": 0,
-    "near_breakout": 1,
+    "near_breakout": 0,
     "rejected": 0
   },
   "study": {
@@ -17,46 +17,5 @@
     "avg_net_pct": 2.45,
     "profit_factor": 2.52
   },
-  "setups": [
-    {
-      "pattern": "Kijun-sen Bounce",
-      "stage": "DEVELOPING",
-      "signal_score": 88,
-      "quality_score": 88,
-      "tier": "HIGH",
-      "kumo_top": 1516.5,
-      "kumo_bottom": 1453.5,
-      "kumo_thick_pct": 3.84,
-      "tenkan": 1636.8,
-      "kijun": 1635.0,
-      "kj_dist_pct": 0.43,
-      "future_span_a": 1635.9,
-      "future_span_b": 1507.25,
-      "vol_ratio": 0.84,
-      "close": 1642.1,
-      "entry": 1642.1,
-      "mid_stop": 1594.68,
-      "target": 1755.91,
-      "risk_pct": 2.89,
-      "reward_pct": 6.93,
-      "rr_ratio": 1.94,
-      "present_confirmations": [
-        "Kijun-sen (26) Support Defense: Rs.1,635.00 (Close +0.43% above rising Kijun)",
-        "Tenkan-sen (9) Reclaim: Close Rs.1,642.10 >= Tenkan Rs.1,636.80 above Kumo Top Rs.1,516.50",
-        "Volume Dry-Up on Pullback: 0.48x 20D avg | Future Kumo Bullish",
-        "Stage-2 Leader: 63D Return +23.0% within 8% of 52W High (Tenkan > Kijun)"
-      ],
-      "missing_confirmations": [
-        "Awaiting bullish green bounce candle closing above Tenkan Rs.1,636.80"
-      ],
-      "invalidation": "Daily close below Kijun/ATR stop Rs.1,594.68 (-2.9%) invalidates bounce.",
-      "ticker": "ICICIBANK",
-      "exchange": "NSE",
-      "sector": "BANKING",
-      "rs_rank": 94,
-      "roe": 0.0,
-      "box_end_date": "2026-12-29",
-      "gap_open_pct": 0.24
-    }
-  ]
+  "setups": []
 }

@@ -116,7 +116,7 @@ td{padding:9px 10px;border-bottom:1px solid #1a1a1a;color:#e5e7eb}
       var bCls=out==="EXPIRED"?"b-exp":(!isClosed?"b-open":(pct>0?"b-win":"b-loss"));
       var ft=String(r.follow_through||"PENDING").split("_").join(" ");
       return "<tr>"+
-        "<td><a class=sym href=https://nseindia.in target=_blank rel=noopener data-s="+r.ticker+">"+r.ticker+"</a></td>"+
+        "<td><a class=sym href="https://www.tradingview.com/chart/?symbol=NSE%3A" + encodeURIComponent(r.ticker) + "\" target=\"_blank\" rel=\"noopener noreferrer\" data-s=\"" + r.ticker + "\"">"+r.ticker+"</a></td>"+
         "<td>"+r.pattern+"</td>"+
         "<td>"+r.stage+"</td>"+
         "<td>"+r.signal_date+"</td>"+

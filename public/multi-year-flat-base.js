@@ -27,7 +27,7 @@
     }
     tb.innerHTML = xs.map(function(r){
       var scCls = Number(r.signal_score) >= 80 ? "sc-hi" : "sc-md";
-      var symA = L + "a class=sym href='https://nseindia.in' target=_blank rel=noopener data-sym=" + r.ticker + G + r.ticker + L + "/a" + G;
+      var symA = L + "a class=sym href='https://www.tradingview.com/chart/?symbol=NSE%3A' target=_blank rel=noopener data-sym=" + r.ticker + G + r.ticker + L + "/a" + G;
       var scSp = L + "span class=" + scCls + G + r.signal_score + L + "/span" + G;
       var stSp = L + "span class=st-" + r.stage + G + r.stage + L + "/span" + G;
       var roeTxt = Number(r.roe || 0) > 0 ? (Number(r.roe).toFixed(1) + "%") : "PASS";

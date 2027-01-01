@@ -1,13 +1,13 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Strategic Scan",
   "subcategory": "Decade Cup & Handle",
   "summary": {
-    "total": 0,
+    "total": 1,
     "confirmed": 0,
-    "developing": 0,
-    "near_breakout": 0,
+    "developing": 1,
+    "near_breakout": 1,
     "fresh_breakout": 0
   },
   "study": {
@@ -39,5 +39,43 @@
       }
     ]
   },
-  "setups": []
+  "setups": [
+    {
+      "stage": "DEVELOPING",
+      "sub_stage": "HANDLE APEX COIL",
+      "signal_score": 78,
+      "quality_score": 78,
+      "base_weeks": 104,
+      "base_years": 2.0,
+      "cup_weeks": 99,
+      "handle_weeks": 5,
+      "box_days": 520,
+      "cup_depth_pct": 36.1,
+      "handle_depth_pct": 11.5,
+      "box_height_pct": 36.1,
+      "vol_dry_ratio": 0.96,
+      "cup_low": 565.0,
+      "handle_low": 819.0,
+      "box_top": 934.1,
+      "box_bottom": 819.0,
+      "close": 925.3,
+      "entry": 935.03,
+      "mid_stop": 813.48,
+      "tp1": 1009.83,
+      "tp2": 1122.04,
+      "target": 1122.04,
+      "rr_ratio": 1.45,
+      "rvol": 1.19,
+      "roe": 0.0,
+      "roce": 0.0,
+      "mcap_cr": 0.0,
+      "box_start_date": "2025-01-03",
+      "box_end_date": "2027-01-01",
+      "ticker": "INDHOTEL",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "rs_rank": 79,
+      "pattern": "Decade Cup & Handle"
+    }
+  ]
 }

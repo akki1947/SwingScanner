@@ -1,10 +1,10 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "cost_pct": 0.45,
   "max_hold_bars": 20,
   "summary": {
-    "total": 713,
-    "open": 135,
+    "total": 716,
+    "open": 138,
     "closed": 578,
     "win_rate": 58.8,
     "avg_return_pct": -0.24
@@ -81,8 +81,8 @@
       "avg_return_pct": -2.29
     },
     "Multi-Layer Confluence": {
-      "total": 307,
-      "open": 26,
+      "total": 309,
+      "open": 28,
       "closed": 281,
       "win_rate": 56.2,
       "avg_return_pct": -0.43
@@ -116,8 +116,8 @@
       "avg_return_pct": 0.0
     },
     "Decade Cup & Handle": {
-      "total": 0,
-      "open": 0,
+      "total": 1,
+      "open": 1,
       "closed": 0,
       "win_rate": 0.0,
       "avg_return_pct": 0.0
@@ -3559,6 +3559,33 @@
       "pct_vs_sma200": 43.47
     },
     {
+      "id": "Multi-Layer Confluence|ANTHEM|2026-12-31",
+      "pattern": "Multi-Layer Confluence",
+      "ticker": "ANTHEM",
+      "exchange": "NSE",
+      "sector": "PHARMA",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-31",
+      "entry": 1091.09,
+      "stop": 1049.52,
+      "target": 1174.23,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "signal_price": 1063.5,
+      "last_close": 1063.5,
+      "quality_score": 82,
+      "gap_open_pct": 0.0,
+      "unrealized_pct": 0.0,
+      "pct_change_till_date": 0.0,
+      "target_achieved": false,
+      "target_gap_pct": 10.41,
+      "pct_vs_sma20": 1.64,
+      "pct_vs_sma50": 10.51,
+      "pct_vs_sma200": 27.13
+    },
+    {
       "id": "Multi-Layer Confluence|BALRAMCHIN|2026-12-31",
       "pattern": "Multi-Layer Confluence",
       "ticker": "BALRAMCHIN",
@@ -3584,6 +3611,33 @@
       "pct_vs_sma20": 3.31,
       "pct_vs_sma50": 5.11,
       "pct_vs_sma200": 14.81
+    },
+    {
+      "id": "Multi-Layer Confluence|BEML|2026-12-31",
+      "pattern": "Multi-Layer Confluence",
+      "ticker": "BEML",
+      "exchange": "NSE",
+      "sector": "INFRA",
+      "stage": "DEVELOPING",
+      "signal_date": "2026-12-31",
+      "entry": 2401.4,
+      "stop": 2275.3,
+      "target": 2653.6,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "signal_price": 2382.0,
+      "last_close": 2382.0,
+      "quality_score": 82,
+      "gap_open_pct": -0.4,
+      "unrealized_pct": 0.0,
+      "pct_change_till_date": 0.0,
+      "target_achieved": false,
+      "target_gap_pct": 11.4,
+      "pct_vs_sma20": -0.41,
+      "pct_vs_sma50": 8.79,
+      "pct_vs_sma200": 25.27
     },
     {
       "id": "Multi-Layer Confluence|CENTUM|2026-12-31",
@@ -3908,6 +3962,33 @@
       "pct_vs_sma20": -5.03,
       "pct_vs_sma50": -4.28,
       "pct_vs_sma200": -3.09
+    },
+    {
+      "id": "Decade Cup & Handle|INDHOTEL|2027-01-01",
+      "pattern": "Decade Cup & Handle",
+      "ticker": "INDHOTEL",
+      "exchange": "NSE",
+      "sector": "FMCG",
+      "stage": "DEVELOPING",
+      "signal_date": "2027-01-01",
+      "entry": 935.03,
+      "stop": 813.48,
+      "target": 1122.04,
+      "status": "OPEN",
+      "outcome": "OPEN",
+      "bars_held": 0,
+      "follow_through": "AWAITING_TRIGGER",
+      "signal_price": 925.3,
+      "last_close": 925.3,
+      "quality_score": 78,
+      "gap_open_pct": null,
+      "unrealized_pct": 0.0,
+      "pct_change_till_date": -0.0,
+      "target_achieved": false,
+      "target_gap_pct": 21.26,
+      "pct_vs_sma20": 2.29,
+      "pct_vs_sma50": 5.65,
+      "pct_vs_sma200": 25.77
     },
     {
       "id": "Multi-Layer Confluence|AEGISLOG|2023-01-09",

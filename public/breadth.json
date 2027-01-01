@@ -1,5 +1,5 @@
 {
-  "updated_ist": "02 Jan 2027, 12:02 AM IST",
+  "updated_ist": "02 Jan 2027, 12:27 AM IST",
   "session_mode": "EOD FINAL",
   "total_evaluated": 965,
   "rows": [
@@ -4772,16 +4772,6 @@
           "ab50": true
         },
         {
-          "ticker": "UNITDSPR",
-          "close": 1340.0,
-          "r1d": 2.33,
-          "r1w": -3.65,
-          "r1m": -8.53,
-          "r3m": -5.33,
-          "ab20": false,
-          "ab50": false
-        },
-        {
           "ticker": "URBANCO",
           "close": 204.36,
           "r1d": 2.33,
@@ -4790,6 +4780,16 @@
           "r3m": 26.77,
           "ab20": true,
           "ab50": true
+        },
+        {
+          "ticker": "UNITDSPR",
+          "close": 1340.0,
+          "r1d": 2.33,
+          "r1w": -3.65,
+          "r1m": -8.53,
+          "r3m": -5.33,
+          "ab20": false,
+          "ab50": false
         },
         {
           "ticker": "INDIAGLYCO",

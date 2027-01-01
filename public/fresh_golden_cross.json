@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Fresh Golden Cross",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 9,
-    "win_rate": 88.9,
-    "avg_net_pct": 2.55,
-    "profit_factor": 3.72
+    "trades": 2,
+    "win_rate": 100.0,
+    "avg_net_pct": 5.71,
+    "profit_factor": 11.42
   },
   "setups": [
     {
@@ -25,9 +25,9 @@
       "quality_score": 77,
       "tier": "MODERATE",
       "ema50": 128836.25,
-      "ema200": 130149.94,
+      "ema200": 130142.89,
       "sma10": 131610.0,
-      "spread_pct": -1.01,
+      "spread_pct": -1.0,
       "eta_days": 9,
       "rsi2": 99.0,
       "prior_run_pct": 9.4,
@@ -42,13 +42,13 @@
       "reward_pct": 9.5,
       "rr_ratio": 1.07,
       "present_confirmations": [
-        "Pre-Cross Convergence (ETA ~9d): EMA-50 Rs.128,836.25 closing on EMA-200 Rs.130,149.94 (-1.01%, +0.11%/d)",
-        "Early Base Positioning: Close Rs.135,025.00 is only +3.7% above EMA-200 (caught before crossover rally)",
+        "Pre-Cross Convergence (ETA ~9d): EMA-50 Rs.128,836.25 closing on EMA-200 Rs.130,142.89 (-1.00%, +0.11%/d)",
+        "Early Base Positioning: Close Rs.135,025.00 is only +3.8% above EMA-200 (caught before crossover rally)",
         "Clean 150-Session Base: No prior crossover in 6 months | Turnover Rs.40 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.131,610.00) + BE Trail, 50% Runner to Rs.148,192.04 (+9.5%)"
       ],
       "missing_confirmations": [
-        "Converging toward EMA-200 (ETA ~9d, spread -1.01%)"
+        "Converging toward EMA-200 (ETA ~9d, spread -1.00%)"
       ],
       "invalidation": "Daily close below stop Rs.124,508.38 (-8.0%) or EMA-50 turning down invalidates pre-cross setup.",
       "ticker": "MRF",

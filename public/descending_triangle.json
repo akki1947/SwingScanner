@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Descending Triangle",
@@ -12,9 +12,9 @@
     "fresh_breakout": 0
   },
   "study": {
-    "trades": 14,
-    "win_rate": 57.1,
-    "avg_return_pct": -0.58,
+    "trades": 11,
+    "win_rate": 63.6,
+    "avg_return_pct": 0.02,
     "cost_pct": 0.45
   },
   "setups": [
@@ -134,19 +134,19 @@
       "risk_pct": 4.73,
       "reward_pct": 8.67,
       "rr_ratio": 1.59,
-      "vol_ratio": 0.68,
+      "vol_ratio": 0.66,
       "gap_open_pct": 0.6,
       "vol_decay": 0.71,
       "atr_decay": 0.94,
       "prog_tight": 0.88,
       "rsi_val": 46.4,
       "up_down_ratio": 0.6,
-      "dvp": -0.08,
+      "dvp": -0.09,
       "vw_clv": 0.07,
       "rs_excess": -15.2,
       "dom_regime": "SUPPLY",
       "sub_stage": "FLOOR COIL",
-      "footprint": "FLOOR COIL | SUPPLY | DVP -0.08 | CLV +0.07 | VCP 0.71x | Apex 85%",
+      "footprint": "FLOOR COIL | SUPPLY | DVP -0.09 | CLV +0.07 | VCP 0.71x | Apex 85%",
       "geom_score": 100,
       "readiness_score": 60,
       "exec_score": 75,

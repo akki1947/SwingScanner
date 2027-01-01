@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Swing Trade",
   "subcategory": "Golden Cross Pullback",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 27,
-    "win_rate": 81.5,
-    "avg_net_pct": 1.45,
-    "profit_factor": 4.44
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.57,
+    "profit_factor": 0.3
   },
   "setups": [
     {
@@ -31,7 +31,7 @@
       "prior_run_pct": 32.9,
       "pullback_pct": 9.8,
       "turnover_cr": 190.0,
-      "vol_ratio": 2.32,
+      "vol_ratio": 2.28,
       "close": 11193.0,
       "entry": 11651.64,
       "mid_stop": 10719.51,
@@ -42,7 +42,7 @@
       "present_confirmations": [
         "Golden Cross Regime: SMA-50 (Rs.10,191.55) > SMA-200 (Rs.8,131.06) | 52W High >= 88%",
         "Connors RSI(2) Capitulation: RSI(2)=3.4 after -6.0% 3D profit-booking dip",
-        "Volume-Supported Reversal: Trigger Vol 2.32x 20D avg | CLV -0.21 | Turnover Rs.190 Cr/d",
+        "Volume-Supported Reversal: Trigger Vol 2.28x 20D avg | CLV -0.21 | Turnover Rs.190 Cr/d",
         "Hybrid Exit Plan: 50% Lock at Close > SMA-10 (Rs.11,770.00) + BE Trail, 50% Runner to Rs.12,758.55 (+9.5%)"
       ],
       "missing_confirmations": [

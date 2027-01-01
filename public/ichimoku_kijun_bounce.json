@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Ichimoku Cloud",
   "subcategory": "Kijun-sen Bounce",
@@ -12,10 +12,10 @@
     "rejected": 0
   },
   "study": {
-    "trades": 24,
-    "win_rate": 70.8,
-    "avg_net_pct": 2.45,
-    "profit_factor": 2.52
+    "trades": 23,
+    "win_rate": 69.6,
+    "avg_net_pct": 2.22,
+    "profit_factor": 2.32
   },
   "setups": []
 }

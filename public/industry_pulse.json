@@ -1,7 +1,7 @@
 {
-  "updated_ist": "31 Dec 2026, 10:10 PM IST",
+  "updated_ist": "02 Jan 2027, 12:27 AM IST",
   "session_mode": "EOD FINAL",
-  "evaluated_stocks": 964,
+  "evaluated_stocks": 965,
   "summary": {
     "industries_total": 25,
     "industries_up": 25,
@@ -2431,7 +2431,7 @@
         },
         {
           "ticker": "IRCTC",
-          "close": 431.8,
+          "close": 425.8,
           "r1d": 0.7,
           "r1w": 0.36,
           "r1m": -5.63,
@@ -5605,18 +5605,217 @@
       "rs": 60
     },
     {
+      "name": "Consumable Fuels",
+      "regime": "LAGGING",
+      "pct_sma20": 38.9,
+      "pct_sma50": 38.9,
+      "up": 13,
+      "total": 18,
+      "up_label": "13 of 18",
+      "up_pct": 72.2,
+      "ret_1d": 0.68,
+      "ret_1w": -0.81,
+      "ret_1m": -2.2,
+      "ret_3m": 0.06,
+      "green_all_4": false,
+      "red_all_4": false,
+      "stocks": [
+        {
+          "ticker": "MGL",
+          "close": 1109.6,
+          "r1d": 3.01,
+          "r1w": 0.09,
+          "r1m": 2.25,
+          "r3m": 5.8,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "ATGL",
+          "close": 454.2,
+          "r1d": 2.7,
+          "r1w": -7.78,
+          "r1m": -17.37,
+          "r3m": -23.59,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "AEGISLOG",
+          "close": 1660.6,
+          "r1d": 2.59,
+          "r1w": 5.5,
+          "r1m": 29.67,
+          "r3m": 26.95,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "GAIL",
+          "close": 182.26,
+          "r1d": 1.89,
+          "r1w": -0.24,
+          "r1m": -1.91,
+          "r3m": 8.6,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "CASTROLIND",
+          "close": 191.18,
+          "r1d": 1.27,
+          "r1w": 0.65,
+          "r1m": -0.2,
+          "r3m": -4.9,
+          "ab20": true,
+          "ab50": false
+        },
+        {
+          "ticker": "MRPL",
+          "close": 143.69,
+          "r1d": 1.18,
+          "r1w": -4.46,
+          "r1m": -12.5,
+          "r3m": -13.89,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "IGL",
+          "close": 141.01,
+          "r1d": 0.84,
+          "r1w": -3.91,
+          "r1m": -7.25,
+          "r3m": -0.67,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "RELIANCE",
+          "close": 1231.0,
+          "r1d": 0.84,
+          "r1w": -0.32,
+          "r1m": -10.09,
+          "r3m": 2.79,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "PETRONET",
+          "close": 336.95,
+          "r1d": 0.55,
+          "r1w": -0.71,
+          "r1m": 1.37,
+          "r3m": 18.87,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "COALINDIA",
+          "close": 387.0,
+          "r1d": 0.52,
+          "r1w": 1.2,
+          "r1m": -1.73,
+          "r3m": -6.04,
+          "ab20": true,
+          "ab50": false
+        },
+        {
+          "ticker": "IOC",
+          "close": 147.3,
+          "r1d": 0.5,
+          "r1w": 2.89,
+          "r1m": 4.72,
+          "r3m": 12.79,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "HINDPETRO",
+          "close": 396.0,
+          "r1d": 0.27,
+          "r1w": 1.21,
+          "r1m": 3.15,
+          "r3m": 15.64,
+          "ab20": true,
+          "ab50": true
+        },
+        {
+          "ticker": "OIL",
+          "close": 427.9,
+          "r1d": 0.02,
+          "r1w": 2.25,
+          "r1m": -3.1,
+          "r3m": -7.08,
+          "ab20": true,
+          "ab50": false
+        },
+        {
+          "ticker": "BPCL",
+          "close": 295.0,
+          "r1d": -0.34,
+          "r1w": 0.49,
+          "r1m": -2.51,
+          "r3m": -2.4,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "AEGISVOPAK",
+          "close": 311.75,
+          "r1d": -0.61,
+          "r1w": -2.58,
+          "r1m": 3.52,
+          "r3m": 4.42,
+          "ab20": false,
+          "ab50": true
+        },
+        {
+          "ticker": "BHARATCOAL",
+          "close": 27.19,
+          "r1d": -0.69,
+          "r1w": -5.88,
+          "r1m": -13.52,
+          "r3m": -16.36,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "ONGC",
+          "close": 217.33,
+          "r1d": -1.01,
+          "r1w": -0.26,
+          "r1m": -2.62,
+          "r3m": -2.18,
+          "ab20": false,
+          "ab50": false
+        },
+        {
+          "ticker": "CHENNPETRO",
+          "close": 1141.1,
+          "r1d": -1.37,
+          "r1w": -2.77,
+          "r1m": -11.43,
+          "r3m": -17.6,
+          "ab20": false,
+          "ab50": false
+        }
+      ],
+      "rs": 83
+    },
+    {
       "name": "Diversified Industrials",
       "regime": "LAGGING",
-      "pct_sma20": 20.6,
-      "pct_sma50": 20.6,
-      "up": 176,
-      "total": 277,
-      "up_label": "176 of 277",
-      "up_pct": 63.5,
-      "ret_1d": 0.69,
-      "ret_1w": -3.27,
-      "ret_1m": -6.81,
-      "ret_3m": -10.91,
+      "pct_sma20": 20.5,
+      "pct_sma50": 21.2,
+      "up": 177,
+      "total": 278,
+      "up_label": "177 of 278",
+      "up_pct": 63.7,
+      "ret_1d": 0.68,
+      "ret_1w": -3.24,
+      "ret_1m": -6.78,
+      "ret_3m": -10.87,
       "green_all_4": false,
       "red_all_4": false,
       "stocks": [
@@ -5867,16 +6066,6 @@
           "r1w": -6.82,
           "r1m": 0.25,
           "r3m": -7.91,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "ABMINTLLTD",
-          "close": 39.78,
-          "r1d": 3.57,
-          "r1w": -5.78,
-          "r1m": -3.09,
-          "r3m": -11.99,
           "ab20": false,
           "ab50": false
         },
@@ -6359,6 +6548,16 @@
           "r3m": -15.35,
           "ab20": false,
           "ab50": false
+        },
+        {
+          "ticker": "ARTEMISMED",
+          "close": 326.3,
+          "r1d": 1.84,
+          "r1w": -2.07,
+          "r1m": 0.46,
+          "r3m": -10.99,
+          "ab20": false,
+          "ab50": true
         },
         {
           "ticker": "AJOONI",
@@ -6921,6 +7120,16 @@
           "ab50": false
         },
         {
+          "ticker": "BAJAJNIV",
+          "close": 12607.0,
+          "r1d": 0.78,
+          "r1w": -1.76,
+          "r1m": -1.32,
+          "r3m": -1.54,
+          "ab20": false,
+          "ab50": true
+        },
+        {
           "ticker": "BLAL",
           "close": 150.48,
           "r1d": 0.77,
@@ -7381,6 +7590,16 @@
           "ab50": false
         },
         {
+          "ticker": "ABMINTLLTD",
+          "close": 39.78,
+          "r1d": 0.0,
+          "r1w": -2.98,
+          "r1m": -4.99,
+          "r3m": -11.99,
+          "ab20": false,
+          "ab50": false
+        },
+        {
           "ticker": "AGROPHOS",
           "close": 21.1,
           "r1d": 0.0,
@@ -7827,16 +8046,6 @@
           "r1w": -2.99,
           "r1m": -11.93,
           "r3m": -24.8,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "ARTEMISMED",
-          "close": 320.4,
-          "r1d": -0.99,
-          "r1w": -6.07,
-          "r1m": -2.88,
-          "r3m": -12.44,
           "ab20": false,
           "ab50": false
         },
@@ -8392,205 +8601,6 @@
         }
       ],
       "rs": 17
-    },
-    {
-      "name": "Consumable Fuels",
-      "regime": "LAGGING",
-      "pct_sma20": 38.9,
-      "pct_sma50": 38.9,
-      "up": 13,
-      "total": 18,
-      "up_label": "13 of 18",
-      "up_pct": 72.2,
-      "ret_1d": 0.68,
-      "ret_1w": -0.81,
-      "ret_1m": -2.2,
-      "ret_3m": 0.06,
-      "green_all_4": false,
-      "red_all_4": false,
-      "stocks": [
-        {
-          "ticker": "MGL",
-          "close": 1109.6,
-          "r1d": 3.01,
-          "r1w": 0.09,
-          "r1m": 2.25,
-          "r3m": 5.8,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "ATGL",
-          "close": 454.2,
-          "r1d": 2.7,
-          "r1w": -7.78,
-          "r1m": -17.37,
-          "r3m": -23.59,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "AEGISLOG",
-          "close": 1660.6,
-          "r1d": 2.59,
-          "r1w": 5.5,
-          "r1m": 29.67,
-          "r3m": 26.95,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "GAIL",
-          "close": 182.26,
-          "r1d": 1.89,
-          "r1w": -0.24,
-          "r1m": -1.91,
-          "r3m": 8.6,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "CASTROLIND",
-          "close": 191.18,
-          "r1d": 1.27,
-          "r1w": 0.65,
-          "r1m": -0.2,
-          "r3m": -4.9,
-          "ab20": true,
-          "ab50": false
-        },
-        {
-          "ticker": "MRPL",
-          "close": 143.69,
-          "r1d": 1.18,
-          "r1w": -4.46,
-          "r1m": -12.5,
-          "r3m": -13.89,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "IGL",
-          "close": 141.01,
-          "r1d": 0.84,
-          "r1w": -3.91,
-          "r1m": -7.25,
-          "r3m": -0.67,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "RELIANCE",
-          "close": 1231.0,
-          "r1d": 0.84,
-          "r1w": -0.32,
-          "r1m": -10.09,
-          "r3m": 2.79,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "PETRONET",
-          "close": 336.95,
-          "r1d": 0.55,
-          "r1w": -0.71,
-          "r1m": 1.37,
-          "r3m": 18.87,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "COALINDIA",
-          "close": 387.0,
-          "r1d": 0.52,
-          "r1w": 1.2,
-          "r1m": -1.73,
-          "r3m": -6.04,
-          "ab20": true,
-          "ab50": false
-        },
-        {
-          "ticker": "IOC",
-          "close": 147.3,
-          "r1d": 0.5,
-          "r1w": 2.89,
-          "r1m": 4.72,
-          "r3m": 12.79,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "HINDPETRO",
-          "close": 396.0,
-          "r1d": 0.27,
-          "r1w": 1.21,
-          "r1m": 3.15,
-          "r3m": 15.64,
-          "ab20": true,
-          "ab50": true
-        },
-        {
-          "ticker": "OIL",
-          "close": 427.9,
-          "r1d": 0.02,
-          "r1w": 2.25,
-          "r1m": -3.1,
-          "r3m": -7.08,
-          "ab20": true,
-          "ab50": false
-        },
-        {
-          "ticker": "BPCL",
-          "close": 295.0,
-          "r1d": -0.34,
-          "r1w": 0.49,
-          "r1m": -2.51,
-          "r3m": -2.4,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "AEGISVOPAK",
-          "close": 311.75,
-          "r1d": -0.61,
-          "r1w": -2.58,
-          "r1m": 3.52,
-          "r3m": 4.42,
-          "ab20": false,
-          "ab50": true
-        },
-        {
-          "ticker": "BHARATCOAL",
-          "close": 27.19,
-          "r1d": -0.69,
-          "r1w": -5.88,
-          "r1m": -13.52,
-          "r3m": -16.36,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "ONGC",
-          "close": 217.33,
-          "r1d": -1.01,
-          "r1w": -0.26,
-          "r1m": -2.62,
-          "r3m": -2.18,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "CHENNPETRO",
-          "close": 1141.1,
-          "r1d": -1.37,
-          "r1w": -2.77,
-          "r1m": -11.43,
-          "r3m": -17.6,
-          "ab20": false,
-          "ab50": false
-        }
-      ],
-      "rs": 83
     },
     {
       "name": "Civil Construction",
@@ -13931,7 +13941,7 @@
         },
         {
           "ticker": "IRCTC",
-          "close": 431.8,
+          "close": 425.8,
           "r1d": 0.7,
           "r1w": 0.36,
           "r1m": -5.63,
@@ -16347,16 +16357,16 @@
     {
       "name": "Midcap Diversified Leaders",
       "regime": "LAGGING",
-      "pct_sma20": 20.3,
-      "pct_sma50": 20.3,
-      "up": 175,
-      "total": 276,
-      "up_label": "175 of 276",
-      "up_pct": 63.4,
+      "pct_sma20": 20.2,
+      "pct_sma50": 20.9,
+      "up": 176,
+      "total": 277,
+      "up_label": "176 of 277",
+      "up_pct": 63.5,
       "ret_1d": 0.67,
-      "ret_1w": -3.29,
-      "ret_1m": -6.85,
-      "ret_3m": -10.95,
+      "ret_1w": -3.26,
+      "ret_1m": -6.82,
+      "ret_3m": -10.91,
       "green_all_4": false,
       "red_all_4": false,
       "stocks": [
@@ -16597,16 +16607,6 @@
           "r1w": -6.82,
           "r1m": 0.25,
           "r3m": -7.91,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "ABMINTLLTD",
-          "close": 39.78,
-          "r1d": 3.57,
-          "r1w": -5.78,
-          "r1m": -3.09,
-          "r3m": -11.99,
           "ab20": false,
           "ab50": false
         },
@@ -17089,6 +17089,16 @@
           "r3m": -15.35,
           "ab20": false,
           "ab50": false
+        },
+        {
+          "ticker": "ARTEMISMED",
+          "close": 326.3,
+          "r1d": 1.84,
+          "r1w": -2.07,
+          "r1m": 0.46,
+          "r3m": -10.99,
+          "ab20": false,
+          "ab50": true
         },
         {
           "ticker": "AJOONI",
@@ -17651,6 +17661,16 @@
           "ab50": false
         },
         {
+          "ticker": "BAJAJNIV",
+          "close": 12607.0,
+          "r1d": 0.78,
+          "r1w": -1.76,
+          "r1m": -1.32,
+          "r3m": -1.54,
+          "ab20": false,
+          "ab50": true
+        },
+        {
           "ticker": "BLAL",
           "close": 150.48,
           "r1d": 0.77,
@@ -18111,6 +18131,16 @@
           "ab50": false
         },
         {
+          "ticker": "ABMINTLLTD",
+          "close": 39.78,
+          "r1d": 0.0,
+          "r1w": -2.98,
+          "r1m": -4.99,
+          "r3m": -11.99,
+          "ab20": false,
+          "ab50": false
+        },
+        {
           "ticker": "AGROPHOS",
           "close": 21.1,
           "r1d": 0.0,
@@ -18557,16 +18587,6 @@
           "r1w": -2.99,
           "r1m": -11.93,
           "r3m": -24.8,
-          "ab20": false,
-          "ab50": false
-        },
-        {
-          "ticker": "ARTEMISMED",
-          "close": 320.4,
-          "r1d": -0.99,
-          "r1w": -6.07,
-          "r1m": -2.88,
-          "r3m": -12.44,
           "ab20": false,
           "ab50": false
         },

@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Candle Pattern",
   "subcategory": "Tweezers Bottom",
@@ -41,7 +41,7 @@
       "tweezer_high": 2713.8,
       "rsi": 54.1,
       "macd_state": "Bullish",
-      "vol_ratio": 0.48,
+      "vol_ratio": 0.45,
       "dvp": -0.04,
       "close": 2686.3,
       "entry": 2716.51,
@@ -62,7 +62,7 @@
       ],
       "missing_confirmations": [
         "Awaiting close above 2-candle high Rs.2713.80",
-        "Volume expansion pending (0.48x < 1.25x)"
+        "Volume expansion pending (0.45x < 1.25x)"
       ],
       "invalidation": "Daily close below Tweezers low buffer Rs.2616.46 (-3.7%) invalidates setup."
     },
@@ -88,7 +88,7 @@
       "tweezer_high": 7661.5,
       "rsi": 60.0,
       "macd_state": "Bullish",
-      "vol_ratio": 0.49,
+      "vol_ratio": 0.47,
       "dvp": 0.25,
       "close": 7599.0,
       "entry": 7669.16,
@@ -109,7 +109,7 @@
       ],
       "missing_confirmations": [
         "Awaiting close above 2-candle high Rs.7661.50",
-        "Volume expansion pending (0.49x < 1.25x)"
+        "Volume expansion pending (0.47x < 1.25x)"
       ],
       "invalidation": "Daily close below Tweezers low buffer Rs.7413.30 (-3.3%) invalidates setup."
     },
@@ -182,7 +182,7 @@
       "tweezer_high": 1092.7,
       "rsi": 46.8,
       "macd_state": "Bullish",
-      "vol_ratio": 0.64,
+      "vol_ratio": 0.6,
       "dvp": -0.4,
       "close": 1083.0,
       "entry": 1093.79,
@@ -203,7 +203,7 @@
       ],
       "missing_confirmations": [
         "Awaiting close above 2-candle high Rs.1092.70",
-        "Volume expansion pending (0.64x < 1.25x)"
+        "Volume expansion pending (0.60x < 1.25x)"
       ],
       "invalidation": "Daily close below Tweezers low buffer Rs.1058.68 (-3.2%) invalidates setup."
     },
@@ -229,7 +229,7 @@
       "tweezer_high": 195.57,
       "rsi": 37.8,
       "macd_state": "Bullish",
-      "vol_ratio": 0.77,
+      "vol_ratio": 0.76,
       "dvp": -0.44,
       "close": 192.11,
       "entry": 195.77,
@@ -250,7 +250,7 @@
       ],
       "missing_confirmations": [
         "Awaiting close above 2-candle high Rs.195.57",
-        "Volume expansion pending (0.77x < 1.25x)"
+        "Volume expansion pending (0.76x < 1.25x)"
       ],
       "invalidation": "Daily close below Tweezers low buffer Rs.182.46 (-6.8%) invalidates setup."
     },
@@ -276,7 +276,7 @@
       "tweezer_high": 791.75,
       "rsi": 53.3,
       "macd_state": "Bullish",
-      "vol_ratio": 0.43,
+      "vol_ratio": 0.39,
       "dvp": -0.33,
       "close": 788.15,
       "entry": 792.54,
@@ -297,7 +297,7 @@
       ],
       "missing_confirmations": [
         "Awaiting close above 2-candle high Rs.791.75",
-        "Volume expansion pending (0.43x < 1.25x)"
+        "Volume expansion pending (0.39x < 1.25x)"
       ],
       "invalidation": "Daily close below Tweezers low buffer Rs.767.68 (-3.1%) invalidates setup."
     }

@@ -1,5 +1,5 @@
 {
-  "updated_ist": "31 Dec 2026, 10:18 PM IST",
+  "updated_ist": "02 Jan 2027, 12:29 AM IST",
   "session_mode": "EOD FINAL",
   "category": "Chart Patterns",
   "subcategory": "Flat Base",
@@ -38,7 +38,7 @@
       "risk_pct": 5.08,
       "reward_pct": 10.53,
       "rr_ratio": 1.82,
-      "vol_ratio": 1.0,
+      "vol_ratio": 0.91,
       "gap_open_pct": 0.09,
       "quality_score": 67,
       "box_start_date": "2026-11-09",
